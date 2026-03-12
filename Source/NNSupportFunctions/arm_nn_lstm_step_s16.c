@@ -93,7 +93,7 @@ arm_cmsis_nn_status arm_nn_lstm_step_s16(const int16_t *data_in,
     arm_nn_lstm_calculate_gate_s16(data_in, hidden_in, &params->output_gate, params, output_gate, batch_offset);
 
     // Calculate hidden state directly to output.
-    arm_nn_activation_s16(
+    riscv_nn_activation_s16(
         cell_state, hidden_temp, params->hidden_size * params->batch_size, params->cell_scale_power + 12, ARM_TANH);
     arm_elementwise_mul_s16_batch_offset(output_gate,
                                          hidden_temp,

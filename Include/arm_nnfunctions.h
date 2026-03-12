@@ -2045,21 +2045,21 @@ arm_cmsis_nn_status arm_elementwise_mul_s16(const int16_t *input_1_vect,
  * @param[in,out]   data        pointer to input
  * @param[in]       size        number of elements
  */
-void arm_relu_q7(int8_t *data, uint16_t size);
+void riscv_relu_q7(int8_t *data, uint16_t size);
 
 /**
  * @brief s8 ReLU6 function
  * @param[in,out]   data        pointer to input
  * @param[in]       size        number of elements
  */
-void arm_relu6_s8(int8_t *data, uint16_t size);
+void riscv_relu6_s8(int8_t *data, uint16_t size);
 
 /**
  * @brief Q15 RELU function
  * @param[in,out]   data        pointer to input
  * @param[in]       size        number of elements
  */
-void arm_relu_q15(int16_t *data, uint16_t size);
+void riscv_relu_q15(int16_t *data, uint16_t size);
 
 /**
  * @brief s16 neural network activation function using direct table look-up
@@ -2075,11 +2075,11 @@ void arm_relu_q15(int16_t *data, uint16_t size);
  * This activation function must be bit precise congruent with the corresponding TFLM tanh and sigmoid activation
  * functions
  */
-arm_cmsis_nn_status arm_nn_activation_s16(const int16_t *input,
-                                          int16_t *output,
-                                          const int32_t size,
-                                          const int32_t left_shift,
-                                          const arm_nn_activation_type type);
+arm_cmsis_nn_status riscv_nn_activation_s16(const int16_t *input,
+                                            int16_t *output,
+                                            const int32_t size,
+                                            const int32_t left_shift,
+                                            const arm_nn_activation_type type);
 
 /**
  * @defgroup Pooling Pooling Functions

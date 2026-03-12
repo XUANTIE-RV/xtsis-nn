@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_relu6_s8.c
+ * Title:        riscv_relu6_s8.c
  * Description:  Basic s8 version of ReLU6
  *
  * $Date:        26 October 2022
@@ -47,7 +47,7 @@
  *
  */
 
-void arm_relu6_s8(int8_t *data, uint16_t size)
+void riscv_relu6_s8(int8_t *data, uint16_t size)
 {
     int32_t i;
 

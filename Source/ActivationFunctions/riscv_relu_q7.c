@@ -18,11 +18,11 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_relu_q15.c
- * Description:  Q15 version of ReLU
+ * Title:        riscv_relu_q7.c
+ * Description:  Q7 version of ReLU
  *
  * $Date:        31 January 2023
- * $Revision:    V.1.1.1
+ * $Revision:    V.1.2.1
  *
  * Target :  Arm(R) M-Profile Architecture
  *
@@ -41,49 +41,54 @@
  */
 
 /*
- * Q15 ReLu function
+ * Q7 ReLu function
  *
  * Refer header file for details.
  *
  */
 
-void arm_relu_q15(int16_t *data, uint16_t size)
+void riscv_relu_q7(int8_t *data, uint16_t size)
 {
 
 #if defined(ARM_MATH_DSP) && !defined(ARM_MATH_MVEI)
     /* Run the following code for M cores with DSP extension */
 
-    uint16_t i = size >> 1;
-    int16_t *input = data;
-    int16_t *output = data;
+    uint16_t i = size >> 2;
+    int8_t *input = data;
+    int8_t *output = data;
     int32_t in;
     int32_t buf;
     int32_t mask;
 
     while (i)
     {
-        in = arm_nn_read_q15x2_ia((const int16_t **)&input);
+        in = arm_nn_read_s8x4_ia((const int8_t **)&input);
 
         /* extract the first bit */
-        buf = ROR(in & 0x80008000, 15);
+        buf = (int32_t)ROR((uint32_t)in & 0x80808080, 7);
 
         /* if MSB=1, mask will be 0xFF, 0x0 otherwise */
-        mask = QSUB16(0x00000000, buf);
+        mask = QSUB8(0x00000000, buf);
 
-        arm_nn_write_q15x2_ia(&output, in & (~mask));
+        arm_nn_write_s8x4_ia(&output, in & (~mask));
+
         i--;
     }
 
-    if (size & 0x1)
+    i = size & 0x3;
+    while (i)
     {
         if (*input < 0)
         {
             *input = 0;
         }
         input++;
+        i--;
     }
+
 #else
-    /* Run the following code as reference implementation for M cores without DSP extension */
+    /* Run the following code as reference implementation for cores without DSP extension */
+
     uint16_t i;
 
     for (i = 0; i < size; i++)
@@ -92,7 +97,7 @@ void arm_relu_q15(int16_t *data, uint16_t size)
             data[i] = 0;
     }
 
-#endif /* ARM_MATH_DSP */
+#endif
 }
 
 /**
