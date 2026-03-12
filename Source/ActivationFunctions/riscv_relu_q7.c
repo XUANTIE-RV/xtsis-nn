@@ -24,7 +24,7 @@
  * $Date:        31 January 2023
  * $Revision:    V.1.2.1
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Architecture
  *
  * -------------------------------------------------------------------- */
 
