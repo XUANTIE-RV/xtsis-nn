@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_concatenation_s8_y.c
+ * Title:        riscv_concatenation_s8_y.c
  * Description:  s8 version of concatenation along the Y axis
  *
  * $Date:        26 October 2022
@@ -46,7 +46,7 @@
  * Refer to header file for details.
  *
  */
-void arm_concatenation_s8_y(const int8_t *input,
+void riscv_concatenation_s8_y(const int8_t *input,
                             const uint16_t input_x,
                             const uint16_t input_y,
                             const uint16_t input_z,

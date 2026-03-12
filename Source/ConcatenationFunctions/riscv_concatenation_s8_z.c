@@ -18,8 +18,8 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_concatenation_s8_w.c
- * Description:  s8 version of concatenation along the W axis
+ * Title:        riscv_concatenation_s8_z.c
+ * Description:  s8 version of concatenation along the Z axis
  *
  * $Date:        26 October 2022
  * $Revision:    V.1.0.1
@@ -41,24 +41,33 @@
  */
 
 /*
- *  s8 version of concatenation along the W axis
+ *  s8 version of concatenation along the Z axis
  *
  * Refer to header file for details.
  *
  */
-void arm_concatenation_s8_w(const int8_t *input,
+void riscv_concatenation_s8_z(const int8_t *input,
                             const uint16_t input_x,
                             const uint16_t input_y,
                             const uint16_t input_z,
                             const uint16_t input_w,
                             int8_t *output,
-                            const uint32_t offset_w)
+                            const uint16_t output_z,
+                            const uint32_t offset_z)
 {
-    const uint32_t input_copy_size = input_x * input_y * input_z * input_w;
+    const uint32_t input_copy_size = input_x * input_y * input_z;
+    const uint32_t output_stride = input_x * input_y * output_z;
 
-    output += offset_w * (input_x * input_y * input_z);
+    output += offset_z * (input_x * input_y);
 
-    arm_memcpy_s8(output, input, input_copy_size);
+    uint32_t i;
+
+    for (i = 0; i < input_w; ++i)
+    {
+        arm_memcpy_s8(output, input, input_copy_size);
+        input += input_copy_size;
+        output += output_stride;
+    }
 }
 
 /**

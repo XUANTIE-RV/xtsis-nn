@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_elementwise_mul_s16_s8.c
+ * Title:        riscv_elementwise_mul_s16_s8.c
  * Description:  Elementwise multiplication of 16 bit input with 8 bit output
  *
  * $Date:        20 January 2023
@@ -45,7 +45,7 @@
  * Refer header file for details.
  *
  */
-arm_cmsis_nn_status arm_elementwise_mul_s16_s8(const int16_t *input_1_vect,
+arm_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
                                                const int16_t *input_2_vect,
                                                int8_t *output,
                                                const int32_t out_offset,

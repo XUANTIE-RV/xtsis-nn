@@ -60,7 +60,7 @@ arm_cmsis_nn_status arm_nn_lstm_step_s8(const int8_t *data_in,
     arm_nn_lstm_calculate_gate_s8_s16(data_in, hidden_in, &params->forget_gate, params, forget_gate, batch_offset);
 
     // Calculate first term of cell state in place early to maximise reuse of scratch-buffers
-    arm_elementwise_mul_s16(forget_gate,
+    riscv_elementwise_mul_s16(forget_gate,
                             cell_state,
                             0,
                             0,
@@ -76,7 +76,7 @@ arm_cmsis_nn_status arm_nn_lstm_step_s8(const int8_t *data_in,
     arm_nn_lstm_calculate_gate_s8_s16(data_in, hidden_in, &params->cell_gate, params, cell_gate, batch_offset);
 
     // Reminder of cell state calculation, multiply and add to previous result.
-    arm_elementwise_mul_acc_s16(forget_gate,
+    riscv_elementwise_mul_acc_s16(forget_gate,
                                 cell_gate,
                                 0,
                                 0,
@@ -93,7 +93,7 @@ arm_cmsis_nn_status arm_nn_lstm_step_s8(const int8_t *data_in,
     // Calculate hidden state directly to output.
     riscv_nn_activation_s16(
         cell_state, hidden_temp, params->hidden_size * params->batch_size, params->cell_scale_power + 12, ARM_TANH);
-    arm_elementwise_mul_s16_s8(output_gate,
+    riscv_elementwise_mul_s16_s8(output_gate,
                                hidden_temp,
                                hidden_out,
                                params->output_offset,

@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_elementwise_mul_s16_batch_offset
+ * Title:        riscv_elementwise_mul_s16_batch_offset
  * Description:  Element wise multiplication
  *
  * $Date:        18 March 2024
@@ -46,7 +46,7 @@
  * @note   Refer header file for details.
  *
  */
-arm_cmsis_nn_status arm_elementwise_mul_s16_batch_offset(const int16_t *input_1_vect,
+arm_cmsis_nn_status riscv_elementwise_mul_s16_batch_offset(const int16_t *input_1_vect,
                                                          const int16_t *input_2_vect,
                                                          int16_t *output,
                                                          const int32_t out_offset,

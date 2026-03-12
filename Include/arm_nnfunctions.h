@@ -1920,22 +1920,22 @@ int32_t arm_fully_connected_s16_get_buffer_size_mve(const cmsis_nn_dims *filter_
  * @param[in]       block_size          number of samples
  * @return          The function returns    ARM_CMSIS_NN_SUCCESS
  */
-arm_cmsis_nn_status arm_elementwise_add_s8(const int8_t *input_1_vect,
-                                           const int8_t *input_2_vect,
-                                           const int32_t input_1_offset,
-                                           const int32_t input_1_mult,
-                                           const int32_t input_1_shift,
-                                           const int32_t input_2_offset,
-                                           const int32_t input_2_mult,
-                                           const int32_t input_2_shift,
-                                           const int32_t left_shift,
-                                           int8_t *output,
-                                           const int32_t out_offset,
-                                           const int32_t out_mult,
-                                           const int32_t out_shift,
-                                           const int32_t out_activation_min,
-                                           const int32_t out_activation_max,
-                                           const int32_t block_size);
+arm_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
+                                             const int8_t *input_2_vect,
+                                             const int32_t input_1_offset,
+                                             const int32_t input_1_mult,
+                                             const int32_t input_1_shift,
+                                             const int32_t input_2_offset,
+                                             const int32_t input_2_mult,
+                                             const int32_t input_2_shift,
+                                             const int32_t left_shift,
+                                             int8_t *output,
+                                             const int32_t out_offset,
+                                             const int32_t out_mult,
+                                             const int32_t out_shift,
+                                             const int32_t out_activation_min,
+                                             const int32_t out_activation_max,
+                                             const int32_t block_size);
 
 /**
  * @brief s16 elementwise add of two vectors
@@ -1957,22 +1957,22 @@ arm_cmsis_nn_status arm_elementwise_add_s8(const int8_t *input_1_vect,
  * @param[in]       block_size          number of samples
  * @return          The function returns  ARM_CMSIS_NN_SUCCESS
  */
-arm_cmsis_nn_status arm_elementwise_add_s16(const int16_t *input_1_vect,
-                                            const int16_t *input_2_vect,
-                                            const int32_t input_1_offset,
-                                            const int32_t input_1_mult,
-                                            const int32_t input_1_shift,
-                                            const int32_t input_2_offset,
-                                            const int32_t input_2_mult,
-                                            const int32_t input_2_shift,
-                                            const int32_t left_shift,
-                                            int16_t *output,
-                                            const int32_t out_offset,
-                                            const int32_t out_mult,
-                                            const int32_t out_shift,
-                                            const int32_t out_activation_min,
-                                            const int32_t out_activation_max,
-                                            const int32_t block_size);
+arm_cmsis_nn_status riscv_elementwise_add_s16(const int16_t *input_1_vect,
+                                              const int16_t *input_2_vect,
+                                              const int32_t input_1_offset,
+                                              const int32_t input_1_mult,
+                                              const int32_t input_1_shift,
+                                              const int32_t input_2_offset,
+                                              const int32_t input_2_mult,
+                                              const int32_t input_2_shift,
+                                              const int32_t left_shift,
+                                              int16_t *output,
+                                              const int32_t out_offset,
+                                              const int32_t out_mult,
+                                              const int32_t out_shift,
+                                              const int32_t out_activation_min,
+                                              const int32_t out_activation_max,
+                                              const int32_t block_size);
 
 /**
  * @brief s8 elementwise multiplication
@@ -1991,17 +1991,17 @@ arm_cmsis_nn_status arm_elementwise_add_s16(const int16_t *input_1_vect,
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-arm_cmsis_nn_status arm_elementwise_mul_s8(const int8_t *input_1_vect,
-                                           const int8_t *input_2_vect,
-                                           const int32_t input_1_offset,
-                                           const int32_t input_2_offset,
-                                           int8_t *output,
-                                           const int32_t out_offset,
-                                           const int32_t out_mult,
-                                           const int32_t out_shift,
-                                           const int32_t out_activation_min,
-                                           const int32_t out_activation_max,
-                                           const int32_t block_size);
+arm_cmsis_nn_status riscv_elementwise_mul_s8(const int8_t *input_1_vect,
+                                             const int8_t *input_2_vect,
+                                             const int32_t input_1_offset,
+                                             const int32_t input_2_offset,
+                                             int8_t *output,
+                                             const int32_t out_offset,
+                                             const int32_t out_mult,
+                                             const int32_t out_shift,
+                                             const int32_t out_activation_min,
+                                             const int32_t out_activation_max,
+                                             const int32_t block_size);
 
 /**
  * @brief s16 elementwise multiplication
@@ -2020,17 +2020,17 @@ arm_cmsis_nn_status arm_elementwise_mul_s8(const int8_t *input_1_vect,
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-arm_cmsis_nn_status arm_elementwise_mul_s16(const int16_t *input_1_vect,
-                                            const int16_t *input_2_vect,
-                                            const int32_t input_1_offset,
-                                            const int32_t input_2_offset,
-                                            int16_t *output,
-                                            const int32_t out_offset,
-                                            const int32_t out_mult,
-                                            const int32_t out_shift,
-                                            const int32_t out_activation_min,
-                                            const int32_t out_activation_max,
-                                            const int32_t block_size);
+arm_cmsis_nn_status riscv_elementwise_mul_s16(const int16_t *input_1_vect,
+                                              const int16_t *input_2_vect,
+                                              const int32_t input_1_offset,
+                                              const int32_t input_2_offset,
+                                              int16_t *output,
+                                              const int32_t out_offset,
+                                              const int32_t out_mult,
+                                              const int32_t out_shift,
+                                              const int32_t out_activation_min,
+                                              const int32_t out_activation_max,
+                                              const int32_t block_size);
 
 /**
  * @defgroup Acti Activation Functions
@@ -2473,14 +2473,14 @@ arm_cmsis_nn_status arm_transpose_s8(const int8_t *input_data,
  * offset_x is less than output_x
  *
  */
-void arm_concatenation_s8_x(const int8_t *input,
-                            const uint16_t input_x,
-                            const uint16_t input_y,
-                            const uint16_t input_z,
-                            const uint16_t input_w,
-                            int8_t *output,
-                            const uint16_t output_x,
-                            const uint32_t offset_x);
+void riscv_concatenation_s8_x(const int8_t *input,
+                              const uint16_t input_x,
+                              const uint16_t input_y,
+                              const uint16_t input_z,
+                              const uint16_t input_w,
+                              int8_t *output,
+                              const uint16_t output_x,
+                              const uint32_t offset_x);
 
 /**
  * @brief int8/uint8 concatenation function to be used for concatenating N-tensors along the Y axis
@@ -2520,14 +2520,14 @@ void arm_concatenation_s8_x(const int8_t *input,
  * offset_y is less than output_y
  *
  */
-void arm_concatenation_s8_y(const int8_t *input,
-                            const uint16_t input_x,
-                            const uint16_t input_y,
-                            const uint16_t input_z,
-                            const uint16_t input_w,
-                            int8_t *output,
-                            const uint16_t output_y,
-                            const uint32_t offset_y);
+void riscv_concatenation_s8_y(const int8_t *input,
+                              const uint16_t input_x,
+                              const uint16_t input_y,
+                              const uint16_t input_z,
+                              const uint16_t input_w,
+                              int8_t *output,
+                              const uint16_t output_y,
+                              const uint32_t offset_y);
 
 /**
  * @brief int8/uint8 concatenation function to be used for concatenating N-tensors along the Z axis
@@ -2567,14 +2567,14 @@ void arm_concatenation_s8_y(const int8_t *input,
  * offset_z is less than output_z
  *
  */
-void arm_concatenation_s8_z(const int8_t *input,
-                            const uint16_t input_x,
-                            const uint16_t input_y,
-                            const uint16_t input_z,
-                            const uint16_t input_w,
-                            int8_t *output,
-                            const uint16_t output_z,
-                            const uint32_t offset_z);
+void riscv_concatenation_s8_z(const int8_t *input,
+                              const uint16_t input_x,
+                              const uint16_t input_y,
+                              const uint16_t input_z,
+                              const uint16_t input_w,
+                              int8_t *output,
+                              const uint16_t output_z,
+                              const uint32_t offset_z);
 
 /**
  * @brief int8/uint8 concatenation function to be used for concatenating N-tensors along the W axis (Batch size)
@@ -2610,13 +2610,13 @@ void arm_concatenation_s8_z(const int8_t *input,
  *                      It is user responsibility to provide the correct value
  *
  */
-void arm_concatenation_s8_w(const int8_t *input,
-                            const uint16_t input_x,
-                            const uint16_t input_y,
-                            const uint16_t input_z,
-                            const uint16_t input_w,
-                            int8_t *output,
-                            const uint32_t offset_w);
+void riscv_concatenation_s8_w(const int8_t *input,
+                              const uint16_t input_x,
+                              const uint16_t input_y,
+                              const uint16_t input_z,
+                              const uint16_t input_w,
+                              int8_t *output,
+                              const uint32_t offset_w);
 /**
  * @defgroup SVDF SVDF Functions
  *
@@ -2918,13 +2918,13 @@ arm_cmsis_nn_status arm_pad_s8(const int8_t *input,
  *    1. Supported framework: TensorFlow Lite Micro
  *
  */
-arm_cmsis_nn_status arm_minimum_s8(const cmsis_nn_context *ctx,
-                                   const int8_t *input_1_data,
-                                   const cmsis_nn_dims *input_1_dims,
-                                   const int8_t *input_2_data,
-                                   const cmsis_nn_dims *input_2_dims,
-                                   int8_t *output_data,
-                                   const cmsis_nn_dims *output_dims);
+arm_cmsis_nn_status riscv_minimum_s8(const cmsis_nn_context *ctx,
+                                     const int8_t *input_1_data,
+                                     const cmsis_nn_dims *input_1_dims,
+                                     const int8_t *input_2_data,
+                                     const cmsis_nn_dims *input_2_dims,
+                                     int8_t *output_data,
+                                     const cmsis_nn_dims *output_dims);
 
 /**
  * @brief Elementwise binary maximum with 8bit data.
@@ -2944,13 +2944,13 @@ arm_cmsis_nn_status arm_minimum_s8(const cmsis_nn_context *ctx,
  *    1. Supported framework: TensorFlow Lite Micro
  *
  */
-arm_cmsis_nn_status arm_maximum_s8(const cmsis_nn_context *ctx,
-                                   const int8_t *input_1_data,
-                                   const cmsis_nn_dims *input_1_dims,
-                                   const int8_t *input_2_data,
-                                   const cmsis_nn_dims *input_2_dims,
-                                   int8_t *output_data,
-                                   const cmsis_nn_dims *output_dims);
+arm_cmsis_nn_status riscv_maximum_s8(const cmsis_nn_context *ctx,
+                                     const int8_t *input_1_data,
+                                     const cmsis_nn_dims *input_1_dims,
+                                     const int8_t *input_2_data,
+                                     const cmsis_nn_dims *input_2_dims,
+                                     int8_t *output_data,
+                                     const cmsis_nn_dims *output_dims);
 
 #ifdef __cplusplus
 }

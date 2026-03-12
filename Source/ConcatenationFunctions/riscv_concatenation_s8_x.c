@@ -18,11 +18,11 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_concatenation_s8_z.c
- * Description:  s8 version of concatenation along the Z axis
+ * Title:        riscv_concatenation_s8_x.c
+ * Description:  s8 version of concatenation along the X axis
  *
  * $Date:        26 October 2022
- * $Revision:    V.1.0.1
+ * $Revision:    V.1.0.2
  *
  * Target Processor:  Cortex-M cores
  *
@@ -41,32 +41,32 @@
  */
 
 /*
- *  s8 version of concatenation along the Z axis
+ *  s8 version of concatenation along the X axis
  *
  * Refer to header file for details.
  *
  */
-void arm_concatenation_s8_z(const int8_t *input,
+void riscv_concatenation_s8_x(const int8_t *input,
                             const uint16_t input_x,
                             const uint16_t input_y,
                             const uint16_t input_z,
                             const uint16_t input_w,
                             int8_t *output,
-                            const uint16_t output_z,
-                            const uint32_t offset_z)
+                            const uint16_t output_x,
+                            const uint32_t offset_x)
 {
-    const uint32_t input_copy_size = input_x * input_y * input_z;
-    const uint32_t output_stride = input_x * input_y * output_z;
+    const uint32_t num_iterations = input_y * input_z * input_w;
 
-    output += offset_z * (input_x * input_y);
+    output += offset_x;
 
     uint32_t i;
 
-    for (i = 0; i < input_w; ++i)
+    // Copy per row
+    for (i = 0; i < num_iterations; ++i)
     {
-        arm_memcpy_s8(output, input, input_copy_size);
-        input += input_copy_size;
-        output += output_stride;
+        arm_memcpy_s8(output, input, input_x);
+        input += input_x;
+        output += output_x;
     }
 }
 

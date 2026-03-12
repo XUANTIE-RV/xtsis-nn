@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_maximum_s8
+ * Title:        riscv_maximum_s8
  * Description:  Minimum and Maximum
  *
  * $Date:        08 October 2024
@@ -104,7 +104,7 @@ arm_max_scalar_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output, 
  * Refer header file for details.
  *
  */
-arm_cmsis_nn_status arm_maximum_s8(const cmsis_nn_context *ctx,
+arm_cmsis_nn_status riscv_maximum_s8(const cmsis_nn_context *ctx,
                                    const int8_t *input_1_data,
                                    const cmsis_nn_dims *input_1_dims,
                                    const int8_t *input_2_data,

@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_elementwise_add_s16
+ * Title:        riscv_elementwise_add_s16
  * Description:  Elementwise add
  *
  * $Date:        24 Oct 2022
@@ -49,7 +49,7 @@
 
 /* Note: __SHIFT is expected to be <=0 */
 
-arm_cmsis_nn_status arm_elementwise_add_s16(const int16_t *input_1_vect,
+arm_cmsis_nn_status riscv_elementwise_add_s16(const int16_t *input_1_vect,
                                             const int16_t *input_2_vect,
                                             const int32_t input_1_offset,
                                             const int32_t input_1_mult,

@@ -2068,15 +2068,15 @@ arm_cmsis_nn_status arm_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-arm_cmsis_nn_status arm_elementwise_mul_s16_s8(const int16_t *input_1_vect,
-                                               const int16_t *input_2_vect,
-                                               int8_t *output,
-                                               const int32_t out_offset,
-                                               const int32_t out_mult,
-                                               const int32_t out_shift,
-                                               const int32_t block_size,
-                                               const int32_t batch_size,
-                                               const int32_t batch_offset);
+arm_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
+                                                 const int16_t *input_2_vect,
+                                                 int8_t *output,
+                                                 const int32_t out_offset,
+                                                 const int32_t out_mult,
+                                                 const int32_t out_shift,
+                                                 const int32_t block_size,
+                                                 const int32_t batch_size,
+                                                 const int32_t batch_offset);
 
 /**
  * @brief s16 elementwise multiplication with s16 output
@@ -2094,15 +2094,15 @@ arm_cmsis_nn_status arm_elementwise_mul_s16_s8(const int16_t *input_1_vect,
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-arm_cmsis_nn_status arm_elementwise_mul_s16_batch_offset(const int16_t *input_1_vect,
-                                                         const int16_t *input_2_vect,
-                                                         int16_t *output,
-                                                         const int32_t out_offset,
-                                                         const int32_t out_mult,
-                                                         const int32_t out_shift,
-                                                         const int32_t block_size,
-                                                         const int32_t batch_size,
-                                                         const int32_t batch_offset);
+arm_cmsis_nn_status riscv_elementwise_mul_s16_batch_offset(const int16_t *input_1_vect,
+                                                           const int16_t *input_2_vect,
+                                                           int16_t *output,
+                                                           const int32_t out_offset,
+                                                           const int32_t out_mult,
+                                                           const int32_t out_shift,
+                                                           const int32_t block_size,
+                                                           const int32_t batch_size,
+                                                           const int32_t batch_offset);
 
 /**
  * @brief s16 elementwise multiplication. The result of the multiplication is accumulated to the passed result buffer.
@@ -2121,17 +2121,17 @@ arm_cmsis_nn_status arm_elementwise_mul_s16_batch_offset(const int16_t *input_1_
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-arm_cmsis_nn_status arm_elementwise_mul_acc_s16(const int16_t *input_1_vect,
-                                                const int16_t *input_2_vect,
-                                                const int32_t input_1_offset,
-                                                const int32_t input_2_offset,
-                                                int16_t *output,
-                                                const int32_t out_offset,
-                                                const int32_t out_mult,
-                                                const int32_t out_shift,
-                                                const int32_t out_activation_min,
-                                                const int32_t out_activation_max,
-                                                const int32_t block_size);
+arm_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
+                                                  const int16_t *input_2_vect,
+                                                  const int32_t input_1_offset,
+                                                  const int32_t input_2_offset,
+                                                  int16_t *output,
+                                                  const int32_t out_offset,
+                                                  const int32_t out_mult,
+                                                  const int32_t out_shift,
+                                                  const int32_t out_activation_min,
+                                                  const int32_t out_activation_max,
+                                                  const int32_t block_size);
 
 /**
  * @brief Check if a broadcast is required between 2 cmsis_nn_dims.

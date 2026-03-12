@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_max_pool_s8.c
+ * Title:        riscv_max_pool_s8.c
  * Description:  Pooling function implementations
  *
  * $Date:        27 November 2023

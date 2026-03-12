@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_avgpool_s8.c
+ * Title:        riscv_avgpool_s8.c
  * Description:  Pooling function implementations
  *
  * $Date:        27 November 2023

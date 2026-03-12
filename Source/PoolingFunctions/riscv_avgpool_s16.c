@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_avgpool_s16.c
+ * Title:        riscv_avgpool_s16.c
  * Description:  Pooling function implementations
  *
  * $Date:        27 November 2023
@@ -266,7 +266,7 @@ arm_cmsis_nn_status arm_avgpool_s16(const cmsis_nn_context *ctx,
     }
 
 #else
-    /* Reference C code adapted from CMSIS-NN arm_avgpool_s8.c.
+    /* Reference C code adapted from CMSIS-NN riscv_avgpool_s8.c.
      */
     const int32_t batch_output = output_x * output_y * ch_src;
     (void)ctx;
