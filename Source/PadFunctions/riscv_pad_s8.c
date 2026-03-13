@@ -19,7 +19,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_pad_s8.c
+ * Title:        riscv_pad_s8.c
  * Description:  Pad a s8 vector
  *
  * $Date:        19 Sep 2024

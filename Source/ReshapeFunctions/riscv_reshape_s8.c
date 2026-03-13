@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_reshape_s8.c
+ * Title:        riscv_reshape_s8.c
  * Description:  Reshape a s8 vector
  *
  * $Date:        26 October 2022
