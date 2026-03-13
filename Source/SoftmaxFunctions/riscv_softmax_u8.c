@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_softmax_u8.c
+ * Title:        riscv_softmax_u8.c
  * Description:  U8 softmax function
  *
  * $Date:        5 January 2023

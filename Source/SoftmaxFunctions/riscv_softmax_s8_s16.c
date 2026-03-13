@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_softmax_s8_s16.c
+ * Title:        riscv_softmax_s8_s16.c
  * Description:  S8 to s16 softmax function
  *
  * $Date:        7 January 2022

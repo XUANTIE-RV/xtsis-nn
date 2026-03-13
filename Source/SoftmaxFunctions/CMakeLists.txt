@@ -17,6 +17,6 @@
 #
 
 file(GLOB SRC "./*_s8.c")
-target_sources(cmsis-nn PRIVATE ${SRC} arm_softmax_s8_s16.c
-                                       arm_softmax_s16.c
-                                       arm_nn_softmax_common_s8.c)
+target_sources(cmsis-nn PRIVATE ${SRC} riscv_softmax_s8_s16.c
+                                       riscv_softmax_s16.c
+                                       riscv_nn_softmax_common_s8.c)

@@ -18,11 +18,11 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_svdf_state_s16_s8.c
- * Description:  S8 basic SVDF layer function with s16 state tensor
+ * Title:        riscv_svdf_s8.c
+ * Description:  S8 basic SVDF layer function
  *
  * $Date:        24 Sep 2024
- * $Revision:    V.3.1.1
+ * $Revision:    V.6.1.1
  *
  * Target :  Arm(R) M-Profile Architecture
  *
@@ -41,33 +41,41 @@
  */
 
 /*
- * S8 SVDF layer function for TensorFlow Lite with 16 bit state tensor
+ * S8 SVDF layer function for TensorFlow Lite with 8 bit state tensor
  *
  * Refer to header file for details.
  *
  */
 
-arm_cmsis_nn_status arm_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
-                                          const cmsis_nn_context *output_ctx,
-                                          const cmsis_nn_svdf_params *svdf_params,
-                                          const cmsis_nn_per_tensor_quant_params *input_quant_params,
-                                          const cmsis_nn_per_tensor_quant_params *output_quant_params,
-                                          const cmsis_nn_dims *input_dims,
-                                          const int8_t *input_data,
-                                          const cmsis_nn_dims *state_dims,
-                                          int16_t *state_data,
-                                          const cmsis_nn_dims *weights_feature_dims,
-                                          const int8_t *weights_feature_data,
-                                          const cmsis_nn_dims *weights_time_dims,
-                                          const int16_t *weights_time_data,
-                                          const cmsis_nn_dims *bias_dims,
-                                          const int32_t *bias_data,
-                                          const cmsis_nn_dims *output_dims,
-                                          int8_t *output_data)
+arm_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
+                                const cmsis_nn_context *input_ctx,
+                                const cmsis_nn_context *output_ctx,
+                                const cmsis_nn_svdf_params *svdf_params,
+                                const cmsis_nn_per_tensor_quant_params *input_quant_params,
+                                const cmsis_nn_per_tensor_quant_params *output_quant_params,
+                                const cmsis_nn_dims *input_dims,
+                                const int8_t *input_data,
+                                const cmsis_nn_dims *state_dims,
+                                int8_t *state_data,
+                                const cmsis_nn_dims *weights_feature_dims,
+                                const int8_t *weights_feature_data,
+                                const cmsis_nn_dims *weights_time_dims,
+                                const int8_t *weights_time_data,
+                                const cmsis_nn_dims *bias_dims,
+                                const int32_t *bias_data,
+                                const cmsis_nn_dims *output_dims,
+                                int8_t *output_data)
 {
     (void)bias_dims;
     (void)state_dims;
     (void)output_dims;
+
+#if defined(ARM_MATH_MVEI)
+    if (ctx->buf == NULL)
+    {
+        return (ARM_CMSIS_NN_ARG_ERROR);
+    }
+#endif
 
     const int32_t multiplier_in = input_quant_params->multiplier;
     const int32_t shift_in = input_quant_params->shift;
@@ -99,37 +107,42 @@ arm_cmsis_nn_status arm_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
     }
     int32_t *buffer_b = (int32_t *)output_ctx->buf;
 
+    int32_t *kernel_sum_data = (int32_t *)ctx->buf;
+
     // Left shift state
     // Using memcpy on overlapping data is in general undefined behaviour, but since the behaviour of arm_memcpy_s8 is
     // known it is certain that the data has been copied before it is overwritten in this case.
 #ifdef ARM_MATH_MVEI
-    arm_memcpy_s8((int8_t *)state_data,
-                  (int8_t *)(state_data + 1),
-                  (size_t)((input_batches * feature_batches * time_batches - 1) * (int32_t)sizeof(int16_t)));
+    arm_memcpy_s8(state_data,
+                  state_data + 1,
+                  (size_t)((input_batches * feature_batches * time_batches - 1) * (int32_t)sizeof(int8_t)));
 #else
     memmove(state_data,
             state_data + 1,
-            (size_t)((input_batches * feature_batches * time_batches - 1) * (int32_t)sizeof(int16_t)));
+            (size_t)((input_batches * feature_batches * time_batches - 1) * (int32_t)sizeof(int8_t)));
 #endif
 
     // Matrix multiplication input * feature weight
     for (int i_batch = 0; i_batch < input_batches; i_batch++)
     {
-        int16_t *res_ptr = state_data + (time_batches * i_batch * feature_batches) + (time_batches - 1);
-        const int8_t *weight = weights_feature_data;
+        int8_t *res_ptr = state_data + (time_batches * i_batch * feature_batches) + (time_batches - 1);
         const int8_t *input = input_data + i_batch * input_height;
 
-        arm_cmsis_nn_status res = arm_nn_vec_mat_mult_t_svdf_s8(input,
-                                                                weight,
-                                                                res_ptr,
-                                                                -zp_in,
-                                                                time_batches,
-                                                                multiplier_in,
-                                                                shift_in,
-                                                                input_height,
-                                                                feature_batches,
-                                                                in_activation_min,
-                                                                in_activation_max);
+        arm_cmsis_nn_status res = arm_nn_vec_mat_mult_t_s8(input,
+                                                           weights_feature_data,
+                                                           kernel_sum_data,
+                                                           NULL,
+                                                           res_ptr,
+                                                           -zp_in,
+                                                           0,
+                                                           multiplier_in,
+                                                           shift_in,
+                                                           input_height,
+                                                           feature_batches,
+                                                           in_activation_min,
+                                                           in_activation_max,
+                                                           time_batches,
+                                                           0);
 
         if (res != ARM_CMSIS_NN_SUCCESS)
         {
@@ -137,29 +150,31 @@ arm_cmsis_nn_status arm_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
         }
     }
 
+    // Matrix multiplicate time weight * state tensors
     {
-        // Matrix multiplication time weight * state tensors
         int32_t *ptr_a = buffer_a;
-        const int16_t *v2 = state_data;
+        const int8_t *v2 = state_data;
         for (int i_batch = 0; i_batch < input_batches; i_batch++)
         {
-            const int16_t *v1 = weights_time_data;
+            const int8_t *v1 = weights_time_data;
 
             for (int i_feature_batch = 0; i_feature_batch < feature_batches; i_feature_batch++)
             {
                 *ptr_a = 0;
                 int32_t sum = 0;
 #if defined(ARM_MATH_DSP) && !defined(ARM_MATH_MVEI)
-                // Perform matrix multiplication in blocks of two
+                // Perform matrix multiplication in blocks of four
                 int j = 0;
-                int32_t block_count = time_batches >> 1;
+                int32_t block_count = time_batches >> 2;
                 for (int i = 0; i < block_count; i++)
                 {
-                    j += 2;
-                    int32_t r1 = arm_nn_read_q15x2_ia(&v1);
-                    int32_t r2 = arm_nn_read_q15x2_ia(&v2);
+                    j += 4;
 
-                    sum = SMLAD(r1, r2, sum);
+                    int32_t r1_1, r1_2, r2_1, r2_2;
+                    v1 = read_and_pad_reordered(v1, &r1_1, &r1_2);
+                    v2 = read_and_pad_reordered(v2, &r2_1, &r2_2);
+                    sum = SMLAD(r1_1, r2_1, sum);
+                    sum = SMLAD(r1_2, r2_2, sum);
                 }
 
                 // Process the remaining data

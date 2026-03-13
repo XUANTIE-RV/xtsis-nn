@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_transpose_s8.c
+ * Title:        riscv_transpose_s8.c
  * Description:  Transpose a s8 vector
  *
  * $Date:        30 October 2024

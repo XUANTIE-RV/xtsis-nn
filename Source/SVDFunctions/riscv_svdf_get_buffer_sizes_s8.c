@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_svdf_get_buffer_sizes_s8.c
+ * Title:        riscv_svdf_get_buffer_sizes_s8.c
  * Description:  Collection of get buffer size functions for svdf s8 layer function.
  *
  * $Date:        5 September 2023
