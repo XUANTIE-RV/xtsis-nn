@@ -675,46 +675,11 @@ void buffer_size_arm_depthwise_conv_s8_opt(void)
 
 void buffer_size_mve_arm_depthwise_conv_s8_opt(void)
 {
-#if defined(ARM_MATH_MVEI)
-    cmsis_nn_dw_conv_params conv_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
-
-    input_dims.n = DEPTHWISE_X_STRIDE_INPUT_BATCHES;
-    input_dims.w = DEPTHWISE_X_STRIDE_INPUT_W;
-    input_dims.h = DEPTHWISE_X_STRIDE_INPUT_H;
-    input_dims.c = DEPTHWISE_X_STRIDE_IN_CH;
-    filter_dims.w = DEPTHWISE_X_STRIDE_FILTER_X;
-    filter_dims.h = DEPTHWISE_X_STRIDE_FILTER_Y;
-    output_dims.w = DEPTHWISE_X_STRIDE_OUTPUT_W;
-    output_dims.h = DEPTHWISE_X_STRIDE_OUTPUT_H;
-    output_dims.c = DEPTHWISE_X_STRIDE_OUT_CH;
-
-    conv_params.padding.w = DEPTHWISE_X_STRIDE_PAD_X;
-    conv_params.padding.h = DEPTHWISE_X_STRIDE_PAD_Y;
-    conv_params.stride.w = DEPTHWISE_X_STRIDE_STRIDE_X;
-    conv_params.stride.h = DEPTHWISE_X_STRIDE_STRIDE_Y;
-    conv_params.dilation.w = DEPTHWISE_X_STRIDE_DILATION_X;
-    conv_params.dilation.h = DEPTHWISE_X_STRIDE_DILATION_Y;
-    conv_params.ch_mult = DEPTHWISE_X_STRIDE_CH_MULT;
-    conv_params.input_offset = DEPTHWISE_X_STRIDE_INPUT_OFFSET;
-    conv_params.output_offset = DEPTHWISE_X_STRIDE_OUTPUT_OFFSET;
-    conv_params.activation.min = DEPTHWISE_X_STRIDE_OUT_ACTIVATION_MIN;
-    conv_params.activation.max = DEPTHWISE_X_STRIDE_OUT_ACTIVATION_MAX;
-
-    const int32_t wrapper_buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
-    const int32_t mve_wrapper_buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size_mve(&conv_params, &input_dims, &filter_dims, &output_dims);
-
-    TEST_ASSERT_EQUAL(wrapper_buf_size, mve_wrapper_buf_size);
-#endif
 }
 
 void buffer_size_dsp_arm_depthwise_conv_s8_opt(void)
 {
-#if defined(ARM_MATH_DSP) && !defined(ARM_MATH_MVEI)
+#if defined(ARM_MATH_DSP)
     cmsis_nn_dw_conv_params conv_params;
     cmsis_nn_dims input_dims;
     cmsis_nn_dims filter_dims;

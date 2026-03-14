@@ -74,11 +74,6 @@ void svdf_int8_arm_svdf_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-#if defined(ARM_MATH_MVEI)
-    int32_t *kernel_sum_buf = ctx.buf;
-    riscv_vector_sum_s8(
-        kernel_sum_buf, input_dims.h, weights_feature_dims.n, weights_feature_data, -SVDF_INT8_INPUT_OFFSET, 0, NULL);
-#endif
 
     // + SVDF_INT8_TIME_BATCHES additional bytes to make sure it is not overwritten
     const int state_data_size = sizeof(svdf_int8_state) + SVDF_INT8_TIME_BATCHES;
@@ -190,11 +185,6 @@ void svdf_int8_2_arm_svdf_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-#if defined(ARM_MATH_MVEI)
-    int32_t *kernel_sum_buf = ctx.buf;
-    riscv_vector_sum_s8(
-        kernel_sum_buf, input_dims.h, weights_feature_dims.n, weights_feature_data, -SVDF_INT8_2_INPUT_OFFSET, 0, NULL);
-#endif
 
     const int state_data_size = sizeof(svdf_int8_2_state);
 

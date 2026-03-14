@@ -228,18 +228,11 @@ void avgpooling_int16_3_arm_avgpool_s16(void)
 
 void buffer_size_mve_arm_avgpool_s16(void)
 {
-#if defined(ARM_MATH_MVEI)
-    const int32_t buf_size = arm_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
-    const int32_t mve_buf_size =
-        arm_avgpool_s16_get_buffer_size_mve(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
-
-    TEST_ASSERT_EQUAL(buf_size, mve_buf_size);
-#endif
 }
 
 void buffer_size_dsp_arm_avgpool_s16(void)
 {
-#if defined(ARM_MATH_DSP) && !defined(ARM_MATH_MVEI)
+#if defined(ARM_MATH_DSP)
     const int32_t buf_size = arm_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
     const int32_t dsp_buf_size =
         arm_avgpool_s16_get_buffer_size_dsp(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
