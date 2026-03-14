@@ -69,7 +69,7 @@ void batch_matmul_1_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_batch_matmul_s16(
+    arm_cmsis_nn_status result = riscv_batch_matmul_s16(
         &ctx, &bmm_params, &quant_params, &lhs_shape_nt, lhs_input, &rhs_shape_t, rhs_input, &output_shape, output);
 
     TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
@@ -110,7 +110,7 @@ void batch_matmul_2_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_batch_matmul_s16(
+    arm_cmsis_nn_status result = riscv_batch_matmul_s16(
         &ctx, &bmm_params, &quant_params, &lhs_shape_nt, lhs_input, &rhs_shape_nt, rhs_input, &output_shape, output);
 
     TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
@@ -152,7 +152,7 @@ void batch_matmul_3_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_batch_matmul_s16(
+    arm_cmsis_nn_status result = riscv_batch_matmul_s16(
         &ctx, &bmm_params, &quant_params, &lhs_shape_t, lhs_input, &rhs_shape_t, rhs_input, &output_shape, output);
 
     TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
@@ -194,7 +194,7 @@ void batch_matmul_4_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_batch_matmul_s16(
+    arm_cmsis_nn_status result = riscv_batch_matmul_s16(
         &ctx, &bmm_params, &quant_params, &lhs_shape_t, lhs_input, &rhs_shape_nt, rhs_input, &output_shape, output);
 
     TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
@@ -235,7 +235,7 @@ void batch_matmul_5_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_batch_matmul_s16(
+    arm_cmsis_nn_status result = riscv_batch_matmul_s16(
         &ctx, &bmm_params, &quant_params, &lhs_shape_nt, lhs_input, &rhs_shape_nt, rhs_input, &output_shape, output);
 
     TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);

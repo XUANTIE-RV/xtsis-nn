@@ -70,7 +70,7 @@ void fully_connected_int4_arm_fully_connected_s4(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = arm_fully_connected_s4(&ctx,
+    arm_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -133,7 +133,7 @@ void fully_connected_int4_arm_fully_connected_s4_2(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = arm_fully_connected_s4(&ctx,
+    arm_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -196,7 +196,7 @@ void fully_connected_int4_arm_fully_connected_s4_3(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = arm_fully_connected_s4(&ctx,
+    arm_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -259,7 +259,7 @@ void fully_connected_int4_arm_fully_connected_s4_4(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = arm_fully_connected_s4(&ctx,
+    arm_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -322,7 +322,7 @@ void fully_connected_int4_arm_fully_connected_s4_5(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = arm_fully_connected_s4(&ctx,
+    arm_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -385,7 +385,7 @@ void fully_connected_int4_arm_fully_connected_s4_6(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = arm_fully_connected_s4(&ctx,
+    arm_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,

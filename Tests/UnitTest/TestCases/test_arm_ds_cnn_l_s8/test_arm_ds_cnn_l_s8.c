@@ -473,7 +473,7 @@ void ds_cnn_l_s8_inference(void)
     bias_dims.c = in_out_dim_1.c;
 
 #if defined(ARM_MATH_MVEI)
-    arm_vector_sum_s8(ctx.buf,
+    riscv_vector_sum_s8(ctx.buf,
                       conv_filter_dims.n,
                       in_out_dim_1.c,
                       ds_cnn_l_layer_14_fully_connected_weights,
@@ -482,7 +482,7 @@ void ds_cnn_l_s8_inference(void)
                       ds_cnn_l_layer_14_fully_connected_bias);
 #endif
 
-    status |= arm_fully_connected_s8(&ctx,
+    status |= riscv_fully_connected_s8(&ctx,
                                      &fc_params,
                                      &per_tensor_quant_params,
                                      &in_out_dim_0,

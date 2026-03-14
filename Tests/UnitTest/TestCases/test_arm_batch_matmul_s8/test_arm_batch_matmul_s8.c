@@ -66,11 +66,11 @@ void batch_matmul_1_s8(void)
     const int8_t *lhs_input = batch_matmul_1_s8_lhs_input_tensor;
     const int8_t *rhs_input = batch_matmul_1_s8_rhs_transposed_tensor;
 
-    int32_t buf_size = arm_fully_connected_s8_get_buffer_size(&output_shape);
+    int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&output_shape);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_batch_matmul_s8(
+    arm_cmsis_nn_status result = riscv_batch_matmul_s8(
         &ctx, &bmm_params, &quant_params, &lhs_shape_nt, lhs_input, &rhs_shape_t, rhs_input, &output_shape, output);
 
     if (ctx.buf)
@@ -114,11 +114,11 @@ void batch_matmul_2_s8(void)
     const int8_t *lhs_input = batch_matmul_2_s8_lhs_input_tensor;
     const int8_t *rhs_input = batch_matmul_2_s8_rhs_input_tensor;
 
-    int32_t buf_size = arm_fully_connected_s8_get_buffer_size(&output_shape);
+    int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&output_shape);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_batch_matmul_s8(
+    arm_cmsis_nn_status result = riscv_batch_matmul_s8(
         &ctx, &bmm_params, &quant_params, &lhs_shape_nt, lhs_input, &rhs_shape_nt, rhs_input, &output_shape, output);
 
     if (ctx.buf)
@@ -163,11 +163,11 @@ void batch_matmul_3_s8(void)
     const int8_t *lhs_input = batch_matmul_3_s8_lhs_transposed_tensor;
     const int8_t *rhs_input = batch_matmul_3_s8_rhs_transposed_tensor;
 
-    int32_t buf_size = arm_fully_connected_s8_get_buffer_size(&output_shape);
+    int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&output_shape);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_batch_matmul_s8(
+    arm_cmsis_nn_status result = riscv_batch_matmul_s8(
         &ctx, &bmm_params, &quant_params, &lhs_shape_t, lhs_input, &rhs_shape_t, rhs_input, &output_shape, output);
 
     if (ctx.buf)
@@ -212,11 +212,11 @@ void batch_matmul_4_s8(void)
     const int8_t *lhs_input = batch_matmul_4_s8_lhs_transposed_tensor;
     const int8_t *rhs_input = batch_matmul_4_s8_rhs_input_tensor;
 
-    int32_t buf_size = arm_fully_connected_s8_get_buffer_size(&output_shape);
+    int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&output_shape);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_batch_matmul_s8(
+    arm_cmsis_nn_status result = riscv_batch_matmul_s8(
         &ctx, &bmm_params, &quant_params, &lhs_shape_t, lhs_input, &rhs_shape_nt, rhs_input, &output_shape, output);
 
     if (ctx.buf)
@@ -260,11 +260,11 @@ void batch_matmul_5_s8(void)
     const int8_t *lhs_input = batch_matmul_5_s8_lhs_input_tensor;
     const int8_t *rhs_input = batch_matmul_5_s8_rhs_input_tensor;
 
-    int32_t buf_size = arm_fully_connected_s8_get_buffer_size(&output_shape);
+    int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&output_shape);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_batch_matmul_s8(
+    arm_cmsis_nn_status result = riscv_batch_matmul_s8(
         &ctx, &bmm_params, &quant_params, &lhs_shape_nt, lhs_input, &rhs_shape_nt, rhs_input, &output_shape, output);
 
     if (ctx.buf)

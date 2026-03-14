@@ -76,7 +76,7 @@ void svdf_int8_arm_svdf_s8(void)
 
 #if defined(ARM_MATH_MVEI)
     int32_t *kernel_sum_buf = ctx.buf;
-    arm_vector_sum_s8(
+    riscv_vector_sum_s8(
         kernel_sum_buf, input_dims.h, weights_feature_dims.n, weights_feature_data, -SVDF_INT8_INPUT_OFFSET, 0, NULL);
 #endif
 
@@ -192,7 +192,7 @@ void svdf_int8_2_arm_svdf_s8(void)
 
 #if defined(ARM_MATH_MVEI)
     int32_t *kernel_sum_buf = ctx.buf;
-    arm_vector_sum_s8(
+    riscv_vector_sum_s8(
         kernel_sum_buf, input_dims.h, weights_feature_dims.n, weights_feature_data, -SVDF_INT8_2_INPUT_OFFSET, 0, NULL);
 #endif
 

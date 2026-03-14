@@ -50,50 +50,50 @@ void lstm_1_s16(void)
     int64_t cell_hidden_kernel_sum[LSTM_1_S16_HIDDEN_SIZE];
     int64_t output_hidden_kernel_sum[LSTM_1_S16_HIDDEN_SIZE];
 
-    arm_vector_sum_s8_s64(&input_data_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&input_data_kernel_sum[0],
                           LSTM_1_S16_INPUT_SIZE,
                           LSTM_1_S16_HIDDEN_SIZE,
                           &lstm_1_s16_input_gate_input_weights[0],
                           LSTM_1_S16_INPUT_ZERO_POINT,
                           &lstm_1_s16_input_gate_bias[0]);
-    arm_vector_sum_s8_s64(&forget_data_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&forget_data_kernel_sum[0],
                           LSTM_1_S16_INPUT_SIZE,
                           LSTM_1_S16_HIDDEN_SIZE,
                           &lstm_1_s16_forget_gate_input_weights[0],
                           LSTM_1_S16_INPUT_ZERO_POINT,
                           &lstm_1_s16_forget_gate_bias[0]);
-    arm_vector_sum_s8_s64(&cell_data_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&cell_data_kernel_sum[0],
                           LSTM_1_S16_INPUT_SIZE,
                           LSTM_1_S16_HIDDEN_SIZE,
                           &lstm_1_s16_cell_gate_input_weights[0],
                           LSTM_1_S16_INPUT_ZERO_POINT,
                           &lstm_1_s16_cell_gate_bias[0]);
-    arm_vector_sum_s8_s64(&output_data_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&output_data_kernel_sum[0],
                           LSTM_1_S16_INPUT_SIZE,
                           LSTM_1_S16_HIDDEN_SIZE,
                           &lstm_1_s16_output_gate_input_weights[0],
                           LSTM_1_S16_INPUT_ZERO_POINT,
                           &lstm_1_s16_output_gate_bias[0]);
 
-    arm_vector_sum_s8_s64(&input_hidden_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&input_hidden_kernel_sum[0],
                           LSTM_1_S16_HIDDEN_SIZE,
                           LSTM_1_S16_HIDDEN_SIZE,
                           &lstm_1_s16_input_gate_hidden_weights[0],
                           -LSTM_1_S16_OUTPUT_ZERO_POINT,
                           NULL);
-    arm_vector_sum_s8_s64(&forget_hidden_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&forget_hidden_kernel_sum[0],
                           LSTM_1_S16_HIDDEN_SIZE,
                           LSTM_1_S16_HIDDEN_SIZE,
                           &lstm_1_s16_forget_gate_hidden_weights[0],
                           -LSTM_1_S16_OUTPUT_ZERO_POINT,
                           NULL);
-    arm_vector_sum_s8_s64(&cell_hidden_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&cell_hidden_kernel_sum[0],
                           LSTM_1_S16_HIDDEN_SIZE,
                           LSTM_1_S16_HIDDEN_SIZE,
                           &lstm_1_s16_cell_gate_hidden_weights[0],
                           -LSTM_1_S16_OUTPUT_ZERO_POINT,
                           NULL);
-    arm_vector_sum_s8_s64(&output_hidden_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&output_hidden_kernel_sum[0],
                           LSTM_1_S16_HIDDEN_SIZE,
                           LSTM_1_S16_HIDDEN_SIZE,
                           &lstm_1_s16_output_gate_hidden_weights[0],
@@ -196,50 +196,50 @@ void lstm_2_s16(void)
     int64_t cell_hidden_kernel_sum[LSTM_2_S16_HIDDEN_SIZE];
     int64_t output_hidden_kernel_sum[LSTM_2_S16_HIDDEN_SIZE];
 
-    arm_vector_sum_s8_s64(&input_data_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&input_data_kernel_sum[0],
                           LSTM_2_S16_INPUT_SIZE,
                           LSTM_2_S16_HIDDEN_SIZE,
                           &lstm_2_s16_input_gate_input_weights[0],
                           LSTM_2_S16_INPUT_ZERO_POINT,
                           &lstm_2_s16_input_gate_bias[0]);
-    arm_vector_sum_s8_s64(&forget_data_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&forget_data_kernel_sum[0],
                           LSTM_2_S16_INPUT_SIZE,
                           LSTM_2_S16_HIDDEN_SIZE,
                           &lstm_2_s16_forget_gate_input_weights[0],
                           LSTM_2_S16_INPUT_ZERO_POINT,
                           &lstm_2_s16_forget_gate_bias[0]);
-    arm_vector_sum_s8_s64(&cell_data_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&cell_data_kernel_sum[0],
                           LSTM_2_S16_INPUT_SIZE,
                           LSTM_2_S16_HIDDEN_SIZE,
                           &lstm_2_s16_cell_gate_input_weights[0],
                           LSTM_2_S16_INPUT_ZERO_POINT,
                           &lstm_2_s16_cell_gate_bias[0]);
-    arm_vector_sum_s8_s64(&output_data_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&output_data_kernel_sum[0],
                           LSTM_2_S16_INPUT_SIZE,
                           LSTM_2_S16_HIDDEN_SIZE,
                           &lstm_2_s16_output_gate_input_weights[0],
                           LSTM_2_S16_INPUT_ZERO_POINT,
                           &lstm_2_s16_output_gate_bias[0]);
 
-    arm_vector_sum_s8_s64(&input_hidden_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&input_hidden_kernel_sum[0],
                           LSTM_2_S16_HIDDEN_SIZE,
                           LSTM_2_S16_HIDDEN_SIZE,
                           &lstm_2_s16_input_gate_hidden_weights[0],
                           -LSTM_2_S16_OUTPUT_ZERO_POINT,
                           NULL);
-    arm_vector_sum_s8_s64(&forget_hidden_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&forget_hidden_kernel_sum[0],
                           LSTM_2_S16_HIDDEN_SIZE,
                           LSTM_2_S16_HIDDEN_SIZE,
                           &lstm_2_s16_forget_gate_hidden_weights[0],
                           -LSTM_2_S16_OUTPUT_ZERO_POINT,
                           NULL);
-    arm_vector_sum_s8_s64(&cell_hidden_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&cell_hidden_kernel_sum[0],
                           LSTM_2_S16_HIDDEN_SIZE,
                           LSTM_2_S16_HIDDEN_SIZE,
                           &lstm_2_s16_cell_gate_hidden_weights[0],
                           -LSTM_2_S16_OUTPUT_ZERO_POINT,
                           NULL);
-    arm_vector_sum_s8_s64(&output_hidden_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&output_hidden_kernel_sum[0],
                           LSTM_2_S16_HIDDEN_SIZE,
                           LSTM_2_S16_HIDDEN_SIZE,
                           &lstm_2_s16_output_gate_hidden_weights[0],
@@ -344,50 +344,50 @@ void lstm_one_time_step_s16(void)
     int64_t cell_hidden_kernel_sum[LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE];
     int64_t output_hidden_kernel_sum[LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE];
 
-    arm_vector_sum_s8_s64(&input_data_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&input_data_kernel_sum[0],
                           LSTM_ONE_TIME_STEP_S16_INPUT_SIZE,
                           LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE,
                           &lstm_one_time_step_s16_input_gate_input_weights[0],
                           LSTM_ONE_TIME_STEP_S16_INPUT_ZERO_POINT,
                           &lstm_one_time_step_s16_input_gate_bias[0]);
-    arm_vector_sum_s8_s64(&forget_data_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&forget_data_kernel_sum[0],
                           LSTM_ONE_TIME_STEP_S16_INPUT_SIZE,
                           LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE,
                           &lstm_one_time_step_s16_forget_gate_input_weights[0],
                           LSTM_ONE_TIME_STEP_S16_INPUT_ZERO_POINT,
                           &lstm_one_time_step_s16_forget_gate_bias[0]);
-    arm_vector_sum_s8_s64(&cell_data_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&cell_data_kernel_sum[0],
                           LSTM_ONE_TIME_STEP_S16_INPUT_SIZE,
                           LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE,
                           &lstm_one_time_step_s16_cell_gate_input_weights[0],
                           LSTM_ONE_TIME_STEP_S16_INPUT_ZERO_POINT,
                           &lstm_one_time_step_s16_cell_gate_bias[0]);
-    arm_vector_sum_s8_s64(&output_data_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&output_data_kernel_sum[0],
                           LSTM_ONE_TIME_STEP_S16_INPUT_SIZE,
                           LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE,
                           &lstm_one_time_step_s16_output_gate_input_weights[0],
                           LSTM_ONE_TIME_STEP_S16_INPUT_ZERO_POINT,
                           &lstm_one_time_step_s16_output_gate_bias[0]);
 
-    arm_vector_sum_s8_s64(&input_hidden_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&input_hidden_kernel_sum[0],
                           LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE,
                           LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE,
                           &lstm_one_time_step_s16_input_gate_hidden_weights[0],
                           -LSTM_ONE_TIME_STEP_S16_OUTPUT_ZERO_POINT,
                           NULL);
-    arm_vector_sum_s8_s64(&forget_hidden_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&forget_hidden_kernel_sum[0],
                           LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE,
                           LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE,
                           &lstm_one_time_step_s16_forget_gate_hidden_weights[0],
                           -LSTM_ONE_TIME_STEP_S16_OUTPUT_ZERO_POINT,
                           NULL);
-    arm_vector_sum_s8_s64(&cell_hidden_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&cell_hidden_kernel_sum[0],
                           LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE,
                           LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE,
                           &lstm_one_time_step_s16_cell_gate_hidden_weights[0],
                           -LSTM_ONE_TIME_STEP_S16_OUTPUT_ZERO_POINT,
                           NULL);
-    arm_vector_sum_s8_s64(&output_hidden_kernel_sum[0],
+    riscv_vector_sum_s8_s64(&output_hidden_kernel_sum[0],
                           LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE,
                           LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE,
                           &lstm_one_time_step_s16_output_gate_hidden_weights[0],

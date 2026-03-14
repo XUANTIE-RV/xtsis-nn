@@ -66,14 +66,14 @@ void fully_connected_arm_fully_connected_s8(void)
     quant_params.multiplier = FULLY_CONNECTED_OUTPUT_MULTIPLIER;
     quant_params.shift = FULLY_CONNECTED_OUTPUT_SHIFT;
 
-    const int32_t buf_size = arm_fully_connected_s8_get_buffer_size(&filter_dims);
+    const int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
 #if defined(ARM_MATH_MVEI)
     int32_t *buf = ctx.buf;
     TEST_ASSERT_EQUAL(expected,
-                      arm_vector_sum_s8(buf,
+                      riscv_vector_sum_s8(buf,
                                         filter_dims.n,
                                         output_dims.c,
                                         kernel_data,
@@ -82,7 +82,7 @@ void fully_connected_arm_fully_connected_s8(void)
                                         bias_data));
 #endif
 
-    arm_cmsis_nn_status result = arm_fully_connected_s8(&ctx,
+    arm_cmsis_nn_status result = riscv_fully_connected_s8(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -141,14 +141,14 @@ void fully_connected_w_zp_arm_fully_connected_s8(void)
     quant_params.multiplier = FULLY_CONNECTED_W_ZP_OUTPUT_MULTIPLIER;
     quant_params.shift = FULLY_CONNECTED_W_ZP_OUTPUT_SHIFT;
 
-    const int32_t buf_size = arm_fully_connected_s8_get_buffer_size(&filter_dims);
+    const int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
 #if defined(ARM_MATH_MVEI)
     int32_t *buf = ctx.buf;
     TEST_ASSERT_EQUAL(expected,
-                      arm_vector_sum_s8(buf,
+                      riscv_vector_sum_s8(buf,
                                         filter_dims.n,
                                         output_dims.c,
                                         kernel_data,
@@ -157,7 +157,7 @@ void fully_connected_w_zp_arm_fully_connected_s8(void)
                                         bias_data));
 #endif
 
-    arm_cmsis_nn_status result = arm_fully_connected_s8(&ctx,
+    arm_cmsis_nn_status result = riscv_fully_connected_s8(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -211,14 +211,14 @@ void fully_connected_mve_0_arm_fully_connected_s8(void)
     quant_params.multiplier = FULLY_CONNECTED_MVE_0_OUTPUT_MULTIPLIER;
     quant_params.shift = FULLY_CONNECTED_MVE_0_OUTPUT_SHIFT;
 
-    const int32_t buf_size = arm_fully_connected_s8_get_buffer_size(&filter_dims);
+    const int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
 #if defined(ARM_MATH_MVEI)
     int32_t *buf = ctx.buf;
     TEST_ASSERT_EQUAL(expected,
-                      arm_vector_sum_s8(buf,
+                      riscv_vector_sum_s8(buf,
                                         filter_dims.n,
                                         output_dims.c,
                                         kernel_data,
@@ -227,7 +227,7 @@ void fully_connected_mve_0_arm_fully_connected_s8(void)
                                         bias_data));
 #endif
 
-    arm_cmsis_nn_status result = arm_fully_connected_s8(&ctx,
+    arm_cmsis_nn_status result = riscv_fully_connected_s8(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -280,14 +280,14 @@ void fully_connected_mve_1_arm_fully_connected_s8(void)
     quant_params.multiplier = FULLY_CONNECTED_MVE_1_OUTPUT_MULTIPLIER;
     quant_params.shift = FULLY_CONNECTED_MVE_1_OUTPUT_SHIFT;
 
-    const int32_t buf_size = arm_fully_connected_s8_get_buffer_size(&filter_dims);
+    const int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
 #if defined(ARM_MATH_MVEI)
     int32_t *buf = ctx.buf;
     TEST_ASSERT_EQUAL(expected,
-                      arm_vector_sum_s8(buf,
+                      riscv_vector_sum_s8(buf,
                                         filter_dims.n,
                                         output_dims.c,
                                         kernel_data,
@@ -296,7 +296,7 @@ void fully_connected_mve_1_arm_fully_connected_s8(void)
                                         bias_data));
 #endif
 
-    arm_cmsis_nn_status result = arm_fully_connected_s8(&ctx,
+    arm_cmsis_nn_status result = riscv_fully_connected_s8(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -360,14 +360,14 @@ void fully_connected_null_bias_0_arm_fully_connected_s8(void)
     }
     TEST_ASSERT_EQUAL(expected, ip_check);
 
-    const int32_t buf_size = arm_fully_connected_s8_get_buffer_size(&filter_dims);
+    const int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
 #if defined(ARM_MATH_MVEI)
     int32_t *buf = ctx.buf;
     TEST_ASSERT_EQUAL(expected,
-                      arm_vector_sum_s8(buf,
+                      riscv_vector_sum_s8(buf,
                                         filter_dims.n,
                                         output_dims.c,
                                         kernel_data,
@@ -376,7 +376,7 @@ void fully_connected_null_bias_0_arm_fully_connected_s8(void)
                                         bias_data));
 #endif
 
-    arm_cmsis_nn_status result = arm_fully_connected_s8(&ctx,
+    arm_cmsis_nn_status result = riscv_fully_connected_s8(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -429,14 +429,14 @@ void fully_connected_out_activation_arm_fully_connected_s8(void)
     quant_params.multiplier = FULLY_CONNECTED_OUT_ACTIVATION_OUTPUT_MULTIPLIER;
     quant_params.shift = FULLY_CONNECTED_OUT_ACTIVATION_OUTPUT_SHIFT;
 
-    const int32_t buf_size = arm_fully_connected_s8_get_buffer_size(&filter_dims);
+    const int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
 #if defined(ARM_MATH_MVEI)
     int32_t *buf = ctx.buf;
     TEST_ASSERT_EQUAL(expected,
-                      arm_vector_sum_s8(buf,
+                      riscv_vector_sum_s8(buf,
                                         filter_dims.n,
                                         output_dims.c,
                                         kernel_data,
@@ -445,7 +445,7 @@ void fully_connected_out_activation_arm_fully_connected_s8(void)
                                         bias_data));
 #endif
 
-    arm_cmsis_nn_status result = arm_fully_connected_s8(&ctx,
+    arm_cmsis_nn_status result = riscv_fully_connected_s8(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -503,17 +503,17 @@ void fc_per_ch_arm_fully_connected_s8(void)
     quant_params.multiplier = (int32_t *)fc_per_ch_output_mult;
     quant_params.shift = (int32_t *)fc_per_ch_output_shift;
 
-    const int32_t buf_size = arm_fully_connected_s8_get_buffer_size(&filter_dims);
+    const int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
 #if defined(ARM_MATH_MVEI)
     int32_t *buf = ctx.buf;
-    arm_vector_sum_s8(
+    riscv_vector_sum_s8(
         buf, filter_dims.n, output_dims.c, kernel_data, fc_params.input_offset, fc_params.filter_offset, bias_data);
 #endif
 
-    arm_cmsis_nn_status result = arm_fully_connected_per_channel_s8(&ctx,
+    arm_cmsis_nn_status result = riscv_fully_connected_per_channel_s8(&ctx,
                                                                     &fc_params,
                                                                     &quant_params,
                                                                     &input_dims,
@@ -533,7 +533,7 @@ void fc_per_ch_arm_fully_connected_s8(void)
     generic_quant_params.shift = quant_params.shift;
     generic_quant_params.is_per_channel = 1;
 
-    result = arm_fully_connected_wrapper_s8(&ctx,
+    result = riscv_fully_connected_wrapper_s8(&ctx,
                                             &fc_params,
                                             &generic_quant_params,
                                             &input_dims,
