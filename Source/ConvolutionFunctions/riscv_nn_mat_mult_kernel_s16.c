@@ -57,7 +57,6 @@ int16_t *arm_nn_mat_mult_kernel_s16(const int8_t *input_a,
                                     const cmsis_nn_bias_data *const bias_data,
                                     int16_t *out_0)
 {
-#if !defined(ARM_MATH_MVEI)
     const int64_t *bias_s64 = (const int64_t *)bias_data->data;
     const int32_t *bias_s32 = (const int32_t *)bias_data->data;
     const bool is_int32_bias = bias_data->is_int32_bias;
@@ -348,20 +347,6 @@ int16_t *arm_nn_mat_mult_kernel_s16(const int8_t *input_a,
 
     /* Return the new output pointer with offset */
     return out_0;
-#else
-    (void)input_a;
-    (void)input_b;
-    (void)output_ch;
-    (void)out_shift;
-    (void)out_mult;
-    (void)activation_min;
-    (void)activation_max;
-    (void)num_col_a;
-    (void)bias_data;
-    (void)out_0;
-
-    return NULL;
-#endif
 }
 
 /**

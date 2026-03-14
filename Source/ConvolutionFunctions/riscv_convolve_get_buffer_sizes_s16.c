@@ -40,24 +40,9 @@
  * @{
  */
 
-__STATIC_INLINE int32_t arm_convolve_s16_get_buffer_size_mve(const cmsis_nn_dims *input_dims,
-                                                             const cmsis_nn_dims *filter_dims)
-{
-    int32_t col_length = input_dims->c * filter_dims->w * filter_dims->h;
-    // Get number of complete lanes with int16 elements (multiple of 8) for given col_length. This is dependent on
-    // implementation of arm_nn_mat_mult_nt_t_s16
-    col_length = (col_length + 7) / 8;
-    // 4 -> number of im2col buffers, 8 -> 8 elements per Q register
-    return 4 * col_length * 8 * (int32_t)sizeof(int16_t);
-}
-
 int32_t arm_convolve_s16_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
 {
-#if defined(ARM_MATH_MVEI)
-    return arm_convolve_s16_get_buffer_size_mve(input_dims, filter_dims);
-#else
     return (2 * input_dims->c * filter_dims->w * filter_dims->h) * (int32_t)sizeof(int16_t);
-#endif
 }
 
 /*
@@ -84,17 +69,6 @@ int32_t arm_convolve_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_conv_params 
                                                      const cmsis_nn_dims *output_dims)
 {
     return arm_convolve_wrapper_s16_get_buffer_size(conv_params, input_dims, filter_dims, output_dims);
-}
-
-int32_t arm_convolve_wrapper_s16_get_buffer_size_mve(const cmsis_nn_conv_params *conv_params,
-                                                     const cmsis_nn_dims *input_dims,
-                                                     const cmsis_nn_dims *filter_dims,
-                                                     const cmsis_nn_dims *output_dims)
-{
-    (void)conv_params;
-    (void)output_dims;
-
-    return arm_convolve_s16_get_buffer_size_mve(input_dims, filter_dims);
 }
 
 /**

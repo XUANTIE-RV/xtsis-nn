@@ -95,88 +95,6 @@ arm_cmsis_nn_status arm_convolve_s4(const cmsis_nn_context *ctx,
     int i_batch;
     for (i_batch = 0; i_batch < input_batches; i_batch++)
     {
-#if defined(ARM_MATH_MVEI)
-        /* Generate up to four columns from the input tensor a GEMM computation */
-        int8_t *im2col_buf = (int8_t *)buffer_a;
-        const int32_t rhs_rows = output_dims->c;
-        int8_t *out = output_data;
-        int32_t lhs_rows = 0;
-
-        /* This part implements the im2col function */
-        for (int i_out_y = 0; i_out_y < output_y; i_out_y++)
-        {
-            for (int i_out_x = 0; i_out_x < output_x; i_out_x++)
-            {
-                const int32_t base_idx_x = stride_x * i_out_x - pad_x;
-                const int32_t base_idx_y = stride_y * i_out_y - pad_y;
-
-                for (int32_t i_ker_y = 0; i_ker_y < kernel_y; i_ker_y++)
-                {
-                    for (int32_t i_ker_x = 0; i_ker_x < kernel_x; i_ker_x++)
-                    {
-                        const int32_t k_y = base_idx_y + dilation_y * i_ker_y;
-                        const int32_t k_x = base_idx_x + dilation_x * i_ker_x;
-
-                        if (k_y < 0 || k_y >= input_y || k_x < 0 || k_x >= input_x)
-                        {
-                            arm_memset_s8(im2col_buf, (int8_t)-input_offset, sizeof(int8_t) * input_ch);
-                        }
-                        else
-                        {
-                            arm_memcpy_s8(im2col_buf, input_data + (k_y * input_x + k_x) * input_ch, input_ch);
-                        }
-                        im2col_buf += input_ch;
-                    }
-                }
-                lhs_rows++;
-
-                /* Computation is filed for every 4 columns */
-                if (lhs_rows == 4)
-                {
-                    arm_nn_mat_mult_nt_t_s4((int8_t *)buffer_a,
-                                            packed_filter_data,
-                                            bias_data,
-                                            out,
-                                            output_mult,
-                                            output_shift,
-                                            lhs_rows,
-                                            rhs_rows,
-                                            rhs_cols,
-                                            input_offset,
-                                            out_offset,
-                                            out_activation_min,
-                                            out_activation_max,
-                                            rhs_cols);
-                    out += lhs_rows * rhs_rows;
-
-                    lhs_rows = 0;
-                    im2col_buf = (int8_t *)buffer_a;
-                }
-            }
-        }
-
-        /* Handle left over columns */
-        if (lhs_rows != 0)
-        {
-            arm_nn_mat_mult_nt_t_s4((int8_t *)buffer_a,
-                                    packed_filter_data,
-                                    bias_data,
-                                    out,
-                                    output_mult,
-                                    output_shift,
-                                    lhs_rows,
-                                    rhs_rows,
-                                    rhs_cols,
-                                    input_offset,
-                                    out_offset,
-                                    out_activation_min,
-                                    out_activation_max,
-                                    rhs_cols);
-            out += lhs_rows * rhs_rows;
-            lhs_rows = 0;
-            im2col_buf = (int8_t *)buffer_a;
-        }
-#else // #if defined(ARM_MATH_MVEI)
         int16_t *two_column_buf = buffer_a;
         int8_t *out = output_data;
         int32_t lhs_rows = 0;
@@ -315,7 +233,6 @@ arm_cmsis_nn_status arm_convolve_s4(const cmsis_nn_context *ctx,
                 *out++ = (int8_t)sum;
             }
         }
-#endif
         /* Advance to the next batch */
         input_data += (input_x * input_y * input_ch);
         output_data += (output_x * output_y * output_ch);

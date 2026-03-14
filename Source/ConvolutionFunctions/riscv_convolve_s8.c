@@ -121,16 +121,9 @@ arm_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
     for (int i_batch = 0; i_batch < input_batches; i_batch++)
     {
 
-#if defined(ARM_MATH_MVEI)
-        const int32_t aligned_rhs_cols_offset = aligned_rhs_cols - rhs_cols;
-
-        /* Generate up to four columns from the input tensor a GEMM computation */
-        int8_t *im2col_buf = (int8_t *)buffer_a;
-#else
         /* Use as a ping-pong buffer for unordered elements */
         int8_t *im2col_buf = (int8_t *)buffer_a + aligned_rhs_cols * 2;
         int16_t *im2col_buf_start_s16 = buffer_a;
-#endif
         int32_t lhs_rows = 0;
 
         const int8_t *filter_data_ptr = &filter_data[0];
@@ -209,34 +202,6 @@ arm_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
                     }
                     lhs_rows++;
 
-#if defined(ARM_MATH_MVEI)
-                    im2col_buf += aligned_rhs_cols_offset;
-
-                    /* Computation is filed for every 4 columns */
-                    if (lhs_rows == 4)
-                    {
-                        arm_nn_mat_mult_nt_t_s8((int8_t *)buffer_a,
-                                                filter_data_ptr,
-                                                bias_data_ptr,
-                                                out,
-                                                output_mult_ptr,
-                                                output_shift_ptr,
-                                                lhs_rows,
-                                                output_ch_per_group,
-                                                rhs_cols,
-                                                input_offset,
-                                                out_offset,
-                                                out_activation_min,
-                                                out_activation_max,
-                                                output_ch,
-                                                aligned_rhs_cols);
-
-                        out += lhs_rows * output_ch;
-
-                        lhs_rows = 0;
-                        im2col_buf = (int8_t *)buffer_a;
-                    }
-#else
     #if defined(ARM_MATH_DSP)
                     /* Copy one column with input offset and no ordering */
                     arm_s8_to_s16_unordered_with_offset(
@@ -288,7 +253,6 @@ arm_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
                         im2col_buf = (int8_t *)buffer_a + aligned_rhs_cols * 2;
                         lhs_rows = 0;
                     }
-#endif
                 }
             }
 
@@ -300,27 +264,6 @@ arm_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
             /* Handle left over columns */
             if (lhs_rows != 0)
             {
-#if defined(ARM_MATH_MVEI)
-                arm_nn_mat_mult_nt_t_s8((int8_t *)buffer_a,
-                                        filter_data_ptr,
-                                        bias_data_ptr,
-                                        out,
-                                        output_mult_ptr,
-                                        output_shift_ptr,
-                                        lhs_rows,
-                                        output_ch_per_group,
-                                        rhs_cols,
-                                        input_offset,
-                                        out_offset,
-                                        out_activation_min,
-                                        out_activation_max,
-                                        output_ch,
-                                        aligned_rhs_cols);
-
-                out += lhs_rows * output_ch;
-                lhs_rows = 0;
-                im2col_buf = (int8_t *)buffer_a;
-#else // #if defined(ARM_MATH_MVEI)
 
                 const int8_t *ker_a = filter_data_ptr;
                 int i;
@@ -378,7 +321,6 @@ arm_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
                 im2col_buf_start_s16 = buffer_a;
                 im2col_buf = (int8_t *)buffer_a + aligned_rhs_cols * 2;
                 lhs_rows = 0;
-#endif // #if defined(ARM_MATH_MVEI)
             }
             filter_data_ptr += output_ch_per_group * rhs_cols;
             bias_data_ptr += output_ch_per_group;

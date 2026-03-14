@@ -50,7 +50,6 @@ int8_t *arm_nn_mat_mult_kernel_s8_s16(const int8_t *input_a,
                                       const int32_t *const output_bias,
                                       int8_t *OPTIONAL_RESTRICT_KEYWORD out_0)
 {
-#if !defined(ARM_MATH_MVEI)
     /* set up the second output pointers */
     int8_t *out_1 = out_0 + output_ch;
     const int32_t *bias = output_bias;
@@ -228,19 +227,4 @@ int8_t *arm_nn_mat_mult_kernel_s8_s16(const int8_t *input_a,
 
     /* return the new output pointer with offset */
     return out_0;
-#else
-    (void)input_a;
-    (void)input_b;
-    (void)output_ch;
-    (void)out_shift;
-    (void)out_mult;
-    (void)out_offset;
-    (void)activation_min;
-    (void)activation_max;
-    (void)aligned_num_col_a, (void)num_col_a;
-    (void)output_bias;
-    (void)out_0;
-    /* To be completed */
-    return NULL;
-#endif
 }

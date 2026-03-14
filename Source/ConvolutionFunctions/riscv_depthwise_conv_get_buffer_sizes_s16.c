@@ -39,13 +39,6 @@
  * @addtogroup GetBufferSizeNNConv
  * @{
  */
-__STATIC_INLINE int32_t arm_depthwise_conv_fast_s16_get_buffer_size_mve(const cmsis_nn_dims *input_dims,
-                                                                        const cmsis_nn_dims *filter_dims)
-{
-    /* The + 8 accounts for a worst case out of bounds read of the lhs buffers in the *_nt_t_* function.  */
-    return 4 * input_dims->c * filter_dims->w * filter_dims->h * sizeof(int16_t) + 8;
-}
-
 __STATIC_INLINE int32_t arm_depthwise_conv_fast_s16_get_buffer_size_dsp(const cmsis_nn_dims *input_dims,
                                                                         const cmsis_nn_dims *filter_dims)
 {
@@ -55,11 +48,7 @@ __STATIC_INLINE int32_t arm_depthwise_conv_fast_s16_get_buffer_size_dsp(const cm
 int32_t arm_depthwise_conv_fast_s16_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
 {
 #if defined(ARM_MATH_DSP)
-    #if defined(ARM_MATH_MVEI)
-    return arm_depthwise_conv_fast_s16_get_buffer_size_mve(input_dims, filter_dims);
-    #else // ARM_MATH_DSP
     return arm_depthwise_conv_fast_s16_get_buffer_size_dsp(input_dims, filter_dims);
-    #endif
 #else
     (void)input_dims;
     (void)filter_dims;
@@ -79,23 +68,6 @@ int32_t arm_depthwise_conv_wrapper_s16_get_buffer_size(const cmsis_nn_dw_conv_pa
     if (USE_FAST_DW_CONV_S16_FUNCTION(dw_conv_params, filter_dims, input_dims))
     {
         size = arm_depthwise_conv_fast_s16_get_buffer_size(input_dims, filter_dims);
-    }
-
-    return size;
-}
-
-int32_t arm_depthwise_conv_wrapper_s16_get_buffer_size_mve(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                           const cmsis_nn_dims *input_dims,
-                                                           const cmsis_nn_dims *filter_dims,
-                                                           const cmsis_nn_dims *output_dims)
-{
-    (void)output_dims;
-
-    int32_t size = 0;
-
-    if (USE_FAST_DW_CONV_S16_FUNCTION(dw_conv_params, filter_dims, input_dims))
-    {
-        size = arm_depthwise_conv_fast_s16_get_buffer_size_mve(input_dims, filter_dims);
     }
 
     return size;

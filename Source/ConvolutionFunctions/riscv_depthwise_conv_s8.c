@@ -112,18 +112,6 @@ depthwise_conv_s8_mult_4(const int8_t *input,
                             out_buff[3] += in_val * kernel[3];
                         }
                     }
-#if defined(ARM_MATH_MVEI)
-                    int32x4_t res = vldrwq_s32(out_buff);
-                    res = arm_requantize_mve_32x4(res, vldrwq_s32(output_mult), vldrwq_s32(output_shift));
-                    output_mult += 4;
-                    output_shift += 4;
-                    res = vaddq_n_s32(res, output_offset);
-
-                    res = vmaxq_s32(res, vdupq_n_s32(output_activation_min));
-                    res = vminq_s32(res, vdupq_n_s32(output_activation_max));
-                    vstrbq_s32(output, res);
-                    output += 4;
-#else
                     out_buff[0] = arm_nn_requantize(out_buff[0], *output_mult++, *output_shift++);
                     out_buff[1] = arm_nn_requantize(out_buff[1], *output_mult++, *output_shift++);
                     out_buff[2] = arm_nn_requantize(out_buff[2], *output_mult++, *output_shift++);
@@ -144,7 +132,6 @@ depthwise_conv_s8_mult_4(const int8_t *input,
                     *output++ = (int8_t)out_buff[2];
                     *output++ = (int8_t)out_buff[3];
 
-#endif
                 }
             }
         }

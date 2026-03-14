@@ -90,9 +90,6 @@ arm_cmsis_nn_status arm_convolve_s16(const cmsis_nn_context *ctx,
     int32_t *output_mult = quant_params->multiplier;
     int32_t *output_shift = quant_params->shift;
 
-#if defined(ARM_MATH_MVEI)
-    const int32_t rhs_rows = output_dims->c;
-#endif
 
     for (int i_batch = 0; i_batch < input_batches; i_batch++)
     {
@@ -132,27 +129,6 @@ arm_cmsis_nn_status arm_convolve_s16(const cmsis_nn_context *ctx,
                 }
 
                 lhs_rows++;
-#if defined(ARM_MATH_MVEI)
-                /* Computation is filed for every 4 columns */
-                if (lhs_rows == 4)
-                {
-                    arm_nn_mat_mult_nt_t_s16(buffer_a,
-                                             filter_data,
-                                             bias_data,
-                                             out,
-                                             output_mult,
-                                             output_shift,
-                                             lhs_rows,
-                                             rhs_rows,
-                                             rhs_cols,
-                                             out_activation_min,
-                                             out_activation_max);
-                    out += lhs_rows * output_ch;
-
-                    lhs_rows = 0;
-                    im2col = buffer_a;
-                }
-#else
                 /* Computation is filed for every 2 columns */
                 if (lhs_rows == 2)
                 {
@@ -171,7 +147,6 @@ arm_cmsis_nn_status arm_convolve_s16(const cmsis_nn_context *ctx,
                     im2col = buffer_a;
                     lhs_rows = 0;
                 }
-#endif
             }
 
             if (out == NULL)
@@ -183,22 +158,6 @@ arm_cmsis_nn_status arm_convolve_s16(const cmsis_nn_context *ctx,
         /* Handle left over columns */
         if (lhs_rows != 0)
         {
-#if defined(ARM_MATH_MVEI)
-            arm_nn_mat_mult_nt_t_s16(buffer_a,
-                                     filter_data,
-                                     bias_data,
-                                     out,
-                                     output_mult,
-                                     output_shift,
-                                     lhs_rows,
-                                     rhs_rows,
-                                     rhs_cols,
-                                     out_activation_min,
-                                     out_activation_max);
-            out += lhs_rows * rhs_rows;
-            lhs_rows = 0;
-            im2col = buffer_a;
-#else // #if defined(ARM_MATH_MVEI)
 
             const int64_t *bias_s64 = (const int64_t *)bias_data->data;
             const int32_t *bias_s32 = (const int32_t *)bias_data->data;
@@ -275,7 +234,6 @@ arm_cmsis_nn_status arm_convolve_s16(const cmsis_nn_context *ctx,
             }
             lhs_rows = 0;
 
-#endif // #if defined(ARM_MATH_MVEI)
         }
 
         /* Advance to the next batch */
