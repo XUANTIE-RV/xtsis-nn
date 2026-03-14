@@ -43,7 +43,7 @@
  * s8 batchmatrix multiplication
  * Refer to header file for details.
  */
-arm_cmsis_nn_status arm_batch_matmul_s8(const cmsis_nn_context *ctx,
+arm_cmsis_nn_status riscv_batch_matmul_s8(const cmsis_nn_context *ctx,
                                         const cmsis_nn_bmm_params *bmm_params,
                                         const cmsis_nn_per_tensor_quant_params *quant_params,
                                         const cmsis_nn_dims *input_lhs_dims,
@@ -81,7 +81,7 @@ arm_cmsis_nn_status arm_batch_matmul_s8(const cmsis_nn_context *ctx,
         {
 
 #if defined(ARM_MATH_MVEI)
-            arm_vector_sum_s8(vector_sum_buf,
+            riscv_vector_sum_s8(vector_sum_buf,
                               rhs_cols,
                               rhs_rows,
                               input_rhs,

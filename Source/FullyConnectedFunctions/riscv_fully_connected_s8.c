@@ -47,7 +47,7 @@
  *
  */
 
-arm_cmsis_nn_status arm_fully_connected_s8(const cmsis_nn_context *ctx,
+arm_cmsis_nn_status riscv_fully_connected_s8(const cmsis_nn_context *ctx,
                                            const cmsis_nn_fc_params *fc_params,
                                            const cmsis_nn_per_tensor_quant_params *quant_params,
                                            const cmsis_nn_dims *input_dims,

@@ -39,23 +39,23 @@
  * @{
  */
 
-int32_t arm_fully_connected_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims)
+int32_t riscv_fully_connected_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims)
 {
     (void)filter_dims;
     return 0;
 }
 
-int32_t arm_fully_connected_s8_get_buffer_size_mve(const cmsis_nn_dims *filter_dims)
+int32_t riscv_fully_connected_s8_get_buffer_size_mve(const cmsis_nn_dims *filter_dims)
 {
     return filter_dims->c * sizeof(int32_t);
 }
 
-int32_t arm_fully_connected_s8_get_buffer_size(const cmsis_nn_dims *filter_dims)
+int32_t riscv_fully_connected_s8_get_buffer_size(const cmsis_nn_dims *filter_dims)
 {
 #if defined(ARM_MATH_MVEI)
-    return arm_fully_connected_s8_get_buffer_size_mve(filter_dims);
+    return riscv_fully_connected_s8_get_buffer_size_mve(filter_dims);
 #else
-    return arm_fully_connected_s8_get_buffer_size_dsp(filter_dims);
+    return riscv_fully_connected_s8_get_buffer_size_dsp(filter_dims);
 #endif
 }
 

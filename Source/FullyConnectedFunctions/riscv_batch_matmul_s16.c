@@ -43,7 +43,7 @@
  * s16 batch matrix multiplication
  * Refer to header file for details.
  */
-arm_cmsis_nn_status arm_batch_matmul_s16(const cmsis_nn_context *ctx,
+arm_cmsis_nn_status riscv_batch_matmul_s16(const cmsis_nn_context *ctx,
                                          const cmsis_nn_bmm_params *bmm_params,
                                          const cmsis_nn_per_tensor_quant_params *quant_params,
                                          const cmsis_nn_dims *input_lhs_dims,

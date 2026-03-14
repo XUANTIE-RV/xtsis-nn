@@ -1589,7 +1589,7 @@ int32_t arm_depthwise_conv_s4_opt_get_buffer_size(const cmsis_nn_dims *input_dim
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-arm_cmsis_nn_status arm_fully_connected_s4(const cmsis_nn_context *ctx,
+arm_cmsis_nn_status riscv_fully_connected_s4(const cmsis_nn_context *ctx,
                                            const cmsis_nn_fc_params *fc_params,
                                            const cmsis_nn_per_tensor_quant_params *quant_params,
                                            const cmsis_nn_dims *input_dims,
@@ -1639,7 +1639,7 @@ arm_cmsis_nn_status arm_fully_connected_s4(const cmsis_nn_context *ctx,
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-arm_cmsis_nn_status arm_fully_connected_s8(const cmsis_nn_context *ctx,
+arm_cmsis_nn_status riscv_fully_connected_s8(const cmsis_nn_context *ctx,
                                            const cmsis_nn_fc_params *fc_params,
                                            const cmsis_nn_per_tensor_quant_params *quant_params,
                                            const cmsis_nn_dims *input_dims,
@@ -1689,7 +1689,7 @@ arm_cmsis_nn_status arm_fully_connected_s8(const cmsis_nn_context *ctx,
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-arm_cmsis_nn_status arm_fully_connected_per_channel_s8(const cmsis_nn_context *ctx,
+arm_cmsis_nn_status riscv_fully_connected_per_channel_s8(const cmsis_nn_context *ctx,
                                                        const cmsis_nn_fc_params *fc_params,
                                                        const cmsis_nn_per_channel_quant_params *quant_params,
                                                        const cmsis_nn_dims *input_dims,
@@ -1739,7 +1739,7 @@ arm_cmsis_nn_status arm_fully_connected_per_channel_s8(const cmsis_nn_context *c
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-arm_cmsis_nn_status arm_fully_connected_wrapper_s8(const cmsis_nn_context *ctx,
+arm_cmsis_nn_status riscv_fully_connected_wrapper_s8(const cmsis_nn_context *ctx,
                                                    const cmsis_nn_fc_params *fc_params,
                                                    const cmsis_nn_quant_params *quant_params,
                                                    const cmsis_nn_dims *input_dims,
@@ -1763,7 +1763,7 @@ arm_cmsis_nn_status arm_fully_connected_wrapper_s8(const cmsis_nn_context *ctx,
  * @return              The function returns
  *                         <code>ARM_CMSIS_NN_SUCCESS</code> - Successful operation
  */
-arm_cmsis_nn_status arm_vector_sum_s8(int32_t *vector_sum_buf,
+arm_cmsis_nn_status riscv_vector_sum_s8(int32_t *vector_sum_buf,
                                       const int32_t vector_cols,
                                       const int32_t vector_rows,
                                       const int8_t *vector_data,
@@ -1782,7 +1782,7 @@ arm_cmsis_nn_status arm_vector_sum_s8(int32_t *vector_sum_buf,
  * @return              The function returns
  *                         <code>ARM_CMSIS_NN_SUCCESS</code> - Successful operation
  */
-arm_cmsis_nn_status arm_vector_sum_s8_s64(int64_t *vector_sum_buf,
+arm_cmsis_nn_status riscv_vector_sum_s8_s64(int64_t *vector_sum_buf,
                                           const int32_t vector_cols,
                                           const int32_t vector_rows,
                                           const int8_t *vector_data,
@@ -1790,33 +1790,33 @@ arm_cmsis_nn_status arm_vector_sum_s8_s64(int64_t *vector_sum_buf,
                                           const int64_t *bias_data);
 
 /**
- * @brief Get size of additional buffer required by arm_fully_connected_s8().
- *        See also arm_vector_sum_s8, which is required if buffer size is > 0.
+ * @brief Get size of additional buffer required by riscv_fully_connected_s8().
+ *        See also riscv_vector_sum_s8, which is required if buffer size is > 0.
  * @param[in]      filter_dims             dimension of filter
  * @return         The function returns    required buffer size in bytes
  *
  */
-int32_t arm_fully_connected_s8_get_buffer_size(const cmsis_nn_dims *filter_dims);
+int32_t riscv_fully_connected_s8_get_buffer_size(const cmsis_nn_dims *filter_dims);
 
 /**
- * @brief Get size of additional buffer required by arm_fully_connected_s8() for processors with DSP extension.
- *        Refer to arm_fully_connected_s8_get_buffer_size() for function argument details.
+ * @brief Get size of additional buffer required by riscv_fully_connected_s8() for processors with DSP extension.
+ *        Refer to riscv_fully_connected_s8_get_buffer_size() for function argument details.
  *
  * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_fully_connected_s8_get_buffer_size().
+ *             riscv_fully_connected_s8_get_buffer_size().
  *
  */
-int32_t arm_fully_connected_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
+int32_t riscv_fully_connected_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
 
 /**
- * @brief Get size of additional buffer required by arm_fully_connected_s8() for Arm(R) Helium Architecture case.
- *        Refer to arm_fully_connected_s8_get_buffer_size() for function argument details.
+ * @brief Get size of additional buffer required by riscv_fully_connected_s8() for Arm(R) Helium Architecture case.
+ *        Refer to riscv_fully_connected_s8_get_buffer_size() for function argument details.
  *
  * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_fully_connected_s8_get_buffer_size().
+ *             riscv_fully_connected_s8_get_buffer_size().
  *
  */
-int32_t arm_fully_connected_s8_get_buffer_size_mve(const cmsis_nn_dims *filter_dims);
+int32_t riscv_fully_connected_s8_get_buffer_size_mve(const cmsis_nn_dims *filter_dims);
 
 /**
  * @brief Basic s16 Fully Connected function.
@@ -1853,7 +1853,7 @@ int32_t arm_fully_connected_s8_get_buffer_size_mve(const cmsis_nn_dims *filter_d
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-arm_cmsis_nn_status arm_fully_connected_s16(const cmsis_nn_context *ctx,
+arm_cmsis_nn_status riscv_fully_connected_s16(const cmsis_nn_context *ctx,
                                             const cmsis_nn_fc_params *fc_params,
                                             const cmsis_nn_per_tensor_quant_params *quant_params,
                                             const cmsis_nn_dims *input_dims,
@@ -1866,32 +1866,32 @@ arm_cmsis_nn_status arm_fully_connected_s16(const cmsis_nn_context *ctx,
                                             int16_t *output_data);
 
 /**
- * @brief Get size of additional buffer required by arm_fully_connected_s16().
+ * @brief Get size of additional buffer required by riscv_fully_connected_s16().
  * @param[in]      filter_dims             dimension of filter
  * @return         The function returns    required buffer size in bytes
  *
  */
-int32_t arm_fully_connected_s16_get_buffer_size(const cmsis_nn_dims *filter_dims);
+int32_t riscv_fully_connected_s16_get_buffer_size(const cmsis_nn_dims *filter_dims);
 
 /**
- * @brief Get size of additional buffer required by arm_fully_connected_s16() for processors with DSP extension.
- *        Refer to arm_fully_connected_s16_get_buffer_size() for function argument details.
+ * @brief Get size of additional buffer required by riscv_fully_connected_s16() for processors with DSP extension.
+ *        Refer to riscv_fully_connected_s16_get_buffer_size() for function argument details.
  *
  * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_fully_connected_s16_get_buffer_size().
+ *             riscv_fully_connected_s16_get_buffer_size().
  *
  */
-int32_t arm_fully_connected_s16_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
+int32_t riscv_fully_connected_s16_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
 
 /**
- * @brief Get size of additional buffer required by arm_fully_connected_s16() for Arm(R) Helium Architecture case.
- *        Refer to arm_fully_connected_s16_get_buffer_size() for function argument details.
+ * @brief Get size of additional buffer required by riscv_fully_connected_s16() for Arm(R) Helium Architecture case.
+ *        Refer to riscv_fully_connected_s16_get_buffer_size() for function argument details.
  *
  * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_fully_connected_s16_get_buffer_size().
+ *             riscv_fully_connected_s16_get_buffer_size().
  *
  */
-int32_t arm_fully_connected_s16_get_buffer_size_mve(const cmsis_nn_dims *filter_dims);
+int32_t riscv_fully_connected_s16_get_buffer_size_mve(const cmsis_nn_dims *filter_dims);
 
 /**
  * @defgroup groupElementwise Elementwise Functions
@@ -2627,7 +2627,7 @@ void riscv_concatenation_s8_w(const int8_t *input,
  *
  * @param[in, out] ctx                Function context (e.g. temporary buffer). Check the function
  *                                    definition file to see if an additional buffer is required.
- *                                    Optional function arm_fully_connected_s8_get_buffer_size() provides the buffer
+ *                                    Optional function riscv_fully_connected_s8_get_buffer_size() provides the buffer
  *                                    size if an additional buffer is required.
  *                                    The caller is expected to clear the buffer, if applicable, for security reasons.
  * @param[in]   input_ctx             Temporary scratch buffer
@@ -2806,7 +2806,7 @@ arm_cmsis_nn_status arm_lstm_unidirectional_s16(const int16_t *input,
  *
  * @param[in]   ctx                   Temporary scratch buffer
  *                                    The caller is expected to clear the buffer, if applicable, for security reasons.
- *                                    Optional function arm_fully_connected_s8_get_buffer_size() provides the buffer
+ *                                    Optional function riscv_fully_connected_s8_get_buffer_size() provides the buffer
  *                                    size if an additional buffer is required.
  * @param[in]   bmm_params            Batch matmul Parameters
  *                                    Adjoint flags are currently unused.
@@ -2828,7 +2828,7 @@ arm_cmsis_nn_status arm_lstm_unidirectional_s16(const int16_t *input,
  *    2. Performs row * row matrix multiplication with the RHS transposed.
  *
  */
-arm_cmsis_nn_status arm_batch_matmul_s8(const cmsis_nn_context *ctx,
+arm_cmsis_nn_status riscv_batch_matmul_s8(const cmsis_nn_context *ctx,
                                         const cmsis_nn_bmm_params *bmm_params,
                                         const cmsis_nn_per_tensor_quant_params *quant_params,
                                         const cmsis_nn_dims *input_lhs_dims,
@@ -2843,7 +2843,7 @@ arm_cmsis_nn_status arm_batch_matmul_s8(const cmsis_nn_context *ctx,
  *
  * @param[in]   ctx                   Temporary scratch buffer
  *                                    The caller is expected to clear the buffer, if applicable, for security reasons.
- *                                    Optional function arm_fully_connected_s8_get_buffer_size() provides the buffer
+ *                                    Optional function riscv_fully_connected_s8_get_buffer_size() provides the buffer
  *                                    size if an additional buffer is required.
  * @param[in]   bmm_params            Batch matmul Parameters
  *                                    Adjoint flags are currently unused.
@@ -2865,7 +2865,7 @@ arm_cmsis_nn_status arm_batch_matmul_s8(const cmsis_nn_context *ctx,
  *    2. Performs row * row matrix multiplication with the RHS transposed.
  *
  */
-arm_cmsis_nn_status arm_batch_matmul_s16(const cmsis_nn_context *ctx,
+arm_cmsis_nn_status riscv_batch_matmul_s16(const cmsis_nn_context *ctx,
                                          const cmsis_nn_bmm_params *bmm_params,
                                          const cmsis_nn_per_tensor_quant_params *quant_params,
                                          const cmsis_nn_dims *input_lhs_dims,

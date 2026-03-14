@@ -45,7 +45,7 @@
  * Refer header file for details.
  *
  */
-arm_cmsis_nn_status arm_vector_sum_s8(int32_t *vector_sum_buf,
+arm_cmsis_nn_status riscv_vector_sum_s8(int32_t *vector_sum_buf,
                                       const int32_t vector_cols,
                                       const int32_t vector_rows,
                                       const int8_t *vector_data,

@@ -47,7 +47,7 @@
  *
  */
 
-arm_cmsis_nn_status arm_fully_connected_wrapper_s8(const cmsis_nn_context *ctx,
+arm_cmsis_nn_status riscv_fully_connected_wrapper_s8(const cmsis_nn_context *ctx,
                                                    const cmsis_nn_fc_params *fc_params,
                                                    const cmsis_nn_quant_params *quant_params,
                                                    const cmsis_nn_dims *input_dims,
@@ -65,7 +65,7 @@ arm_cmsis_nn_status arm_fully_connected_wrapper_s8(const cmsis_nn_context *ctx,
         const cmsis_nn_per_channel_quant_params per_channel_quant_params = {quant_params->multiplier,
                                                                             quant_params->shift};
 
-        return arm_fully_connected_per_channel_s8(ctx,
+        return riscv_fully_connected_per_channel_s8(ctx,
                                                   fc_params,
                                                   &per_channel_quant_params,
                                                   input_dims,
@@ -81,7 +81,7 @@ arm_cmsis_nn_status arm_fully_connected_wrapper_s8(const cmsis_nn_context *ctx,
     {
         const cmsis_nn_per_tensor_quant_params per_tensor_quant_params = {*quant_params->multiplier,
                                                                           *quant_params->shift};
-        return arm_fully_connected_s8(ctx,
+        return riscv_fully_connected_s8(ctx,
                                       fc_params,
                                       &per_tensor_quant_params,
                                       input_dims,
