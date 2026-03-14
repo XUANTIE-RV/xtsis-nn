@@ -20,7 +20,7 @@
 # Date: 2024-05-21
 # This bash script downloads unit test dependencies, builds unit tests and also runs the tests.
 
-CPU="cortex-m55"
+CPU="cortex-m3"
 OPTIMIZATION="-Ofast"
 QUIET=0
 BUILD=1
