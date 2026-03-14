@@ -62,12 +62,6 @@ arm_cmsis_nn_status riscv_fully_connected_per_channel_s8(const cmsis_nn_context 
 
     int32_t batch_cnt = input_dims->n;
 
-#if defined(ARM_MATH_MVEI)
-    if (ctx->buf == NULL)
-    {
-        return (ARM_CMSIS_NN_ARG_ERROR);
-    }
-#endif
 
     const int32_t *kernel_sum = (const int32_t *)ctx->buf;
 

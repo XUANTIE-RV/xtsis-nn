@@ -50,11 +50,6 @@ int32_t riscv_fully_connected_s16_get_buffer_size_dsp(const cmsis_nn_dims *filte
     return riscv_fully_connected_s16_get_buffer_size(filter_dims);
 }
 
-int32_t riscv_fully_connected_s16_get_buffer_size_mve(const cmsis_nn_dims *filter_dims)
-{
-    return riscv_fully_connected_s16_get_buffer_size(filter_dims);
-}
-
 /**
  * @} end of GetBufferSizeFC group
  */

@@ -56,147 +56,7 @@ arm_cmsis_nn_status arm_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
 {
     int32_t rhs_rows_idx = rhs_rows;
     const int32_t dst_idx_col_offset = dst_idx_offset * rhs_cols;
-#if defined(ARM_MATH_MVEI)
-    for (; rhs_rows_idx >= 16; rhs_rows_idx -= 16)
-    {
-        int32_t *dst_ptr = &dst[0];
-        const int8_t *lhs_ptr = &lhs[0];
-        int32_t lhs_rows_idx = lhs_rows;
-
-        for (; lhs_rows_idx >= 4; lhs_rows_idx -= 4)
-        {
-            const int8_t *rhs_ptr = &rhs[0];
-            int8x16_t v_lhs0 = vldrbq_s8(lhs_ptr);
-            lhs_ptr += rhs_rows;
-            int8x16_t v_lhs1 = vldrbq_s8(lhs_ptr);
-            lhs_ptr += rhs_rows;
-            int8x16_t v_lhs2 = vldrbq_s8(lhs_ptr);
-            lhs_ptr += rhs_rows;
-            int8x16_t v_lhs3 = vldrbq_s8(lhs_ptr);
-            lhs_ptr += rhs_rows;
-
-            for (int32_t rhs_cols_idx = rhs_cols; rhs_cols_idx != 0; rhs_cols_idx--)
-            {
-                int32_t *ip_dst = dst_ptr;
-
-                int8x16_t v_rhs0 = vldrbq_s8(rhs_ptr);
-                int32_t rhs_sum = vaddvq_s8(v_rhs0);
-                rhs_sum *= lhs_offset;
-
-                *ip_dst += rhs_sum;
-                *ip_dst = vmladavaq_s8(*ip_dst, v_lhs0, v_rhs0);
-                ip_dst += dst_idx_col_offset;
-
-                *ip_dst += rhs_sum;
-                *ip_dst = vmladavaq_s8(*ip_dst, v_lhs1, v_rhs0);
-                ip_dst += dst_idx_col_offset;
-
-                *ip_dst += rhs_sum;
-                *ip_dst = vmladavaq_s8(*ip_dst, v_lhs2, v_rhs0);
-                ip_dst += dst_idx_col_offset;
-
-                *ip_dst += rhs_sum;
-                *ip_dst = vmladavaq_s8(*ip_dst, v_lhs3, v_rhs0);
-
-                dst_ptr += dst_idx_offset;
-                rhs_ptr += rhs_rows;
-            }
-
-            dst_ptr += 3 * dst_idx_col_offset;
-        }
-        for (; lhs_rows_idx > 0; lhs_rows_idx--)
-        {
-            const int8_t *rhs_ptr = &rhs[0];
-            int8x16_t v_lhs0 = vldrbq_s8(lhs_ptr);
-
-            for (int32_t rhs_cols_idx = rhs_cols; rhs_cols_idx != 0; rhs_cols_idx--)
-            {
-                int8x16_t v_rhs0 = vldrbq_s8(rhs_ptr);
-
-                int32_t offset_sum = vaddvq_s8(v_rhs0);
-                *dst_ptr += offset_sum * lhs_offset;
-
-                *dst_ptr = vmladavaq_s8(*dst_ptr, v_lhs0, v_rhs0);
-
-                dst_ptr += dst_idx_offset;
-                rhs_ptr += rhs_rows;
-            }
-            lhs_ptr += rhs_rows;
-        }
-
-        rhs += 16;
-        lhs += 16;
-    }
-    if (rhs_rows_idx)
-    {
-        mve_pred16_t rmdr = (1 << rhs_rows_idx) - 1;
-        int32_t *dst_ptr = &dst[0];
-        const int8_t *lhs_ptr = &lhs[0];
-        int32_t lhs_rows_idx = lhs_rows;
-
-        for (; lhs_rows_idx >= 4; lhs_rows_idx -= 4)
-        {
-            const int8_t *rhs_ptr = &rhs[0];
-            int8x16_t v_lhs0 = vldrbq_z_s8(lhs_ptr, rmdr);
-            lhs_ptr += rhs_rows;
-            int8x16_t v_lhs1 = vldrbq_z_s8(lhs_ptr, rmdr);
-            lhs_ptr += rhs_rows;
-            int8x16_t v_lhs2 = vldrbq_z_s8(lhs_ptr, rmdr);
-            lhs_ptr += rhs_rows;
-            int8x16_t v_lhs3 = vldrbq_z_s8(lhs_ptr, rmdr);
-            lhs_ptr += rhs_rows;
-
-            for (int32_t rhs_cols_idx = rhs_cols; rhs_cols_idx != 0; rhs_cols_idx--)
-            {
-                int32_t *ip_dst = dst_ptr;
-                int8x16_t v_rhs0 = vldrbq_z_s8(rhs_ptr, rmdr);
-
-                int32_t rhs_sum = vaddvq_p_s8(v_rhs0, rmdr);
-                rhs_sum *= lhs_offset;
-
-                *ip_dst += rhs_sum;
-                *ip_dst = vmladavaq_p_s8(*ip_dst, v_lhs0, v_rhs0, rmdr);
-                ip_dst += dst_idx_col_offset;
-
-                *ip_dst += rhs_sum;
-                *ip_dst = vmladavaq_p_s8(*ip_dst, v_lhs1, v_rhs0, rmdr);
-                ip_dst += dst_idx_col_offset;
-
-                *ip_dst += rhs_sum;
-                *ip_dst = vmladavaq_p_s8(*ip_dst, v_lhs2, v_rhs0, rmdr);
-                ip_dst += dst_idx_col_offset;
-
-                *ip_dst += rhs_sum;
-                *ip_dst = vmladavaq_p_s8(*ip_dst, v_lhs3, v_rhs0, rmdr);
-
-                dst_ptr += dst_idx_offset;
-                rhs_ptr += rhs_rows;
-            }
-
-            dst_ptr += 3 * dst_idx_col_offset;
-        }
-        for (; lhs_rows_idx > 0; lhs_rows_idx--)
-        {
-            const int8_t *rhs_ptr = &rhs[0];
-            int8x16_t v_lhs0 = vldrbq_z_s8(lhs_ptr, rmdr);
-
-            for (int32_t rhs_cols_idx = rhs_cols; rhs_cols_idx != 0; rhs_cols_idx--)
-            {
-                int8x16_t v_rhs0 = vldrbq_z_s8(rhs_ptr, rmdr);
-
-                int32_t rhs_sum = vaddvq_p_s8(v_rhs0, rmdr);
-                *dst_ptr += rhs_sum * lhs_offset;
-
-                *dst_ptr = vmladavaq_p_s8(*dst_ptr, v_lhs0, v_rhs0, rmdr);
-
-                dst_ptr += dst_idx_offset;
-                rhs_ptr += rhs_rows;
-            }
-            lhs_ptr += rhs_rows;
-        }
-    }
-
-#elif defined(ARM_MATH_DSP)
+#if defined(ARM_MATH_DSP)
     int16_t lhs_offset_s16 = (int16_t)lhs_offset;
     const uint32_t lhs_offset_s16x2 = PKHBT(lhs_offset_s16, lhs_offset_s16, 16);
     for (; rhs_rows_idx >= 8; rhs_rows_idx -= 8)
@@ -438,7 +298,7 @@ arm_cmsis_nn_status arm_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
         lhs += 2;
     }
 #endif
-#if !defined(ARM_MATH_MVEI)
+
     if (rhs_rows_idx)
     {
         const int8_t *lhs_ptr = &lhs[0];
@@ -461,7 +321,7 @@ arm_cmsis_nn_status arm_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
             lhs_ptr += rhs_rows;
         }
     }
-#endif
+
     return ARM_CMSIS_NN_SUCCESS;
 }
 

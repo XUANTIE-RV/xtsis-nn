@@ -57,125 +57,6 @@ arm_cmsis_nn_status arm_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
 {
 #if defined(ARM_MATH_DSP)
 
-    #if defined(ARM_MATH_MVEI)
-    int32_t row_loop_cnt = rhs_rows / 4;
-    int32_t col_loop_cnt = (rhs_cols + 7) / 8;
-
-    for (int32_t i_row_loop_count = 0; i_row_loop_count < row_loop_cnt; i_row_loop_count++)
-    {
-        int32_t col_cnt = rhs_cols;
-
-        const int16_t *lhs_ptr = lhs;
-        const int16_t *rhs_ptr_0 = rhs;
-        const int16_t *rhs_ptr_1 = rhs + rhs_cols;
-        const int16_t *rhs_ptr_2 = rhs + rhs_cols * 2;
-        const int16_t *rhs_ptr_3 = rhs + rhs_cols * 3;
-
-        int64_t result_0 = 0;
-        int64_t result_1 = 0;
-        int64_t result_2 = 0;
-        int64_t result_3 = 0;
-
-        for (int i_col_loop_cnt = 0; i_col_loop_cnt < col_loop_cnt; i_col_loop_cnt++)
-        {
-            mve_pred16_t pred = vctp16q(col_cnt);
-            col_cnt -= 8;
-
-            int16x8_t lhs_input = vldrhq_z_s16(lhs_ptr, pred);
-
-            int16x8_t rhs_input_0 = vldrhq_z_s16(rhs_ptr_0, pred);
-            int16x8_t rhs_input_1 = vldrhq_z_s16(rhs_ptr_1, pred);
-            int16x8_t rhs_input_2 = vldrhq_z_s16(rhs_ptr_2, pred);
-            int16x8_t rhs_input_3 = vldrhq_z_s16(rhs_ptr_3, pred);
-
-            result_0 = vmlaldavaq_s16(result_0, lhs_input, rhs_input_0);
-            result_1 = vmlaldavaq_s16(result_1, lhs_input, rhs_input_1);
-            result_2 = vmlaldavaq_s16(result_2, lhs_input, rhs_input_2);
-            result_3 = vmlaldavaq_s16(result_3, lhs_input, rhs_input_3);
-
-            lhs_ptr += 8;
-
-            rhs_ptr_0 += 8;
-            rhs_ptr_1 += 8;
-            rhs_ptr_2 += 8;
-            rhs_ptr_3 += 8;
-        }
-
-        if (bias)
-        {
-            result_0 += *bias++;
-            result_1 += *bias++;
-            result_2 += *bias++;
-            result_3 += *bias++;
-        }
-
-        int32_t tmp;
-        tmp = arm_nn_requantize_s64(result_0, dst_multiplier, dst_shift);
-        tmp = MAX(tmp, activation_min);
-        tmp = MIN(tmp, activation_max);
-        *dst++ = (int16_t)tmp;
-
-        tmp = 0;
-        tmp = arm_nn_requantize_s64(result_1, dst_multiplier, dst_shift);
-        tmp = MAX(tmp, activation_min);
-        tmp = MIN(tmp, activation_max);
-        *dst++ = (int16_t)tmp;
-
-        tmp = 0;
-        tmp = arm_nn_requantize_s64(result_2, dst_multiplier, dst_shift);
-        tmp = MAX(tmp, activation_min);
-        tmp = MIN(tmp, activation_max);
-        *dst++ = (int16_t)tmp;
-
-        tmp = 0;
-        tmp = arm_nn_requantize_s64(result_3, dst_multiplier, dst_shift);
-        tmp = MAX(tmp, activation_min);
-        tmp = MIN(tmp, activation_max);
-        *dst++ = (int16_t)tmp;
-
-        rhs += 4 * rhs_cols;
-    }
-
-    for (int8_t rows_left = rhs_rows & 0x3; rows_left > 0; rows_left--)
-    {
-        int64_t result = 0;
-
-        col_loop_cnt = (rhs_cols + 7) / 8;
-
-        const int16_t *lhs_ptr = lhs;
-        const int16_t *rhs_ptr = rhs;
-
-        int32_t col_cnt = rhs_cols;
-
-        for (int i_col_loop_cnt = 0; i_col_loop_cnt < col_loop_cnt; i_col_loop_cnt++)
-        {
-            mve_pred16_t pred = vctp16q(col_cnt);
-            col_cnt -= 8;
-
-            int16x8_t lhs_input = vldrhq_z_s16(lhs_ptr, pred);
-            int16x8_t rhs_input = vldrhq_z_s16(rhs_ptr, pred);
-
-            result = vmlaldavaq_p_s16(result, lhs_input, rhs_input, pred);
-
-            lhs_ptr += 8;
-            rhs_ptr += 8;
-        }
-
-        if (bias)
-        {
-            result += *bias++;
-        }
-
-        int32_t tmp = 0;
-        tmp = arm_nn_requantize_s64(result, dst_multiplier, dst_shift);
-        tmp = MAX(tmp, activation_min);
-        tmp = MIN(tmp, activation_max);
-        *dst++ = (int16_t)tmp;
-
-        rhs += rhs_cols;
-    }
-
-    #else // ARM_MATH_MVEI
 
     const int32_t row_loop_cnt = rhs_rows / 2;
 
@@ -280,7 +161,6 @@ arm_cmsis_nn_status arm_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
         *dst++ = (int16_t)tmp;
     }
 
-    #endif // ARM_MATH_MVEI
 #else      // ARM_MATH_DSP
     for (int i_row_loop_cnt = 0; i_row_loop_cnt < rhs_rows; i_row_loop_cnt++)
     {

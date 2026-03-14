@@ -54,13 +54,6 @@ arm_cmsis_nn_status riscv_batch_matmul_s8(const cmsis_nn_context *ctx,
                                         int8_t *output)
 {
     (void)ctx;
-#if defined(ARM_MATH_MVEI)
-    if (ctx->buf == NULL)
-    {
-        return ARM_CMSIS_NN_ARG_ERROR;
-    }
-    int32_t *vector_sum_buf = (int32_t *)ctx->buf;
-#endif
     const int32_t output_batch = output_dims->n;
     const int32_t output_height = output_dims->h;
     const int32_t lhs_rows = input_lhs_dims->w;
@@ -80,24 +73,11 @@ arm_cmsis_nn_status riscv_batch_matmul_s8(const cmsis_nn_context *ctx,
         for (int i_out_height = 0; i_out_height < output_height; i_out_height++)
         {
 
-#if defined(ARM_MATH_MVEI)
-            riscv_vector_sum_s8(vector_sum_buf,
-                              rhs_cols,
-                              rhs_rows,
-                              input_rhs,
-                              bmm_params->fc_params.input_offset,
-                              bmm_params->fc_params.filter_offset,
-                              NULL);
-#endif
             for (int i_lhs_rows = 0; i_lhs_rows < lhs_rows; i_lhs_rows++)
             {
                 arm_nn_vec_mat_mult_t_s8(input_lhs,
                                          input_rhs,
-#if defined(ARM_MATH_MVEI)
-                                         vector_sum_buf,
-#else
                                          NULL,
-#endif
                                          NULL,
                                          output,
                                          bmm_params->fc_params.input_offset,

@@ -43,25 +43,7 @@ void arm_q7_to_q15_with_offset(const int8_t *src, int16_t *dst, int32_t block_si
 {
     int32_t block_cnt;
 
-#if defined(ARM_MATH_MVEI)
-
-    int16x8_t source;
-    const int16x8_t source_offset = vdupq_n_s16(offset);
-    block_cnt = block_size / 8;
-
-    while (block_cnt > 0)
-    {
-        source = vldrbq_s16(src);
-        source = vaddq_s16(source, source_offset);
-        vstrhq_s16(dst, source);
-        dst += 8;
-        src += 8;
-        block_cnt--;
-    }
-
-    block_cnt = block_size & 0x7;
-
-#elif defined(ARM_MATH_DSP)
+#if defined(ARM_MATH_DSP)
     /* Run the below code for cores that support SIMD instructions  */
     int32_t in_q7x4;
     int32_t in_q15x2_1;

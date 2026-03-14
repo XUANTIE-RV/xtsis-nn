@@ -52,7 +52,7 @@
  * Refer header file for details.
  *
  */
-#if !defined(ARM_MATH_MVEI) && defined(ARM_MATH_DSP) && !defined(__ARMCC_VERSION) && !defined(__ICCARM__)
+#if defined(ARM_MATH_DSP) && !defined(__ARMCC_VERSION) && !defined(__ICCARM__)
     #pragma GCC optimize("unroll-loops")
 #endif
 arm_cmsis_nn_status arm_nn_vec_mat_mult_t_s8(const int8_t *lhs,
@@ -73,110 +73,7 @@ arm_cmsis_nn_status arm_nn_vec_mat_mult_t_s8(const int8_t *lhs,
 {
     if (rhs_offset)
     {
-#if defined(ARM_MATH_MVEI)
-        (void)bias;
-        (void)lhs_offset;
-        const int32_t row_loop_cnt = rhs_rows / 4;
-        const uint32x4_t address_offset_array = {0, address_offset, address_offset * 2, address_offset * 3};
-
-        for (int i_row_loop_cnt = 0; i_row_loop_cnt < row_loop_cnt; i_row_loop_cnt++)
-        {
-            int32_t acc_0 = *kernel_sum++;
-            int32_t acc_1 = *kernel_sum++;
-            int32_t acc_2 = *kernel_sum++;
-            int32_t acc_3 = *kernel_sum++;
-
-            const int32_t col_loop_cnt = (rhs_cols + 15) / 16;
-
-            const int8_t *lhs_vec = lhs;
-            const int8_t *rhs_0_ptr = rhs;
-            const int8_t *rhs_1_ptr = rhs + rhs_cols;
-            const int8_t *rhs_2_ptr = rhs + 2 * rhs_cols;
-            const int8_t *rhs_3_ptr = rhs + 3 * rhs_cols;
-
-            int32_t lhs_sum = 0;
-
-            uint32_t col_cnt = (uint32_t)rhs_cols;
-
-            for (int32_t i = 0; i < col_loop_cnt; i++)
-            {
-                mve_pred16_t p = vctp8q(col_cnt);
-                col_cnt -= 16;
-
-                const int8x16_t input = vldrbq_z_s8(lhs_vec, p);
-                lhs_sum = vaddvaq_s8(lhs_sum, input);
-
-                const int8x16_t ker_0 = vldrbq_z_s8(rhs_0_ptr, p);
-                acc_0 = vmladavaq_s8(acc_0, ker_0, input);
-
-                const int8x16_t ker_1 = vldrbq_z_s8(rhs_1_ptr, p);
-                acc_1 = vmladavaq_s8(acc_1, ker_1, input);
-
-                const int8x16_t ker_2 = vldrbq_z_s8(rhs_2_ptr, p);
-                acc_2 = vmladavaq_s8(acc_2, ker_2, input);
-
-                const int8x16_t ker_3 = vldrbq_z_s8(rhs_3_ptr, p);
-                acc_3 = vmladavaq_s8(acc_3, ker_3, input);
-
-                lhs_vec += 16;
-                rhs_0_ptr += 16;
-                rhs_1_ptr += 16;
-                rhs_2_ptr += 16;
-                rhs_3_ptr += 16;
-            }
-            rhs += 4 * rhs_cols;
-
-            int32x4_t acc = {acc_0, acc_1, acc_2, acc_3};
-
-            acc += vdupq_n_s32(rhs_offset) * vdupq_n_s32(lhs_sum);
-
-            acc = arm_requantize_mve(acc, dst_multiplier, dst_shift);
-            acc = vaddq_s32(acc, vdupq_n_s32(dst_offset));
-            acc = vmaxq_s32(acc, vdupq_n_s32(activation_min));
-            acc = vminq_s32(acc, vdupq_n_s32(activation_max));
-
-            vstrbq_scatter_offset_s32(dst, address_offset_array, acc);
-
-            dst += 4 * address_offset;
-        }
-
-        const int loop_cnt = rhs_rows % 4;
-        for (int32_t i_row_loop_cnt = 0; i_row_loop_cnt < loop_cnt; i_row_loop_cnt++)
-        {
-            int32_t acc_0 = *kernel_sum++;
-            const int32_t col_loop_cnt = (rhs_cols + 15) / 16;
-            const int8_t *lhs_vec = lhs;
-            const int8_t *rhs_ptr = rhs;
-            int32_t lhs_sum = 0;
-            uint32_t col_cnt = (uint32_t)rhs_cols;
-
-            for (int32_t i = 0; i < col_loop_cnt; i++)
-            {
-                mve_pred16_t p = vctp8q(col_cnt);
-                col_cnt -= 16;
-                const int8x16_t input = vldrbq_z_s8(lhs_vec, p);
-                lhs_sum = vaddvaq_s8(lhs_sum, input);
-
-                const int8x16_t ker_0 = vldrbq_z_s8(rhs_ptr, p);
-                acc_0 = vmladavaq_s8(acc_0, ker_0, input);
-
-                lhs_vec += 16;
-                rhs_ptr += 16;
-            }
-            rhs += rhs_cols;
-
-            acc_0 += lhs_sum * rhs_offset;
-
-            acc_0 = arm_nn_requantize(acc_0, dst_multiplier, dst_shift);
-            acc_0 += dst_offset;
-
-            // Clamp the result
-            acc_0 = MAX(acc_0, activation_min);
-            *dst = MIN(acc_0, activation_max);
-            dst += address_offset;
-        }
-
-#elif defined(ARM_MATH_DSP)
+#if defined(ARM_MATH_DSP)
         (void)kernel_sum;
 
         const int32_t row_loop_cnt = rhs_rows / 2;
@@ -403,99 +300,7 @@ arm_cmsis_nn_status arm_nn_vec_mat_mult_t_s8(const int8_t *lhs,
 
     else
     {
-#if defined(ARM_MATH_MVEI)
-        const int32_t row_loop_cnt = rhs_rows / 4;
-        const uint32x4_t address_offset_array = {0, address_offset, address_offset * 2, address_offset * 3};
-
-        for (int32_t i_row_loop_cnt = 0; i_row_loop_cnt < row_loop_cnt; i_row_loop_cnt++)
-        {
-            int32_t acc_0 = *kernel_sum++;
-            int32_t acc_1 = *kernel_sum++;
-            int32_t acc_2 = *kernel_sum++;
-            int32_t acc_3 = *kernel_sum++;
-
-            const int32_t col_loop_cnt = (rhs_cols + 15) / 16;
-
-            const int8_t *lhs_vec = lhs;
-            const int8_t *rhs_0_ptr = rhs;
-            const int8_t *rhs_1_ptr = rhs + rhs_cols;
-            const int8_t *rhs_2_ptr = rhs + 2 * rhs_cols;
-            const int8_t *rhs_3_ptr = rhs + 3 * rhs_cols;
-
-            uint32_t col_cnt = (uint32_t)rhs_cols;
-
-            for (int32_t i = 0; i < col_loop_cnt; i++)
-            {
-                mve_pred16_t p = vctp8q(col_cnt);
-                col_cnt -= 16;
-
-                const int8x16_t input = vldrbq_z_s8(lhs_vec, p);
-
-                const int8x16_t ker_0 = vldrbq_z_s8(rhs_0_ptr, p);
-                acc_0 = vmladavaq_s8(acc_0, ker_0, input);
-
-                const int8x16_t ker_1 = vldrbq_z_s8(rhs_1_ptr, p);
-                acc_1 = vmladavaq_s8(acc_1, ker_1, input);
-
-                const int8x16_t ker_2 = vldrbq_z_s8(rhs_2_ptr, p);
-                acc_2 = vmladavaq_s8(acc_2, ker_2, input);
-
-                const int8x16_t ker_3 = vldrbq_z_s8(rhs_3_ptr, p);
-                acc_3 = vmladavaq_s8(acc_3, ker_3, input);
-
-                lhs_vec += 16;
-                rhs_0_ptr += 16;
-                rhs_1_ptr += 16;
-                rhs_2_ptr += 16;
-                rhs_3_ptr += 16;
-            }
-            rhs += 4 * rhs_cols;
-
-            int32x4_t acc = {acc_0, acc_1, acc_2, acc_3};
-
-            acc = arm_requantize_mve(acc, dst_multiplier, dst_shift);
-            acc = vaddq_s32(acc, vdupq_n_s32(dst_offset));
-            acc = vmaxq_s32(acc, vdupq_n_s32(activation_min));
-            acc = vminq_s32(acc, vdupq_n_s32(activation_max));
-
-            vstrbq_scatter_offset_s32(dst, address_offset_array, acc);
-
-            dst += 4 * address_offset;
-        }
-
-        const int loop_cnt = rhs_rows % 4;
-        for (int32_t i_row_loop_cnt = 0; i_row_loop_cnt < loop_cnt; i_row_loop_cnt++)
-        {
-            int32_t acc_0 = *kernel_sum++;
-            const int32_t col_loop_cnt = (rhs_cols + 15) / 16;
-            const int8_t *lhs_vec = lhs;
-            const int8_t *rhs_ptr = rhs;
-            uint32_t col_cnt = (uint32_t)rhs_cols;
-
-            for (int32_t i = 0; i < col_loop_cnt; i++)
-            {
-                mve_pred16_t p = vctp8q(col_cnt);
-                col_cnt -= 16;
-                const int8x16_t input = vldrbq_z_s8(lhs_vec, p);
-
-                const int8x16_t ker_0 = vldrbq_z_s8(rhs_ptr, p);
-                acc_0 = vmladavaq_s8(acc_0, ker_0, input);
-
-                lhs_vec += 16;
-                rhs_ptr += 16;
-            }
-            rhs += rhs_cols;
-
-            acc_0 = arm_nn_requantize(acc_0, dst_multiplier, dst_shift);
-            acc_0 += dst_offset;
-
-            // Clamp the result
-            acc_0 = MAX(acc_0, activation_min);
-            *dst = MIN(acc_0, activation_max);
-            dst += address_offset;
-        }
-
-#elif defined(ARM_MATH_DSP)
+#if defined(ARM_MATH_DSP)
         (void)kernel_sum;
 
         const int32_t row_loop_cnt = rhs_rows / 2;

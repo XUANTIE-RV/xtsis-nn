@@ -89,7 +89,7 @@ arm_cmsis_nn_status arm_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                     int32_t result2 = 0;
                     int32_t result3 = 0;
 
-#if defined(ARM_MATH_DSP) && !defined(ARM_MATH_MVEI)
+#if defined(ARM_MATH_DSP)
                     const int16_t lhs_offset_s16 = (int16_t)lhs_offset;
                     const uint32_t lhs_offset_s16x2 = PKHBT(lhs_offset_s16, lhs_offset_s16, 16);
 
@@ -160,38 +160,6 @@ arm_cmsis_nn_status arm_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                     output_ptr0 += output_channels;
 #else
                     int32_t rhs_sum = 0;
-    #if defined(ARM_MATH_MVEI)
-
-                    int channel_count = input_channels;
-                    for (int channel_i = 0; channel_i < (input_channels + 15) / 16; channel_i++)
-                    {
-                        mve_pred16_t p0 = vctp8q((uint32_t)channel_count);
-                        channel_count -= 16;
-
-                        const int8_t *lhs_temp = lhs_ptr0;
-                        int8x16_t v_lhs00 = vldrbq_z_s8(lhs_temp, p0);
-                        lhs_temp += input_channels;
-                        int8x16_t v_lhs10 = vldrbq_z_s8(lhs_temp, p0);
-                        lhs_temp += input_channels;
-                        int8x16_t v_lhs20 = vldrbq_z_s8(lhs_temp, p0);
-                        lhs_temp += input_channels;
-                        int8x16_t v_lhs30 = vldrbq_z_s8(lhs_temp, p0);
-
-                        lhs_ptr0 += 16;
-                        int8x16_t v_rhs0 = vldrbq_z_s8(rhs_ptr, p0);
-                        rhs_ptr += 16;
-
-                        result0 = vmladavaq_s8(result0, v_lhs00, v_rhs0);
-                        result1 = vmladavaq_s8(result1, v_lhs10, v_rhs0);
-                        result2 = vmladavaq_s8(result2, v_lhs20, v_rhs0);
-                        result3 = vmladavaq_s8(result3, v_lhs30, v_rhs0);
-
-                        rhs_sum = vaddvaq_s8(rhs_sum, v_rhs0);
-                    }
-
-                    rhs_ptr += channel_count;
-
-    #else
                     for (int32_t channel_count = 0; channel_count < input_channels / 2; channel_count++)
                     {
                         const int8_t *lhs_temp = lhs_ptr0;
@@ -255,7 +223,6 @@ arm_cmsis_nn_status arm_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
 
                         rhs_sum += rhs_val0;
                     }
-    #endif
                     int32_t *output_temp = output_ptr0;
                     *output_ptr0 += result0 + rhs_sum * lhs_offset;
                     output_temp += stride_x * output_channels;
@@ -302,7 +269,7 @@ arm_cmsis_nn_status arm_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                     int32_t result0 = 0;
                     int32_t result1 = 0;
 
-#if defined(ARM_MATH_DSP) && !defined(ARM_MATH_MVEI)
+#if defined(ARM_MATH_DSP)
                     const int16_t lhs_offset_s16 = (int16_t)lhs_offset;
                     const uint32_t lhs_offset_s16x2 = PKHBT(lhs_offset_s16, lhs_offset_s16, 16);
 
@@ -351,30 +318,6 @@ arm_cmsis_nn_status arm_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                     output_ptr0 += output_channels;
 #else
                     int32_t rhs_sum = 0;
-    #if defined(ARM_MATH_MVEI)
-                    int channel_count = input_channels;
-                    for (int channel_i = 0; channel_i < (input_channels + 15) / 16; channel_i++)
-                    {
-                        mve_pred16_t p0 = vctp8q((uint32_t)channel_count);
-                        channel_count -= 16;
-
-                        const int8_t *lhs_temp = lhs_ptr0;
-                        int8x16_t v_lhs00 = vldrbq_z_s8(lhs_temp, p0);
-                        lhs_temp += input_channels;
-                        int8x16_t v_lhs10 = vldrbq_z_s8(lhs_temp, p0);
-                        lhs_ptr0 += 16;
-                        int8x16_t v_rhs0 = vldrbq_z_s8(rhs_ptr, p0);
-                        rhs_ptr += 16;
-
-                        result0 = vmladavaq_s8(result0, v_lhs00, v_rhs0);
-                        result1 = vmladavaq_s8(result1, v_lhs10, v_rhs0);
-
-                        rhs_sum = vaddvaq_s8(rhs_sum, v_rhs0);
-                    }
-
-                    rhs_ptr += channel_count;
-
-    #else
                     for (int32_t channel_count = 0; channel_count < input_channels; channel_count++)
                     {
                         const int8_t *lhs_temp = lhs_ptr0;
@@ -390,7 +333,6 @@ arm_cmsis_nn_status arm_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
 
                         rhs_sum += rhs_val0;
                     }
-    #endif
                     int32_t *output_temp = output_ptr0;
                     *output_ptr0 += result0 + rhs_sum * lhs_offset;
                     output_temp += stride_x * output_channels;
@@ -431,7 +373,7 @@ arm_cmsis_nn_status arm_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                     const int8_t *lhs_ptr0 = lhs;
 
                     int32_t result0 = 0;
-#if defined(ARM_MATH_DSP) && !defined(ARM_MATH_MVEI)
+#if defined(ARM_MATH_DSP)
                     const int16_t lhs_offset_s16 = (int16_t)lhs_offset;
                     const uint32_t lhs_offset_s16x2 = PKHBT(lhs_offset_s16, lhs_offset_s16, 16);
 
@@ -463,26 +405,6 @@ arm_cmsis_nn_status arm_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                         result0 += lhs_val00 * rhs_val0;
                     }
 #else
-    #if defined(ARM_MATH_MVEI)
-                    int channel_count = input_channels;
-                    for (int channel_i = 0; channel_i < (input_channels + 15) / 16; channel_i++)
-                    {
-                        mve_pred16_t p0 = vctp8q((uint32_t)channel_count);
-                        channel_count -= 16;
-
-                        int8x16_t v_lhs00 = vldrbq_z_s8(lhs_ptr0, p0);
-                        lhs_ptr0 += 16;
-                        int8x16_t v_rhs0 = vldrbq_z_s8(rhs_ptr, p0);
-                        rhs_ptr += 16;
-
-                        result0 = vmladavaq_s8(result0, v_lhs00, v_rhs0);
-
-                        int32_t rhs_sum = vaddvaq_s8(0, v_rhs0);
-                        result0 += rhs_sum * lhs_offset;
-                    }
-
-                    rhs_ptr += channel_count;
-    #else
                     for (int32_t channel_count = 0; channel_count < input_channels; channel_count++)
                     {
                         const int32_t lhs_val00 = *lhs_ptr0;
@@ -492,7 +414,6 @@ arm_cmsis_nn_status arm_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
 
                         result0 += (lhs_val00 + lhs_offset) * rhs_val0;
                     }
-    #endif
 #endif
                     *output_ptr0 += result0;
                     output_ptr0 += output_channels;
