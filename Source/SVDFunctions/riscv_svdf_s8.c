@@ -70,12 +70,6 @@ arm_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
     (void)state_dims;
     (void)output_dims;
 
-#if defined(ARM_MATH_MVEI)
-    if (ctx->buf == NULL)
-    {
-        return (ARM_CMSIS_NN_ARG_ERROR);
-    }
-#endif
 
     const int32_t multiplier_in = input_quant_params->multiplier;
     const int32_t shift_in = input_quant_params->shift;
@@ -112,15 +106,9 @@ arm_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
     // Left shift state
     // Using memcpy on overlapping data is in general undefined behaviour, but since the behaviour of arm_memcpy_s8 is
     // known it is certain that the data has been copied before it is overwritten in this case.
-#ifdef ARM_MATH_MVEI
-    arm_memcpy_s8(state_data,
-                  state_data + 1,
-                  (size_t)((input_batches * feature_batches * time_batches - 1) * (int32_t)sizeof(int8_t)));
-#else
     memmove(state_data,
             state_data + 1,
             (size_t)((input_batches * feature_batches * time_batches - 1) * (int32_t)sizeof(int8_t)));
-#endif
 
     // Matrix multiplication input * feature weight
     for (int i_batch = 0; i_batch < input_batches; i_batch++)
@@ -162,7 +150,7 @@ arm_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
             {
                 *ptr_a = 0;
                 int32_t sum = 0;
-#if defined(ARM_MATH_DSP) && !defined(ARM_MATH_MVEI)
+#if defined(ARM_MATH_DSP)
                 // Perform matrix multiplication in blocks of four
                 int j = 0;
                 int32_t block_count = time_batches >> 2;
@@ -255,31 +243,11 @@ arm_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
         }
     }
 
-#if defined(ARM_MATH_MVEI)
-    int32_t num_elements = input_batches * unit_count;
-    const int32_t loop_count = (num_elements + 3) / 4;
-    for (int i_op = 0; i_op < loop_count; i_op++)
-    {
-        mve_pred16_t p = vctp32q((uint32_t)num_elements);
-        int32x4_t op = vldrwq_z_s32(buffer_b, p);
-        op = arm_requantize_mve(op, multiplier_out, shift_2);
-        op = vaddq_n_s32(op, zp_out);
-        const int32x4_t min_vec = vdupq_n_s32((int8_t)out_activation_min);
-        const int32x4_t max_vec = vdupq_n_s32((int8_t)out_activation_max);
-        op = vmaxq_s32(op, min_vec);
-        op = vminq_s32(op, max_vec);
-        vstrbq_p_s32(output_data, op, p);
-        output_data += 4;
-        buffer_b += 4;
-        num_elements -= 4;
-    }
-#else
     for (int i = 0; i < input_batches * unit_count; i++)
     {
         output_data[i] = (int8_t)CLAMP(
             arm_nn_requantize(buffer_b[i], multiplier_out, shift_2) + zp_out, out_activation_max, out_activation_min);
     }
-#endif
 
     return (ARM_CMSIS_NN_SUCCESS);
 }

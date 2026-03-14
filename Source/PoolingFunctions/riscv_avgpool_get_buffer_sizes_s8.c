@@ -41,9 +41,7 @@
 
 int32_t arm_avgpool_s8_get_buffer_size(const int output_x, const int ch_src)
 {
-#if defined(ARM_MATH_MVEI)
-    return arm_avgpool_s8_get_buffer_size_mve(output_x, ch_src);
-#elif defined(ARM_MATH_DSP) && !defined(ARM_MATH_MVEI)
+#if defined(ARM_MATH_DSP)
     return arm_avgpool_s8_get_buffer_size_dsp(output_x, ch_src);
 #else
     (void)output_x;
@@ -56,14 +54,6 @@ int32_t arm_avgpool_s8_get_buffer_size_dsp(const int output_x, const int ch_src)
 {
     (void)output_x;
     return (ch_src * sizeof(int32_t));
-}
-
-int32_t arm_avgpool_s8_get_buffer_size_mve(const int output_x, const int ch_src)
-{
-    (void)output_x;
-    (void)ch_src;
-
-    return 0;
 }
 
 /**

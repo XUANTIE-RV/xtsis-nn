@@ -50,7 +50,7 @@
 void riscv_relu_q7(int8_t *data, uint16_t size)
 {
 
-#if defined(ARM_MATH_DSP) && !defined(ARM_MATH_MVEI)
+#if defined(ARM_MATH_DSP)
     /* Run the following code for M cores with DSP extension */
 
     uint16_t i = size >> 2;

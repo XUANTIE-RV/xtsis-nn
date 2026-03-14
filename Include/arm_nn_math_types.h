@@ -52,12 +52,6 @@ extern "C" {
     #endif
 #endif
 
-#if (defined(__ARM_FEATURE_MVE) && (__ARM_FEATURE_MVE & 1))
-    #ifndef ARM_MATH_MVEI
-        #define ARM_MATH_MVEI 1
-    #endif
-#endif
-
 /**
  *
  * @brief Limits macros

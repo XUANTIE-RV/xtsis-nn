@@ -59,40 +59,6 @@ arm_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
     for (int i = 0; i < batch_size; i++)
     {
         int32_t loop_count = block_size;
-#if defined(ARM_MATH_MVEI)
-
-        const int16_t *input_1_ptr = input_1_vect;
-        const int16_t *input_2_ptr = input_2_vect;
-        int8_t *output_ptr = output;
-
-        while (loop_count > 0)
-        {
-            mve_pred16_t pred = vctp32q(loop_count);
-
-            int32x4_t input_1 = vldrhq_z_s32(input_1_ptr, pred);
-            int32x4_t input_2 = vldrhq_z_s32(input_2_ptr, pred);
-
-            int32x4_t res_0 = vmulq_s32(input_1, input_2);
-
-            res_0 = arm_requantize_mve_32x4(res_0, vdupq_n_s32(out_mult), vdupq_n_s32(out_shift));
-            res_0 = vaddq_n_s32(res_0, out_offset);
-
-            res_0 = vmaxq_s32(res_0, vdupq_n_s32(NN_Q7_MIN));
-            res_0 = vminq_s32(res_0, vdupq_n_s32(NN_Q7_MAX));
-
-            vstrbq_p_s32(output_ptr, res_0, pred);
-            input_1_ptr += 4;
-            input_2_ptr += 4;
-
-            output_ptr += 4;
-            loop_count -= 4;
-        }
-
-        input_1_vect += block_size;
-        input_2_vect += block_size;
-        output += block_size;
-
-#else
     #if defined(ARM_MATH_DSP)
 
         while (loop_count > 1)
@@ -125,7 +91,6 @@ arm_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
             *output = (int8_t)mul_res;
         }
 
-#endif
 
         output += (batch_offset - 1) * block_size;
     }

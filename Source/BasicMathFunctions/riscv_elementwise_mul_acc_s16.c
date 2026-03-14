@@ -66,35 +66,6 @@ arm_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
     const int32_t activation_max = (out_activation_max > 0) ? out_activation_max : NN_Q15_MAX;
     const int32_t activation_min = (out_activation_max > 0) ? out_activation_min : NN_Q15_MIN;
 
-#if defined(ARM_MATH_MVEI)
-
-    loop_count = block_size;
-
-    while (loop_count > 0)
-    {
-        mve_pred16_t pred = vctp32q(loop_count);
-
-        int32x4_t input_1 = vldrhq_z_s32(input_1_vect, pred);
-        int32x4_t input_2 = vldrhq_z_s32(input_2_vect, pred);
-
-        int32x4_t res_0 = vmulq_s32(input_1, input_2);
-
-        res_0 = arm_requantize_mve_32x4(res_0, vdupq_n_s32(out_mult), vdupq_n_s32(out_shift));
-
-        res_0 = vaddq_s32(res_0, vldrhq_z_s32(output, pred));
-
-        res_0 = vmaxq_s32(res_0, vdupq_n_s32(activation_min));
-        res_0 = vminq_s32(res_0, vdupq_n_s32(activation_max));
-
-        vstrhq_p_s32(output, res_0, pred);
-        input_1_vect += 4;
-        input_2_vect += 4;
-
-        output += 4;
-        loop_count -= 4;
-    }
-
-#else
     int32_t input_1;
     int32_t input_2;
     int32_t mul_res;
@@ -158,7 +129,6 @@ arm_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
 
         loop_count--;
     }
-#endif // #if defined(ARM_MATH_MVEI)
     return ARM_CMSIS_NN_SUCCESS;
 }
 

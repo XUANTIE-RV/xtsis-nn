@@ -66,44 +66,6 @@ arm_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
                                            const int32_t out_activation_max,
                                            const int32_t block_size)
 {
-#if defined(ARM_MATH_MVEI)
-    int32_t count = block_size;
-
-    while (count > 0)
-    {
-        int32x4_t vect_1;
-        int32x4_t vect_2;
-
-        mve_pred16_t p = vctp32q((uint32_t)count);
-
-        vect_1 = vldrbq_z_s32(input_1_vect, p);
-        vect_2 = vldrbq_z_s32(input_2_vect, p);
-
-        vect_1 = vaddq_s32(vect_1, vdupq_n_s32(input_1_offset));
-        vect_2 = vaddq_s32(vect_2, vdupq_n_s32(input_2_offset));
-
-        vect_1 = vshlq_r_s32(vect_1, left_shift);
-        vect_2 = vshlq_r_s32(vect_2, left_shift);
-
-        vect_1 = arm_requantize_mve(vect_1, input_1_mult, input_1_shift);
-        vect_2 = arm_requantize_mve(vect_2, input_2_mult, input_2_shift);
-
-        vect_1 = vaddq_s32(vect_1, vect_2);
-        vect_1 = arm_requantize_mve(vect_1, out_mult, out_shift);
-
-        vect_1 = vaddq_n_s32(vect_1, out_offset);
-
-        vect_1 = vmaxq_s32(vect_1, vdupq_n_s32(out_activation_min));
-        vect_1 = vminq_s32(vect_1, vdupq_n_s32(out_activation_max));
-
-        input_1_vect += 4;
-        input_2_vect += 4;
-        vstrbq_p_s32(output, vect_1, p);
-
-        output += 4;
-        count -= 4;
-    }
-#else
     int32_t loop_count;
     int32_t input_1;
     int32_t input_2;
@@ -224,7 +186,6 @@ arm_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
         loop_count--;
     }
 
-#endif /* ARM_MATH_MVEI */
 
     return (ARM_CMSIS_NN_SUCCESS);
 }

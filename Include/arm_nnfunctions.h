@@ -120,19 +120,6 @@ int32_t arm_convolve_wrapper_s4_get_buffer_size(const cmsis_nn_conv_params *conv
                                                 const cmsis_nn_dims *filter_dims,
                                                 const cmsis_nn_dims *output_dims);
 
-/**
- * @brief Get the required buffer size for arm_convolve_wrapper_s4 for Arm(R) Helium Architecture case.
- *        Refer to arm_convolve_wrapper_s4_get_buffer_size() for function argument details.
- *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_convolve_wrapper_s4_get_buffer_size(). Currently this operator does not have an
- *             mve implementation, so dsp will be used.
- *
- */
-int32_t arm_convolve_wrapper_s4_get_buffer_size_mve(const cmsis_nn_conv_params *conv_params,
-                                                    const cmsis_nn_dims *input_dims,
-                                                    const cmsis_nn_dims *filter_dims,
-                                                    const cmsis_nn_dims *output_dims);
 
 /**
  * @brief Get the required buffer size for arm_convolve_wrapper_s4 for processors with DSP extension.
@@ -205,18 +192,6 @@ int32_t arm_convolve_wrapper_s8_get_buffer_size(const cmsis_nn_conv_params *conv
                                                 const cmsis_nn_dims *filter_dims,
                                                 const cmsis_nn_dims *output_dims);
 
-/**
- * @brief Get the required buffer size for arm_convolve_wrapper_s8 for Arm(R) Helium Architecture case.
- *        Refer to arm_convolve_wrapper_s8_get_buffer_size() for function argument details.
- *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_convolve_wrapper_s8_get_buffer_size().
- *
- */
-int32_t arm_convolve_wrapper_s8_get_buffer_size_mve(const cmsis_nn_conv_params *conv_params,
-                                                    const cmsis_nn_dims *input_dims,
-                                                    const cmsis_nn_dims *filter_dims,
-                                                    const cmsis_nn_dims *output_dims);
 
 /**
  * @brief Get the required buffer size for arm_convolve_wrapper_s8 for processors with DSP extension.
@@ -303,18 +278,6 @@ int32_t arm_convolve_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_conv_params 
                                                      const cmsis_nn_dims *filter_dims,
                                                      const cmsis_nn_dims *output_dims);
 
-/**
- * @brief Get the required buffer size for arm_convolve_wrapper_s16 for Arm(R) Helium Architecture case.
- *        Refer to arm_convolve_wrapper_s16_get_buffer_size() for function argument details.
- *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_convolve_wrapper_s16_get_buffer_size().
- *
- */
-int32_t arm_convolve_wrapper_s16_get_buffer_size_mve(const cmsis_nn_conv_params *conv_params,
-                                                     const cmsis_nn_dims *input_dims,
-                                                     const cmsis_nn_dims *filter_dims,
-                                                     const cmsis_nn_dims *output_dims);
 
 /**
  * @brief Basic s4 convolution function
@@ -602,17 +565,6 @@ int32_t arm_transpose_conv_s8_get_buffer_size_dsp(const cmsis_nn_dims *input_dim
                                                   const cmsis_nn_dims *filter_dims,
                                                   const cmsis_nn_dims *out_dims);
 
-/**
- * @brief Get size of additional buffer required by arm_transpose_conv_s8() for Arm(R) Helium Architecture case.
- *        Refer to arm_transpose_conv_s8_get_buffer_size() for function argument details.
- *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_transpose_conv_s8_get_buffer_size().
- *
- */
-int32_t arm_transpose_conv_s8_get_buffer_size_mve(const cmsis_nn_dims *input_dims,
-                                                  const cmsis_nn_dims *filter_dims,
-                                                  const cmsis_nn_dims *out_dims);
 
 /**
  * @brief Basic s16 convolution function
@@ -1108,18 +1060,6 @@ int32_t arm_depthwise_conv_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_dw_conv
                                                           const cmsis_nn_dims *filter_dims,
                                                           const cmsis_nn_dims *output_dims);
 
-/**
- * @brief Get size of additional buffer required by arm_depthwise_conv_wrapper_s8() for Arm(R) Helium Architecture case.
- *        Refer to arm_depthwise_conv_wrapper_s8_get_buffer_size() for function argument details.
- *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_depthwise_conv_wrapper_s8_get_buffer_size().
- *
- */
-int32_t arm_depthwise_conv_wrapper_s8_get_buffer_size_mve(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                          const cmsis_nn_dims *input_dims,
-                                                          const cmsis_nn_dims *filter_dims,
-                                                          const cmsis_nn_dims *output_dims);
 
 /**
  * @brief Get size of additional buffer required by arm_depthwise_conv_wrapper_s4()
@@ -1152,18 +1092,6 @@ int32_t arm_depthwise_conv_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_dw_conv
                                                           const cmsis_nn_dims *filter_dims,
                                                           const cmsis_nn_dims *output_dims);
 
-/**
- * @brief Get size of additional buffer required by arm_depthwise_conv_wrapper_s4() for Arm(R) Helium Architecture case.
- *        Refer to arm_depthwise_conv_wrapper_s4_get_buffer_size() for function argument details.
- *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_depthwise_conv_wrapper_s4_get_buffer_size().
- *
- */
-int32_t arm_depthwise_conv_wrapper_s4_get_buffer_size_mve(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                          const cmsis_nn_dims *input_dims,
-                                                          const cmsis_nn_dims *filter_dims,
-                                                          const cmsis_nn_dims *output_dims);
 
 /**
  * @brief Basic s8 depthwise convolution function that doesn't have any constraints on the input dimensions.
@@ -1365,18 +1293,6 @@ int32_t arm_depthwise_conv_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_dw_con
                                                            const cmsis_nn_dims *filter_dims,
                                                            const cmsis_nn_dims *output_dims);
 
-/**
- * @brief Get size of additional buffer required by arm_depthwise_conv_wrapper_s16() for Arm(R) Helium Architecture
- * case. Refer to arm_depthwise_conv_wrapper_s16_get_buffer_size() for function argument details.
- *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_depthwise_conv_wrapper_s16_get_buffer_size().
- *
- */
-int32_t arm_depthwise_conv_wrapper_s16_get_buffer_size_mve(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                           const cmsis_nn_dims *input_dims,
-                                                           const cmsis_nn_dims *filter_dims,
-                                                           const cmsis_nn_dims *output_dims);
 
 /**
  * @brief Optimized s16 depthwise convolution function with constraint that in_channel equals out_channel.
@@ -1808,15 +1724,6 @@ int32_t riscv_fully_connected_s8_get_buffer_size(const cmsis_nn_dims *filter_dim
  */
 int32_t riscv_fully_connected_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
 
-/**
- * @brief Get size of additional buffer required by riscv_fully_connected_s8() for Arm(R) Helium Architecture case.
- *        Refer to riscv_fully_connected_s8_get_buffer_size() for function argument details.
- *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             riscv_fully_connected_s8_get_buffer_size().
- *
- */
-int32_t riscv_fully_connected_s8_get_buffer_size_mve(const cmsis_nn_dims *filter_dims);
 
 /**
  * @brief Basic s16 Fully Connected function.
@@ -1883,15 +1790,6 @@ int32_t riscv_fully_connected_s16_get_buffer_size(const cmsis_nn_dims *filter_di
  */
 int32_t riscv_fully_connected_s16_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
 
-/**
- * @brief Get size of additional buffer required by riscv_fully_connected_s16() for Arm(R) Helium Architecture case.
- *        Refer to riscv_fully_connected_s16_get_buffer_size() for function argument details.
- *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             riscv_fully_connected_s16_get_buffer_size().
- *
- */
-int32_t riscv_fully_connected_s16_get_buffer_size_mve(const cmsis_nn_dims *filter_dims);
 
 /**
  * @defgroup groupElementwise Elementwise Functions
@@ -2141,15 +2039,6 @@ int32_t arm_avgpool_s8_get_buffer_size(const int dim_dst_width, const int ch_src
  */
 int32_t arm_avgpool_s8_get_buffer_size_dsp(const int dim_dst_width, const int ch_src);
 
-/**
- * @brief Get the required buffer size for S8 average pooling function for Arm(R) Helium Architecture case.
- *        Refer to arm_avgpool_s8_get_buffer_size() for function argument details.
- *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_avgpool_s8_get_buffer_size().
- *
- */
-int32_t arm_avgpool_s8_get_buffer_size_mve(const int dim_dst_width, const int ch_src);
 
 /**
  * @brief s16 average pooling function.
@@ -2204,15 +2093,6 @@ int32_t arm_avgpool_s16_get_buffer_size(const int dim_dst_width, const int ch_sr
  */
 int32_t arm_avgpool_s16_get_buffer_size_dsp(const int dim_dst_width, const int ch_src);
 
-/**
- * @brief Get the required buffer size for S16 average pooling function for Arm(R) Helium Architecture case.
- *        Refer to arm_avgpool_s16_get_buffer_size() for function argument details.
- *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_avgpool_s16_get_buffer_size().
- *
- */
-int32_t arm_avgpool_s16_get_buffer_size_mve(const int dim_dst_width, const int ch_src);
 
 /**
  * @brief s8 max pooling function.
@@ -2744,15 +2624,6 @@ int32_t arm_svdf_s8_get_buffer_size(const cmsis_nn_dims *filter_dims);
  */
 int32_t arm_svdf_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
 
-/**
- * @brief Get size of additional buffer required by arm_svdf_s8() for Arm(R) Helium Architecture case.
- *        Refer to arm_svdf_s8_get_buffer_size() for function argument details.
- *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_svdf_s8_get_buffer_size().
- *
- */
-int32_t arm_svdf_s8_get_buffer_size_mve(const cmsis_nn_dims *filter_dims);
 
 /**
  * @defgroup LSTM LSTM Layer Functions

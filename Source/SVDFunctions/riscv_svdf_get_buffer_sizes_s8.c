@@ -45,18 +45,9 @@ int32_t arm_svdf_s8_get_buffer_size_dsp(const cmsis_nn_dims *weights_feature_dim
     return 0;
 }
 
-int32_t arm_svdf_s8_get_buffer_size_mve(const cmsis_nn_dims *weights_feature_dims)
-{
-    return weights_feature_dims->n * sizeof(int32_t);
-}
-
 int32_t arm_svdf_s8_get_buffer_size(const cmsis_nn_dims *weights_feature_dims)
 {
-#if defined(ARM_MATH_MVEI)
-    return arm_svdf_s8_get_buffer_size_mve(weights_feature_dims);
-#else
     return arm_svdf_s8_get_buffer_size_dsp(weights_feature_dims);
-#endif
 }
 
 /**

@@ -55,19 +55,6 @@ extern "C" {
 #define CLAMP(x, h, l) MAX(MIN((x), (h)), (l))
 #define REDUCE_MULTIPLIER(_mult) ((_mult < 0x7FFF0000) ? ((_mult + (1 << 15)) >> 16) : 0x7FFF)
 
-// Number of channels processed in a block for DW Conv with Int8 weights(MVE)
-// Requirement: Greater than 0 & less than 128
-// This can be fine tuned to match number of input channels for best performance.
-// A layer with lower number of channels than CH_IN_BLOCK_MVE will result in higher
-// scratch buffer usage and a layer with higher number of channels than CH_IN_BLOCK_MVE
-// will result in lower scratch buffer usage.
-#define CH_IN_BLOCK_MVE (124)
-
-// Number of channels processed in a block for DW Conv with Int4 weights(MVE)
-// Requirement: See CH_IN_BLOCK_MVE.
-// An additional requirement for this signed 4 variant is that it must be an even number.
-#define S4_CH_IN_BLOCK_MVE (124)
-
 // For input of int16 when number of columns are above this limit int64 accumulation is needed
 // to not loose precision.
 #define MAX_COL_COUNT (512)
@@ -78,7 +65,6 @@ extern "C" {
 
 // Threshold for number of output channels that decide whether to convert a depthwise conv to a
 // regular conv operation when number of input channels is one.
-// Only applicable for processors with MVE extension.
 #if defined(__ARMCC_VERSION) && (__ARMCC_VERSION >= 6010050)
     #define CONVERT_DW_CONV_WITH_ONE_INPUT_CH_AND_OUTPUT_CH_ABOVE_THRESHOLD (8)
 #else
@@ -202,19 +188,6 @@ void arm_s8_to_s16_unordered_with_offset(const int8_t *src, int16_t *dst, int32_
 
 #endif
 
-/**
- * @brief Get the required buffer size for optimized s8 depthwise convolution
- *        function with constraint that in_channel equals out_channel.
- *        This is for processors with MVE extension.
- *        Refer to arm_depthwise_conv_s8_opt_get_buffer_size() for function argument details.
- *
- * @note  Intended for compilation on Host. If compiling for an Arm target, use
- *        arm_depthwise_conv_s8_opt_get_buffer_size(). Note also this is a support function,
- *        so not recommended to call directly even on Host.
- *
- */
-int32_t arm_depthwise_conv_s8_opt_get_buffer_size_mve(const cmsis_nn_dims *input_dims,
-                                                      const cmsis_nn_dims *filter_dims);
 
 /**
  * @brief Get the required buffer size for optimized s8 depthwise convolution
@@ -1160,19 +1133,7 @@ __STATIC_FORCEINLINE void arm_nn_write_s8x4_ia(int8_t **in, int32_t value)
  */
 __STATIC_FORCEINLINE void arm_memset_s8(int8_t *dst, const int8_t val, uint32_t block_size)
 {
-#if defined(ARM_MATH_MVEI)
-    __asm volatile("   vdup.8                  q0, %[set_val]             \n"
-                   "   wlstp.8                 lr, %[cnt], 1f             \n"
-                   "2:                                                    \n"
-                   "   vstrb.8                 q0, [%[in]], #16            \n"
-                   "   letp                    lr, 2b                     \n"
-                   "1:                                                    \n"
-                   : [in] "+r"(dst)
-                   : [cnt] "r"(block_size), [set_val] "r"(val)
-                   : "q0", "memory", "r14");
-#else
     memset(dst, val, block_size);
-#endif
 }
 
 #if defined(ARM_MATH_DSP)
@@ -1450,11 +1411,9 @@ void arm_nn_softmax_common_s8(const int8_t *input,
 
 // Macros for shortening quantization functions' names and avoid long lines
 #define MUL_SAT(a, b) arm_nn_doubling_high_mult((a), (b))
-#define MUL_SAT_MVE(a, b) arm_doubling_high_mult_mve_32x4((a), (b))
 #define MUL_POW2(a, b) arm_nn_mult_by_power_of_two((a), (b))
 
 #define DIV_POW2(a, b) arm_nn_divide_by_power_of_two((a), (b))
-#define DIV_POW2_MVE(a, b) arm_divide_by_power_of_two_mve((a), (b))
 
 #define EXP_ON_NEG(x) arm_nn_exp_on_negative_values((x))
 #define ONE_OVER1(x) arm_nn_one_over_one_plus_x_for_x_in_0_1((x))
@@ -1621,19 +1580,7 @@ __STATIC_FORCEINLINE int32_t arm_nn_requantize_s64(const int64_t val,
  */
 __STATIC_FORCEINLINE void arm_memcpy_s8(int8_t *__RESTRICT dst, const int8_t *__RESTRICT src, uint32_t block_size)
 {
-#if defined(ARM_MATH_MVEI)
-    __asm volatile("   wlstp.8                 lr, %[cnt], 1f             \n"
-                   "2:                                                    \n"
-                   "   vldrb.8                 q0, [%[in]], #16            \n"
-                   "   vstrb.8                 q0, [%[out]], #16           \n"
-                   "   letp                    lr, 2b                     \n"
-                   "1:                                                    \n"
-                   : [in] "+r"(src), [out] "+r"(dst)
-                   : [cnt] "r"(block_size)
-                   : "q0", "memory", "r14");
-#else
     memcpy(dst, src, block_size);
-#endif
 }
 
 /**
@@ -1648,176 +1595,6 @@ __STATIC_FORCEINLINE void arm_memcpy_q15(int16_t *__RESTRICT dst, const int16_t 
     memcpy(dst, src, block_size);
 }
 
-#if defined(ARM_MATH_MVEI)
-/**
- * @brief           Vector saturating doubling high multiply returning high half.
- * @param[in]       m1        Multiplicand
- * @param[in]       m2        Multiplier
- * @return          Result of multiplication.
- *
- */
-__STATIC_FORCEINLINE int32x4_t arm_doubling_high_mult_mve(const int32x4_t m1, const int32_t m2)
-{
-    return vqrdmulhq_n_s32(m1, m2);
-}
-
-/**
- * @brief           Vector rounding divide by power of two.
- * @param[in]       dividend - Dividend vector
- * @param[in]       exponent - Divisor = power(2, exponent)
- *                             Range: [0, 31]
- * @return          Rounded result of division. Midpoint is rounded away from zero.
- *
- */
-__STATIC_FORCEINLINE int32x4_t arm_divide_by_power_of_two_mve(const int32x4_t dividend, const int32_t exponent)
-{
-    const int32x4_t shift = vdupq_n_s32(-exponent);
-    const int32x4_t fixup = vshrq_n_s32(vandq_s32(dividend, shift), 31);
-    const int32x4_t fixed_up_dividend = vqaddq_s32(dividend, fixup);
-    return vrshlq_s32(fixed_up_dividend, shift);
-}
-
-/**
- * @brief           Requantize a given vector.
- * @param[in]       val         Vector to be requantized
- * @param[in]       multiplier  multiplier
- * @param[in]       shift       shift
- *
- * @return          Returns (val * multiplier)/(2 ^ shift) with different rounding. See arm_nn_requantize for detatails.
- *
- */
-__STATIC_FORCEINLINE int32x4_t arm_requantize_mve(const int32x4_t val, const int32_t multiplier, const int32_t shift)
-{
-    #ifdef CMSIS_NN_USE_SINGLE_ROUNDING
-    const int right_shift = MIN(-1, shift);
-    const int left_shift = shift - right_shift;
-
-    const int32x4_t left_shift_dup = vdupq_n_s32(left_shift);
-    const int32x4_t right_shift_dup = vdupq_n_s32(right_shift);
-
-    int32x4_t result = vqdmulhq_n_s32(vshlq_s32(val, left_shift_dup), multiplier);
-    result = vrshlq_s32(result, right_shift_dup);
-
-    return result;
-    #else
-    return arm_divide_by_power_of_two_mve(
-        arm_doubling_high_mult_mve(vshlq_s32(val, vdupq_n_s32(LEFT_SHIFT(shift))), multiplier), RIGHT_SHIFT(shift));
-    #endif
-}
-
-/**
- * @brief           Vector saturating doubling high multiply with predication returning high half.
- * @param[in]       m1        Multiplicand
- * @param[in]       m2        Multiplier
- * @param[in]       p         Vector predication mask
- * @param[in]       v_zero    Vector of zeroes for merging predication intrinsic
- * @return          Result of multiplication.
- *
- */
-__STATIC_FORCEINLINE int32x4_t arm_doubling_high_mult_mve_pred(const int32x4_t m1,
-                                                               const int32_t m2,
-                                                               const mve_pred16_t p,
-                                                               const int32x4_t v_zero)
-{
-    return vqrdmulhq_m_n_s32(v_zero, m1, m2, p);
-}
-
-/**
- * @brief           Vector rounding divide by power of two with predication.
- * @param[in]       dividend - Dividend vector
- * @param[in]       exponent - Divisor = power(2, exponent)
- *                             Range: [0, 31]
- * @param[in]       p        - Vector predication mask
- * @param[in]       v_zero   - Vector of zeroes for merging predication intrinsic
- * @return          Rounded result of division. Midpoint is rounded away from zero.
- *
- */
-__STATIC_FORCEINLINE int32x4_t arm_divide_by_power_of_two_mve_pred(const int32x4_t dividend,
-                                                                   const int32_t exponent,
-                                                                   const mve_pred16_t p,
-                                                                   const int32x4_t v_zero)
-{
-    const int32x4_t shift = vdupq_x_n_s32(-exponent, p);
-    const int32x4_t fixup = vshrq_x_n_s32(vandq_x_s32(dividend, shift, p), 31, p);
-    const int32x4_t fixed_up_dividend = vqaddq_m_s32(v_zero, dividend, fixup, p);
-    return vrshlq_m_s32(v_zero, fixed_up_dividend, shift, p);
-}
-
-/**
- * @brief           Requantize a given vector with predication.
- * @param[in]       val         Vector to be requantized
- * @param[in]       multiplier  multiplier
- * @param[in]       shift       shift
- * @param[in]       p           Vector predication mask
- *
- * @return          Returns (val * multiplier)/(2 ^ shift)
- *
- */
-__STATIC_FORCEINLINE int32x4_t arm_requantize_mve_pred(const int32x4_t val,
-                                                       const int32_t multiplier,
-                                                       const int32_t shift,
-                                                       const mve_pred16_t p)
-{
-    #ifdef CMSIS_NN_USE_SINGLE_ROUNDING
-    const int right_shift = MIN(-1, shift);
-    const int left_shift = shift - right_shift;
-    const int32x4_t v_zero = vcreateq_s32(0, 0);
-
-    const int32x4_t left_shift_dup = vdupq_x_n_s32(left_shift, p);
-    const int32x4_t right_shift_dup = vdupq_x_n_s32(right_shift, p);
-
-    int32x4_t result = vqrdmulhq_m_n_s32(v_zero, vshlq_m_s32(v_zero, val, left_shift_dup, p), multiplier, p);
-    result = vrshlq_m_s32(v_zero, result, right_shift_dup, p);
-
-    return result;
-    #else
-    const int32x4_t v_zero = vcreateq_s32(0, 0);
-    return arm_divide_by_power_of_two_mve_pred(
-        arm_doubling_high_mult_mve_pred(
-            vshlq_m_s32(v_zero, val, vdupq_x_n_s32(LEFT_SHIFT(shift), p), p), multiplier, p, v_zero),
-        RIGHT_SHIFT(shift),
-        p,
-        v_zero);
-    #endif
-}
-
-__STATIC_FORCEINLINE int32x4_t arm_doubling_high_mult_mve_32x4(const int32x4_t m1, const int32x4_t m2)
-{
-    return vqrdmulhq_s32(m1, m2);
-}
-
-__STATIC_FORCEINLINE int32x4_t arm_divide_by_power_of_two_mve_32x4(const int32x4_t dividend, const int32x4_t exponent)
-{
-    const int32x4_t shift = -exponent;
-    const int32x4_t fixup = vshrq_n_s32(vandq_s32(dividend, shift), 31);
-    const int32x4_t fixed_up_dividend = vqaddq_s32(dividend, fixup);
-    return vrshlq_s32(fixed_up_dividend, shift);
-}
-
-__STATIC_FORCEINLINE int32x4_t arm_requantize_mve_32x4(const int32x4_t val,
-                                                       const int32x4_t multiplier,
-                                                       const int32x4_t shift)
-{
-    #ifdef CMSIS_NN_USE_SINGLE_ROUNDING
-    const int32x4_t right_shift = vminq_s32(vdupq_n_s32(-1), shift);
-    const int32x4_t left_shift = vqsubq_s32(shift, right_shift);
-
-    int32x4_t result = vqdmulhq_s32(vshlq_s32(val, left_shift), multiplier);
-    result = vrshlq_s32(result, right_shift);
-
-    return result;
-    #else
-    const int32x4_t zz = vdupq_n_s32(0);
-    const mve_pred16_t p = vcmpgtq_n_s32(shift, 0);
-
-    const int32x4_t left_shift = vpselq_s32(shift, zz, p);
-    const int32x4_t right_shift = -vpselq_s32(zz, shift, p);
-
-    return arm_divide_by_power_of_two_mve_32x4(arm_doubling_high_mult_mve_32x4(vshlq_s32(val, left_shift), multiplier),
-                                               right_shift);
-    #endif
-}
-#endif
 
 // @note The following functions are used only for softmax layer, scaled bits = 5 assumed
 
