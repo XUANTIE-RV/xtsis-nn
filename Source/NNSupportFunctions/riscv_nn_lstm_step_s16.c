@@ -18,10 +18,10 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_nn_lstm_step_s8.c
+ * Title:        riscv_nn_lstm_step_s16.c
  * Description:  Update LSTM function for a single iteration step.
  *
- * $Date:        19 January 2024
+ * $Date:        26 March 2024
  * $Revision:    V.1.0.0
  *
  * Target :  Arm(R) M-Profile Architecture
@@ -29,6 +29,7 @@
  * -------------------------------------------------------------------- */
 #include "arm_nnfunctions.h"
 #include "arm_nnsupportfunctions.h"
+
 /**
  * @ingroup groupSupport
  */
@@ -39,15 +40,15 @@
  */
 
 /*
- * Calculate the output state tensor of an LSTM step, s8 input/output/weights and s16 internal buffers version.
+ * Calculate the output state tensor of an LSTM step, s16 input/output/weights and s16 internal buffers version.
  * Refer to header file for details.
  */
-arm_cmsis_nn_status arm_nn_lstm_step_s8(const int8_t *data_in,
-                                        const int8_t *hidden_in,
-                                        int8_t *hidden_out,
-                                        const cmsis_nn_lstm_params *params,
-                                        cmsis_nn_lstm_context *buffers,
-                                        const int32_t batch_offset)
+arm_cmsis_nn_status arm_nn_lstm_step_s16(const int16_t *data_in,
+                                         const int16_t *hidden_in,
+                                         int16_t *hidden_out,
+                                         const cmsis_nn_lstm_params *params,
+                                         cmsis_nn_lstm_context *buffers,
+                                         const int32_t batch_offset)
 {
     int16_t *forget_gate = buffers->temp1;
     int16_t *input_gate = buffers->temp1;
@@ -57,7 +58,7 @@ arm_cmsis_nn_status arm_nn_lstm_step_s8(const int8_t *data_in,
 
     int16_t *cell_state = buffers->cell_state;
 
-    arm_nn_lstm_calculate_gate_s8_s16(data_in, hidden_in, &params->forget_gate, params, forget_gate, batch_offset);
+    arm_nn_lstm_calculate_gate_s16(data_in, hidden_in, &params->forget_gate, params, forget_gate, batch_offset);
 
     // Calculate first term of cell state in place early to maximise reuse of scratch-buffers
     riscv_elementwise_mul_s16(forget_gate,
@@ -72,8 +73,9 @@ arm_cmsis_nn_status arm_nn_lstm_step_s8(const int8_t *data_in,
                             NN_Q15_MAX,
                             params->hidden_size * params->batch_size);
 
-    arm_nn_lstm_calculate_gate_s8_s16(data_in, hidden_in, &params->input_gate, params, input_gate, batch_offset);
-    arm_nn_lstm_calculate_gate_s8_s16(data_in, hidden_in, &params->cell_gate, params, cell_gate, batch_offset);
+    arm_nn_lstm_calculate_gate_s16(data_in, hidden_in, &params->input_gate, params, input_gate, batch_offset);
+
+    arm_nn_lstm_calculate_gate_s16(data_in, hidden_in, &params->cell_gate, params, cell_gate, batch_offset);
 
     // Reminder of cell state calculation, multiply and add to previous result.
     riscv_elementwise_mul_acc_s16(forget_gate,
@@ -88,20 +90,20 @@ arm_cmsis_nn_status arm_nn_lstm_step_s8(const int8_t *data_in,
                                 params->cell_clip,
                                 params->hidden_size * params->batch_size);
 
-    arm_nn_lstm_calculate_gate_s8_s16(data_in, hidden_in, &params->output_gate, params, output_gate, batch_offset);
+    arm_nn_lstm_calculate_gate_s16(data_in, hidden_in, &params->output_gate, params, output_gate, batch_offset);
 
     // Calculate hidden state directly to output.
     riscv_nn_activation_s16(
         cell_state, hidden_temp, params->hidden_size * params->batch_size, params->cell_scale_power + 12, ARM_TANH);
-    riscv_elementwise_mul_s16_s8(output_gate,
-                               hidden_temp,
-                               hidden_out,
-                               params->output_offset,
-                               params->output_multiplier,
-                               params->output_shift,
-                               params->hidden_size,
-                               params->batch_size,
-                               batch_offset);
+    riscv_elementwise_mul_s16_batch_offset(output_gate,
+                                         hidden_temp,
+                                         hidden_out,
+                                         params->output_offset,
+                                         params->output_multiplier,
+                                         params->output_shift,
+                                         params->hidden_size,
+                                         params->batch_size,
+                                         batch_offset);
 
     return ARM_CMSIS_NN_SUCCESS;
 }

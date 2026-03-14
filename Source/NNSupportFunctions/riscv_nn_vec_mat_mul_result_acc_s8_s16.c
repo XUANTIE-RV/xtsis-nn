@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_nn_vec_mat_mul_result_acc_s8_s16.c
+ * Title:        riscv_nn_vec_mat_mul_result_acc_s8_s16.c
  * Description:  Multiplies a matrix by a vector and accumulate with output.
  *
  * $Date:        19 January 2024

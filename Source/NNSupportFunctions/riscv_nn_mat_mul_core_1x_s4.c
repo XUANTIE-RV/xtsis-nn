@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2010-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2010-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -18,11 +18,11 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_nn_mat_mul_core_1x_s8.c
+ * Title:        riscv_nn_mat_mul_core_1x_s4.c
  * Description:  General Matrix-multiplication function
  *
- * $Date:        20 January 2023
- * $Revision:    V.3.1.3
+ * $Date:        10 April 2024
+ * $Revision:    V.1.0.0
  *
  * Target :  Arm(R) M-Profile Architecture
  * -------------------------------------------------------------------- */
@@ -39,12 +39,12 @@
  */
 
 /*
- * s8 matrix multiplication to process 1 row
+ * s4 matrix multiplication to process 1 row
  *
  * Refer header file for details.
  *
  */
-arm_cmsis_nn_status arm_nn_mat_mul_core_1x_s8(int32_t row_elements,
+arm_cmsis_nn_status arm_nn_mat_mul_core_1x_s4(int32_t row_elements,
                                               const int32_t skipped_row_elements,
                                               const int8_t *row_base_ref,
                                               const int8_t *col_base_ref,
@@ -62,6 +62,9 @@ arm_cmsis_nn_status arm_nn_mat_mul_core_1x_s8(int32_t row_elements,
     const int32_t out_activation_min = conv_params->activation.min;
     const int32_t out_activation_max = conv_params->activation.max;
 
+    const uint8x16_t gather_offset = {0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7};
+    const mve_pred16_t lower_nibble_mask = 21845; // 0101010101010101
+
     int32_t acc[4];
     for (int i = 0; i < out_ch; i++)
     {
@@ -69,29 +72,21 @@ arm_cmsis_nn_status arm_nn_mat_mul_core_1x_s8(int32_t row_elements,
         const int8_t *row_base = row_base_ref;
 
         int32_t sum_tmp = 0;
-
-    #if defined(ARM_MATH_AUTOVECTORIZE)
-        for (int j = 0; j < row_elements; j++)
+        for (int j = row_elements; j > 0; j -= 16)
         {
-            int32_t col = col_base[j];
-            sum_tmp += col;
-            acc_n0 += row_base[j] * col;
+            mve_pred16_t rmdr_mask = vctp8q((uint32_t)j);
+            int8x16_t col_vec = vldrbq_gather_offset_z_s8(col_base, gather_offset, rmdr_mask);
+            col_base += 8;
+            col_vec = vrshlq_m_n_s8(col_vec, 4, (lower_nibble_mask & rmdr_mask));
+            col_vec = vshrq_n_s8(col_vec, 4);
+
+            sum_tmp = vaddvaq_p_s8(sum_tmp, col_vec, rmdr_mask);
+
+            int8x16_t lhs_vec = vldrbq_z_s8(row_base, rmdr_mask);
+            row_base += 16;
+
+            acc_n0 = vmladavaq_p_s8(acc_n0, col_vec, lhs_vec, rmdr_mask);
         }
-    #else
-        __ASM volatile(" .p2align 2                             \n"
-                       "  vldrb.8         q0, [%[col]], #16     \n"
-                       "  wlstp.8         lr, %[cnt], 1f       \n"
-                       "2:                                      \n"
-                       "  vaddva.s8      %[sum], q0            \n"
-                       "  vldrb.8         q1, [%[row0]], #16   \n"
-                       "  vmladava.s8    %[out0], q0, q1       \n"
-                       "  vldrb.8         q0, [%[col]], #16    \n"
-                       "  letp            lr, 2b               \n"
-                       "1:                                      \n"
-                       : [col] "+r"(col_base), [sum] "+Te"(sum_tmp), [row0] "+r"(row_base), [out0] "+Te"(acc_n0)
-                       : [cnt] "r"(row_elements)
-                       : "q0", "q1", "memory", "r14");
-    #endif
 
         sum_tmp *= conv_params->input_offset;
         acc_n0 += sum_tmp;
@@ -116,7 +111,8 @@ arm_cmsis_nn_status arm_nn_mat_mul_core_1x_s8(int32_t row_elements,
             vstrbq_s32(output, res);
             output += 4;
         }
-        col_base = col_base_ref + (i + 1) * (row_elements + skipped_row_elements);
+        int val = (i + 1) * ((row_elements + skipped_row_elements));
+        col_base = col_base_ref + (val >> 1);
     }
     // Handle left over elements
     for (int i = 0; i < (out_ch & 0x3); i++)

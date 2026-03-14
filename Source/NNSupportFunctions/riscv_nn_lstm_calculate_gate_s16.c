@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_nn_lstm_calculate_gate_s16.c
+ * Title:        riscv_nn_lstm_calculate_gate_s16.c
  * Description:  Update single gate for an incremental step of LSTM function.
  *
  * $Date:        26 March 2024

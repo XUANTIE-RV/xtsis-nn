@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_nn_mat_mult_nt_t_s16
+ * Title:        riscv_nn_mat_mult_nt_t_s16.c
  * Description:  Matrix multiplication support function with the right-hand-side (rhs) matrix transposed
  *
  * $Date:        11 April 2024

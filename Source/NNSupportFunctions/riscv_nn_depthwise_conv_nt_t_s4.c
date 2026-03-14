@@ -1,5 +1,6 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2010-2020, 2022 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2010-2020, 2022, 2024 Arm Limited and/or its affiliates
+ * <open-source-office@arm.com>
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -18,11 +19,11 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_nn_depthwise_conv_nt_t_s8.c
- * Description:  Depthwise convolution on matrices with no padding.
+ * Title:        riscv_nn_depthwise_conv_nt_t_s4.c
+ * Description:  Depthwise convolution on matrices with no padding and packed int4 weights.
  *
- * $Date:        26 October 2022
- * $Revision:    V.2.0.1
+ * $Date:        05 April 2024
+ * $Revision:    V.1.0.0
  *
  * Target Processor:  Cortex-M processors with MVE extension.
  * -------------------------------------------------------------------- */
@@ -39,12 +40,13 @@
  */
 
 /*
- * Depthwise convolution of rhs matrix with 4 lhs matrices with no padding. Dimensions are the same for lhs and rhs.
+ * Depthwise convolution of rhs matrix with 4 lhs matrices with no padding and packed int4 weights.
+ * Dimensions are the same for lhs and rhs.
  *
  * Refer header file for details.
  *
  */
-arm_cmsis_nn_status arm_nn_depthwise_conv_nt_t_s8(const int8_t *lhs,
+arm_cmsis_nn_status arm_nn_depthwise_conv_nt_t_s4(const int8_t *lhs,
                                                   const int8_t *rhs,
                                                   const int32_t input_offset,
                                                   const int32_t active_ch,
@@ -62,6 +64,8 @@ arm_cmsis_nn_status arm_nn_depthwise_conv_nt_t_s8(const int8_t *lhs,
     const int32_t *bias = output_bias;
     int32_t loop_count = (active_ch + 3) / 4;
     uint32_t num_ch_to_process = active_ch;
+    const uint32x4_t gather_offset = {0, 0, 1, 1};
+    const mve_pred16_t lower_nibble_mask = 3855; // 0000111100001111
 
     for (int i_loop_cnt = 0, offset = 0; i_loop_cnt < loop_count;
          num_ch_to_process -= 4, offset += 4, out += 4, i_loop_cnt++)
@@ -76,36 +80,90 @@ arm_cmsis_nn_status arm_nn_depthwise_conv_nt_t_s8(const int8_t *lhs,
         int32x4_t out_2 = out_0;
         int32x4_t out_3 = out_0;
 
-        const int8_t *rhs_0 = rhs + offset;
+        const int8_t *rhs_0 = rhs + (offset >> 1);
         const int8_t *lhs_0 = lhs + offset;
-        const int8_t *lhs_1 = lhs + row_x_col * CH_IN_BLOCK_MVE + offset;
-        const int8_t *lhs_2 = lhs + (row_x_col * CH_IN_BLOCK_MVE * 2) + offset;
-        const int8_t *lhs_3 = lhs + (row_x_col * CH_IN_BLOCK_MVE * 3) + offset;
+        const int8_t *lhs_1 = lhs + row_x_col * S4_CH_IN_BLOCK_MVE + offset;
+        const int8_t *lhs_2 = lhs + (row_x_col * S4_CH_IN_BLOCK_MVE * 2) + offset;
+        const int8_t *lhs_3 = lhs + (row_x_col * S4_CH_IN_BLOCK_MVE * 3) + offset;
         int32x4_t ker_sum = vdupq_n_s32(0);
 
-        for (int i_row_x_col = 0; i_row_x_col < row_x_col; i_row_x_col++)
+        if (total_ch % 2)
         {
-            const int32x4_t ker_0 = vldrbq_s32(rhs_0);
-            ker_sum = vaddq_s32(ker_sum, ker_0);
+            int get_low_nibble = 1;
+            for (int i_row_x_col = 0; i_row_x_col < row_x_col; i_row_x_col++)
+            {
+                int32x4_t ker_0;
+                if (get_low_nibble)
+                {
+                    ker_0 = vldrbq_gather_offset_s32(rhs_0, gather_offset);
 
-            int32x4_t ip_0 = vldrbq_s32(lhs_0);
-            out_0 += vmulq_s32(ip_0, ker_0);
+                    ker_0 = vrshlq_m_n_s32(ker_0, 28, lower_nibble_mask);
+                    ker_0 = vshrq_m_n_s32(ker_0, ker_0, 24, lower_nibble_mask);
 
-            int32x4_t ip_1 = vldrbq_s32(lhs_1);
-            out_1 += vmulq_s32(ip_1, ker_0);
+                    ker_0 = vshrq_n_s32(ker_0, 4);
+                }
+                else
+                {
+                    int8_t temp[] = {
+                        rhs_0[0] >> 4, (int8_t)(rhs_0[1] << 4) >> 4, rhs_0[1] >> 4, (int8_t)(rhs_0[2] << 4) >> 4};
+                    ker_0 = vldrbq_s32(temp);
+                }
 
-            int32x4_t ip_2 = vldrbq_s32(lhs_2);
-            out_2 += vmulq_s32(ip_2, ker_0);
+                ker_sum = vaddq_s32(ker_sum, ker_0);
 
-            int32x4_t ip_3 = vldrbq_s32(lhs_3);
-            out_3 += vmulq_s32(ip_3, ker_0);
+                int32x4_t ip_0 = vldrbq_s32(lhs_0);
+                out_0 += vmulq_s32(ip_0, ker_0);
 
-            lhs_0 += CH_IN_BLOCK_MVE;
-            lhs_1 += CH_IN_BLOCK_MVE;
-            lhs_2 += CH_IN_BLOCK_MVE;
-            lhs_3 += CH_IN_BLOCK_MVE;
+                int32x4_t ip_1 = vldrbq_s32(lhs_1);
+                out_1 += vmulq_s32(ip_1, ker_0);
 
-            rhs_0 += total_ch;
+                int32x4_t ip_2 = vldrbq_s32(lhs_2);
+                out_2 += vmulq_s32(ip_2, ker_0);
+
+                int32x4_t ip_3 = vldrbq_s32(lhs_3);
+                out_3 += vmulq_s32(ip_3, ker_0);
+
+                lhs_0 += S4_CH_IN_BLOCK_MVE;
+                lhs_1 += S4_CH_IN_BLOCK_MVE;
+                lhs_2 += S4_CH_IN_BLOCK_MVE;
+                lhs_3 += S4_CH_IN_BLOCK_MVE;
+
+                get_low_nibble = !get_low_nibble;
+                rhs_0 += (total_ch >> 1) + get_low_nibble;
+            }
+        }
+        else
+        {
+            for (int i_row_x_col = 0; i_row_x_col < row_x_col; i_row_x_col++)
+            {
+                int32x4_t ker_0 = vldrbq_gather_offset_s32(rhs_0, gather_offset);
+
+                ker_0 = vrshlq_m_n_s32(ker_0, 28, lower_nibble_mask);
+                ker_0 = vshrq_m_n_s32(ker_0, ker_0, 24, lower_nibble_mask);
+
+                ker_0 = vshrq_n_s32(ker_0, 4);
+
+                ker_sum = vaddq_s32(ker_sum, ker_0);
+
+                int32x4_t ip_0 = vldrbq_s32(lhs_0);
+                out_0 += vmulq_s32(ip_0, ker_0);
+
+                int32x4_t ip_1 = vldrbq_s32(lhs_1);
+                out_1 += vmulq_s32(ip_1, ker_0);
+
+                int32x4_t ip_2 = vldrbq_s32(lhs_2);
+                out_2 += vmulq_s32(ip_2, ker_0);
+
+                int32x4_t ip_3 = vldrbq_s32(lhs_3);
+                out_3 += vmulq_s32(ip_3, ker_0);
+
+                lhs_0 += S4_CH_IN_BLOCK_MVE;
+                lhs_1 += S4_CH_IN_BLOCK_MVE;
+                lhs_2 += S4_CH_IN_BLOCK_MVE;
+                lhs_3 += S4_CH_IN_BLOCK_MVE;
+
+                rhs_0 += total_ch >> 1;
+            }
         }
 
         ker_sum = vmulq_n_s32(ker_sum, input_offset);

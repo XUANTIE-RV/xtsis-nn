@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_nn_transpose_conv_row_s8_s32
+ * Title:        riscv_nn_transpose_conv_row_s8_s32.c
  * Description:  Transpose covolution help function.
  *
  * $Date:        22 Oct 2024

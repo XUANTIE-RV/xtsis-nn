@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_nn_vec_mat_mult_t_per_ch_s8
+ * Title:        riscv_nn_vec_mat_mult_t_per_ch_s8.c
  * Description:  s8 vector by matrix (transposed) multiplication
  *
  * $Date:        5 Sep 2024
