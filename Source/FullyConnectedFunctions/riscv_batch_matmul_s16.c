@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_nn_batch_matmul_s16.c
+ * Title:        riscv_batch_matmul_s16.c
  * Description:  Batch matrix multiplication. Does not perform transposes, see header file for details.
  *
  * $Date:        19 June 2024

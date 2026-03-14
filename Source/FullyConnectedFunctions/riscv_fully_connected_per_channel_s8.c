@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_fully_connected_per_channel_s8
+ * Title:        riscv_fully_connected_per_channel_s8.c
  * Description:  Fully connected function compatible with TF Lite.
  *
  * $Date:        15 Aug 2024

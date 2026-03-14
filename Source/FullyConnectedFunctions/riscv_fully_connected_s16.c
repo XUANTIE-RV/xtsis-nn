@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_fully_connected_s16
+ * Title:        riscv_fully_connected_s16.c
  * Description:  Fully connected function compatible with TF Lite.
  *
  * $Date:        13 January 2023

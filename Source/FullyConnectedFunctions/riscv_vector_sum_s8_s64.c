@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_vector_sum_s8_s64
+ * Title:        riscv_vector_sum_s8_s64.c
  * Description:  Generic function for calculating vector sums
  *
  * $Date:        26 March 2024

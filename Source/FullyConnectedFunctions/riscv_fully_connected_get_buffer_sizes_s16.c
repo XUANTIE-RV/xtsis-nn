@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_fully_connected_get_buffer_sizes_s16.c
+ * Title:        riscv_fully_connected_get_buffer_sizes_s16.c
  * Description:  Collection of get buffer size functions for fully connected s16 layer function.
  *
  * $Date:        30 January 2023
