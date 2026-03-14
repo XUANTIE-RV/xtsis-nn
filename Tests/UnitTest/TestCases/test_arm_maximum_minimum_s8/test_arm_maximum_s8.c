@@ -65,7 +65,7 @@ void maximum_scalar_1_int8(void)
     output_dims.c = MAXIMUM_SCALAR_1_INT8_OUTPUT_CHANNEL;
 
     arm_cmsis_nn_status result =
-        arm_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
+        riscv_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
 
     if (ctx.buf)
     {
@@ -113,7 +113,7 @@ void maximum_scalar_2_int8(void)
     output_dims.c = MAXIMUM_SCALAR_2_INT8_OUTPUT_CHANNEL;
 
     arm_cmsis_nn_status result =
-        arm_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
+        riscv_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
 
     if (ctx.buf)
     {
@@ -160,7 +160,7 @@ void maximum_no_broadcast_int8(void)
     output_dims.c = MAXIMUM_NO_BROADCAST_INT8_OUTPUT_CHANNEL;
 
     arm_cmsis_nn_status result =
-        arm_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
+        riscv_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
 
     if (ctx.buf)
     {
@@ -207,7 +207,7 @@ void maximum_broadcast_batch_int8(void)
     output_dims.c = MAXIMUM_BROADCAST_BATCH_INT8_OUTPUT_CHANNEL;
 
     arm_cmsis_nn_status result =
-        arm_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
+        riscv_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
 
     if (ctx.buf)
     {
@@ -254,7 +254,7 @@ void maximum_broadcast_height_int8(void)
     output_dims.c = MAXIMUM_BROADCAST_HEIGHT_INT8_OUTPUT_CHANNEL;
 
     arm_cmsis_nn_status result =
-        arm_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
+        riscv_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
 
     if (ctx.buf)
     {
@@ -302,7 +302,7 @@ void maximum_broadcast_width_int8(void)
     output_dims.c = MAXIMUM_BROADCAST_WIDTH_INT8_OUTPUT_CHANNEL;
 
     arm_cmsis_nn_status result =
-        arm_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
+        riscv_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
 
     if (ctx.buf)
     {
@@ -350,7 +350,7 @@ void maximum_broadcast_ch_int8(void)
     output_dims.c = MAXIMUM_BROADCAST_CH_INT8_OUTPUT_CHANNEL;
 
     arm_cmsis_nn_status result =
-        arm_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
+        riscv_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
 
     if (ctx.buf)
     {

@@ -90,15 +90,15 @@
         <file category="source" name="Source/PoolingFunctions/arm_avgpool_get_buffer_sizes_s16.c"/>
         <file category="source" name="Source/PoolingFunctions/arm_avgpool_get_buffer_sizes_s8.c"/>
         <file category="source" name="Source/PoolingFunctions/arm_avgpool_s16.c"/>
-        <file category="source" name="Source/BasicMathFunctions/arm_elementwise_mul_s8.c"/>
-        <file category="source" name="Source/BasicMathFunctions/arm_elementwise_mul_s16.c"/>
+        <file category="source" name="Source/BasicMathFunctions/riscv_elementwise_mul_s8.c"/>
+        <file category="source" name="Source/BasicMathFunctions/riscv_elementwise_mul_s16.c"/>
         <file category="source" name="Source/BasicMathFunctions/arm_elementwise_mul_s16_batch_offset.c"/>
         <file category="source" name="Source/BasicMathFunctions/arm_elementwise_mul_acc_s16.c"/>
-        <file category="source" name="Source/BasicMathFunctions/arm_elementwise_add_s8.c"/>
-        <file category="source" name="Source/BasicMathFunctions/arm_elementwise_add_s16.c"/>
+        <file category="source" name="Source/BasicMathFunctions/riscv_elementwise_add_s8.c"/>
+        <file category="source" name="Source/BasicMathFunctions/riscv_elementwise_add_s16.c"/>
         <file category="source" name="Source/BasicMathFunctions/arm_elementwise_mul_s16_s8.c"/>
-        <file category="source" name="Source/BasicMathFunctions/arm_minimum_s8.c"/>
-        <file category="source" name="Source/BasicMathFunctions/arm_maximum_s8.c"/>
+        <file category="source" name="Source/BasicMathFunctions/riscv_minimum_s8.c"/>
+        <file category="source" name="Source/BasicMathFunctions/riscv_maximum_s8.c"/>
         <file category="source" name="Source/ActivationFunctions/arm_relu6_s8.c"/>
         <file category="source" name="Source/ActivationFunctions/arm_relu_q15.c"/>
         <file category="source" name="Source/ActivationFunctions/arm_relu_q7.c"/>

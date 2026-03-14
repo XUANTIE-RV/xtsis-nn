@@ -40,7 +40,7 @@ void mul_arm_elementwise_mul_s8(void)
     const int32_t out_activation_min = MUL_OUT_ACTIVATION_MIN;
     const int32_t out_activation_max = MUL_OUT_ACTIVATION_MAX;
 
-    arm_cmsis_nn_status result = arm_elementwise_mul_s8(input_data1,
+    arm_cmsis_nn_status result = riscv_elementwise_mul_s8(input_data1,
                                                         input_data2,
                                                         input_1_offset,
                                                         input_2_offset,
