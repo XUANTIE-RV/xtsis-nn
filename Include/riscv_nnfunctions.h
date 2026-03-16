@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_nnfunctions.h
+ * Title:        riscv_nnfunctions.h
  * Description:  Public header file for CMSIS NN Library
  *
  * $Date:        04 November 2024
@@ -33,11 +33,11 @@
  * TensorFlow Lite framework.
  */
 
-#ifndef ARM_NNFUNCTIONS_H
-#define ARM_NNFUNCTIONS_H
+#ifndef RISCV_NNFUNCTIONS_H
+#define RISCV_NNFUNCTIONS_H
 
-#include "arm_nn_math_types.h"
-#include "arm_nn_types.h"
+#include "riscv_nn_math_types.h"
+#include "riscv_nn_types.h"
 
 #define USE_INTRINSIC
 
@@ -2827,4 +2827,4 @@ arm_cmsis_nn_status riscv_maximum_s8(const cmsis_nn_context *ctx,
 }
 #endif
 
-#endif /* ARM_NNFUNCTIONS_H */
+#endif /* RISCV_NNFUNCTIONS_H */

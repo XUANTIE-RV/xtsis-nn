@@ -22,7 +22,7 @@
 #include "../TestData/batch_matmul_4_s16/test_data.h"
 #include "../TestData/batch_matmul_5_s16/test_data.h"
 #include "../Utils/validate.h"
-#include <arm_nnfunctions.h>
+#include <riscv_nnfunctions.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>

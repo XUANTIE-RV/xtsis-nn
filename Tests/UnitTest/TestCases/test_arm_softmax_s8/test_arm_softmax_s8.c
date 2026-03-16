@@ -17,7 +17,7 @@
  */
 
 #include "unity.h"
-#include <arm_nnfunctions.h>
+#include <riscv_nnfunctions.h>
 
 #include "../TestData/softmax/test_data.h"
 #include "../Utils/validate.h"

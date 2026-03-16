@@ -27,7 +27,7 @@
  * Target :  Arm(R) M-Profile Architecture
  * -------------------------------------------------------------------- */
 
-#include "arm_nnsupportfunctions.h"
+#include "riscv_nnsupportfunctions.h"
 
 #define ACCUM_BITS 12
 

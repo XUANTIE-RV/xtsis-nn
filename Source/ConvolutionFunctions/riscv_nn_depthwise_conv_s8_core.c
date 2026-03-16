@@ -27,7 +27,7 @@
  * Target Processor:  Cortex-M cores
  * -------------------------------------------------------------------- */
 
-#include "arm_nnsupportfunctions.h"
+#include "riscv_nnsupportfunctions.h"
 
 /*
  * Depthwise conv on an im2col buffer where the input channel equals

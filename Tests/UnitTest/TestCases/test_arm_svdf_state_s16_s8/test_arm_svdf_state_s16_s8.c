@@ -17,7 +17,7 @@
  */
 
 #include "unity.h"
-#include <arm_nnfunctions.h>
+#include <riscv_nnfunctions.h>
 
 #include "../TestData/svdf/test_data.h"
 #include "../TestData/svdf_1/test_data.h"

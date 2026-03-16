@@ -28,8 +28,8 @@
  *
  * -------------------------------------------------------------------- */
 
-#include "arm_nnfunctions.h"
-#include "arm_nnsupportfunctions.h"
+#include "riscv_nnfunctions.h"
+#include "riscv_nnsupportfunctions.h"
 
 static void compare_and_replace_if_larger_q7(int8_t *base, const int8_t *target, int32_t length)
 {

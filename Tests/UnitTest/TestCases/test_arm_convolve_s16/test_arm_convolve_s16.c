@@ -19,7 +19,7 @@
 
 #include <stdlib.h>
 
-#include <arm_nnfunctions.h>
+#include <riscv_nnfunctions.h>
 #include <unity.h>
 
 #include "../TestData/int16xint8/test_data.h"

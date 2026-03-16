@@ -28,8 +28,8 @@
  *
  * -------------------------------------------------------------------- */
 
-#include "arm_nnfunctions.h"
-#include "arm_nnsupportfunctions.h"
+#include "riscv_nnfunctions.h"
+#include "riscv_nnsupportfunctions.h"
 
 #if defined(ARM_MATH_DSP)
 static void scale_q31_to_q7_and_clamp(const int32_t *buffer,

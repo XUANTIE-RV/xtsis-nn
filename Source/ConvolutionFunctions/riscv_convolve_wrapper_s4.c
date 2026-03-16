@@ -29,7 +29,7 @@
  *
  * -------------------------------------------------------------------- */
 
-#include "arm_nnfunctions.h"
+#include "riscv_nnfunctions.h"
 
 /**
  *  @ingroup Public

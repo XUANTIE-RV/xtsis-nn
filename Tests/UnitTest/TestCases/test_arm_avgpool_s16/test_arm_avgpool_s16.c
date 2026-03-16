@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-#include "arm_nnfunctions.h"
+#include "riscv_nnfunctions.h"
 #include "unity.h"
 
 #include "../TestData/avgpooling_int16/test_data.h"

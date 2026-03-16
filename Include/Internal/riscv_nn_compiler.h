@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_nn_compiler.h
+ * Title:        riscv_nn_compiler.h
  * Description:  Generic compiler header
  *
  * $Date:        20 June 2024
@@ -27,8 +27,8 @@
  * Target :  Arm(R) M-Profile Architecture
  * -------------------------------------------------------------------- */
 
-#ifndef ARM_NN_COMPILER_H
-#define ARM_NN_COMPILER_H
+#ifndef RISCV_NN_COMPILER_H
+#define RISCV_NN_COMPILER_H
 
 /**
  *
@@ -309,4 +309,4 @@ __STATIC_FORCEINLINE uint32_t SMULTT(uint32_t op1, uint32_t op2)
 
 #endif
 
-#endif /* #ifndef ARM_NN_COMPILER_H */
+#endif /* #ifndef RISCV_NN_COMPILER_H */

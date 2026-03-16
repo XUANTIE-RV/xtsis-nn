@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-#include <arm_nnfunctions.h>
+#include <riscv_nnfunctions.h>
 #include <unity.h>
 
 #include "../TestData/reverse_transpose_conv_1/test_data.h"

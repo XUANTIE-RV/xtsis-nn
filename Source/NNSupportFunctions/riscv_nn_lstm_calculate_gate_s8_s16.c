@@ -28,9 +28,9 @@
  *
  * -------------------------------------------------------------------- */
 
-#include "arm_nn_tables.h"
-#include "arm_nnfunctions.h"
-#include "arm_nnsupportfunctions.h"
+#include "riscv_nn_tables.h"
+#include "riscv_nnfunctions.h"
+#include "riscv_nnsupportfunctions.h"
 /**
  * @ingroup groupSupport
  */

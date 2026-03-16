@@ -28,8 +28,8 @@
  *
  * -------------------------------------------------------------------- */
 
-#include "Internal/arm_nn_compiler.h"
-#include "arm_nnfunctions.h"
+#include "Internal/riscv_nn_compiler.h"
+#include "riscv_nnfunctions.h"
 
 /**
  *  @ingroup NNConv

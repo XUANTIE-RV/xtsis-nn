@@ -17,7 +17,7 @@
  */
 
 #include "unity.h"
-#include <arm_nnfunctions.h>
+#include <riscv_nnfunctions.h>
 
 #include "../TestData/maxpool_int16/test_data.h"
 #include "../TestData/maxpool_int16_1/test_data.h"

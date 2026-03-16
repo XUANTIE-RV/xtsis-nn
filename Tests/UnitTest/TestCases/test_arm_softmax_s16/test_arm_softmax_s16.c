@@ -17,7 +17,7 @@
  */
 
 #include "unity.h"
-#include <arm_nnfunctions.h>
+#include <riscv_nnfunctions.h>
 
 #include "../Common/Softmax/exp_lut_data.h"
 #include "../Common/Softmax/one_by_one_lut_data.h"

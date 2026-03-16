@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_nn_tables.h
+ * Title:        riscv_nn_tables.h
  * Description:  Extern declaration for NN tables
  *
  * $Date:        8 December 2022
@@ -27,10 +27,10 @@
  * Target Processor:  Cortex-M cores
  * -------------------------------------------------------------------- */
 
-#ifndef ARM_NN_TABLES_H
-#define ARM_NN_TABLES_H
+#ifndef RISCV_NN_TABLES_H
+#define RISCV_NN_TABLES_H
 
-#include "arm_nn_math_types.h"
+#include "riscv_nn_math_types.h"
 
 /**
  * @brief tables for various activation functions
@@ -39,4 +39,4 @@
 
 extern const uint16_t sigmoid_table_uint16[256];
 
-#endif /*  ARM_NN_TABLES_H */
+#endif /* RISCV_NN_TABLES_H */

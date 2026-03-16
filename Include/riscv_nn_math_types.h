@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_nn_math_types.h
+ * Title:        riscv_nn_math_types.h
  * Description:  Compiler include and basic types
  *
  * $Date:        15 August 2023
@@ -27,9 +27,9 @@
  * Target :  Arm(R) M-Profile Architecture
  * -------------------------------------------------------------------- */
 
-#ifndef ARM_NN_MATH_TYPES_H
+#ifndef RISCV_NN_MATH_TYPES_H
 
-#define ARM_NN_MATH_TYPES_H
+#define RISCV_NN_MATH_TYPES_H
 
 #include <limits.h>
 #include <stdint.h>
@@ -69,4 +69,4 @@ extern "C" {
 }
 #endif
 
-#endif /*ifndef ARM_NN_MATH_TYPES_H */
+#endif /*ifndef RISCV_NN_MATH_TYPES_H */

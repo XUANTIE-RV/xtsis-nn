@@ -20,7 +20,7 @@
 #include "../TestData/lstm_2_s16/test_data.h"
 #include "../TestData/lstm_one_time_step_s16/test_data.h"
 #include "../Utils/validate.h"
-#include <arm_nnfunctions.h>
+#include <riscv_nnfunctions.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>

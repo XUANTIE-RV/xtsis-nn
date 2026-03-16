@@ -19,8 +19,8 @@
 #include "../TestData/pad_int8_1/test_data.h"
 #include "../TestData/pad_int8_2/test_data.h"
 #include "../Utils/validate.h"
-#include "arm_nn_types.h"
-#include "arm_nnfunctions.h"
+#include "riscv_nn_types.h"
+#include "riscv_nnfunctions.h"
 #include "unity.h"
 
 void pad_int8_1_arm_pad_s8(void)

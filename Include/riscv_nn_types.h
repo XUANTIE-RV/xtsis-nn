@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_nn_types.h
+ * Title:        riscv_nn_types.h
  * Description:  Public header file to contain the CMSIS-NN structs for the
  *               TensorFlowLite micro compliant functions
  *
@@ -28,8 +28,8 @@
  * Target :  Arm(R) M-Profile Architecture
  * -------------------------------------------------------------------- */
 
-#ifndef ARM_NN_TYPES_H
-#define ARM_NN_TYPES_H
+#ifndef RISCV_NN_TYPES_H
+#define RISCV_NN_TYPES_H
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -278,4 +278,4 @@ typedef struct
  * @} // end group genPubTypes
  */
 
-#endif /* ARM_NN_TYPES_H */
+#endif /* RISCV_NN_TYPES_H */

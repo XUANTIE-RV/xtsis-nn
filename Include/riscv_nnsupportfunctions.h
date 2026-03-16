@@ -18,7 +18,7 @@
 
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
- * Title:        arm_nnsupportfunctions.h
+ * Title:        riscv_nnsupportfunctions.h
  * Description:  Public header file of support functions for CMSIS NN Library
  *
  * $Date:        08 Nov 2024
@@ -27,12 +27,12 @@
  * Target :  Arm(R) M-Profile Architecture
  * -------------------------------------------------------------------- */
 
-#ifndef ARM_NNSUPPORTFUNCTIONS_H
-#define ARM_NNSUPPORTFUNCTIONS_H
+#ifndef RISCV_NNSUPPORTFUNCTIONS_H
+#define RISCV_NNSUPPORTFUNCTIONS_H
 
-#include "Internal/arm_nn_compiler.h"
-#include "arm_nn_math_types.h"
-#include "arm_nn_types.h"
+#include "Internal/riscv_nn_compiler.h"
+#include "riscv_nn_math_types.h"
+#include "riscv_nn_types.h"
 
 #include <stdbool.h>
 
@@ -1934,4 +1934,4 @@ __STATIC_FORCEINLINE int32_t arm_check_broadcast_required(const cmsis_nn_dims *s
 }
 #endif
 
-#endif /* ARM_NNSUPPORTFUNCTIONS_H */
+#endif /* RISCV_NNSUPPORTFUNCTIONS_H */

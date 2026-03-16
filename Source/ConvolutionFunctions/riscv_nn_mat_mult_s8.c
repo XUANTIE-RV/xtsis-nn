@@ -27,7 +27,7 @@
  * Target Processor:  Cortex-M cores
  * -------------------------------------------------------------------- */
 
-#include "arm_nnsupportfunctions.h"
+#include "riscv_nnsupportfunctions.h"
 
 /*
  * s8 General matrix multiplication function with per-channel requantization for upto 4 column batches.

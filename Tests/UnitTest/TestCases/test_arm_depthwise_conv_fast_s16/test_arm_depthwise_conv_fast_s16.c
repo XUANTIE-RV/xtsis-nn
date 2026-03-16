@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-#include <arm_nnfunctions.h>
+#include <riscv_nnfunctions.h>
 #include <unity.h>
 
 #include "../TestData/dw_int16xint8_fast/test_data.h"

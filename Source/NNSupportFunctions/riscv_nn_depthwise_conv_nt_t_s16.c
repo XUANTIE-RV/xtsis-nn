@@ -27,7 +27,7 @@
  * Target Processor:  Cortex-M processors with MVE extension
  * -------------------------------------------------------------------- */
 
-#include "arm_nnsupportfunctions.h"
+#include "riscv_nnsupportfunctions.h"
 
 /**
  * @ingroup groupSupport

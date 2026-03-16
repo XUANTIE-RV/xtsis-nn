@@ -27,7 +27,7 @@
  * Target :  Arm(R) M-Profile Architecture
  * -------------------------------------------------------------------- */
 
-#include "arm_nnsupportfunctions.h"
+#include "riscv_nnsupportfunctions.h"
 
 /*
  * Matrix-multiplication function for convolution with per-channel requantization and 4bit weights.

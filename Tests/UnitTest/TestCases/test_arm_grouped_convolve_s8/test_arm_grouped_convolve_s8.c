@@ -18,7 +18,7 @@
 
 #include <stdlib.h>
 
-#include <arm_nnfunctions.h>
+#include <riscv_nnfunctions.h>
 #include <unity.h>
 
 #include "../TestData/grouped_conv_1/test_data.h"

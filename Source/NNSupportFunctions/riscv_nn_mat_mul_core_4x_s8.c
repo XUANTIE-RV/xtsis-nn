@@ -26,8 +26,8 @@
  *
  * Target Processor:  Cortex-M processors
  * -------------------------------------------------------------------- */
-#include "arm_nn_types.h"
-#include "arm_nnsupportfunctions.h"
+#include "riscv_nn_types.h"
+#include "riscv_nnsupportfunctions.h"
 /**
  * @ingroup groupSupport
  */

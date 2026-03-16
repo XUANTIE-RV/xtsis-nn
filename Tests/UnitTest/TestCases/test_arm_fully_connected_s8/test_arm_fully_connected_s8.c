@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-#include <arm_nnfunctions.h>
+#include <riscv_nnfunctions.h>
 #include <stdlib.h>
 #include <unity.h>
 
