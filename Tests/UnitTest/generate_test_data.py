@@ -2451,32 +2451,6 @@ def load_testdata_sets(regenerate_input, regenerate_weights, regenerate_biases, 
                                                     w_zp=15,
                                                     generate_bias=False,
                                                     interpreter=interpreter)
-    dataset = 'fully_connected_mve_0'
-    testdata_sets[dataset] = FullyConnectedSettings(dataset,
-                                                    type_of_test,
-                                                    regenerate_weights,
-                                                    regenerate_input,
-                                                    regenerate_biases,
-                                                    schema_file,
-                                                    in_ch=16,
-                                                    out_ch=9,
-                                                    x_in=1,
-                                                    y_in=1,
-                                                    batches=1,
-                                                    interpreter=interpreter)
-    dataset = 'fully_connected_mve_1'
-    testdata_sets[dataset] = FullyConnectedSettings(dataset,
-                                                    type_of_test,
-                                                    regenerate_weights,
-                                                    regenerate_input,
-                                                    regenerate_biases,
-                                                    schema_file,
-                                                    in_ch=20,
-                                                    out_ch=4,
-                                                    x_in=1,
-                                                    y_in=1,
-                                                    batches=1,
-                                                    interpreter=interpreter)
     dataset = 'fully_connected_null_bias_0'
     testdata_sets[dataset] = FullyConnectedSettings(dataset,
                                                     type_of_test,

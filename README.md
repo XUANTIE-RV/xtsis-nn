@@ -20,28 +20,24 @@ Based on feature flags for a processor or architecture provided to the compiler,
 Processors with DSP extension uses Single Instruction Multiple Data(SIMD) instructions for optimization. Examples of
 processors here are Cortex-M4 or a Cortex-M33 configured with optional DSP extension.
 
-### MVE Extension
-Processors with Arm Helium Technology use the Arm M-profile Vector Extension(MVE) instructions for optimization.
-Examples are Cortex-M55 or Cortex-M85 configured with MVE.
-
-| Operator        | C <br> int8 | C<br>int16 | C<br>int4* | DSP<br>int8 | DSP<br>int16 | DSP<br>int4* | MVE<br>int8 | MVE<br>int16 | MVE<br>int4* |
-| --------------- | ----------- | ---------- |------------|-------------| -------------|--------------|-------------| -------------|--------------|
-| Conv2D          | Yes         | Yes        | Yes        | Yes         | Yes          | Yes          | Yes         | Yes          | Yes          |
-| DepthwiseConv2D | Yes         | Yes        | Yes        | Yes         | Yes          | Yes          | Yes         | Yes          | Yes          |
-| TransposeConv2D | Yes         | No         | No         | Yes         | No           | No           | Yes         | No           | No           |
-| Fully Connected | Yes         | Yes        | Yes        | Yes         | Yes          | Yes          | Yes         | Yes          | Yes          |
-| Batch Matmul    | Yes         | Yes        | No         | Yes         | Yes          | No           | Yes         | Yes          | No           |
-| Add             | Yes         | Yes        | N/A        | Yes         | Yes          | N/A          | Yes         | Yes          | N/A          |
-| Minimum         | Yes         | No         | N/A        | No          | No           | N/A          | Yes         | No           | N/A          |
-| Maximum         | Yes         | No         | N/A        | No          | No           | N/A          | Yes         | No           | N/A          |
-| Mul             | Yes         | Yes        | N/A        | Yes         | Yes          | N/A          | Yes         | Yes          | N/A          |
-| MaxPooling      | Yes         | Yes        | N/A        | Yes         | Yes          | N/A          | Yes         | Yes          | N/A          |
-| AvgPooling      | Yes         | Yes        | N/A        | Yes         | Yes          | N/A          | Yes         | Yes          | N/A          |
-| Softmax         | Yes         | Yes        | N/A        | Yes         | Yes          | N/A          | Yes         | No           | N/A          |
-| LSTM            | Yes         | Yes        | No         | Yes         | Yes          | No           | Yes         | Yes          | No           |
-| SVDF            | Yes         | No         | No         | Yes         | No           | No           | Yes         | No           | No           |
-| Pad             | Yes         | No         | N/A        | No          | No           | N/A          | Yes         | No           | N/A          |
-| Transpose       | Yes         | No         | N/A        | No          | No           | N/A          | Yes         | No           | N/A          |
+| Operator        | C <br> int8 | C<br>int16 | C<br>int4* | DSP<br>int8 | DSP<br>int16 | DSP<br>int4* |
+| --------------- | ----------- | ---------- |------------|-------------| -------------|--------------|
+| Conv2D          | Yes         | Yes        | Yes        | Yes         | Yes          | Yes          |
+| DepthwiseConv2D | Yes         | Yes        | Yes        | Yes         | Yes          | Yes          |
+| TransposeConv2D | Yes         | No         | No         | Yes         | No           | No           |
+| Fully Connected | Yes         | Yes        | Yes        | Yes         | Yes          | Yes          |
+| Batch Matmul    | Yes         | Yes        | No         | Yes         | Yes          | No           |
+| Add             | Yes         | Yes        | N/A        | Yes         | Yes          | N/A          |
+| Minimum         | Yes         | No         | N/A        | No          | No           | N/A          |
+| Maximum         | Yes         | No         | N/A        | No          | No           | N/A          |
+| Mul             | Yes         | Yes        | N/A        | Yes         | Yes          | N/A          |
+| MaxPooling      | Yes         | Yes        | N/A        | Yes         | Yes          | N/A          |
+| AvgPooling      | Yes         | Yes        | N/A        | Yes         | Yes          | N/A          |
+| Softmax         | Yes         | Yes        | N/A        | Yes         | Yes          | N/A          |
+| LSTM            | Yes         | Yes        | No         | Yes         | Yes          | No           |
+| SVDF            | Yes         | No         | No         | Yes         | No           | No           |
+| Pad             | Yes         | No         | N/A        | No          | No           | N/A          |
+| Transpose       | Yes         | No         | N/A        | No          | No           | N/A          |
 
 * int4 weights + int8 activations
 
@@ -94,8 +90,7 @@ cmake .. -DCMAKE_TOOLCHAIN_FILE=</path/to/ethos-u-core-platform>/cmake/toolchain
 
 ### Compiler Options
 Default optimization level is set at Ofast. This can be overwritten with CMake on command line by using <nobr>*"-DCMSIS_OPTIMIZATION_LEVEL"*</nobr>. Please change according to project needs.
-Just bear in mind this can impact performance. With only optimization level -O0, *ARM_MATH_AUTOVECTORIZE* needs to be defined for processors with Helium
-Technology.
+Just bear in mind this can impact performance.
 
 The compiler option *'-fomit-frame-pointer'* is enabled by default at -O and higher. When no optimization level is specified,
 you may need to specify '-fomit-frame-pointer'.

@@ -939,9 +939,6 @@ void buffer_size_arm_depthwise_conv_fast_s16(void)
     TEST_ASSERT_EQUAL(wrapper_buf_size, buf_size);
 }
 
-void buffer_size_mve_arm_depthwise_conv_fast_s16(void)
-{
-}
 
 void buffer_size_dsp_arm_depthwise_conv_fast_s16(void)
 {

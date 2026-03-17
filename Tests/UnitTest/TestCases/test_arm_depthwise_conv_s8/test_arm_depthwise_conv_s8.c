@@ -404,9 +404,6 @@ void depthwise_dilation_arm_depthwise_conv_s8(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_dilation_output_ref, output_ref_size));
 }
 
-void buffer_size_mve_arm_depthwise_conv_s8(void)
-{
-}
 
 void buffer_size_dsp_arm_depthwise_conv_s8(void)
 {

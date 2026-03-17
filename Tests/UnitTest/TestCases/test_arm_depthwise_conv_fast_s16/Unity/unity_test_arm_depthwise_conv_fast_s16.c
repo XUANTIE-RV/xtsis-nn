@@ -79,6 +79,4 @@ void test_dw_int16xint8_fast_multiple_batches_uneven_buffers_null_bias_arm_depth
 }
 void test_buffer_size_arm_depthwise_conv_fast_s16(void) { buffer_size_arm_depthwise_conv_fast_s16(); }
 
-void test_buffer_size_mve_arm_depthwise_conv_fast_s16(void) { buffer_size_mve_arm_depthwise_conv_fast_s16(); }
-
 void test_buffer_size_dsp_arm_depthwise_conv_fast_s16(void) { buffer_size_dsp_arm_depthwise_conv_fast_s16(); }

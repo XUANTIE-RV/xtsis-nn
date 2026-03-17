@@ -52,5 +52,4 @@ void test_kernel1x1_stride_x_y_arm_convolve_1x1_s4(void) { kernel1x1_stride_x_y_
 void test_kernel1x1_stride_x_y_1_arm_convolve_1x1_s4(void) { kernel1x1_stride_x_y_1_arm_convolve_1x1_s4(); }
 void test_kernel1x1_stride_x_y_2_arm_convolve_1x1_s4(void) { kernel1x1_stride_x_y_2_arm_convolve_1x1_s4(); }
 void test_buffer_size_arm_convolve_1x1_s4_fast(void) { buffer_size_arm_convolve_1x1_s4_fast(); }
-void test_buffer_size_mve_arm_convolve_1x1_s4_fast(void) { buffer_size_mve_arm_convolve_1x1_s4_fast(); }
 void test_buffer_size_dsp_arm_convolve_1x1_s4_fast(void) { buffer_size_dsp_arm_convolve_1x1_s4_fast(); }

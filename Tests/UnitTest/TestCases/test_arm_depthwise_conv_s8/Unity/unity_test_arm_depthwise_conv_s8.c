@@ -52,8 +52,6 @@ void test_depthwise_null_bias_1_arm_depthwise_conv_s8(void) { depthwise_null_bia
 
 void test_depthwise_dilation_arm_depthwise_conv_s8(void) { depthwise_dilation_arm_depthwise_conv_s8(); }
 
-void test_buffer_size_mve_arm_depthwise_conv_s8(void) { buffer_size_mve_arm_depthwise_conv_s8(); }
-
 void test_buffer_size_dsp_arm_depthwise_conv_s8(void) { buffer_size_dsp_arm_depthwise_conv_s8(); }
 
 void test_in_ch_one_out_ch_larger_one_arm_depthwise_conv_s8(void)

@@ -361,9 +361,6 @@ void arm_depthwise_conv_wrapper_s16_buffer(void)
 #endif
 }
 
-void buffer_size_mve_arm_depthwise_conv_s16(void)
-{
-}
 
 void buffer_size_dsp_arm_depthwise_conv_s16(void)
 {

@@ -25,7 +25,7 @@
  * $Date:        05 April 2024
  * $Revision:    V.1.0.0
  *
- * Target Processor:  Cortex-M processors with MVE extension.
+ * Target Processor:  RISC-V processors
  * -------------------------------------------------------------------- */
 
 #include "riscv_nnsupportfunctions.h"

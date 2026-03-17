@@ -394,7 +394,7 @@ arm_cmsis_nn_status arm_nn_mat_mul_core_1x_s4(int32_t row_elements,
  *
  * @return     The function returns the updated output pointer or NULL if implementation is not available.
  *
- * @details Compliant to TFLM int8 specification. MVE implementation only
+ * @details Compliant to TFLM int8 specification.
  */
 int8_t *arm_nn_mat_mul_core_4x_s8(const int32_t row_elements,
                                   const int32_t offset,
@@ -527,7 +527,7 @@ arm_cmsis_nn_status arm_nn_mat_mult_nt_interleaved_t_even_s4(const int8_t *lhs,
  * @param[in]  dst_offset         Offset to be applied the output result
  * @param[in]  activation_min     Minimum value to clamp down the output. Range : int8
  * @param[in]  activation_max     Maximum value to clamp up the output. Range : int8
- * @param[in]  row_address_offset Address offset between rows in output. NOTE: Only used for MVEI extension.
+ * @param[in]  row_address_offset Address offset between rows in output.
  * @param[in]  lhs_cols_offset    Column offset between subsequent lhs_rows
  *
  * @return     The function returns <code>ARM_CMSIS_NN_SUCCESS</code>
@@ -574,10 +574,9 @@ arm_cmsis_nn_status arm_nn_mat_mult_nt_t_s8(const int8_t *lhs,
  * @param[in]  activation_min     Minimum value to clamp down the output. Range : int16
  * @param[in]  activation_max     Maximum value to clamp up the output. Range : int16
  *
- * @details MVE implementation only.
  *
  * @return     The function returns <code>ARM_CMSIS_NN_SUCCESS</code> or
- *                                  <code>ARM_CMSIS_NN_NO_IMPL_ERROR</code> if not for MVE
+ *                                  <code>ARM_CMSIS_NN_NO_IMPL_ERROR</code>
  *
  */
 arm_cmsis_nn_status arm_nn_mat_mult_nt_t_s16(const int16_t *lhs,
@@ -1125,7 +1124,7 @@ __STATIC_FORCEINLINE void arm_nn_write_s8x4_ia(int8_t **in, int32_t value)
 }
 
 /**
- * @brief           memset optimized for MVE
+ * @brief           memset
  * @param[in, out]  dst         Destination pointer
  * @param[in]       val         Value to set
  * @param[in]       block_size  Number of bytes to copy.
@@ -1572,7 +1571,7 @@ __STATIC_FORCEINLINE int32_t arm_nn_requantize_s64(const int64_t val,
 }
 
 /**
- * @brief           memcpy optimized for MVE
+ * @brief           memcpy
  * @param[in, out]  dst         Destination pointer
  * @param[in]       src         Source pointer.
  * @param[in]       block_size  Number of bytes to copy.

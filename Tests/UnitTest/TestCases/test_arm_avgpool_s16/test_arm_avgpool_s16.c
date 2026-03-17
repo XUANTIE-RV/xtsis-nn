@@ -226,9 +226,6 @@ void avgpooling_int16_3_arm_avgpool_s16(void)
                                       AVGPOOLING_INT16_3_OUTPUT_H * AVGPOOLING_INT16_3_BATCH_SIZE));
 }
 
-void buffer_size_mve_arm_avgpool_s16(void)
-{
-}
 
 void buffer_size_dsp_arm_avgpool_s16(void)
 {

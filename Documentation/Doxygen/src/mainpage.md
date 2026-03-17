@@ -27,7 +27,6 @@ CMSIS-NN targets Cortex-M processors with typically three different implementati
 
  - Processors without Single Instruction Multiple Data(SIMD) capability (e.g, Cortex-M0)
  - Processors with DSP extension (e.g Cortex-M4)
- - Processors with Arm M-Profile Vector Extension(MVE) instructions (e.g Cortex-M55)
 
 The correct implementation is picked through feature flags and the user does not have to explicit set it.
 
@@ -56,13 +55,7 @@ For a CMSIS-NN file compiled as `armclang -mcpu=cortex-m4 --target=arm-arm-none-
  - `ARM_MATH_DSP`
    - Selects code for processors with DSP extension.
 
- - `ARM_MATH_MVEI`
-   - Selects code for processors which supports MVE instructions.
-
 **User set macros**
-
- - `ARM_MATH_AUTOVECTORIZE`
-   - Applicable when ARM_MATH_MVEI is active to let the compiler auto vectorize functions, if available, that uses inline assembly. This has to be explicitly set at compile time.
 
 ## Inclusive Language {#Inclusive}
 

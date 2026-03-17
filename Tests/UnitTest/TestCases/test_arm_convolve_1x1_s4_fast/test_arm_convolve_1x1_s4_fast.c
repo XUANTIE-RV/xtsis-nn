@@ -607,9 +607,6 @@ void buffer_size_arm_convolve_1x1_s4_fast(void)
     TEST_ASSERT_EQUAL(wrapper_buf_size, buf_size);
 }
 
-void buffer_size_mve_arm_convolve_1x1_s4_fast(void)
-{
-}
 
 void buffer_size_dsp_arm_convolve_1x1_s4_fast(void)
 {

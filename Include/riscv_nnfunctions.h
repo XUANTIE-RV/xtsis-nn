@@ -340,7 +340,7 @@ arm_cmsis_nn_status arm_convolve_s4(const cmsis_nn_context *ctx,
  *
  * @return     The function returns <code>ARM_CMSIS_NN_SUCCESS</code> if successful or
  *                                  <code>ARM_CMSIS_NN_ARG_ERROR</code> if incorrect arguments or
- *                                  <code>ARM_CMSIS_NN_NO_IMPL_ERROR</code> if not for MVE
+ *                                  <code>ARM_CMSIS_NN_NO_IMPL_ERROR</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
@@ -1375,12 +1375,6 @@ arm_cmsis_nn_status arm_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
  *                                                      ch_mult != 1
  *                <code>ARM_CMSIS_NN_SUCCESS</code> - Successful operation
  *
- * @note       If number of channels is not a multiple of 4, upto 3 elements outside the boundary will be read out
- *             for the following if MVE optimizations(Arm Helium Technology) are used.
- *               - Output shift
- *               - Output multiplier
- *               - Output bias
- *               - kernel
  * @details
  *    - Supported framework: TensorFlow Lite
  *    - The following constrains on the arguments apply
@@ -1409,12 +1403,6 @@ arm_cmsis_nn_status arm_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
  *                                                      ch_mult != 1
  *                <code>ARM_CMSIS_NN_SUCCESS</code> - Successful operation
  *
- * @note       If number of channels is not a multiple of 4, upto 3 elements outside the boundary will be read out
- *             for the following if MVE optimizations(Arm Helium Technology) are used.
- *               - Output shift
- *               - Output multiplier
- *               - Output bias
- *               - kernel
  * @details
  *    - Supported framework: TensorFlow Lite
  *    - The following constrains on the arguments apply

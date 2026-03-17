@@ -326,9 +326,6 @@ void avgpooling_5_arm_avgpool_s8(void)
                  AVGPOOLING_5_OUTPUT_W * AVGPOOLING_5_OUTPUT_H * AVGPOOLING_5_BATCH_SIZE * AVGPOOLING_5_OUTPUT_C));
 }
 
-void buffer_size_mve_arm_avgpool_s8(void)
-{
-}
 
 void buffer_size_dsp_arm_avgpool_s8(void)
 {
