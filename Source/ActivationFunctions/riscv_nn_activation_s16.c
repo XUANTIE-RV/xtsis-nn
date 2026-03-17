@@ -1,5 +1,6 @@
 /*
  * SPDX-FileCopyrightText: <text>Copyright 2010-2020, 2022, 2024 Arm Limited and/or its affiliates
+ * SPDX-FileCopyrightText: Copyright 2024-2026 C-SKY Microsystems Co., Ltd. All rights reserved.
  * <open-source-office@arm.com></text>
  *
  * SPDX-License-Identifier: Apache-2.0

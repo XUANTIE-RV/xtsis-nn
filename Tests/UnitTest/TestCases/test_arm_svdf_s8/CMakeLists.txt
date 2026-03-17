@@ -1,5 +1,6 @@
 #
 # Copyright (C) 2023 Arm Limited or its affiliates.
+# Copyright 2024-2026 C-SKY Microsystems Co., Ltd. All rights reserved.
 #
 # SPDX-License-Identifier: Apache-2.0
 #

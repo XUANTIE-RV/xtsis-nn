@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 #
 # SPDX-FileCopyrightText: Copyright 2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+# SPDX-FileCopyrightText: Copyright 2024-2026 C-SKY Microsystems Co., Ltd. All rights reserved.
 #
 # SPDX-License-Identifier: Apache-2.0
 #
