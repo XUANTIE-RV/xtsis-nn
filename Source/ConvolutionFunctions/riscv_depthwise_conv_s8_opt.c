@@ -49,7 +49,7 @@
  *
  */
 
-arm_cmsis_nn_status arm_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status arm_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
                                               const cmsis_nn_dw_conv_params *dw_conv_params,
                                               const cmsis_nn_per_channel_quant_params *quant_params,
                                               const cmsis_nn_dims *input_dims,
@@ -67,12 +67,12 @@ arm_cmsis_nn_status arm_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
     /* Check depth multiplier is 1 */
     if (input_ch != output_ch)
     {
-        return ARM_CMSIS_NN_ARG_ERROR;
+        return RISCV_CMSIS_NN_ARG_ERROR;
     }
 
     if (ctx->buf == NULL && arm_depthwise_conv_s8_opt_get_buffer_size(input_dims, filter_dims) > 0)
     {
-        return ARM_CMSIS_NN_ARG_ERROR;
+        return RISCV_CMSIS_NN_ARG_ERROR;
     }
 #ifdef ARM_MATH_DSP
     (void)bias_dims;
@@ -303,7 +303,7 @@ arm_cmsis_nn_status arm_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
 #endif /* ARM_MATH_DSP */
 
     /* Return to application */
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 /**

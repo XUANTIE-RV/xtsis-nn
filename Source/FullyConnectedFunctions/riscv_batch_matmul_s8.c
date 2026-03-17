@@ -44,7 +44,7 @@
  * s8 batchmatrix multiplication
  * Refer to header file for details.
  */
-arm_cmsis_nn_status riscv_batch_matmul_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_batch_matmul_s8(const cmsis_nn_context *ctx,
                                         const cmsis_nn_bmm_params *bmm_params,
                                         const cmsis_nn_per_tensor_quant_params *quant_params,
                                         const cmsis_nn_dims *input_lhs_dims,
@@ -102,7 +102,7 @@ arm_cmsis_nn_status riscv_batch_matmul_s8(const cmsis_nn_context *ctx,
         input_rhs += outer_rhs_diff;
     }
 
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 /**

@@ -26,7 +26,7 @@
 
 void add_s16_arm_elementwise_add_s16(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[ADD_S16_DST_SIZE] = {0};
 
     const int16_t *input_data1 = add_s16_input1;
@@ -48,7 +48,7 @@ void add_s16_arm_elementwise_add_s16(void)
     const int32_t out_activation_min = ADD_S16_OUT_ACTIVATION_MIN;
     const int32_t out_activation_max = ADD_S16_OUT_ACTIVATION_MAX;
 
-    arm_cmsis_nn_status result = riscv_elementwise_add_s16(input_data1,
+    riscv_cmsis_nn_status result = riscv_elementwise_add_s16(input_data1,
                                                          input_data2,
                                                          input_1_offset,
                                                          input_1_mult,
@@ -71,7 +71,7 @@ void add_s16_arm_elementwise_add_s16(void)
 
 void add_s16_spill_arm_elementwise_add_s16(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[ADD_S16_SPILL_DST_SIZE] = {0};
 
     const int16_t *input_data1 = add_s16_spill_input1;
@@ -93,7 +93,7 @@ void add_s16_spill_arm_elementwise_add_s16(void)
     const int32_t out_activation_min = ADD_S16_SPILL_OUT_ACTIVATION_MIN;
     const int32_t out_activation_max = ADD_S16_SPILL_OUT_ACTIVATION_MAX;
 
-    arm_cmsis_nn_status result = riscv_elementwise_add_s16(input_data1,
+    riscv_cmsis_nn_status result = riscv_elementwise_add_s16(input_data1,
                                                          input_data2,
                                                          input_1_offset,
                                                          input_1_mult,

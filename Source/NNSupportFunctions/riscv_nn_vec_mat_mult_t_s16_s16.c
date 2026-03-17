@@ -45,7 +45,7 @@
  * Refer header file for details.
  *
  */
-arm_cmsis_nn_status arm_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
+riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
                                                   const int16_t *rhs,
                                                   const int64_t *bias,
                                                   int16_t *dst,
@@ -197,7 +197,7 @@ arm_cmsis_nn_status arm_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
     }
 #endif     // ARM_MATH_DSP
 
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 /**

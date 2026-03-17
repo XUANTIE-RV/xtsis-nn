@@ -32,7 +32,7 @@
 
 void depthwise_int4_generic_arm_depthwise_conv_s4(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -78,7 +78,7 @@ void depthwise_int4_generic_arm_depthwise_conv_s4(void)
 
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s4(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s4(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -125,7 +125,7 @@ void depthwise_int4_generic_arm_depthwise_conv_s4(void)
 
 void depthwise_int4_generic_2_arm_depthwise_conv_s4(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_2_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -171,7 +171,7 @@ void depthwise_int4_generic_2_arm_depthwise_conv_s4(void)
 
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s4(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s4(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -218,7 +218,7 @@ void depthwise_int4_generic_2_arm_depthwise_conv_s4(void)
 
 void depthwise_int4_generic_3_arm_depthwise_conv_s4(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_3_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -264,7 +264,7 @@ void depthwise_int4_generic_3_arm_depthwise_conv_s4(void)
 
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s4(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s4(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -311,7 +311,7 @@ void depthwise_int4_generic_3_arm_depthwise_conv_s4(void)
 
 void depthwise_int4_generic_4_arm_depthwise_conv_s4(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_4_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -357,7 +357,7 @@ void depthwise_int4_generic_4_arm_depthwise_conv_s4(void)
 
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s4(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s4(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -404,7 +404,7 @@ void depthwise_int4_generic_4_arm_depthwise_conv_s4(void)
 
 void depthwise_int4_generic_5_arm_depthwise_conv_s4(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_5_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -450,7 +450,7 @@ void depthwise_int4_generic_5_arm_depthwise_conv_s4(void)
 
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s4(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s4(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -497,7 +497,7 @@ void depthwise_int4_generic_5_arm_depthwise_conv_s4(void)
 
 void depthwise_int4_generic_6_arm_depthwise_conv_s4(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_6_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -543,7 +543,7 @@ void depthwise_int4_generic_6_arm_depthwise_conv_s4(void)
 
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s4(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s4(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,

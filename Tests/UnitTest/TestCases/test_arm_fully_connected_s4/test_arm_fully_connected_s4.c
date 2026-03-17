@@ -32,7 +32,7 @@
 
 void fully_connected_int4_arm_fully_connected_s4(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_INT4_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -71,7 +71,7 @@ void fully_connected_int4_arm_fully_connected_s4(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -95,7 +95,7 @@ void fully_connected_int4_arm_fully_connected_s4(void)
 
 void fully_connected_int4_arm_fully_connected_s4_2(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_INT4_2_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -134,7 +134,7 @@ void fully_connected_int4_arm_fully_connected_s4_2(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -158,7 +158,7 @@ void fully_connected_int4_arm_fully_connected_s4_2(void)
 
 void fully_connected_int4_arm_fully_connected_s4_3(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_INT4_3_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -197,7 +197,7 @@ void fully_connected_int4_arm_fully_connected_s4_3(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -221,7 +221,7 @@ void fully_connected_int4_arm_fully_connected_s4_3(void)
 
 void fully_connected_int4_arm_fully_connected_s4_4(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_INT4_4_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -260,7 +260,7 @@ void fully_connected_int4_arm_fully_connected_s4_4(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -284,7 +284,7 @@ void fully_connected_int4_arm_fully_connected_s4_4(void)
 
 void fully_connected_int4_arm_fully_connected_s4_5(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_INT4_5_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -323,7 +323,7 @@ void fully_connected_int4_arm_fully_connected_s4_5(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -347,7 +347,7 @@ void fully_connected_int4_arm_fully_connected_s4_5(void)
 
 void fully_connected_int4_arm_fully_connected_s4_6(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_INT4_6_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -386,7 +386,7 @@ void fully_connected_int4_arm_fully_connected_s4_6(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,

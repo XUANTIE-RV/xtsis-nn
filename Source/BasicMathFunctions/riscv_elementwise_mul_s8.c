@@ -48,7 +48,7 @@
  *
  */
 
-arm_cmsis_nn_status riscv_elementwise_mul_s8(const int8_t *input_1_vect,
+riscv_cmsis_nn_status riscv_elementwise_mul_s8(const int8_t *input_1_vect,
                                            const int8_t *input_2_vect,
                                            const int32_t input_1_offset,
                                            const int32_t input_2_offset,
@@ -148,7 +148,7 @@ arm_cmsis_nn_status riscv_elementwise_mul_s8(const int8_t *input_1_vect,
         /* Decrement loop counter */
         loop_count--;
     }
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 /**

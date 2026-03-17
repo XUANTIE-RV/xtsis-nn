@@ -30,7 +30,7 @@
 
 void depthwise_2_arm_depthwise_conv_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_2_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -75,7 +75,7 @@ void depthwise_2_arm_depthwise_conv_s8(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s8(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -126,7 +126,7 @@ void depthwise_2_arm_depthwise_conv_s8(void)
 
 void depthwise_mult_batches_arm_depthwise_conv_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_MULT_BATCHES_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -171,7 +171,7 @@ void depthwise_mult_batches_arm_depthwise_conv_s8(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s8(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -222,7 +222,7 @@ void depthwise_mult_batches_arm_depthwise_conv_s8(void)
 
 void depthwise_null_bias_1_arm_depthwise_conv_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_NULL_BIAS_1_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -266,7 +266,7 @@ void depthwise_null_bias_1_arm_depthwise_conv_s8(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s8(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -317,7 +317,7 @@ void depthwise_null_bias_1_arm_depthwise_conv_s8(void)
 
 void depthwise_dilation_arm_depthwise_conv_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_DILATION_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -362,7 +362,7 @@ void depthwise_dilation_arm_depthwise_conv_s8(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s8(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -449,7 +449,7 @@ void buffer_size_dsp_arm_depthwise_conv_s8(void)
 
 void in_ch_one_out_ch_larger_one_arm_depthwise_conv_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[IN_CH_ONE_OUT_CH_LARGER_ONE_DST_SIZE] = {0};
     cmsis_nn_context ctx;
     cmsis_nn_dw_conv_params dw_conv_params;
@@ -488,7 +488,7 @@ void in_ch_one_out_ch_larger_one_arm_depthwise_conv_s8(void)
     quant_params.shift = (int32_t *)in_ch_one_out_ch_larger_one_output_shift;
     ctx.buf = NULL;
     ctx.size = 0;
-    arm_cmsis_nn_status result = arm_depthwise_conv_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s8(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,

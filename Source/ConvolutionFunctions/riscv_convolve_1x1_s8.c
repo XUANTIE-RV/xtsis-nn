@@ -48,7 +48,7 @@
  * Refer header file for details.
  *
  */
-arm_cmsis_nn_status arm_convolve_1x1_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status arm_convolve_1x1_s8(const cmsis_nn_context *ctx,
                                         const cmsis_nn_conv_params *conv_params,
                                         const cmsis_nn_per_channel_quant_params *quant_params,
                                         const cmsis_nn_dims *input_dims,
@@ -65,7 +65,7 @@ arm_cmsis_nn_status arm_convolve_1x1_s8(const cmsis_nn_context *ctx,
     (void)bias_dims;
     if (conv_params->padding.w != 0 || conv_params->padding.h != 0)
     {
-        return ARM_CMSIS_NN_ARG_ERROR;
+        return RISCV_CMSIS_NN_ARG_ERROR;
     }
 
     const int32_t lhs_rows = output_dims->w;
@@ -84,7 +84,7 @@ arm_cmsis_nn_status arm_convolve_1x1_s8(const cmsis_nn_context *ctx,
         for (int i_output_h = 0; i_output_h < output_h; i_output_h++)
         {
             // Process one input row
-            arm_cmsis_nn_status result = arm_nn_mat_mult_nt_t_s8(input_data,
+            riscv_cmsis_nn_status result = arm_nn_mat_mult_nt_t_s8(input_data,
                                                                  filter_data,
                                                                  bias_data,
                                                                  output_data,
@@ -99,7 +99,7 @@ arm_cmsis_nn_status arm_convolve_1x1_s8(const cmsis_nn_context *ctx,
                                                                  conv_params->activation.max,
                                                                  rhs_rows,
                                                                  rhs_cols * stride_w);
-            if (result != ARM_CMSIS_NN_SUCCESS)
+            if (result != RISCV_CMSIS_NN_SUCCESS)
             {
                 return result;
             }
@@ -109,7 +109,7 @@ arm_cmsis_nn_status arm_convolve_1x1_s8(const cmsis_nn_context *ctx,
     }
 
     /* Return to application */
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 /**

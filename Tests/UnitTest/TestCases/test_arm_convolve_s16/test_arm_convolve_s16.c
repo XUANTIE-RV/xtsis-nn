@@ -83,7 +83,7 @@ void int16xint8_arm_convolve_s16(void)
 
     int buf_size = arm_convolve_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
-    arm_cmsis_nn_status result;
+    riscv_cmsis_nn_status result;
     result = arm_convolve_s16(&ctx,
                               &conv_params,
                               &quant_params,
@@ -101,7 +101,7 @@ void int16xint8_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -124,7 +124,7 @@ void int16xint8_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -174,7 +174,7 @@ void requantize_s64_arm_convolve_s16(void)
     int buf_size = arm_convolve_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    arm_cmsis_nn_status result = arm_convolve_s16(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_s16(&ctx,
                                                   &conv_params,
                                                   &quant_params,
                                                   &input_dims,
@@ -190,7 +190,7 @@ void requantize_s64_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -214,7 +214,7 @@ void requantize_s64_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -264,7 +264,7 @@ void int16xint8_dilation_1_arm_convolve_s16(void)
     int buf_size = arm_convolve_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    arm_cmsis_nn_status result = arm_convolve_s16(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_s16(&ctx,
                                                   &conv_params,
                                                   &quant_params,
                                                   &input_dims,
@@ -280,7 +280,7 @@ void int16xint8_dilation_1_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -304,7 +304,7 @@ void int16xint8_dilation_1_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -354,7 +354,7 @@ void int16xint8_dilation_2_arm_convolve_s16(void)
     int buf_size = arm_convolve_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    arm_cmsis_nn_status result = arm_convolve_s16(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_s16(&ctx,
                                                   &conv_params,
                                                   &quant_params,
                                                   &input_dims,
@@ -370,7 +370,7 @@ void int16xint8_dilation_2_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -394,7 +394,7 @@ void int16xint8_dilation_2_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -444,7 +444,7 @@ void int16xint8_dilation_3_arm_convolve_s16(void)
     int buf_size = arm_convolve_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    arm_cmsis_nn_status result = arm_convolve_s16(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_s16(&ctx,
                                                   &conv_params,
                                                   &quant_params,
                                                   &input_dims,
@@ -460,7 +460,7 @@ void int16xint8_dilation_3_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -484,7 +484,7 @@ void int16xint8_dilation_3_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -609,7 +609,7 @@ void int16xint8_spill_arm_convolve_s16(void)
 
     int buf_size = arm_convolve_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
-    arm_cmsis_nn_status result;
+    riscv_cmsis_nn_status result;
     result = arm_convolve_s16(&ctx,
                               &conv_params,
                               &quant_params,
@@ -627,7 +627,7 @@ void int16xint8_spill_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -650,7 +650,7 @@ void int16xint8_spill_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -699,7 +699,7 @@ void int16xint8_spill2_arm_convolve_s16(void)
 
     int buf_size = arm_convolve_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
-    arm_cmsis_nn_status result;
+    riscv_cmsis_nn_status result;
     result = arm_convolve_s16(&ctx,
                               &conv_params,
                               &quant_params,
@@ -717,7 +717,7 @@ void int16xint8_spill2_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -740,7 +740,7 @@ void int16xint8_spill2_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -789,7 +789,7 @@ void int16xint8xint32_1_arm_convolve_s16(void)
 
     int buf_size = arm_convolve_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
-    arm_cmsis_nn_status result;
+    riscv_cmsis_nn_status result;
     result = arm_convolve_s16(&ctx,
                               &conv_params,
                               &quant_params,
@@ -807,7 +807,7 @@ void int16xint8xint32_1_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -830,7 +830,7 @@ void int16xint8xint32_1_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -879,7 +879,7 @@ void int16xint8xint32_2_arm_convolve_s16(void)
 
     int buf_size = arm_convolve_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
-    arm_cmsis_nn_status result;
+    riscv_cmsis_nn_status result;
     result = arm_convolve_s16(&ctx,
                               &conv_params,
                               &quant_params,
@@ -897,7 +897,7 @@ void int16xint8xint32_2_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -920,7 +920,7 @@ void int16xint8xint32_2_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -969,7 +969,7 @@ void int16xint8xint32_3_arm_convolve_s16(void)
 
     int buf_size = arm_convolve_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
-    arm_cmsis_nn_status result;
+    riscv_cmsis_nn_status result;
     result = arm_convolve_s16(&ctx,
                               &conv_params,
                               &quant_params,
@@ -987,7 +987,7 @@ void int16xint8xint32_3_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -1010,7 +1010,7 @@ void int16xint8xint32_3_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -1059,7 +1059,7 @@ void int16xint8xint32_4_arm_convolve_s16(void)
 
     int buf_size = arm_convolve_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
-    arm_cmsis_nn_status result;
+    riscv_cmsis_nn_status result;
     result = arm_convolve_s16(&ctx,
                               &conv_params,
                               &quant_params,
@@ -1077,7 +1077,7 @@ void int16xint8xint32_4_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -1100,7 +1100,7 @@ void int16xint8xint32_4_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -1149,7 +1149,7 @@ void int16xint8xint32_5_arm_convolve_s16(void)
 
     int buf_size = arm_convolve_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
-    arm_cmsis_nn_status result;
+    riscv_cmsis_nn_status result;
     result = arm_convolve_s16(&ctx,
                               &conv_params,
                               &quant_params,
@@ -1167,7 +1167,7 @@ void int16xint8xint32_5_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -1190,7 +1190,7 @@ void int16xint8xint32_5_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -1239,7 +1239,7 @@ void int16xint8xint32_6_arm_convolve_s16(void)
 
     int buf_size = arm_convolve_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
-    arm_cmsis_nn_status result;
+    riscv_cmsis_nn_status result;
     result = arm_convolve_s16(&ctx,
                               &conv_params,
                               &quant_params,
@@ -1257,7 +1257,7 @@ void int16xint8xint32_6_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -1280,6 +1280,6 @@ void int16xint8xint32_6_arm_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }

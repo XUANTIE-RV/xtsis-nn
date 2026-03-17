@@ -49,7 +49,7 @@
  *
  */
 
-arm_cmsis_nn_status riscv_nn_activation_s16(const int16_t *input,
+riscv_cmsis_nn_status riscv_nn_activation_s16(const int16_t *input,
                                             int16_t *output,
                                             const int32_t size,
                                             const int32_t left_shift,
@@ -114,7 +114,7 @@ arm_cmsis_nn_status riscv_nn_activation_s16(const int16_t *input,
         *output = (int16_t)result;
     }
 
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 /**

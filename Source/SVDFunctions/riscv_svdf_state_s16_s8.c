@@ -48,7 +48,7 @@
  *
  */
 
-arm_cmsis_nn_status arm_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
+riscv_cmsis_nn_status arm_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
                                           const cmsis_nn_context *output_ctx,
                                           const cmsis_nn_svdf_params *svdf_params,
                                           const cmsis_nn_per_tensor_quant_params *input_quant_params,
@@ -90,13 +90,13 @@ arm_cmsis_nn_status arm_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
 
     if (input_ctx->buf == NULL)
     {
-        return ARM_CMSIS_NN_ARG_ERROR;
+        return RISCV_CMSIS_NN_ARG_ERROR;
     }
     int32_t *buffer_a = (int32_t *)input_ctx->buf;
 
     if (output_ctx->buf == NULL)
     {
-        return ARM_CMSIS_NN_ARG_ERROR;
+        return RISCV_CMSIS_NN_ARG_ERROR;
     }
     int32_t *buffer_b = (int32_t *)output_ctx->buf;
 
@@ -114,7 +114,7 @@ arm_cmsis_nn_status arm_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
         const int8_t *weight = weights_feature_data;
         const int8_t *input = input_data + i_batch * input_height;
 
-        arm_cmsis_nn_status res = arm_nn_vec_mat_mult_t_svdf_s8(input,
+        riscv_cmsis_nn_status res = arm_nn_vec_mat_mult_t_svdf_s8(input,
                                                                 weight,
                                                                 res_ptr,
                                                                 -zp_in,
@@ -126,7 +126,7 @@ arm_cmsis_nn_status arm_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
                                                                 in_activation_min,
                                                                 in_activation_max);
 
-        if (res != ARM_CMSIS_NN_SUCCESS)
+        if (res != RISCV_CMSIS_NN_SUCCESS)
         {
             return res;
         }
@@ -241,7 +241,7 @@ arm_cmsis_nn_status arm_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
             arm_nn_requantize(buffer_b[i], multiplier_out, shift_2) + zp_out, out_activation_max, out_activation_min);
     }
 
-    return (ARM_CMSIS_NN_SUCCESS);
+    return (RISCV_CMSIS_NN_SUCCESS);
 }
 
 /**

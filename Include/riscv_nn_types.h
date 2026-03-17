@@ -52,11 +52,11 @@ typedef enum
 /** Function return codes */
 typedef enum
 {
-    ARM_CMSIS_NN_SUCCESS = 0,        /**< No error */
-    ARM_CMSIS_NN_ARG_ERROR = -1,     /**< One or more arguments are incorrect */
-    ARM_CMSIS_NN_NO_IMPL_ERROR = -2, /**<  No implementation available */
-    ARM_CMSIS_NN_FAILURE = -3,       /**<  Logical error */
-} arm_cmsis_nn_status;
+    RISCV_CMSIS_NN_SUCCESS = 0,        /**< No error */
+    RISCV_CMSIS_NN_ARG_ERROR = -1,     /**< One or more arguments are incorrect */
+    RISCV_CMSIS_NN_NO_IMPL_ERROR = -2, /**<  No implementation available */
+    RISCV_CMSIS_NN_FAILURE = -3,       /**<  Logical error */
+} riscv_cmsis_nn_status;
 
 /** CMSIS-NN object to contain the width and height of a tile */
 typedef struct

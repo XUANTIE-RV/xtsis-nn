@@ -48,7 +48,7 @@
  *
  */
 
-arm_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
                                 const cmsis_nn_context *input_ctx,
                                 const cmsis_nn_context *output_ctx,
                                 const cmsis_nn_svdf_params *svdf_params,
@@ -92,13 +92,13 @@ arm_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
 
     if (input_ctx->buf == NULL)
     {
-        return ARM_CMSIS_NN_ARG_ERROR;
+        return RISCV_CMSIS_NN_ARG_ERROR;
     }
     int32_t *buffer_a = (int32_t *)input_ctx->buf;
 
     if (output_ctx->buf == NULL)
     {
-        return ARM_CMSIS_NN_ARG_ERROR;
+        return RISCV_CMSIS_NN_ARG_ERROR;
     }
     int32_t *buffer_b = (int32_t *)output_ctx->buf;
 
@@ -117,7 +117,7 @@ arm_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
         int8_t *res_ptr = state_data + (time_batches * i_batch * feature_batches) + (time_batches - 1);
         const int8_t *input = input_data + i_batch * input_height;
 
-        arm_cmsis_nn_status res = arm_nn_vec_mat_mult_t_s8(input,
+        riscv_cmsis_nn_status res = arm_nn_vec_mat_mult_t_s8(input,
                                                            weights_feature_data,
                                                            kernel_sum_data,
                                                            NULL,
@@ -133,7 +133,7 @@ arm_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
                                                            time_batches,
                                                            0);
 
-        if (res != ARM_CMSIS_NN_SUCCESS)
+        if (res != RISCV_CMSIS_NN_SUCCESS)
         {
             return res;
         }
@@ -250,7 +250,7 @@ arm_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
             arm_nn_requantize(buffer_b[i], multiplier_out, shift_2) + zp_out, out_activation_max, out_activation_min);
     }
 
-    return (ARM_CMSIS_NN_SUCCESS);
+    return (RISCV_CMSIS_NN_SUCCESS);
 }
 
 /**

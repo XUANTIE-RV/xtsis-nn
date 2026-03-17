@@ -48,7 +48,7 @@
  * are multiples of 4 or at least greater than 4.
  *
  */
-arm_cmsis_nn_status arm_convolve_s4(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status arm_convolve_s4(const cmsis_nn_context *ctx,
                                     const cmsis_nn_conv_params *conv_params,
                                     const cmsis_nn_per_channel_quant_params *quant_params,
                                     const cmsis_nn_dims *input_dims,
@@ -64,7 +64,7 @@ arm_cmsis_nn_status arm_convolve_s4(const cmsis_nn_context *ctx,
 
     if (ctx->buf == NULL)
     {
-        return ARM_CMSIS_NN_ARG_ERROR;
+        return RISCV_CMSIS_NN_ARG_ERROR;
     }
     int16_t *buffer_a = (int16_t *)ctx->buf;
 
@@ -153,7 +153,7 @@ arm_cmsis_nn_status arm_convolve_s4(const cmsis_nn_context *ctx,
 
             if (out == NULL)
             {
-                return ARM_CMSIS_NN_NO_IMPL_ERROR;
+                return RISCV_CMSIS_NN_NO_IMPL_ERROR;
             }
         }
 
@@ -240,7 +240,7 @@ arm_cmsis_nn_status arm_convolve_s4(const cmsis_nn_context *ctx,
     }
 
     /* Return to application */
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 /**

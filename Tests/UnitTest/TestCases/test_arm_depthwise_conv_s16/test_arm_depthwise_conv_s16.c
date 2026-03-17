@@ -27,7 +27,7 @@
 
 void dw_int16xint8_arm_depthwise_conv_s16(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -73,7 +73,7 @@ void dw_int16xint8_arm_depthwise_conv_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s16(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s16(&ctx,
                                                         &dw_conv_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -124,7 +124,7 @@ void dw_int16xint8_arm_depthwise_conv_s16(void)
 
 void dw_int16xint8_dilation_arm_depthwise_conv_s16(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_DILATION_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -170,7 +170,7 @@ void dw_int16xint8_dilation_arm_depthwise_conv_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s16(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s16(&ctx,
                                                         &dw_conv_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -221,7 +221,7 @@ void dw_int16xint8_dilation_arm_depthwise_conv_s16(void)
 
 void dw_int16xint8_mult4_arm_depthwise_conv_s16(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_MULT4_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -267,7 +267,7 @@ void dw_int16xint8_mult4_arm_depthwise_conv_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s16(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s16(&ctx,
                                                         &dw_conv_params,
                                                         &quant_params,
                                                         &input_dims,

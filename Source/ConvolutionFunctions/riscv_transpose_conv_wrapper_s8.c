@@ -48,7 +48,7 @@
  *  Refer header file for details.
  *
  */
-arm_cmsis_nn_status arm_transpose_conv_wrapper_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status arm_transpose_conv_wrapper_s8(const cmsis_nn_context *ctx,
                                                   const cmsis_nn_context *reverse_conv_ctx,
                                                   const cmsis_nn_transpose_conv_params *transpose_conv_params,
                                                   const cmsis_nn_per_channel_quant_params *quant_params,
@@ -64,7 +64,7 @@ arm_cmsis_nn_status arm_transpose_conv_wrapper_s8(const cmsis_nn_context *ctx,
 
     if (ctx->buf == NULL)
     {
-        return ARM_CMSIS_NN_ARG_ERROR;
+        return RISCV_CMSIS_NN_ARG_ERROR;
     }
 
     const bool reverse_conv_possible =
@@ -76,7 +76,7 @@ arm_cmsis_nn_status arm_transpose_conv_wrapper_s8(const cmsis_nn_context *ctx,
 
         if (reverse_conv_ctx->buf == NULL)
         {
-            return ARM_CMSIS_NN_ARG_ERROR;
+            return RISCV_CMSIS_NN_ARG_ERROR;
         }
 
         const int32_t stride_w = transpose_conv_params->stride.w;

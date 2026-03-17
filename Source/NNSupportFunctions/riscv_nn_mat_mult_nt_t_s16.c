@@ -46,7 +46,7 @@
  * Refer header file for details.
  *
  */
-arm_cmsis_nn_status arm_nn_mat_mult_nt_t_s16(const int16_t *lhs,
+riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s16(const int16_t *lhs,
                                              const int8_t *rhs,
                                              const cmsis_nn_bias_data *bias_data,
                                              int16_t *dst,
@@ -71,8 +71,8 @@ arm_cmsis_nn_status arm_nn_mat_mult_nt_t_s16(const int16_t *lhs,
     (void)rhs_rows;
     (void)rhs_cols;
 
-    return ARM_CMSIS_NN_NO_IMPL_ERROR;
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_NO_IMPL_ERROR;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 /**

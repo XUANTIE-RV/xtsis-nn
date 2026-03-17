@@ -111,7 +111,7 @@ static void clamp_output(int16_t *source, int32_t length, const int16_t act_min,
  *
  */
 
-arm_cmsis_nn_status arm_max_pool_s16(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status arm_max_pool_s16(const cmsis_nn_context *ctx,
                                      const cmsis_nn_pool_params *pool_params,
                                      const cmsis_nn_dims *input_dims,
                                      const int16_t *src,
@@ -138,7 +138,7 @@ arm_cmsis_nn_status arm_max_pool_s16(const cmsis_nn_context *ctx,
 
     if (batch_cnt < 1)
     {
-        return ARM_CMSIS_NN_ARG_ERROR;
+        return RISCV_CMSIS_NN_ARG_ERROR;
     }
 
     while (batch_cnt)
@@ -188,7 +188,7 @@ arm_cmsis_nn_status arm_max_pool_s16(const cmsis_nn_context *ctx,
         batch_cnt--;
     }
 
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 /**

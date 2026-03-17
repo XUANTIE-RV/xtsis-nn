@@ -41,7 +41,7 @@
  * @{
  */
 
-static arm_cmsis_nn_status
+static riscv_cmsis_nn_status
 arm_min_no_broadcast_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output, int32_t flat_size)
 {
     while (flat_size > 0)
@@ -52,10 +52,10 @@ arm_min_no_broadcast_s8(const int8_t *input_1, const int8_t *input_2, int8_t *ou
         --flat_size;
     }
 
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
-static arm_cmsis_nn_status
+static riscv_cmsis_nn_status
 arm_min_scalar_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output, int32_t flat_size)
 {
     int8_t in1 = *input_1;
@@ -65,7 +65,7 @@ arm_min_scalar_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output, 
         *output++ = in1 >= in2 ? in2 : in1;
         --flat_size;
     }
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 /*
@@ -74,7 +74,7 @@ arm_min_scalar_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output, 
  * Refer header file for details.
  *
  */
-arm_cmsis_nn_status riscv_minimum_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_minimum_s8(const cmsis_nn_context *ctx,
                                    const int8_t *input_1_data,
                                    const cmsis_nn_dims *input_1_dims,
                                    const int8_t *input_2_data,
@@ -223,7 +223,7 @@ arm_cmsis_nn_status riscv_minimum_s8(const cmsis_nn_context *ctx,
         arm_min_no_broadcast_s8(input_1_data, input_2_data, output_data, flat_size_1);
     }
 
-    return (ARM_CMSIS_NN_SUCCESS);
+    return (RISCV_CMSIS_NN_SUCCESS);
 }
 
 /**

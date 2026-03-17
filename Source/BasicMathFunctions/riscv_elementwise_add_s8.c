@@ -50,7 +50,7 @@
 
 /* Note: __SHIFT is expected to be <=0 */
 
-arm_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
+riscv_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
                                            const int8_t *input_2_vect,
                                            const int32_t input_1_offset,
                                            const int32_t input_1_mult,
@@ -188,7 +188,7 @@ arm_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
     }
 
 
-    return (ARM_CMSIS_NN_SUCCESS);
+    return (RISCV_CMSIS_NN_SUCCESS);
 }
 
 /**

@@ -46,7 +46,7 @@
  * Refer header file for details.
  *
  */
-arm_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
+riscv_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
                                                const int16_t *input_2_vect,
                                                int8_t *output,
                                                const int32_t out_offset,
@@ -95,7 +95,7 @@ arm_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
 
         output += (batch_offset - 1) * block_size;
     }
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 /**
  * @} end of BasicMath group

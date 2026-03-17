@@ -28,7 +28,7 @@
 
 void avgpooling_int16_arm_avgpool_s16(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[AVGPOOLING_INT16_OUTPUT_C * AVGPOOLING_INT16_OUTPUT_W * AVGPOOLING_INT16_OUTPUT_H *
                    AVGPOOLING_INT16_BATCH_SIZE] = {0};
 
@@ -61,7 +61,7 @@ void avgpooling_int16_arm_avgpool_s16(void)
     ctx.size = arm_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_OUTPUT_W, AVGPOOLING_INT16_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result =
+    riscv_cmsis_nn_status result =
         arm_avgpool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
@@ -79,7 +79,7 @@ void avgpooling_int16_arm_avgpool_s16(void)
 
 void avgpooling_int16_1_arm_avgpool_s16(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[AVGPOOLING_INT16_1_OUTPUT_C * AVGPOOLING_INT16_1_OUTPUT_W * AVGPOOLING_INT16_1_OUTPUT_H *
                    AVGPOOLING_INT16_1_BATCH_SIZE] = {0};
 
@@ -112,7 +112,7 @@ void avgpooling_int16_1_arm_avgpool_s16(void)
     ctx.size = arm_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_1_OUTPUT_W, AVGPOOLING_INT16_1_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result =
+    riscv_cmsis_nn_status result =
         arm_avgpool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
@@ -129,7 +129,7 @@ void avgpooling_int16_1_arm_avgpool_s16(void)
 
 void avgpooling_int16_2_arm_avgpool_s16(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[AVGPOOLING_INT16_2_OUTPUT_C * AVGPOOLING_INT16_2_OUTPUT_W * AVGPOOLING_INT16_2_OUTPUT_H *
                    AVGPOOLING_INT16_2_BATCH_SIZE] = {0};
 
@@ -162,7 +162,7 @@ void avgpooling_int16_2_arm_avgpool_s16(void)
     ctx.size = arm_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_2_OUTPUT_W, AVGPOOLING_INT16_2_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result =
+    riscv_cmsis_nn_status result =
         arm_avgpool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
@@ -179,7 +179,7 @@ void avgpooling_int16_2_arm_avgpool_s16(void)
 
 void avgpooling_int16_3_arm_avgpool_s16(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[AVGPOOLING_INT16_3_OUTPUT_C * AVGPOOLING_INT16_3_OUTPUT_W * AVGPOOLING_INT16_3_OUTPUT_H *
                    AVGPOOLING_INT16_3_BATCH_SIZE] = {0};
 
@@ -212,7 +212,7 @@ void avgpooling_int16_3_arm_avgpool_s16(void)
     ctx.size = arm_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result =
+    riscv_cmsis_nn_status result =
         arm_avgpool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
@@ -241,7 +241,7 @@ void buffer_size_dsp_arm_avgpool_s16(void)
 
 void avgpooling_int16_param_fail_arm_avgpool_s16(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_ARG_ERROR;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_ARG_ERROR;
     int16_t output[AVGPOOLING_INT16_3_OUTPUT_C * AVGPOOLING_INT16_3_OUTPUT_W * AVGPOOLING_INT16_3_OUTPUT_H *
                    AVGPOOLING_INT16_3_BATCH_SIZE] = {0};
 
@@ -274,7 +274,7 @@ void avgpooling_int16_param_fail_arm_avgpool_s16(void)
     ctx.size = arm_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result =
+    riscv_cmsis_nn_status result =
         arm_avgpool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)

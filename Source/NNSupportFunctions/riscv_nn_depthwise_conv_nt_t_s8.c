@@ -45,7 +45,7 @@
  * Refer header file for details.
  *
  */
-arm_cmsis_nn_status arm_nn_depthwise_conv_nt_t_s8(const int8_t *lhs,
+riscv_cmsis_nn_status arm_nn_depthwise_conv_nt_t_s8(const int8_t *lhs,
                                                   const int8_t *rhs,
                                                   const int32_t input_offset,
                                                   const int32_t active_ch,
@@ -72,7 +72,7 @@ arm_cmsis_nn_status arm_nn_depthwise_conv_nt_t_s8(const int8_t *lhs,
     (void)row_x_col;
     (void)output_bias;
     (void)out;
-    return ARM_CMSIS_NN_NO_IMPL_ERROR;
+    return RISCV_CMSIS_NN_NO_IMPL_ERROR;
 }
 
 /**

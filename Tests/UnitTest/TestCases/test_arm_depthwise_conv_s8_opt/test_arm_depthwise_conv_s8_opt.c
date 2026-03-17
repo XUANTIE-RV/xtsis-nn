@@ -32,7 +32,7 @@
 
 void basic_arm_depthwise_conv_s8_opt(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[BASIC_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -83,7 +83,7 @@ void basic_arm_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -134,7 +134,7 @@ void basic_arm_depthwise_conv_s8_opt(void)
 
 void depthwise_eq_in_out_ch_arm_depthwise_conv_s8_opt(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_EQ_IN_OUT_CH_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -185,7 +185,7 @@ void depthwise_eq_in_out_ch_arm_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -235,7 +235,7 @@ void depthwise_eq_in_out_ch_arm_depthwise_conv_s8_opt(void)
 
 void depthwise_sub_block_arm_depthwise_conv_s8_opt(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_SUB_BLOCK_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -286,7 +286,7 @@ void depthwise_sub_block_arm_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -335,7 +335,7 @@ void depthwise_sub_block_arm_depthwise_conv_s8_opt(void)
 
 void depthwise_out_activation_arm_depthwise_conv_s8_opt(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_OUT_ACTIVATION_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -386,7 +386,7 @@ void depthwise_out_activation_arm_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -438,7 +438,7 @@ void depthwise_out_activation_arm_depthwise_conv_s8_opt(void)
 
 void depthwise_null_bias_0_arm_depthwise_conv_s8_opt(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_NULL_BIAS_0_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -489,7 +489,7 @@ void depthwise_null_bias_0_arm_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -540,7 +540,7 @@ void depthwise_null_bias_0_arm_depthwise_conv_s8_opt(void)
 
 void depthwise_x_stride_arm_depthwise_conv_s8_opt(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_X_STRIDE_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -591,7 +591,7 @@ void depthwise_x_stride_arm_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    arm_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
+    riscv_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,

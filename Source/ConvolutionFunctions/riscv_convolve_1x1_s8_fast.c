@@ -47,7 +47,7 @@
  * Refer header file for details.
  *
  */
-arm_cmsis_nn_status arm_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status arm_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
                                              const cmsis_nn_conv_params *conv_params,
                                              const cmsis_nn_per_channel_quant_params *quant_params,
                                              const cmsis_nn_dims *input_dims,
@@ -62,7 +62,7 @@ arm_cmsis_nn_status arm_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
     if (conv_params->padding.w != 0 || conv_params->padding.h != 0 || conv_params->stride.w != 1 ||
         conv_params->stride.h != 1)
     {
-        return ARM_CMSIS_NN_ARG_ERROR;
+        return RISCV_CMSIS_NN_ARG_ERROR;
     }
 
     (void)filter_dims;
@@ -116,7 +116,7 @@ arm_cmsis_nn_status arm_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
                 }
                 if (out == NULL)
                 {
-                    return ARM_CMSIS_NN_NO_IMPL_ERROR;
+                    return RISCV_CMSIS_NN_NO_IMPL_ERROR;
                 }
             }
 
@@ -168,7 +168,7 @@ arm_cmsis_nn_status arm_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
             input_data += (input_dims->w * input_dims->h * rhs_cols);
             output_data += (output_w * output_h * output_ch);
         }
-        return ARM_CMSIS_NN_SUCCESS;
+        return RISCV_CMSIS_NN_SUCCESS;
     }
 #else
     (void)ctx;
@@ -191,7 +191,7 @@ arm_cmsis_nn_status arm_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
                             rhs_cols);
 
     /* Return to application */
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 /**

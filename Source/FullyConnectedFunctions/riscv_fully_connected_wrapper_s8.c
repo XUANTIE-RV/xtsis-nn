@@ -48,7 +48,7 @@
  *
  */
 
-arm_cmsis_nn_status riscv_fully_connected_wrapper_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_fully_connected_wrapper_s8(const cmsis_nn_context *ctx,
                                                    const cmsis_nn_fc_params *fc_params,
                                                    const cmsis_nn_quant_params *quant_params,
                                                    const cmsis_nn_dims *input_dims,

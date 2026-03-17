@@ -30,7 +30,7 @@
 
 void grouped_conv_arm_grouped_convolve_1_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[GROUPED_CONV_1_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -76,7 +76,7 @@ void grouped_conv_arm_grouped_convolve_1_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_convolve_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_s8(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -102,7 +102,7 @@ void grouped_conv_arm_grouped_convolve_1_s8(void)
 
 void grouped_conv_arm_grouped_convolve_2_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[GROUPED_CONV_2_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -148,7 +148,7 @@ void grouped_conv_arm_grouped_convolve_2_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_convolve_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_s8(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -174,7 +174,7 @@ void grouped_conv_arm_grouped_convolve_2_s8(void)
 
 void grouped_conv_arm_grouped_convolve_3_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[GROUPED_CONV_3_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -220,7 +220,7 @@ void grouped_conv_arm_grouped_convolve_3_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_convolve_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_s8(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -246,7 +246,7 @@ void grouped_conv_arm_grouped_convolve_3_s8(void)
 
 void grouped_conv_arm_grouped_convolve_4_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[GROUPED_CONV_4_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -292,7 +292,7 @@ void grouped_conv_arm_grouped_convolve_4_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_convolve_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_s8(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,

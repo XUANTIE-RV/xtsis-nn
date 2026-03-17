@@ -48,7 +48,7 @@
  *  Refer header file for details.
  *
  */
-arm_cmsis_nn_status arm_depthwise_conv_wrapper_s16(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s16(const cmsis_nn_context *ctx,
                                                    const cmsis_nn_dw_conv_params *dw_conv_params,
                                                    const cmsis_nn_per_channel_quant_params *quant_params,
                                                    const cmsis_nn_dims *input_dims,
@@ -60,7 +60,7 @@ arm_cmsis_nn_status arm_depthwise_conv_wrapper_s16(const cmsis_nn_context *ctx,
                                                    const cmsis_nn_dims *output_dims,
                                                    int16_t *output)
 {
-    arm_cmsis_nn_status status = ARM_CMSIS_NN_SUCCESS;
+    riscv_cmsis_nn_status status = RISCV_CMSIS_NN_SUCCESS;
 
     if (USE_FAST_DW_CONV_S16_FUNCTION(dw_conv_params, filter_dims, input_dims))
     {

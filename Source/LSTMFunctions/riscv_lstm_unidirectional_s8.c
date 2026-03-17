@@ -47,7 +47,7 @@
  *
  */
 
-arm_cmsis_nn_status arm_lstm_unidirectional_s8(const int8_t *input,
+riscv_cmsis_nn_status arm_lstm_unidirectional_s8(const int8_t *input,
                                                int8_t *output,
                                                const cmsis_nn_lstm_params *params,
                                                cmsis_nn_lstm_context *buffers)
@@ -62,8 +62,8 @@ arm_cmsis_nn_status arm_lstm_unidirectional_s8(const int8_t *input,
         {
             const int8_t *data_in = input + (t * params->batch_size * params->input_size);
             int8_t *hidden_out = output + (t * params->batch_size * params->hidden_size);
-            arm_cmsis_nn_status status = arm_nn_lstm_step_s8(data_in, hidden_in, hidden_out, params, buffers, 1);
-            if (status != ARM_CMSIS_NN_SUCCESS)
+            riscv_cmsis_nn_status status = arm_nn_lstm_step_s8(data_in, hidden_in, hidden_out, params, buffers, 1);
+            if (status != RISCV_CMSIS_NN_SUCCESS)
             {
                 return status;
             }
@@ -78,9 +78,9 @@ arm_cmsis_nn_status arm_lstm_unidirectional_s8(const int8_t *input,
         {
             const int8_t *data_in = input + (t * params->input_size);
             int8_t *hidden_out = output + (t * params->hidden_size);
-            arm_cmsis_nn_status status =
+            riscv_cmsis_nn_status status =
                 arm_nn_lstm_step_s8(data_in, hidden_in, hidden_out, params, buffers, params->time_steps);
-            if (status != ARM_CMSIS_NN_SUCCESS)
+            if (status != RISCV_CMSIS_NN_SUCCESS)
             {
                 return status;
             }
@@ -88,7 +88,7 @@ arm_cmsis_nn_status arm_lstm_unidirectional_s8(const int8_t *input,
             hidden_in = &hidden_out[0];
         }
     }
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 /**

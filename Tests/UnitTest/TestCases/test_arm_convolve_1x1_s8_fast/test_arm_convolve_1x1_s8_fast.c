@@ -30,7 +30,7 @@
 
 void kernel1x1_arm_convolve_1x1_s8_fast(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -78,7 +78,7 @@ void kernel1x1_arm_convolve_1x1_s8_fast(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_convolve_1x1_s8_fast(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_1x1_s8_fast(&ctx,
                                                           &conv_params,
                                                           &quant_params,
                                                           &input_dims,
@@ -102,7 +102,7 @@ void kernel1x1_arm_convolve_1x1_s8_fast(void)
 
 void kernel1x1_stride_x_arm_convolve_1x1_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -152,7 +152,7 @@ void kernel1x1_stride_x_arm_convolve_1x1_s8(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_convolve_1x1_s8_fast(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_1x1_s8_fast(&ctx,
                                                           &conv_params,
                                                           &quant_params,
                                                           &input_dims,
@@ -170,7 +170,7 @@ void kernel1x1_stride_x_arm_convolve_1x1_s8(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_ARG_ERROR, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_ARG_ERROR, result);
 
     result = arm_convolve_1x1_s8(&ctx,
                                  &conv_params,
@@ -190,7 +190,7 @@ void kernel1x1_stride_x_arm_convolve_1x1_s8(void)
 
 void kernel1x1_stride_x_y_arm_convolve_1x1_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_Y_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -241,7 +241,7 @@ void kernel1x1_stride_x_y_arm_convolve_1x1_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = arm_convolve_wrapper_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_wrapper_s8(&ctx,
                                                          &conv_params,
                                                          &quant_params,
                                                          &input_dims,
@@ -281,7 +281,7 @@ void kernel1x1_stride_x_y_arm_convolve_1x1_s8(void)
 
 void kernel1x1_stride_x_y_1_arm_convolve_1x1_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_Y_1_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -330,7 +330,7 @@ void kernel1x1_stride_x_y_1_arm_convolve_1x1_s8(void)
     ctx.size = 0;
     ctx.buf = NULL;
 
-    arm_cmsis_nn_status result = arm_convolve_1x1_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_1x1_s8(&ctx,
                                                      &conv_params,
                                                      &quant_params,
                                                      &input_dims,
@@ -348,7 +348,7 @@ void kernel1x1_stride_x_y_1_arm_convolve_1x1_s8(void)
 
 void kernel1x1_stride_x_y_2_arm_convolve_1x1_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_Y_2_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -397,7 +397,7 @@ void kernel1x1_stride_x_y_2_arm_convolve_1x1_s8(void)
     ctx.size = 0;
     ctx.buf = NULL;
 
-    arm_cmsis_nn_status result = arm_convolve_1x1_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_1x1_s8(&ctx,
                                                      &conv_params,
                                                      &quant_params,
                                                      &input_dims,

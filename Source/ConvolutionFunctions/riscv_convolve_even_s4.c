@@ -47,7 +47,7 @@
  * Refer header file for details.
  *
  */
-arm_cmsis_nn_status arm_convolve_even_s4(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status arm_convolve_even_s4(const cmsis_nn_context *ctx,
                                          const cmsis_nn_conv_params *conv_params,
                                          const cmsis_nn_per_channel_quant_params *quant_params,
                                          const cmsis_nn_dims *input_dims,
@@ -72,11 +72,11 @@ arm_cmsis_nn_status arm_convolve_even_s4(const cmsis_nn_context *ctx,
     (void)output_dims;
     (void)output_data;
 
-    return ARM_CMSIS_NN_NO_IMPL_ERROR;
+    return RISCV_CMSIS_NN_NO_IMPL_ERROR;
 
 
     /* Return to application */
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 /**

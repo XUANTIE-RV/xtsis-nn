@@ -70,7 +70,7 @@ static void scale_q31_to_q7_and_clamp(const int32_t *buffer,
  *
  */
 
-arm_cmsis_nn_status arm_avgpool_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status arm_avgpool_s8(const cmsis_nn_context *ctx,
                                    const cmsis_nn_pool_params *pool_params,
                                    const cmsis_nn_dims *input_dims,
                                    const int8_t *src,
@@ -95,12 +95,12 @@ arm_cmsis_nn_status arm_avgpool_s8(const cmsis_nn_context *ctx,
 
     if (batch_cnt < 1)
     {
-        return ARM_CMSIS_NN_ARG_ERROR;
+        return RISCV_CMSIS_NN_ARG_ERROR;
     }
 
     if (ctx->buf == NULL && arm_avgpool_s8_get_buffer_size(output_dims->w, input_dims->c))
     {
-        return ARM_CMSIS_NN_ARG_ERROR;
+        return RISCV_CMSIS_NN_ARG_ERROR;
     }
 
     #if defined(ARM_MATH_DSP)
@@ -154,7 +154,7 @@ arm_cmsis_nn_status arm_avgpool_s8(const cmsis_nn_context *ctx,
                 // Prevent static code issue DIVIDE_BY_ZERO.
                 if (count == 0)
                 {
-                    return ARM_CMSIS_NN_ARG_ERROR;
+                    return RISCV_CMSIS_NN_ARG_ERROR;
                 }
 
                 scale_q31_to_q7_and_clamp(buffer, dst, ch_src, count, act_min, act_max);
@@ -198,7 +198,7 @@ arm_cmsis_nn_status arm_avgpool_s8(const cmsis_nn_context *ctx,
                     // Prevent static code issue DIVIDE_BY_ZERO.
                     if (count == 0)
                     {
-                        return ARM_CMSIS_NN_ARG_ERROR;
+                        return RISCV_CMSIS_NN_ARG_ERROR;
                     }
 
                     sum = sum > 0 ? (sum + count / 2) / count : (sum - count / 2) / count;
@@ -216,7 +216,7 @@ arm_cmsis_nn_status arm_avgpool_s8(const cmsis_nn_context *ctx,
     }
 
     #endif
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 

@@ -130,7 +130,7 @@ void ds_cnn_l_s8_inference(void)
     /* Test for a complete int8 DS_CNN_L keyword spotting network from https://github.com/ARM-software/ML-zoo &
      * Tag: 22.02 */
     cmsis_nn_context ctx;
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
 
     ctx.size = ds_cnn_l_s8_get_buffer_size();
     ctx.buf = malloc(ctx.size);
@@ -180,7 +180,7 @@ void ds_cnn_l_s8_inference(void)
     in_out_dim_1.c = CONV_2D_1_OUT_CH;
     bias_dims.c = CONV_2D_1_OUT_CH;
 
-    arm_cmsis_nn_status status = arm_convolve_wrapper_s8(&ctx,
+    riscv_cmsis_nn_status status = arm_convolve_wrapper_s8(&ctx,
                                                          &conv_params,
                                                          &quant_params,
                                                          &in_out_dim_0,

@@ -37,7 +37,7 @@
  * @{
  */
 
-arm_cmsis_nn_status arm_softmax_s16(const int16_t *input,
+riscv_cmsis_nn_status arm_softmax_s16(const int16_t *input,
                                     const int32_t num_rows,
                                     const int32_t row_size,
                                     const int32_t mult,
@@ -50,7 +50,7 @@ arm_cmsis_nn_status arm_softmax_s16(const int16_t *input,
 
     if (softmax_params->exp_lut == NULL || softmax_params->one_by_one_lut == NULL)
     {
-        return ARM_CMSIS_NN_ARG_ERROR;
+        return RISCV_CMSIS_NN_ARG_ERROR;
     }
 
     for (row_idx = 0; row_idx < num_rows; ++row_idx)
@@ -115,7 +115,7 @@ arm_cmsis_nn_status arm_softmax_s16(const int16_t *input,
         input += row_size;
     }
 
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 /**

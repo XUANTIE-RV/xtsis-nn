@@ -30,7 +30,7 @@
 
 void fully_connected_arm_fully_connected_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -70,7 +70,7 @@ void fully_connected_arm_fully_connected_s8(void)
     ctx.size = buf_size;
 
 
-    arm_cmsis_nn_status result = riscv_fully_connected_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_fully_connected_s8(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -94,7 +94,7 @@ void fully_connected_arm_fully_connected_s8(void)
 
 void fully_connected_w_zp_arm_fully_connected_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_W_ZP_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -134,7 +134,7 @@ void fully_connected_w_zp_arm_fully_connected_s8(void)
     ctx.size = buf_size;
 
 
-    arm_cmsis_nn_status result = riscv_fully_connected_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_fully_connected_s8(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -160,7 +160,7 @@ void fully_connected_w_zp_arm_fully_connected_s8(void)
 
 void fully_connected_null_bias_0_arm_fully_connected_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_NULL_BIAS_0_DST_SIZE] = {0};
     cmsis_nn_context ctx;
     cmsis_nn_fc_params fc_params;
@@ -190,12 +190,12 @@ void fully_connected_null_bias_0_arm_fully_connected_s8(void)
     quant_params.multiplier = FULLY_CONNECTED_NULL_BIAS_0_OUTPUT_MULTIPLIER;
     quant_params.shift = FULLY_CONNECTED_NULL_BIAS_0_OUTPUT_SHIFT;
 
-    arm_cmsis_nn_status ip_check = ARM_CMSIS_NN_SUCCESS;
+    riscv_cmsis_nn_status ip_check = RISCV_CMSIS_NN_SUCCESS;
     for (int i = 0; i < FULLY_CONNECTED_NULL_BIAS_0_OUT_CH; i++)
     {
         if (bias_data && (bias_data[i] != 0))
         {
-            ip_check = ARM_CMSIS_NN_ARG_ERROR;
+            ip_check = RISCV_CMSIS_NN_ARG_ERROR;
             break;
         }
     }
@@ -206,7 +206,7 @@ void fully_connected_null_bias_0_arm_fully_connected_s8(void)
     ctx.size = buf_size;
 
 
-    arm_cmsis_nn_status result = riscv_fully_connected_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_fully_connected_s8(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -229,7 +229,7 @@ void fully_connected_null_bias_0_arm_fully_connected_s8(void)
 
 void fully_connected_out_activation_arm_fully_connected_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_OUT_ACTIVATION_DST_SIZE] = {0};
     cmsis_nn_context ctx;
     cmsis_nn_fc_params fc_params;
@@ -264,7 +264,7 @@ void fully_connected_out_activation_arm_fully_connected_s8(void)
     ctx.size = buf_size;
 
 
-    arm_cmsis_nn_status result = riscv_fully_connected_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_fully_connected_s8(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -287,7 +287,7 @@ void fully_connected_out_activation_arm_fully_connected_s8(void)
 
 void fc_per_ch_arm_fully_connected_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[FC_PER_CH_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -327,7 +327,7 @@ void fc_per_ch_arm_fully_connected_s8(void)
     ctx.size = buf_size;
 
 
-    arm_cmsis_nn_status result = riscv_fully_connected_per_channel_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_fully_connected_per_channel_s8(&ctx,
                                                                     &fc_params,
                                                                     &quant_params,
                                                                     &input_dims,

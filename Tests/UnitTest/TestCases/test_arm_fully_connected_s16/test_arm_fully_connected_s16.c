@@ -28,7 +28,7 @@
 
 void fully_connected_int16_arm_fully_connected_s16(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[FULLY_CONNECTED_INT16_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -69,7 +69,7 @@ void fully_connected_int16_arm_fully_connected_s16(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = riscv_fully_connected_s16(&ctx,
+    riscv_cmsis_nn_status result = riscv_fully_connected_s16(&ctx,
                                                          &fc_params,
                                                          &quant_params,
                                                          &input_dims,
@@ -93,7 +93,7 @@ void fully_connected_int16_arm_fully_connected_s16(void)
 
 void fully_connected_int16_big_arm_fully_connected_s16(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[FULLY_CONNECTED_INT16_BIG_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -134,7 +134,7 @@ void fully_connected_int16_big_arm_fully_connected_s16(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = riscv_fully_connected_s16(&ctx,
+    riscv_cmsis_nn_status result = riscv_fully_connected_s16(&ctx,
                                                          &fc_params,
                                                          &quant_params,
                                                          &input_dims,
@@ -157,7 +157,7 @@ void fully_connected_int16_big_arm_fully_connected_s16(void)
 
 void fc_int16_slow_arm_fully_connected_s16(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[FC_INT16_SLOW_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -198,7 +198,7 @@ void fc_int16_slow_arm_fully_connected_s16(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = riscv_fully_connected_s16(&ctx,
+    riscv_cmsis_nn_status result = riscv_fully_connected_s16(&ctx,
                                                          &fc_params,
                                                          &quant_params,
                                                          &input_dims,

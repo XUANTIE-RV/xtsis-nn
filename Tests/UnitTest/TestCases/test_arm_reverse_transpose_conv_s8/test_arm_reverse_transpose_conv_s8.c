@@ -29,7 +29,7 @@
 
 void reverse_transpose_conv_1_arm_transpose_conv_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[REVERSE_TRANSPOSE_CONV_1_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -87,7 +87,7 @@ void reverse_transpose_conv_1_arm_transpose_conv_s8(void)
     reverse_conv_ctx.buf = malloc(reverse_conv_buf_size);
     reverse_conv_ctx.size = reverse_conv_buf_size;
 
-    arm_cmsis_nn_status result = arm_transpose_conv_wrapper_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_transpose_conv_wrapper_s8(&ctx,
                                                                &reverse_conv_ctx,
                                                                &transpose_conv_params,
                                                                &quant_params,
@@ -120,7 +120,7 @@ void reverse_transpose_conv_1_arm_transpose_conv_s8(void)
 
 void reverse_transpose_conv_2_arm_transpose_conv_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[REVERSE_TRANSPOSE_CONV_2_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -178,7 +178,7 @@ void reverse_transpose_conv_2_arm_transpose_conv_s8(void)
     reverse_conv_ctx.buf = malloc(reverse_conv_buf_size);
     reverse_conv_ctx.size = reverse_conv_buf_size;
 
-    arm_cmsis_nn_status result = arm_transpose_conv_wrapper_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_transpose_conv_wrapper_s8(&ctx,
                                                                &reverse_conv_ctx,
                                                                &transpose_conv_params,
                                                                &quant_params,
@@ -210,7 +210,7 @@ void reverse_transpose_conv_2_arm_transpose_conv_s8(void)
 
 void reverse_transpose_conv_3_arm_transpose_conv_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[REVERSE_TRANSPOSE_CONV_3_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -268,7 +268,7 @@ void reverse_transpose_conv_3_arm_transpose_conv_s8(void)
     reverse_conv_ctx.buf = malloc(reverse_conv_buf_size);
     reverse_conv_ctx.size = reverse_conv_buf_size;
 
-    arm_cmsis_nn_status result = arm_transpose_conv_wrapper_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_transpose_conv_wrapper_s8(&ctx,
                                                                &reverse_conv_ctx,
                                                                &transpose_conv_params,
                                                                &quant_params,
@@ -300,7 +300,7 @@ void reverse_transpose_conv_3_arm_transpose_conv_s8(void)
 
 void reverse_transpose_conv_4_arm_transpose_conv_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[REVERSE_TRANSPOSE_CONV_4_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -358,7 +358,7 @@ void reverse_transpose_conv_4_arm_transpose_conv_s8(void)
     reverse_conv_ctx.buf = malloc(reverse_conv_buf_size);
     reverse_conv_ctx.size = reverse_conv_buf_size;
 
-    arm_cmsis_nn_status result = arm_transpose_conv_wrapper_s8(&ctx,
+    riscv_cmsis_nn_status result = arm_transpose_conv_wrapper_s8(&ctx,
                                                                &reverse_conv_ctx,
                                                                &transpose_conv_params,
                                                                &quant_params,

@@ -47,7 +47,7 @@
  *
  */
 
-arm_cmsis_nn_status arm_convolve_1_x_n_s4(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status arm_convolve_1_x_n_s4(const cmsis_nn_context *ctx,
                                           const cmsis_nn_conv_params *conv_params,
                                           const cmsis_nn_per_channel_quant_params *quant_params,
                                           const cmsis_nn_dims *input_dims,
@@ -59,13 +59,13 @@ arm_cmsis_nn_status arm_convolve_1_x_n_s4(const cmsis_nn_context *ctx,
                                           const cmsis_nn_dims *output_dims,
                                           int8_t *output_data)
 {
-    arm_cmsis_nn_status status = ARM_CMSIS_NN_SUCCESS;
+    riscv_cmsis_nn_status status = RISCV_CMSIS_NN_SUCCESS;
     int32_t buffer_size = arm_convolve_1_x_n_s4_get_buffer_size(conv_params, input_dims, filter_dims, output_dims);
     /* The wrapper API is the ultimate reference for argument check */
     if ((input_dims->h != 1) || conv_params->dilation.w != 1 || (buffer_size != 0 && ctx->buf == NULL) ||
         conv_params->stride.w == 0 || (conv_params->stride.w * input_dims->c % 4 != 0))
     {
-        status = ARM_CMSIS_NN_ARG_ERROR;
+        status = RISCV_CMSIS_NN_ARG_ERROR;
         goto out;
     }
 

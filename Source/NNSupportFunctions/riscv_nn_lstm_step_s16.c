@@ -44,7 +44,7 @@
  * Calculate the output state tensor of an LSTM step, s16 input/output/weights and s16 internal buffers version.
  * Refer to header file for details.
  */
-arm_cmsis_nn_status arm_nn_lstm_step_s16(const int16_t *data_in,
+riscv_cmsis_nn_status arm_nn_lstm_step_s16(const int16_t *data_in,
                                          const int16_t *hidden_in,
                                          int16_t *hidden_out,
                                          const cmsis_nn_lstm_params *params,
@@ -106,7 +106,7 @@ arm_cmsis_nn_status arm_nn_lstm_step_s16(const int16_t *data_in,
                                          params->batch_size,
                                          batch_offset);
 
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 /**
  * @} end of supportLSTM group

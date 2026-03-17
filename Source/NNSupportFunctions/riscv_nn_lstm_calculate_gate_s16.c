@@ -45,7 +45,7 @@
  * Calculates a single LSTM gate, int16x8_16 version.
  * Refer to header file for details
  */
-arm_cmsis_nn_status arm_nn_lstm_calculate_gate_s16(const int16_t *data_in,
+riscv_cmsis_nn_status arm_nn_lstm_calculate_gate_s16(const int16_t *data_in,
                                                    const int16_t *hidden_in,
                                                    const cmsis_nn_lstm_gate *gate,
                                                    const cmsis_nn_lstm_params *params,
@@ -83,7 +83,7 @@ arm_cmsis_nn_status arm_nn_lstm_calculate_gate_s16(const int16_t *data_in,
 
     riscv_nn_activation_s16(output, output, params->hidden_size * params->batch_size, 0, gate->activation_type);
 
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 /**
  * @} end of supportLSTM group

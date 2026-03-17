@@ -30,7 +30,7 @@ void svdf_int8_arm_svdf_s8(void)
 {
     const int32_t output_ref_size = SVDF_INT8_DST_SIZE;
     const int8_t *output_ref = svdf_int8_output_ref;
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     cmsis_nn_context input_ctx;
     cmsis_nn_context output_ctx;
     cmsis_nn_svdf_params svdf_int8_params;
@@ -94,7 +94,7 @@ void svdf_int8_arm_svdf_s8(void)
         for (int j = 0; j < number_inputs; j++)
         {
             memcpy(input_data, svdf_int8_input_sequence + j * input_round_size, input_round_size);
-            arm_cmsis_nn_status result = arm_svdf_s8(&ctx,
+            riscv_cmsis_nn_status result = arm_svdf_s8(&ctx,
                                                      &input_ctx,
                                                      &output_ctx,
                                                      &svdf_int8_params,
@@ -141,7 +141,7 @@ void svdf_int8_2_arm_svdf_s8(void)
 {
     const int32_t output_ref_size = SVDF_INT8_2_DST_SIZE;
     const int8_t *output_ref = svdf_int8_2_output_ref;
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     cmsis_nn_context input_ctx;
     cmsis_nn_context output_ctx;
     cmsis_nn_svdf_params svdf_int8_2_params;
@@ -201,7 +201,7 @@ void svdf_int8_2_arm_svdf_s8(void)
         for (int j = 0; j < number_inputs; j++)
         {
             memcpy(input_data, svdf_int8_2_input_sequence + j * input_round_size, input_round_size);
-            arm_cmsis_nn_status result = arm_svdf_s8(&ctx,
+            riscv_cmsis_nn_status result = arm_svdf_s8(&ctx,
                                                      &input_ctx,
                                                      &output_ctx,
                                                      &svdf_int8_2_params,

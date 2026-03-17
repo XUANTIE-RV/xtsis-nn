@@ -47,7 +47,7 @@
  * Refer header file for details.
  *
  */
-arm_cmsis_nn_status riscv_fully_connected_per_channel_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_fully_connected_per_channel_s8(const cmsis_nn_context *ctx,
                                                        const cmsis_nn_fc_params *fc_params,
                                                        const cmsis_nn_per_channel_quant_params *quant_params,
                                                        const cmsis_nn_dims *input_dims,
@@ -89,7 +89,7 @@ arm_cmsis_nn_status riscv_fully_connected_per_channel_s8(const cmsis_nn_context 
         output_data += output_dims->c;
         batch_cnt--;
     }
-    return (ARM_CMSIS_NN_SUCCESS);
+    return (RISCV_CMSIS_NN_SUCCESS);
 }
 
 /**

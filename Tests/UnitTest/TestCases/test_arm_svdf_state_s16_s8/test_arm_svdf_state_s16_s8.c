@@ -44,7 +44,7 @@ static bool check_null_bias(const int32_t *bias, int32_t size)
 
 void svdf_arm_svdf_state_s16_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     cmsis_nn_context input_ctx;
     cmsis_nn_context output_ctx;
     cmsis_nn_svdf_params svdf_params;
@@ -100,7 +100,7 @@ void svdf_arm_svdf_state_s16_s8(void)
         for (int j = 0; j < number_inputs; j++)
         {
             memcpy(input_data, svdf_input_sequence + j * input_round_size, input_round_size);
-            arm_cmsis_nn_status result = arm_svdf_state_s16_s8(&input_ctx,
+            riscv_cmsis_nn_status result = arm_svdf_state_s16_s8(&input_ctx,
                                                                &output_ctx,
                                                                &svdf_params,
                                                                &input_quant_params,
@@ -130,7 +130,7 @@ void svdf_arm_svdf_state_s16_s8(void)
 
 void svdf_1_arm_svdf_state_s16_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     cmsis_nn_context input_ctx;
     cmsis_nn_context output_ctx;
     cmsis_nn_svdf_params svdf_1_params;
@@ -185,7 +185,7 @@ void svdf_1_arm_svdf_state_s16_s8(void)
         for (int j = 0; j < number_inputs; j++)
         {
             memcpy(input_data, svdf_1_input_sequence + j * input_round_size, input_round_size);
-            arm_cmsis_nn_status result = arm_svdf_state_s16_s8(&input_ctx,
+            riscv_cmsis_nn_status result = arm_svdf_state_s16_s8(&input_ctx,
                                                                &output_ctx,
                                                                &svdf_1_params,
                                                                &input_quant_params,
@@ -215,7 +215,7 @@ void svdf_1_arm_svdf_state_s16_s8(void)
 
 void svdf_2_arm_svdf_state_s16_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     cmsis_nn_context input_ctx;
     cmsis_nn_context output_ctx;
     cmsis_nn_svdf_params svdf_2_params;
@@ -270,7 +270,7 @@ void svdf_2_arm_svdf_state_s16_s8(void)
         for (int j = 0; j < number_inputs; j++)
         {
             memcpy(input_data, svdf_2_input_sequence + j * input_round_size, input_round_size);
-            arm_cmsis_nn_status result = arm_svdf_state_s16_s8(&input_ctx,
+            riscv_cmsis_nn_status result = arm_svdf_state_s16_s8(&input_ctx,
                                                                &output_ctx,
                                                                &svdf_2_params,
                                                                &input_quant_params,
@@ -300,7 +300,7 @@ void svdf_2_arm_svdf_state_s16_s8(void)
 
 void svdf_3_arm_svdf_state_s16_s8(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     cmsis_nn_context input_ctx;
     cmsis_nn_context output_ctx;
     cmsis_nn_svdf_params svdf_3_params;
@@ -355,7 +355,7 @@ void svdf_3_arm_svdf_state_s16_s8(void)
         for (int j = 0; j < number_inputs; j++)
         {
             memcpy(input_data, svdf_3_input_sequence + j * input_round_size, input_round_size);
-            arm_cmsis_nn_status result = arm_svdf_state_s16_s8(&input_ctx,
+            riscv_cmsis_nn_status result = arm_svdf_state_s16_s8(&input_ctx,
                                                                &output_ctx,
                                                                &svdf_3_params,
                                                                &input_quant_params,

@@ -332,7 +332,7 @@ int16_t *arm_nn_mat_mult_kernel_s16(const int8_t *input_a,
  *
  *
  */
-arm_cmsis_nn_status arm_nn_mat_mul_core_1x_s8(int32_t row_elements,
+riscv_cmsis_nn_status arm_nn_mat_mul_core_1x_s8(int32_t row_elements,
                                               const int32_t skipped_row_elements,
                                               const int8_t *row_base_ref,
                                               const int8_t *col_base_ref,
@@ -370,7 +370,7 @@ arm_cmsis_nn_status arm_nn_mat_mul_core_1x_s8(int32_t row_elements,
  *
  *
  */
-arm_cmsis_nn_status arm_nn_mat_mul_core_1x_s4(int32_t row_elements,
+riscv_cmsis_nn_status arm_nn_mat_mul_core_1x_s4(int32_t row_elements,
                                               const int32_t skipped_row_elements,
                                               const int8_t *row_base_ref,
                                               const int8_t *col_base_ref,
@@ -436,10 +436,10 @@ int8_t *arm_nn_mat_mul_core_4x_s8(const int32_t row_elements,
  * @param[in]  activation_max     Maximum value to clamp up the output. Range : int8
  * @param[in]  lhs_cols_offset    Column offset between subsequent lhs_rows
  *
- * @return     The function returns <code>ARM_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-arm_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
+riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                                             const int8_t *rhs,
                                             const int32_t *bias,
                                             int8_t *dst,
@@ -485,10 +485,10 @@ arm_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
  * @param[in]  activation_max     Maximum value to clamp up the output. Range : int8
  * @param[in]  lhs_cols_offset    Column offset between subsequent lhs_rows
  *
- * @return     The function returns <code>ARM_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-arm_cmsis_nn_status arm_nn_mat_mult_nt_interleaved_t_even_s4(const int8_t *lhs,
+riscv_cmsis_nn_status arm_nn_mat_mult_nt_interleaved_t_even_s4(const int8_t *lhs,
                                                              const int8_t *rhs,
                                                              const int32_t *bias,
                                                              int8_t *dst,
@@ -531,10 +531,10 @@ arm_cmsis_nn_status arm_nn_mat_mult_nt_interleaved_t_even_s4(const int8_t *lhs,
  * @param[in]  row_address_offset Address offset between rows in output.
  * @param[in]  lhs_cols_offset    Column offset between subsequent lhs_rows
  *
- * @return     The function returns <code>ARM_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-arm_cmsis_nn_status arm_nn_mat_mult_nt_t_s8(const int8_t *lhs,
+riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s8(const int8_t *lhs,
                                             const int8_t *rhs,
                                             const int32_t *bias,
                                             int8_t *dst,
@@ -576,11 +576,11 @@ arm_cmsis_nn_status arm_nn_mat_mult_nt_t_s8(const int8_t *lhs,
  * @param[in]  activation_max     Maximum value to clamp up the output. Range : int16
  *
  *
- * @return     The function returns <code>ARM_CMSIS_NN_SUCCESS</code> or
- *                                  <code>ARM_CMSIS_NN_NO_IMPL_ERROR</code>
+ * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code> or
+ *                                  <code>RISCV_CMSIS_NN_NO_IMPL_ERROR</code>
  *
  */
-arm_cmsis_nn_status arm_nn_mat_mult_nt_t_s16(const int16_t *lhs,
+riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s16(const int16_t *lhs,
                                              const int8_t *rhs,
                                              const cmsis_nn_bias_data *bias_data,
                                              int16_t *dst,
@@ -609,10 +609,10 @@ arm_cmsis_nn_status arm_nn_mat_mult_nt_t_s16(const int16_t *lhs,
  * @param[in]  lhs_offset         Offset to be applied to the LHS input value
  * @param[in]  dst_idx_offset     Offset between subsequent output results
  *
- * @return     The function returns <code>ARM_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-arm_cmsis_nn_status arm_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
+riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
                                                 const int8_t *rhs,
                                                 int32_t *dst,
                                                 const int32_t lhs_rows,
@@ -638,10 +638,10 @@ arm_cmsis_nn_status arm_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
  * @param[in]      activation_min  Minimum value to clamp the output to. Range: int8
  * @param[in]      activation_max  Maximum value to clamp the output to. Range: int8
  *
- * @return         The function returns <code>ARM_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-arm_cmsis_nn_status arm_nn_vec_mat_mult_t_s4(const int8_t *lhs,
+riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_s4(const int8_t *lhs,
                                              const int8_t *packed_rhs,
                                              const int32_t *bias,
                                              int8_t *dst,
@@ -676,10 +676,10 @@ arm_cmsis_nn_status arm_nn_vec_mat_mult_t_s4(const int8_t *lhs,
  * @param[in]      rhs_offset      Offset to be added to the input values of the right-hand side vector.
  *                                 Range: -127 to 128
  *
- * @return         The function returns <code>ARM_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-arm_cmsis_nn_status arm_nn_vec_mat_mult_t_s8(const int8_t *lhs,
+riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_s8(const int8_t *lhs,
                                              const int8_t *rhs,
                                              const int32_t *kernel_sum,
                                              const int32_t *bias,
@@ -717,10 +717,10 @@ arm_cmsis_nn_status arm_nn_vec_mat_mult_t_s8(const int8_t *lhs,
  * @param[in]      rhs_offset      Offset to be added to the input values of the right-hand side vector.
  *                                 Range: -127 to 128
  *
- * @return         The function returns <code>ARM_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-arm_cmsis_nn_status arm_nn_vec_mat_mult_t_per_ch_s8(const int8_t *lhs,
+riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_per_ch_s8(const int8_t *lhs,
                                                     const int8_t *rhs,
                                                     const int32_t *kernel_sum,
                                                     const int32_t *bias,
@@ -750,10 +750,10 @@ arm_cmsis_nn_status arm_nn_vec_mat_mult_t_per_ch_s8(const int8_t *lhs,
  * @param[in]      activation_min  Minimum value to clamp the output to. Range: int16
  * @param[in]      activation_max  Maximum value to clamp the output to. Range: int16
  *
- * @return         The function returns <code>ARM_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-arm_cmsis_nn_status arm_nn_vec_mat_mult_t_s16(const int16_t *lhs,
+riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_s16(const int16_t *lhs,
                                               const int8_t *rhs,
                                               const int64_t *bias,
                                               int16_t *dst,
@@ -778,10 +778,10 @@ arm_cmsis_nn_status arm_nn_vec_mat_mult_t_s16(const int16_t *lhs,
  * @param[in]      activation_min  Minimum value to clamp the output to. Range: int16
  * @param[in]      activation_max  Maximum value to clamp the output to. Range: int16
  *
- * @return         The function returns <code>ARM_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-arm_cmsis_nn_status arm_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
+riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
                                                   const int16_t *rhs,
                                                   const int64_t *bias,
                                                   int16_t *dst,
@@ -809,10 +809,10 @@ arm_cmsis_nn_status arm_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
  * @param[in]      activation_min  Minimum value to clamp the output to. Range: int16
  * @param[in]      activation_max  Maximum value to clamp the output to. Range: int16
  *
- * @return         The function returns <code>ARM_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-arm_cmsis_nn_status arm_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
+riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
                                                   const int8_t *rhs,
                                                   int16_t *dst,
                                                   const int32_t lhs_offset,
@@ -853,7 +853,7 @@ arm_cmsis_nn_status arm_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
  *                  - Output bias
  *                  - rhs
  */
-arm_cmsis_nn_status arm_nn_depthwise_conv_nt_t_padded_s8(const int8_t *lhs,
+riscv_cmsis_nn_status arm_nn_depthwise_conv_nt_t_padded_s8(const int8_t *lhs,
                                                          const int8_t *rhs,
                                                          const int32_t lhs_offset,
                                                          const int32_t active_ch,
@@ -896,7 +896,7 @@ arm_cmsis_nn_status arm_nn_depthwise_conv_nt_t_padded_s8(const int8_t *lhs,
  *                  - Output bias
  *                  - rhs
  */
-arm_cmsis_nn_status arm_nn_depthwise_conv_nt_t_s8(const int8_t *lhs,
+riscv_cmsis_nn_status arm_nn_depthwise_conv_nt_t_s8(const int8_t *lhs,
                                                   const int8_t *rhs,
                                                   const int32_t lhs_offset,
                                                   const int32_t active_ch,
@@ -940,7 +940,7 @@ arm_cmsis_nn_status arm_nn_depthwise_conv_nt_t_s8(const int8_t *lhs,
  *                  - Output bias
  *                  - rhs
  */
-arm_cmsis_nn_status arm_nn_depthwise_conv_nt_t_s4(const int8_t *lhs,
+riscv_cmsis_nn_status arm_nn_depthwise_conv_nt_t_s4(const int8_t *lhs,
                                                   const int8_t *rhs,
                                                   const int32_t lhs_offset,
                                                   const int32_t active_ch,
@@ -1011,12 +1011,12 @@ int16_t *arm_nn_depthwise_conv_nt_t_s16(const int16_t *lhs,
  * @param[in]      skip_row_top    Skip rows on top of the filter, used for padding.
  * @param[in]      skip_row_bottom Skip rows in the bottom of the filter, used for padding.
  *
- * @return         The function returns ARM_CMSIS_NN_SUCCESS
+ * @return         The function returns RISCV_CMSIS_NN_SUCCESS
  *
  * @note           Rolling buffer refers to how the function wraps around the scratch buffer, e.g. it starts writing at
  * [output_start + output_index], writes to [output_start + output_max] and then continues at [output_start] again.
  */
-arm_cmsis_nn_status arm_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
+riscv_cmsis_nn_status arm_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                                                      const int8_t *rhs,
                                                      int32_t *output_start,
                                                      const int32_t output_index,
@@ -1693,10 +1693,10 @@ __STATIC_FORCEINLINE void arm_nn_write_s8x2_ia(int8_t **dst, int16_t src)
  * E.g for params->timing_major = true, all batches for t=0 are stored sequentially, so batch offset = 1.
  * For params->time major = false, all time steps are stored continously before the next batch, so
  * batch offset = params->time_steps.
- * @return                                      The function returns ARM_CMSIS_NN_SUCCESS
+ * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
 
  */
-arm_cmsis_nn_status arm_nn_lstm_step_s8(const int8_t *data_in,
+riscv_cmsis_nn_status arm_nn_lstm_step_s8(const int8_t *data_in,
                                         const int8_t *hidden_in,
                                         int8_t *hidden_out,
                                         const cmsis_nn_lstm_params *params,
@@ -1717,10 +1717,10 @@ arm_cmsis_nn_status arm_nn_lstm_step_s8(const int8_t *data_in,
  * E.g for params->timing_major = true, all batches for t=0 are stored sequentially, so batch offset = 1.
  * For params->time major = false, all time steps are stored continously before the next batch, so
  * batch offset = params->time_steps.
- * @return                                      The function returns ARM_CMSIS_NN_SUCCESS
+ * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
 
  */
-arm_cmsis_nn_status arm_nn_lstm_step_s16(const int16_t *data_in,
+riscv_cmsis_nn_status arm_nn_lstm_step_s16(const int16_t *data_in,
                                          const int16_t *hidden_in,
                                          int16_t *hidden_out,
                                          const cmsis_nn_lstm_params *params,
@@ -1739,9 +1739,9 @@ arm_cmsis_nn_status arm_nn_lstm_step_s16(const int16_t *data_in,
  * @param[out]  output                          Hidden state/ recurrent output pointer
  * @param[in]   batch_offset                    Number of timesteps between consecutive batches, see
  * arm_nn_lstm_step_s8.
- * @return                                      The function returns ARM_CMSIS_NN_SUCCESS
+ * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
  */
-arm_cmsis_nn_status arm_nn_lstm_calculate_gate_s8_s16(const int8_t *data_in,
+riscv_cmsis_nn_status arm_nn_lstm_calculate_gate_s8_s16(const int8_t *data_in,
                                                       const int8_t *hidden_in,
                                                       const cmsis_nn_lstm_gate *gate_data,
                                                       const cmsis_nn_lstm_params *params,
@@ -1760,9 +1760,9 @@ arm_cmsis_nn_status arm_nn_lstm_calculate_gate_s8_s16(const int8_t *data_in,
  * @param[out]  output                          Hidden state/ recurrent output pointer
  * @param[in]   batch_offset                    Number of timesteps between consecutive batches, see
  * arm_nn_lstm_step_s16.
- * @return                                      The function returns ARM_CMSIS_NN_SUCCESS
+ * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
  */
-arm_cmsis_nn_status arm_nn_lstm_calculate_gate_s16(const int16_t *data_in,
+riscv_cmsis_nn_status arm_nn_lstm_calculate_gate_s16(const int16_t *data_in,
                                                    const int16_t *hidden_in,
                                                    const cmsis_nn_lstm_gate *gate_data,
                                                    const cmsis_nn_lstm_params *params,
@@ -1785,10 +1785,10 @@ arm_cmsis_nn_status arm_nn_lstm_calculate_gate_s16(const int16_t *data_in,
  * @param[in]   batches          Batch size
  * @param[in]   batch_offset     Number of timesteps between consecutive batches in input, see arm_nn_lstm_step_s8. Note
  that the output is always stored with sequential batches.
- * @return                       The function returns <code>ARM_CMSIS_NN_SUCCESS</code>
+ * @return                       The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
 
  */
-arm_cmsis_nn_status arm_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
+riscv_cmsis_nn_status arm_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
                                                          const int8_t *rhs,
                                                          const int32_t *effective_bias,
                                                          int16_t *dst,
@@ -1815,10 +1815,10 @@ arm_cmsis_nn_status arm_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
  * @param[in]   batches          Batch size
  * @param[in]   batch_offset     Number of timesteps between consecutive batches in input, see arm_nn_lstm_step_s16.
  Note that the output is always stored with sequential batches.
- * @return                       The function returns <code>ARM_CMSIS_NN_SUCCESS</code>
+ * @return                       The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
 
  */
-arm_cmsis_nn_status arm_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
+riscv_cmsis_nn_status arm_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
                                                       const int8_t *rhs,
                                                       const int64_t *effective_bias,
                                                       int16_t *dst,
@@ -1841,11 +1841,11 @@ arm_cmsis_nn_status arm_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
  * @param[in]       batch_size          number of samples per batch
  * @param[in]       batch_offset        Number of timesteps between consecutive batches in output, see
  * arm_nn_lstm_step_s8. Note that it is assumed that the input is stored with sequential batches.
- * @return          The function returns ARM_CMSIS_NN_SUCCESS
+ * @return          The function returns RISCV_CMSIS_NN_SUCCESS
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-arm_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
+riscv_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
                                                  const int16_t *input_2_vect,
                                                  int8_t *output,
                                                  const int32_t out_offset,
@@ -1867,11 +1867,11 @@ arm_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
  * @param[in]       batch_size          number of samples per batch
  * @param[in]       batch_offset        Number of timesteps between consecutive batches in output, see
  * arm_nn_lstm_step_s16. Note that it is assumed that the input is stored with sequential batches.
- * @return          The function returns ARM_CMSIS_NN_SUCCESS
+ * @return          The function returns RISCV_CMSIS_NN_SUCCESS
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-arm_cmsis_nn_status riscv_elementwise_mul_s16_batch_offset(const int16_t *input_1_vect,
+riscv_cmsis_nn_status riscv_elementwise_mul_s16_batch_offset(const int16_t *input_1_vect,
                                                            const int16_t *input_2_vect,
                                                            int16_t *output,
                                                            const int32_t out_offset,
@@ -1894,11 +1894,11 @@ arm_cmsis_nn_status riscv_elementwise_mul_s16_batch_offset(const int16_t *input_
  * @param[in]       out_activation_min  minimum value to clamp output to. Min: -32768
  * @param[in]       out_activation_max  maximum value to clamp output to. Max: 32767
  * @param[in]       block_size          number of samples
- * @return          The function returns ARM_CMSIS_NN_SUCCESS
+ * @return          The function returns RISCV_CMSIS_NN_SUCCESS
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-arm_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
+riscv_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
                                                   const int16_t *input_2_vect,
                                                   const int32_t input_1_offset,
                                                   const int32_t input_2_offset,

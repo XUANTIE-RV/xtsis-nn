@@ -32,7 +32,7 @@
 
 void kernel1x1_arm_convolve_1x1_s4_fast(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_INT4_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -82,7 +82,7 @@ void kernel1x1_arm_convolve_1x1_s4_fast(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_convolve_1x1_s4_fast(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_1x1_s4_fast(&ctx,
                                                           &conv_params,
                                                           &quant_params,
                                                           &input_dims,
@@ -106,7 +106,7 @@ void kernel1x1_arm_convolve_1x1_s4_fast(void)
 
 void kernel1x1_2_arm_convolve_1x1_s4_fast(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_INT4_2_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -156,7 +156,7 @@ void kernel1x1_2_arm_convolve_1x1_s4_fast(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_convolve_1x1_s4_fast(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_1x1_s4_fast(&ctx,
                                                           &conv_params,
                                                           &quant_params,
                                                           &input_dims,
@@ -179,7 +179,7 @@ void kernel1x1_2_arm_convolve_1x1_s4_fast(void)
 }
 void kernel1x1_3_arm_convolve_1x1_s4_fast(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_INT4_3_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -229,7 +229,7 @@ void kernel1x1_3_arm_convolve_1x1_s4_fast(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_convolve_1x1_s4_fast(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_1x1_s4_fast(&ctx,
                                                           &conv_params,
                                                           &quant_params,
                                                           &input_dims,
@@ -253,7 +253,7 @@ void kernel1x1_3_arm_convolve_1x1_s4_fast(void)
 
 void kernel1x1_stride_x_arm_convolve_1x1_s4(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_INT4_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -305,7 +305,7 @@ void kernel1x1_stride_x_arm_convolve_1x1_s4(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    arm_cmsis_nn_status result = arm_convolve_1x1_s4_fast(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_1x1_s4_fast(&ctx,
                                                           &conv_params,
                                                           &quant_params,
                                                           &input_dims,
@@ -323,7 +323,7 @@ void kernel1x1_stride_x_arm_convolve_1x1_s4(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_ARG_ERROR, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_ARG_ERROR, result);
 
     result = arm_convolve_1x1_s4(&ctx,
                                  &conv_params,
@@ -343,7 +343,7 @@ void kernel1x1_stride_x_arm_convolve_1x1_s4(void)
 
 void kernel1x1_stride_x_y_arm_convolve_1x1_s4(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_Y_INT4_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -396,7 +396,7 @@ void kernel1x1_stride_x_y_arm_convolve_1x1_s4(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    arm_cmsis_nn_status result = arm_convolve_wrapper_s4(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_wrapper_s4(&ctx,
                                                          &conv_params,
                                                          &quant_params,
                                                          &input_dims,
@@ -436,7 +436,7 @@ void kernel1x1_stride_x_y_arm_convolve_1x1_s4(void)
 
 void kernel1x1_stride_x_y_1_arm_convolve_1x1_s4(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_Y_1_INT4_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -487,7 +487,7 @@ void kernel1x1_stride_x_y_1_arm_convolve_1x1_s4(void)
     ctx.size = 0;
     ctx.buf = NULL;
 
-    arm_cmsis_nn_status result = arm_convolve_1x1_s4(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_1x1_s4(&ctx,
                                                      &conv_params,
                                                      &quant_params,
                                                      &input_dims,
@@ -505,7 +505,7 @@ void kernel1x1_stride_x_y_1_arm_convolve_1x1_s4(void)
 
 void kernel1x1_stride_x_y_2_arm_convolve_1x1_s4(void)
 {
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_Y_2_INT4_DST_SIZE] = {0};
 
     cmsis_nn_context ctx;
@@ -556,7 +556,7 @@ void kernel1x1_stride_x_y_2_arm_convolve_1x1_s4(void)
     ctx.size = 0;
     ctx.buf = NULL;
 
-    arm_cmsis_nn_status result = arm_convolve_1x1_s4(&ctx,
+    riscv_cmsis_nn_status result = arm_convolve_1x1_s4(&ctx,
                                                      &conv_params,
                                                      &quant_params,
                                                      &input_dims,

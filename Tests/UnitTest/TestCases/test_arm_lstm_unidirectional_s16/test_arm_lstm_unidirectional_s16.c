@@ -37,7 +37,7 @@ int16_t buffer3[LARGEST_BUFFER_SIZE];
 void lstm_1_s16(void)
 {
     int16_t output[LSTM_1_S16_BATCH_SIZE * LSTM_1_S16_TIME_STEPS * LSTM_1_S16_HIDDEN_SIZE] = {0};
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     const int16_t *output_ref = &lstm_1_s16_output[0];
     const int32_t output_ref_size = LSTM_1_S16_BATCH_SIZE * LSTM_1_S16_TIME_STEPS * LSTM_1_S16_HIDDEN_SIZE;
 
@@ -175,7 +175,7 @@ void lstm_1_s16(void)
     buffers.temp2 = buffer2;
     buffers.cell_state = buffer3;
 
-    arm_cmsis_nn_status result = arm_lstm_unidirectional_s16(lstm_1_s16_input_tensor, output, &params, &buffers);
+    riscv_cmsis_nn_status result = arm_lstm_unidirectional_s16(lstm_1_s16_input_tensor, output, &params, &buffers);
 
     TEST_ASSERT_EQUAL(expected, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
@@ -183,7 +183,7 @@ void lstm_1_s16(void)
 void lstm_2_s16(void)
 {
     int16_t output[LSTM_2_S16_BATCH_SIZE * LSTM_2_S16_TIME_STEPS * LSTM_2_S16_HIDDEN_SIZE] = {0};
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     const int16_t *output_ref = &lstm_2_s16_output[0];
     const int32_t output_ref_size = LSTM_2_S16_BATCH_SIZE * LSTM_2_S16_TIME_STEPS * LSTM_2_S16_HIDDEN_SIZE;
 
@@ -321,7 +321,7 @@ void lstm_2_s16(void)
     buffers.temp2 = buffer2;
     buffers.cell_state = buffer3;
 
-    arm_cmsis_nn_status result = arm_lstm_unidirectional_s16(lstm_2_s16_input_tensor, output, &params, &buffers);
+    riscv_cmsis_nn_status result = arm_lstm_unidirectional_s16(lstm_2_s16_input_tensor, output, &params, &buffers);
 
     TEST_ASSERT_EQUAL(expected, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
@@ -330,7 +330,7 @@ void lstm_one_time_step_s16(void)
 {
     int16_t output[LSTM_ONE_TIME_STEP_S16_BATCH_SIZE * LSTM_ONE_TIME_STEP_S16_TIME_STEPS *
                    LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE] = {0};
-    const arm_cmsis_nn_status expected = ARM_CMSIS_NN_SUCCESS;
+    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     const int16_t *output_ref = &lstm_one_time_step_s16_output[0];
     const int32_t output_ref_size =
         LSTM_ONE_TIME_STEP_S16_BATCH_SIZE * LSTM_ONE_TIME_STEP_S16_TIME_STEPS * LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE;
@@ -469,7 +469,7 @@ void lstm_one_time_step_s16(void)
     buffers.temp2 = buffer2;
     buffers.cell_state = buffer3;
 
-    arm_cmsis_nn_status result =
+    riscv_cmsis_nn_status result =
         arm_lstm_unidirectional_s16(lstm_one_time_step_s16_input_tensor, output, &params, &buffers);
 
     TEST_ASSERT_EQUAL(expected, result);

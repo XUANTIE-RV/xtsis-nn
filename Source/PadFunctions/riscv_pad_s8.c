@@ -49,7 +49,7 @@
  *
  */
 
-arm_cmsis_nn_status arm_pad_s8(const int8_t *input,
+riscv_cmsis_nn_status arm_pad_s8(const int8_t *input,
                                int8_t *output,
                                const int8_t pad_value,
                                const cmsis_nn_dims *input_size,
@@ -110,7 +110,7 @@ arm_cmsis_nn_status arm_pad_s8(const int8_t *input,
     }
     arm_memset_s8(output, pad_value, batch_block_size * post_pad->n);
 
-    return ARM_CMSIS_NN_SUCCESS;
+    return RISCV_CMSIS_NN_SUCCESS;
 }
 
 /**

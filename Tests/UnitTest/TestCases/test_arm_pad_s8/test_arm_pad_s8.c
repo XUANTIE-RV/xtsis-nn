@@ -35,9 +35,9 @@ void pad_int8_1_arm_pad_s8(void)
     const cmsis_nn_dims post_pad = {
         PAD_INT8_1_POST_PAD_N, PAD_INT8_1_POST_PAD_H, PAD_INT8_1_POST_PAD_W, PAD_INT8_1_POST_PAD_C};
 
-    const arm_cmsis_nn_status result =
+    const riscv_cmsis_nn_status result =
         arm_pad_s8(input_ptr, output_ptr, PAD_INT8_1_PAD_VALUE, &input_size, &pre_pad, &post_pad);
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output_ptr, pad_int8_1_output, PAD_INT8_1_OUTPUT_SIZE));
 }
 
@@ -52,8 +52,8 @@ void pad_int8_2_arm_pad_s8(void)
     const cmsis_nn_dims post_pad = {
         PAD_INT8_2_POST_PAD_N, PAD_INT8_2_POST_PAD_H, PAD_INT8_2_POST_PAD_W, PAD_INT8_2_POST_PAD_C};
 
-    const arm_cmsis_nn_status result =
+    const riscv_cmsis_nn_status result =
         arm_pad_s8(input_ptr, output_ptr, PAD_INT8_2_PAD_VALUE, &input_size, &pre_pad, &post_pad);
-    TEST_ASSERT_EQUAL(ARM_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output_ptr, pad_int8_2_output, PAD_INT8_2_OUTPUT_SIZE));
 }
