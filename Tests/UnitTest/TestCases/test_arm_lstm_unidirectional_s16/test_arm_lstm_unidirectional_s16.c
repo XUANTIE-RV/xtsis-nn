@@ -175,7 +175,7 @@ void lstm_1_s16(void)
     buffers.temp2 = buffer2;
     buffers.cell_state = buffer3;
 
-    riscv_cmsis_nn_status result = arm_lstm_unidirectional_s16(lstm_1_s16_input_tensor, output, &params, &buffers);
+    riscv_cmsis_nn_status result = riscv_lstm_unidirectional_s16(lstm_1_s16_input_tensor, output, &params, &buffers);
 
     TEST_ASSERT_EQUAL(expected, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
@@ -321,7 +321,7 @@ void lstm_2_s16(void)
     buffers.temp2 = buffer2;
     buffers.cell_state = buffer3;
 
-    riscv_cmsis_nn_status result = arm_lstm_unidirectional_s16(lstm_2_s16_input_tensor, output, &params, &buffers);
+    riscv_cmsis_nn_status result = riscv_lstm_unidirectional_s16(lstm_2_s16_input_tensor, output, &params, &buffers);
 
     TEST_ASSERT_EQUAL(expected, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
@@ -470,7 +470,7 @@ void lstm_one_time_step_s16(void)
     buffers.cell_state = buffer3;
 
     riscv_cmsis_nn_status result =
-        arm_lstm_unidirectional_s16(lstm_one_time_step_s16_input_tensor, output, &params, &buffers);
+        riscv_lstm_unidirectional_s16(lstm_one_time_step_s16_input_tensor, output, &params, &buffers);
 
     TEST_ASSERT_EQUAL(expected, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));

@@ -2635,7 +2635,7 @@ int32_t arm_svdf_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
  *    1. Supported framework: TensorFlow Lite Micro
  *
  */
-riscv_cmsis_nn_status arm_lstm_unidirectional_s8(const int8_t *input,
+riscv_cmsis_nn_status riscv_lstm_unidirectional_s8(const int8_t *input,
                                                int8_t *output,
                                                const cmsis_nn_lstm_params *params,
                                                cmsis_nn_lstm_context *buffers);
@@ -2656,7 +2656,7 @@ riscv_cmsis_nn_status arm_lstm_unidirectional_s8(const int8_t *input,
  *    1. Supported framework: TensorFlow Lite Micro
  *
  */
-riscv_cmsis_nn_status arm_lstm_unidirectional_s16(const int16_t *input,
+riscv_cmsis_nn_status riscv_lstm_unidirectional_s16(const int16_t *input,
                                                 int16_t *output,
                                                 const cmsis_nn_lstm_params *params,
                                                 cmsis_nn_lstm_context *buffers);

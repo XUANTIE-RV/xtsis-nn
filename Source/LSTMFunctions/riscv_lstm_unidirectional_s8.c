@@ -47,7 +47,7 @@
  *
  */
 
-riscv_cmsis_nn_status arm_lstm_unidirectional_s8(const int8_t *input,
+riscv_cmsis_nn_status riscv_lstm_unidirectional_s8(const int8_t *input,
                                                int8_t *output,
                                                const cmsis_nn_lstm_params *params,
                                                cmsis_nn_lstm_context *buffers)

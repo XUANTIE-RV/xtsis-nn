@@ -145,8 +145,8 @@
         <file category="source" name="Source/FullyConnectedFunctions/riscv_fully_connected_get_buffer_sizes_s8.c"/>
         <file category="source" name="Source/FullyConnectedFunctions/riscv_vector_sum_s8.c"/>
         <file category="source" name="Source/FullyConnectedFunctions/riscv_vector_sum_s8_s64.c"/>
-        <file category="source" name="Source/LSTMFunctions/arm_lstm_unidirectional_s8.c"/>
-        <file category="source" name="Source/LSTMFunctions/arm_lstm_unidirectional_s16.c"/>
+        <file category="source" name="Source/LSTMFunctions/riscv_lstm_unidirectional_s8.c"/>
+        <file category="source" name="Source/LSTMFunctions/riscv_lstm_unidirectional_s16.c"/>
         <file category="source" name="Source/SoftmaxFunctions/riscv_softmax_s8.c"/>
         <file category="source" name="Source/SoftmaxFunctions/riscv_nn_softmax_common_s8.c"/>
         <file category="source" name="Source/SoftmaxFunctions/riscv_softmax_s8_s16.c"/>
