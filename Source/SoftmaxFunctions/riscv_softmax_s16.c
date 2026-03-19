@@ -69,7 +69,7 @@ riscv_cmsis_nn_status arm_softmax_s16(const int16_t *input,
         for (col = 0; col < row_size; ++col)
         {
             diff = input[col] - max;
-            const int32_t scaled_diff = arm_nn_requantize(diff, mult, shift);
+            const int32_t scaled_diff = riscv_nn_requantize(diff, mult, shift);
             const int32_t symmetric_scaled_diff = scaled_diff + NN_Q15_MAX;
             const int16_t saturated_symmetric_scaled_diff = MIN(MAX(symmetric_scaled_diff, NN_Q15_MIN), NN_Q15_MAX);
 

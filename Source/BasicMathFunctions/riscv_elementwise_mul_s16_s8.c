@@ -64,20 +64,20 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
 
         while (loop_count > 1)
         {
-            int32_t input_1 = arm_nn_read_q15x2_ia(&input_1_vect);
-            int32_t input_2 = arm_nn_read_q15x2_ia(&input_2_vect);
+            int32_t input_1 = riscv_nn_read_q15x2_ia(&input_1_vect);
+            int32_t input_2 = riscv_nn_read_q15x2_ia(&input_2_vect);
 
             int32_t mul_res = SMULBB(input_1, input_2);
-            mul_res = arm_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
+            mul_res = riscv_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
             mul_res = CLAMP(mul_res, NN_Q7_MAX, NN_Q7_MIN);
             int32_t mul = (int16_t)(mul_res & 0xFF);
 
             mul_res = SMULTT(input_1, input_2);
-            mul_res = arm_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
+            mul_res = riscv_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
             mul_res = CLAMP(mul_res, NN_Q7_MAX, NN_Q7_MIN);
             mul |= (int16_t)mul_res << 8;
 
-            arm_nn_write_s8x2_ia(&output, mul);
+            riscv_nn_write_s8x2_ia(&output, mul);
             loop_count -= 2;
         }
     #endif
@@ -85,7 +85,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
         {
             /* C = A * B */
             int32_t mul_res = (*input_1_vect) * (*input_2_vect);
-            mul_res = arm_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
+            mul_res = riscv_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
 
             mul_res = CLAMP(mul_res, NN_Q7_MAX, NN_Q7_MIN);
 

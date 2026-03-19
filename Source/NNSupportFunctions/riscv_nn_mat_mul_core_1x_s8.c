@@ -45,7 +45,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status arm_nn_mat_mul_core_1x_s8(int32_t row_elements,
+riscv_cmsis_nn_status riscv_nn_mat_mul_core_1x_s8(int32_t row_elements,
                                               const int32_t skipped_row_elements,
                                               const int8_t *row_base_ref,
                                               const int8_t *col_base_ref,

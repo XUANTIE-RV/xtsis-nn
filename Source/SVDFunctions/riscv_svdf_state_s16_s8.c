@@ -114,7 +114,7 @@ riscv_cmsis_nn_status arm_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
         const int8_t *weight = weights_feature_data;
         const int8_t *input = input_data + i_batch * input_height;
 
-        riscv_cmsis_nn_status res = arm_nn_vec_mat_mult_t_svdf_s8(input,
+        riscv_cmsis_nn_status res = riscv_nn_vec_mat_mult_t_svdf_s8(input,
                                                                 weight,
                                                                 res_ptr,
                                                                 -zp_in,
@@ -151,8 +151,8 @@ riscv_cmsis_nn_status arm_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
                 for (int i = 0; i < block_count; i++)
                 {
                     j += 2;
-                    int32_t r1 = arm_nn_read_q15x2_ia(&v1);
-                    int32_t r2 = arm_nn_read_q15x2_ia(&v2);
+                    int32_t r1 = riscv_nn_read_q15x2_ia(&v1);
+                    int32_t r2 = riscv_nn_read_q15x2_ia(&v2);
 
                     sum = SMLAD(r1, r2, sum);
                 }
@@ -238,7 +238,7 @@ riscv_cmsis_nn_status arm_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
     for (int i = 0; i < input_batches * unit_count; i++)
     {
         output_data[i] = (int8_t)CLAMP(
-            arm_nn_requantize(buffer_b[i], multiplier_out, shift_2) + zp_out, out_activation_max, out_activation_min);
+            riscv_nn_requantize(buffer_b[i], multiplier_out, shift_2) + zp_out, out_activation_max, out_activation_min);
     }
 
     return (RISCV_CMSIS_NN_SUCCESS);

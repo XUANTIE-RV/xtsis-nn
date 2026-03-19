@@ -42,8 +42,8 @@ static void compare_and_replace_if_larger_q7(int8_t *base, const int8_t *target,
 
     while (cnt > 0l)
     {
-        ref_max.word = arm_nn_read_s8x4(dst);
-        comp_max.word = arm_nn_read_s8x4_ia(&src);
+        ref_max.word = riscv_nn_read_s8x4(dst);
+        comp_max.word = riscv_nn_read_s8x4_ia(&src);
 
         if (comp_max.bytes[0] > ref_max.bytes[0])
         {
@@ -62,7 +62,7 @@ static void compare_and_replace_if_larger_q7(int8_t *base, const int8_t *target,
             ref_max.bytes[3] = comp_max.bytes[3];
         }
 
-        arm_nn_write_s8x4_ia(&dst, ref_max.word);
+        riscv_nn_write_s8x4_ia(&dst, ref_max.word);
 
         cnt--;
     }
@@ -87,7 +87,7 @@ static void clamp_output(int8_t *source, int32_t length, const int32_t act_min, 
 
     while (cnt > 0l)
     {
-        in.word = arm_nn_read_s8x4(source);
+        in.word = riscv_nn_read_s8x4(source);
 
         in.bytes[0] = MAX(in.bytes[0], act_min);
         in.bytes[0] = MIN(in.bytes[0], act_max);
@@ -98,7 +98,7 @@ static void clamp_output(int8_t *source, int32_t length, const int32_t act_min, 
         in.bytes[3] = MAX(in.bytes[3], act_min);
         in.bytes[3] = MIN(in.bytes[3], act_max);
 
-        arm_nn_write_s8x4_ia(&source, in.word);
+        riscv_nn_write_s8x4_ia(&source, in.word);
         cnt--;
     }
 

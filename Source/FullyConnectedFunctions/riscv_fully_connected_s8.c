@@ -70,7 +70,7 @@ riscv_cmsis_nn_status riscv_fully_connected_s8(const cmsis_nn_context *ctx,
     while (batch_cnt)
     {
 
-        arm_nn_vec_mat_mult_t_s8(input,
+        riscv_nn_vec_mat_mult_t_s8(input,
                                  kernel,
                                  kernel_sum,
                                  bias,

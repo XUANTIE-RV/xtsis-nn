@@ -69,7 +69,7 @@ riscv_cmsis_nn_status riscv_fully_connected_s16(const cmsis_nn_context *ctx,
 
     while (batch_cnt)
     {
-        arm_nn_vec_mat_mult_t_s16(input,
+        riscv_nn_vec_mat_mult_t_s16(input,
                                   kernel,
                                   bias,
                                   output,

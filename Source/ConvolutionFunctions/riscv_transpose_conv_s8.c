@@ -122,7 +122,7 @@ riscv_cmsis_nn_status arm_transpose_conv_s8(const cmsis_nn_context *ctx,
             int skip_rows_bottom = MAX(0, (j * stride_y + filter_y) - (pad_y + output_y) - 1);
 
             // Compute output for one row of input
-            arm_nn_transpose_conv_row_s8_s32(input,
+            riscv_nn_transpose_conv_row_s8_s32(input,
                                              filter,
                                              buf,
                                              buf_row,
@@ -154,7 +154,7 @@ riscv_cmsis_nn_status arm_transpose_conv_s8(const cmsis_nn_context *ctx,
                         for (int z = 0; z < output_ch; z++)
                         {
                             int32_t result = *buf_out++;
-                            result = arm_nn_requantize(result, *output_multiplier_ptr++, *output_shift_ptr++);
+                            result = riscv_nn_requantize(result, *output_multiplier_ptr++, *output_shift_ptr++);
                             result += out_offset;
                             result = MAX(result, activation_min);
                             result = MIN(result, activation_max);
@@ -199,7 +199,7 @@ riscv_cmsis_nn_status arm_transpose_conv_s8(const cmsis_nn_context *ctx,
                     {
                         int32_t result = *buf_out++;
 
-                        result = arm_nn_requantize(result, *output_multiplier_ptr++, *output_shift_ptr++);
+                        result = riscv_nn_requantize(result, *output_multiplier_ptr++, *output_shift_ptr++);
                         result += out_offset;
                         result = MAX(result, activation_min);
                         result = MIN(result, activation_max);

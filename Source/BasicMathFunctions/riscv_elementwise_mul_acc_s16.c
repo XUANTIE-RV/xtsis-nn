@@ -76,8 +76,8 @@ riscv_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
 
     while (loop_count > 0)
     {
-        two_halfword_1 = arm_nn_read_q15x2_ia(&input_1_vect);
-        two_halfword_2 = arm_nn_read_q15x2_ia(&input_2_vect);
+        two_halfword_1 = riscv_nn_read_q15x2_ia(&input_1_vect);
+        two_halfword_2 = riscv_nn_read_q15x2_ia(&input_2_vect);
 
     #if defined(ARM_MATH_DSP)
         mul_res = SMULBB(two_halfword_1, two_halfword_2);
@@ -86,7 +86,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
         input_2 = (int16_t)(two_halfword_2 & 0xFFFF);
         mul_res = input_1 * input_2;
     #endif
-        mul_res = arm_nn_requantize(mul_res, out_mult, out_shift);
+        mul_res = riscv_nn_requantize(mul_res, out_mult, out_shift);
         mul_res += output[0];
 
         mul_res = MAX(mul_res, activation_min);
@@ -100,13 +100,13 @@ riscv_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
         input_2 = (int16_t)(two_halfword_2 >> 16);
         mul_res = input_1 * input_2;
     #endif
-        mul_res = arm_nn_requantize(mul_res, out_mult, out_shift);
+        mul_res = riscv_nn_requantize(mul_res, out_mult, out_shift);
         mul_res += output[1];
         mul_res = MAX(mul_res, activation_min);
         mul_res = MIN(mul_res, activation_max);
         mul_2 = (int16_t)mul_res;
 
-        arm_nn_write_q15x2_ia(&output, PACK_Q15x2_32x1(mul_1, mul_2));
+        riscv_nn_write_q15x2_ia(&output, PACK_Q15x2_32x1(mul_1, mul_2));
 
         loop_count--;
     }
@@ -120,7 +120,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
 
         mul_res = input_1 * input_2;
 
-        mul_res = arm_nn_requantize(mul_res, out_mult, out_shift);
+        mul_res = riscv_nn_requantize(mul_res, out_mult, out_shift);
         mul_res += output[0];
 
         mul_res = MAX(mul_res, activation_min);

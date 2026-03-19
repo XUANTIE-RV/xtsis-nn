@@ -183,10 +183,10 @@ riscv_cmsis_nn_status arm_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
                     /* Note: variable names can be improved here to align with rows and columns. */
                     int32_t ip_a1, ip_a2, ip_b1, ip_b2, op_a, op_b, op_c;
                     /* Read 4 weights */
-                    ip_b1 = arm_nn_read_s8x4(row_pos);
-                    ip_a1 = arm_nn_read_s8x4(row_pos + input_ch);
-                    op_a = arm_nn_read_s16x2(col_pos);
-                    op_b = arm_nn_read_s16x2(col_pos + input_ch);
+                    ip_b1 = riscv_nn_read_s8x4(row_pos);
+                    ip_a1 = riscv_nn_read_s8x4(row_pos + input_ch);
+                    op_a = riscv_nn_read_s16x2(col_pos);
+                    op_b = riscv_nn_read_s16x2(col_pos + input_ch);
 
                     ip_a2 = SXTB16(ip_b1);
                     ip_b1 = SXTB16(ROR(ip_b1, 8));
@@ -202,8 +202,8 @@ riscv_cmsis_nn_status arm_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
                     op_b = PKHBT(ip_b1, ip_a1, 16);
                     sum_2 = SMLAD(op_a, op_b, sum_2);
 
-                    op_a = arm_nn_read_s16x2(col_pos + 2);
-                    op_b = arm_nn_read_s16x2(col_pos + input_ch + 2);
+                    op_a = riscv_nn_read_s16x2(col_pos + 2);
+                    op_b = riscv_nn_read_s16x2(col_pos + input_ch + 2);
 
                     op_c = PKHBT(op_b, op_a, 16);
                     op_a = PKHTB(op_b, op_a, 16);
@@ -231,24 +231,24 @@ riscv_cmsis_nn_status arm_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
 
                     col_count--;
                 }
-                sum = arm_nn_requantize(sum, *output_mult++, *output_shift++);
+                sum = riscv_nn_requantize(sum, *output_mult++, *output_shift++);
                 sum += output_offset;
                 sum = MAX(sum, output_activation_min);
                 sum = MIN(sum, output_activation_max);
                 *output++ = (int8_t)sum;
 
-                sum_2 = arm_nn_requantize(sum_2, *output_mult++, *output_shift++);
+                sum_2 = riscv_nn_requantize(sum_2, *output_mult++, *output_shift++);
                 sum_2 += output_offset;
                 sum_2 = MAX(sum_2, output_activation_min);
                 sum_2 = MIN(sum_2, output_activation_max);
                 *output++ = (int8_t)sum_2;
-                sum_3 = arm_nn_requantize(sum_3, *output_mult++, *output_shift++);
+                sum_3 = riscv_nn_requantize(sum_3, *output_mult++, *output_shift++);
                 sum_3 += output_offset;
                 sum_3 = MAX(sum_3, output_activation_min);
                 sum_3 = MIN(sum_3, output_activation_max);
                 *output++ = (int8_t)sum_3;
 
-                sum_4 = arm_nn_requantize(sum_4, *output_mult++, *output_shift++);
+                sum_4 = riscv_nn_requantize(sum_4, *output_mult++, *output_shift++);
                 sum_4 += output_offset;
                 sum_4 = MAX(sum_4, output_activation_min);
                 sum_4 = MIN(sum_4, output_activation_max);
@@ -274,7 +274,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
                 {
                     sum += row_pos[i * input_ch] * col_pos[i * input_ch];
                 }
-                sum = arm_nn_requantize(sum, *output_mult++, *output_shift++);
+                sum = riscv_nn_requantize(sum, *output_mult++, *output_shift++);
                 sum += output_offset;
                 sum = MAX(sum, output_activation_min);
                 sum = MIN(sum, output_activation_max);

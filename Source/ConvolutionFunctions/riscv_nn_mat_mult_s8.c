@@ -37,7 +37,7 @@
  *
  */
 
-int8_t *arm_nn_mat_mult_s8(const int8_t *input_row,
+int8_t *riscv_nn_mat_mult_s8(const int8_t *input_row,
                            const int8_t *input_col,
                            const uint16_t output_ch,
                            const uint16_t col_batches,

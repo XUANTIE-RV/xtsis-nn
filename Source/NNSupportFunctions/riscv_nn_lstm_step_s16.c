@@ -44,7 +44,7 @@
  * Calculate the output state tensor of an LSTM step, s16 input/output/weights and s16 internal buffers version.
  * Refer to header file for details.
  */
-riscv_cmsis_nn_status arm_nn_lstm_step_s16(const int16_t *data_in,
+riscv_cmsis_nn_status riscv_nn_lstm_step_s16(const int16_t *data_in,
                                          const int16_t *hidden_in,
                                          int16_t *hidden_out,
                                          const cmsis_nn_lstm_params *params,
@@ -59,7 +59,7 @@ riscv_cmsis_nn_status arm_nn_lstm_step_s16(const int16_t *data_in,
 
     int16_t *cell_state = buffers->cell_state;
 
-    arm_nn_lstm_calculate_gate_s16(data_in, hidden_in, &params->forget_gate, params, forget_gate, batch_offset);
+    riscv_nn_lstm_calculate_gate_s16(data_in, hidden_in, &params->forget_gate, params, forget_gate, batch_offset);
 
     // Calculate first term of cell state in place early to maximise reuse of scratch-buffers
     riscv_elementwise_mul_s16(forget_gate,
@@ -74,9 +74,9 @@ riscv_cmsis_nn_status arm_nn_lstm_step_s16(const int16_t *data_in,
                             NN_Q15_MAX,
                             params->hidden_size * params->batch_size);
 
-    arm_nn_lstm_calculate_gate_s16(data_in, hidden_in, &params->input_gate, params, input_gate, batch_offset);
+    riscv_nn_lstm_calculate_gate_s16(data_in, hidden_in, &params->input_gate, params, input_gate, batch_offset);
 
-    arm_nn_lstm_calculate_gate_s16(data_in, hidden_in, &params->cell_gate, params, cell_gate, batch_offset);
+    riscv_nn_lstm_calculate_gate_s16(data_in, hidden_in, &params->cell_gate, params, cell_gate, batch_offset);
 
     // Reminder of cell state calculation, multiply and add to previous result.
     riscv_elementwise_mul_acc_s16(forget_gate,
@@ -91,7 +91,7 @@ riscv_cmsis_nn_status arm_nn_lstm_step_s16(const int16_t *data_in,
                                 params->cell_clip,
                                 params->hidden_size * params->batch_size);
 
-    arm_nn_lstm_calculate_gate_s16(data_in, hidden_in, &params->output_gate, params, output_gate, batch_offset);
+    riscv_nn_lstm_calculate_gate_s16(data_in, hidden_in, &params->output_gate, params, output_gate, batch_offset);
 
     // Calculate hidden state directly to output.
     riscv_nn_activation_s16(

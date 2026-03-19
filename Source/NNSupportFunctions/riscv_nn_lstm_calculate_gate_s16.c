@@ -45,7 +45,7 @@
  * Calculates a single LSTM gate, int16x8_16 version.
  * Refer to header file for details
  */
-riscv_cmsis_nn_status arm_nn_lstm_calculate_gate_s16(const int16_t *data_in,
+riscv_cmsis_nn_status riscv_nn_lstm_calculate_gate_s16(const int16_t *data_in,
                                                    const int16_t *hidden_in,
                                                    const cmsis_nn_lstm_gate *gate,
                                                    const cmsis_nn_lstm_params *params,
@@ -55,7 +55,7 @@ riscv_cmsis_nn_status arm_nn_lstm_calculate_gate_s16(const int16_t *data_in,
 
     memset(output, 0, params->hidden_size * params->batch_size * sizeof(int16_t));
 
-    arm_nn_vec_mat_mul_result_acc_s16(data_in,
+    riscv_nn_vec_mat_mul_result_acc_s16(data_in,
                                       gate->input_weights,
                                       gate->input_effective_bias,
                                       output,
@@ -69,7 +69,7 @@ riscv_cmsis_nn_status arm_nn_lstm_calculate_gate_s16(const int16_t *data_in,
     if (hidden_in)
     {
 
-        arm_nn_vec_mat_mul_result_acc_s16(hidden_in,
+        riscv_nn_vec_mat_mul_result_acc_s16(hidden_in,
                                           gate->hidden_weights,
                                           gate->hidden_effective_bias,
                                           output,

@@ -46,7 +46,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status arm_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
+riscv_cmsis_nn_status riscv_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                                                      const int8_t *rhs,
                                                      int32_t *output_start,
                                                      const int32_t output_index,
@@ -97,24 +97,24 @@ riscv_cmsis_nn_status arm_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                     for (int32_t channel_count = input_channels; channel_count > 3; channel_count -= 4)
                     {
                         const int8_t *lhs_temp = lhs_ptr0;
-                        int32_t lhs00 = arm_nn_read_s8x4(lhs_temp);
+                        int32_t lhs00 = riscv_nn_read_s8x4(lhs_temp);
                         int32_t lhs01 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)lhs00, 8);
                         lhs00 = SXTAB16(lhs_offset_s16x2, lhs00);
                         lhs_temp += input_channels;
-                        int32_t lhs10 = arm_nn_read_s8x4(lhs_temp);
+                        int32_t lhs10 = riscv_nn_read_s8x4(lhs_temp);
                         int32_t lhs11 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)lhs10, 8);
                         lhs10 = SXTAB16(lhs_offset_s16x2, lhs10);
                         lhs_temp += input_channels;
-                        int32_t lhs20 = arm_nn_read_s8x4(lhs_temp);
+                        int32_t lhs20 = riscv_nn_read_s8x4(lhs_temp);
                         int32_t lhs21 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)lhs20, 8);
                         lhs20 = SXTAB16(lhs_offset_s16x2, lhs20);
                         lhs_temp += input_channels;
-                        int32_t lhs30 = arm_nn_read_s8x4(lhs_temp);
+                        int32_t lhs30 = riscv_nn_read_s8x4(lhs_temp);
                         int32_t lhs31 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)lhs30, 8);
                         lhs30 = SXTAB16(lhs_offset_s16x2, lhs30);
                         lhs_ptr0 += 4;
 
-                        int32_t rhs0 = arm_nn_read_s8x4(rhs_ptr);
+                        int32_t rhs0 = riscv_nn_read_s8x4(rhs_ptr);
                         int32_t rhs1 = SXTB16_RORn((uint32_t)rhs0, 8);
                         rhs0 = SXTB16(rhs0);
                         rhs_ptr += 4;
@@ -277,16 +277,16 @@ riscv_cmsis_nn_status arm_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                     for (int32_t channel_count = input_channels; channel_count > 3; channel_count -= 4)
                     {
                         const int8_t *lhs_temp = lhs_ptr0;
-                        int32_t lhs00 = arm_nn_read_s8x4(lhs_temp);
+                        int32_t lhs00 = riscv_nn_read_s8x4(lhs_temp);
                         int32_t lhs01 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)lhs00, 8);
                         lhs00 = SXTAB16(lhs_offset_s16x2, lhs00);
                         lhs_temp += input_channels;
-                        int32_t lhs10 = arm_nn_read_s8x4(lhs_temp);
+                        int32_t lhs10 = riscv_nn_read_s8x4(lhs_temp);
                         int32_t lhs11 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)lhs10, 8);
                         lhs10 = SXTAB16(lhs_offset_s16x2, lhs10);
                         lhs_ptr0 += 4;
 
-                        int32_t rhs0 = arm_nn_read_s8x4(rhs_ptr);
+                        int32_t rhs0 = riscv_nn_read_s8x4(rhs_ptr);
                         int32_t rhs1 = SXTB16_RORn((uint32_t)rhs0, 8);
                         rhs0 = SXTB16(rhs0);
                         rhs_ptr += 4;
@@ -381,12 +381,12 @@ riscv_cmsis_nn_status arm_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                     for (int32_t channel_count = input_channels; channel_count > 3; channel_count -= 4)
                     {
                         const int8_t *lhs_temp = lhs_ptr0;
-                        int32_t lhs00 = arm_nn_read_s8x4(lhs_temp);
+                        int32_t lhs00 = riscv_nn_read_s8x4(lhs_temp);
                         int32_t lhs01 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)lhs00, 8);
                         lhs00 = SXTAB16(lhs_offset_s16x2, lhs00);
                         lhs_ptr0 += 4;
 
-                        int32_t rhs0 = arm_nn_read_s8x4(rhs_ptr);
+                        int32_t rhs0 = riscv_nn_read_s8x4(rhs_ptr);
                         int32_t rhs1 = SXTB16_RORn((uint32_t)rhs0, 8);
                         rhs0 = SXTB16(rhs0);
                         rhs_ptr += 4;

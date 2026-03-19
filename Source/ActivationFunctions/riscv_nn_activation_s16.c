@@ -53,7 +53,7 @@ riscv_cmsis_nn_status riscv_nn_activation_s16(const int16_t *input,
                                             int16_t *output,
                                             const int32_t size,
                                             const int32_t left_shift,
-                                            const arm_nn_activation_type type)
+                                            const riscv_nn_activation_type type)
 {
     uint32_t abs_input_shift, max_saturation;
     switch (type)

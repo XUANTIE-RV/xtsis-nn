@@ -133,7 +133,7 @@ riscv_cmsis_nn_status arm_convolve_s16(const cmsis_nn_context *ctx,
                 /* Computation is filed for every 2 columns */
                 if (lhs_rows == 2)
                 {
-                    out = arm_nn_mat_mult_kernel_s16(filter_data,
+                    out = riscv_nn_mat_mult_kernel_s16(filter_data,
                                                      buffer_a,
                                                      output_ch,
                                                      output_shift,
@@ -185,9 +185,9 @@ riscv_cmsis_nn_status arm_convolve_s16(const cmsis_nn_context *ctx,
 
                     ker_a = read_and_pad(ker_a, &ker_a1, &ker_a2);
 
-                    ip_b1 = arm_nn_read_q15x2_ia(&ip_as_col);
+                    ip_b1 = riscv_nn_read_q15x2_ia(&ip_as_col);
                     sum = SMLAD(ker_a1, ip_b1, sum);
-                    ip_b2 = arm_nn_read_q15x2_ia(&ip_as_col);
+                    ip_b2 = riscv_nn_read_q15x2_ia(&ip_as_col);
                     sum = SMLAD(ker_a2, ip_b2, sum);
 
                     col_count--;
@@ -214,7 +214,7 @@ riscv_cmsis_nn_status arm_convolve_s16(const cmsis_nn_context *ctx,
                         sum += bias_s32[i];
                     }
 
-                    sum = arm_nn_requantize(sum, output_mult[i], output_shift[i]);
+                    sum = riscv_nn_requantize(sum, output_mult[i], output_shift[i]);
                 }
                 else
                 {
@@ -226,7 +226,7 @@ riscv_cmsis_nn_status arm_convolve_s16(const cmsis_nn_context *ctx,
                     }
 
                     int32_t reduced_multiplier = REDUCE_MULTIPLIER(output_mult[i]);
-                    sum = arm_nn_requantize_s64(acc_64, reduced_multiplier, output_shift[i]);
+                    sum = riscv_nn_requantize_s64(acc_64, reduced_multiplier, output_shift[i]);
                 }
 
                 sum = MAX(sum, out_activation_min);

@@ -98,7 +98,7 @@ riscv_cmsis_nn_status arm_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
                     lhs_rows++;
                     if (lhs_rows == 2)
                     {
-                        out = arm_nn_mat_mult_kernel_s8_s16(filter_data,
+                        out = riscv_nn_mat_mult_kernel_s8_s16(filter_data,
                                                             buffer_a,
                                                             output_ch,
                                                             quant_params->shift,
@@ -141,9 +141,9 @@ riscv_cmsis_nn_status arm_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
                         int32_t ker_a1, ker_a2;
                         int32_t ip_b1, ip_b2;
                         ker_a = read_and_pad_reordered(ker_a, &ker_a1, &ker_a2);
-                        ip_b1 = arm_nn_read_q15x2_ia(&ip_as_col);
+                        ip_b1 = riscv_nn_read_q15x2_ia(&ip_as_col);
                         sum = SMLAD(ker_a1, ip_b1, sum);
-                        ip_b2 = arm_nn_read_q15x2_ia(&ip_as_col);
+                        ip_b2 = riscv_nn_read_q15x2_ia(&ip_as_col);
                         sum = SMLAD(ker_a2, ip_b2, sum);
                         col_count--;
                     }
@@ -157,7 +157,7 @@ riscv_cmsis_nn_status arm_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
                         sum += ker_a1 * ip_b1;
                         col_count--;
                     }
-                    sum = arm_nn_requantize(sum, quant_params->multiplier[i], quant_params->shift[i]);
+                    sum = riscv_nn_requantize(sum, quant_params->multiplier[i], quant_params->shift[i]);
                     sum += conv_params->output_offset;
                     sum = MAX(sum, conv_params->activation.min);
                     sum = MIN(sum, conv_params->activation.max);
@@ -174,7 +174,7 @@ riscv_cmsis_nn_status arm_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
     (void)ctx;
 #endif
 
-    arm_nn_mat_mult_nt_t_s8(input_data,
+    riscv_nn_mat_mult_nt_t_s8(input_data,
                             filter_data,
                             bias_data,
                             output_data,

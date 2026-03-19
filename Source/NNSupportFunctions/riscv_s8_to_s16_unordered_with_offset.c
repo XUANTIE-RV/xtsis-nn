@@ -51,13 +51,13 @@ void arm_s8_to_s16_unordered_with_offset(const int8_t *src, int16_t *dst, int32_
     const int32_t offset_s16x2 = PKHBT(offset, offset, 16);
     while (block_cnt > 0)
     {
-        in_s8x4 = arm_nn_read_s8x4_ia(&src);
+        in_s8x4 = riscv_nn_read_s8x4_ia(&src);
 
         in_s16x2_1 = SXTAB16(offset_s16x2, in_s8x4);
         in_s16x2_2 = SXTAB16(offset_s16x2, ROR(in_s8x4, 8));
 
-        arm_nn_write_q15x2_ia(&dst, in_s16x2_1);
-        arm_nn_write_q15x2_ia(&dst, in_s16x2_2);
+        riscv_nn_write_q15x2_ia(&dst, in_s16x2_1);
+        riscv_nn_write_q15x2_ia(&dst, in_s16x2_2);
 
         block_cnt--;
     }

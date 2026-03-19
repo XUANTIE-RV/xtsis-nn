@@ -74,7 +74,7 @@ riscv_cmsis_nn_status arm_convolve_1x1_s4_fast(const cmsis_nn_context *ctx,
     const int32_t rhs_rows = output_dims->c;
     const int32_t rhs_cols = input_dims->c;
 
-    arm_nn_mat_mult_nt_t_s4(input_data,
+    riscv_nn_mat_mult_nt_t_s4(input_data,
                             filter_data,
                             bias_data,
                             output_data,

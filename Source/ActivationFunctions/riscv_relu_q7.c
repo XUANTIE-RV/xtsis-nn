@@ -63,7 +63,7 @@ void riscv_relu_q7(int8_t *data, uint16_t size)
 
     while (i)
     {
-        in = arm_nn_read_s8x4_ia((const int8_t **)&input);
+        in = riscv_nn_read_s8x4_ia((const int8_t **)&input);
 
         /* extract the first bit */
         buf = (int32_t)ROR((uint32_t)in & 0x80808080, 7);
@@ -71,7 +71,7 @@ void riscv_relu_q7(int8_t *data, uint16_t size)
         /* if MSB=1, mask will be 0xFF, 0x0 otherwise */
         mask = QSUB8(0x00000000, buf);
 
-        arm_nn_write_s8x4_ia(&output, in & (~mask));
+        riscv_nn_write_s8x4_ia(&output, in & (~mask));
 
         i--;
     }

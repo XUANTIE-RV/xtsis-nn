@@ -38,7 +38,7 @@
  *
  */
 
-int8_t *arm_nn_mat_mult_kernel_row_offset_s8_s16(const int8_t *input_a,
+int8_t *riscv_nn_mat_mult_kernel_row_offset_s8_s16(const int8_t *input_a,
                                                  const int16_t *input_b,
                                                  const uint16_t output_ch,
                                                  const int32_t *out_shift,
@@ -89,8 +89,8 @@ int8_t *arm_nn_mat_mult_kernel_row_offset_s8_s16(const int8_t *input_a,
         while (col_count)
         {
             int32_t a01, a02, a11, a12;
-            int32_t b0 = arm_nn_read_q15x2_ia(&ip_b0);
-            int32_t b1 = arm_nn_read_q15x2_ia(&ip_b1);
+            int32_t b0 = riscv_nn_read_q15x2_ia(&ip_b0);
+            int32_t b1 = riscv_nn_read_q15x2_ia(&ip_b1);
 
             ip_a0 = read_and_pad_reordered(ip_a0, &a01, &a02);
             ip_a1 = read_and_pad_reordered(ip_a1, &a11, &a12);
@@ -100,8 +100,8 @@ int8_t *arm_nn_mat_mult_kernel_row_offset_s8_s16(const int8_t *input_a,
             ch_1_out_0 = SMLAD(a11, b0, ch_1_out_0);
             ch_1_out_1 = SMLAD(a11, b1, ch_1_out_1);
 
-            b0 = arm_nn_read_q15x2_ia(&ip_b0);
-            b1 = arm_nn_read_q15x2_ia(&ip_b1);
+            b0 = riscv_nn_read_q15x2_ia(&ip_b0);
+            b1 = riscv_nn_read_q15x2_ia(&ip_b1);
 
             ch_0_out_0 = SMLAD(a02, b0, ch_0_out_0);
             ch_0_out_1 = SMLAD(a02, b1, ch_0_out_1);
@@ -130,13 +130,13 @@ int8_t *arm_nn_mat_mult_kernel_row_offset_s8_s16(const int8_t *input_a,
             col_count--;
         } /* while over col_count */
 
-        ch_0_out_0 = arm_nn_requantize(ch_0_out_0, *out_mult, *out_shift);
+        ch_0_out_0 = riscv_nn_requantize(ch_0_out_0, *out_mult, *out_shift);
         ch_0_out_0 += out_offset;
         ch_0_out_0 = MAX(ch_0_out_0, activation_min);
         ch_0_out_0 = MIN(ch_0_out_0, activation_max);
         *out_0++ = (int8_t)ch_0_out_0;
 
-        ch_0_out_1 = arm_nn_requantize(ch_0_out_1, *out_mult, *out_shift);
+        ch_0_out_1 = riscv_nn_requantize(ch_0_out_1, *out_mult, *out_shift);
         ch_0_out_1 += out_offset;
         ch_0_out_1 = MAX(ch_0_out_1, activation_min);
         ch_0_out_1 = MIN(ch_0_out_1, activation_max);
@@ -144,13 +144,13 @@ int8_t *arm_nn_mat_mult_kernel_row_offset_s8_s16(const int8_t *input_a,
         out_mult++;
         out_shift++;
 
-        ch_1_out_0 = arm_nn_requantize(ch_1_out_0, *out_mult, *out_shift);
+        ch_1_out_0 = riscv_nn_requantize(ch_1_out_0, *out_mult, *out_shift);
         ch_1_out_0 += out_offset;
         ch_1_out_0 = MAX(ch_1_out_0, activation_min);
         ch_1_out_0 = MIN(ch_1_out_0, activation_max);
         *out_0++ = (int8_t)ch_1_out_0;
 
-        ch_1_out_1 = arm_nn_requantize(ch_1_out_1, *out_mult, *out_shift);
+        ch_1_out_1 = riscv_nn_requantize(ch_1_out_1, *out_mult, *out_shift);
         ch_1_out_1 += out_offset;
         ch_1_out_1 = MAX(ch_1_out_1, activation_min);
         ch_1_out_1 = MIN(ch_1_out_1, activation_max);
@@ -185,16 +185,16 @@ int8_t *arm_nn_mat_mult_kernel_row_offset_s8_s16(const int8_t *input_a,
         while (col_count)
         {
             int32_t a01, a02;
-            int32_t b0 = arm_nn_read_q15x2_ia(&ip_b0);
-            int32_t b1 = arm_nn_read_q15x2_ia(&ip_b1);
+            int32_t b0 = riscv_nn_read_q15x2_ia(&ip_b0);
+            int32_t b1 = riscv_nn_read_q15x2_ia(&ip_b1);
 
             ip_a0 = read_and_pad_reordered(ip_a0, &a01, &a02);
 
             ch_0_out_0 = SMLAD(a01, b0, ch_0_out_0);
             ch_0_out_1 = SMLAD(a01, b1, ch_0_out_1);
 
-            b0 = arm_nn_read_q15x2_ia(&ip_b0);
-            b1 = arm_nn_read_q15x2_ia(&ip_b1);
+            b0 = riscv_nn_read_q15x2_ia(&ip_b0);
+            b1 = riscv_nn_read_q15x2_ia(&ip_b1);
             ch_0_out_0 = SMLAD(a02, b0, ch_0_out_0);
             ch_0_out_1 = SMLAD(a02, b1, ch_0_out_1);
 
@@ -216,13 +216,13 @@ int8_t *arm_nn_mat_mult_kernel_row_offset_s8_s16(const int8_t *input_a,
             col_count--;
         }
 
-        ch_0_out_0 = arm_nn_requantize(ch_0_out_0, *out_mult, *out_shift);
+        ch_0_out_0 = riscv_nn_requantize(ch_0_out_0, *out_mult, *out_shift);
         ch_0_out_0 += out_offset;
         ch_0_out_0 = MAX(ch_0_out_0, activation_min);
         ch_0_out_0 = MIN(ch_0_out_0, activation_max);
         *out_0++ = (int8_t)ch_0_out_0;
 
-        ch_0_out_1 = arm_nn_requantize(ch_0_out_1, *out_mult, *out_shift);
+        ch_0_out_1 = riscv_nn_requantize(ch_0_out_1, *out_mult, *out_shift);
         ch_0_out_1 += out_offset;
         ch_0_out_1 = MAX(ch_0_out_1, activation_min);
         ch_0_out_1 = MIN(ch_0_out_1, activation_max);

@@ -38,7 +38,7 @@
  *
  */
 
-int8_t *arm_nn_depthwise_conv_s8_core(const int8_t *row,
+int8_t *riscv_nn_depthwise_conv_s8_core(const int8_t *row,
                                       const int16_t *col,
                                       const uint16_t num_ch,
                                       const int32_t *out_shift,

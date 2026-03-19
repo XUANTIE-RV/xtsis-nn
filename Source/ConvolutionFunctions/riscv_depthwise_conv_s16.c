@@ -108,13 +108,13 @@ static void __attribute__((unused)) depthwise_conv_s16_mult_4_s16(const int16_t 
                     }
 
                     out_buff32[0] =
-                        arm_nn_requantize_s64(out_buff[0], out_buff32[0], output_shift[out_ch + 0 + mult_tile]);
+                        riscv_nn_requantize_s64(out_buff[0], out_buff32[0], output_shift[out_ch + 0 + mult_tile]);
                     out_buff32[1] =
-                        arm_nn_requantize_s64(out_buff[1], out_buff32[1], output_shift[out_ch + 1 + mult_tile]);
+                        riscv_nn_requantize_s64(out_buff[1], out_buff32[1], output_shift[out_ch + 1 + mult_tile]);
                     out_buff32[2] =
-                        arm_nn_requantize_s64(out_buff[2], out_buff32[2], output_shift[out_ch + 2 + mult_tile]);
+                        riscv_nn_requantize_s64(out_buff[2], out_buff32[2], output_shift[out_ch + 2 + mult_tile]);
                     out_buff32[3] =
-                        arm_nn_requantize_s64(out_buff[3], out_buff32[3], output_shift[out_ch + 3 + mult_tile]);
+                        riscv_nn_requantize_s64(out_buff[3], out_buff32[3], output_shift[out_ch + 3 + mult_tile]);
 
                     out_buff32[0] = MIN(MAX(out_buff32[0], output_activation_min), output_activation_max);
                     out_buff32[1] = MIN(MAX(out_buff32[1], output_activation_min), output_activation_max);
@@ -223,7 +223,7 @@ static void depthwise_conv_s16_generic_s16(const int16_t *input,
                         }
 
                         /* Requantize and clamp output to provided range */
-                        int32_t result = arm_nn_requantize_s64(acc_0, reduced_multiplier, output_shift[idx_out_ch]);
+                        int32_t result = riscv_nn_requantize_s64(acc_0, reduced_multiplier, output_shift[idx_out_ch]);
                         result = MAX(result, output_activation_min);
                         result = MIN(result, output_activation_max);
                         *output++ = (int16_t)result;

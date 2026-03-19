@@ -113,10 +113,10 @@ depthwise_conv_s8_mult_4(const int8_t *input,
                             out_buff[3] += in_val * kernel[3];
                         }
                     }
-                    out_buff[0] = arm_nn_requantize(out_buff[0], *output_mult++, *output_shift++);
-                    out_buff[1] = arm_nn_requantize(out_buff[1], *output_mult++, *output_shift++);
-                    out_buff[2] = arm_nn_requantize(out_buff[2], *output_mult++, *output_shift++);
-                    out_buff[3] = arm_nn_requantize(out_buff[3], *output_mult++, *output_shift++);
+                    out_buff[0] = riscv_nn_requantize(out_buff[0], *output_mult++, *output_shift++);
+                    out_buff[1] = riscv_nn_requantize(out_buff[1], *output_mult++, *output_shift++);
+                    out_buff[2] = riscv_nn_requantize(out_buff[2], *output_mult++, *output_shift++);
+                    out_buff[3] = riscv_nn_requantize(out_buff[3], *output_mult++, *output_shift++);
 
                     out_buff[0] += output_offset;
                     out_buff[1] += output_offset;
@@ -236,7 +236,7 @@ static void depthwise_conv_s8_generic(const int8_t *input,
                         }
 
                         /* Requantize and clamp output to provided range */
-                        acc_0 = arm_nn_requantize(acc_0, output_mult[idx_out_ch], output_shift[idx_out_ch]);
+                        acc_0 = riscv_nn_requantize(acc_0, output_mult[idx_out_ch], output_shift[idx_out_ch]);
                         acc_0 += output_offset;
                         acc_0 = MAX(acc_0, output_activation_min);
                         acc_0 = MIN(acc_0, output_activation_max);

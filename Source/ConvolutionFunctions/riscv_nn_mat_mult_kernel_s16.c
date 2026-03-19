@@ -47,7 +47,7 @@
  * Refer header file for details.
  *
  */
-int16_t *arm_nn_mat_mult_kernel_s16(const int8_t *input_a,
+int16_t *riscv_nn_mat_mult_kernel_s16(const int8_t *input_a,
                                     const int16_t *input_b,
                                     const int32_t output_ch,
                                     const int32_t *out_shift,
@@ -92,8 +92,8 @@ int16_t *arm_nn_mat_mult_kernel_s16(const int8_t *input_a,
         while (col_count)
         {
             int32_t a01, a02, a11, a12;
-            int32_t b0 = arm_nn_read_q15x2_ia(&ip_b0);
-            int32_t b1 = arm_nn_read_q15x2_ia(&ip_b1);
+            int32_t b0 = riscv_nn_read_q15x2_ia(&ip_b0);
+            int32_t b1 = riscv_nn_read_q15x2_ia(&ip_b1);
 
             ip_a0 = read_and_pad(ip_a0, &a01, &a02);
             ip_a1 = read_and_pad(ip_a1, &a11, &a12);
@@ -103,8 +103,8 @@ int16_t *arm_nn_mat_mult_kernel_s16(const int8_t *input_a,
             ch_1_out_0 = SMLAD(a11, b0, ch_1_out_0);
             ch_1_out_1 = SMLAD(a11, b1, ch_1_out_1);
 
-            b0 = arm_nn_read_q15x2_ia(&ip_b0);
-            b1 = arm_nn_read_q15x2_ia(&ip_b1);
+            b0 = riscv_nn_read_q15x2_ia(&ip_b0);
+            b1 = riscv_nn_read_q15x2_ia(&ip_b1);
 
             ch_0_out_0 = SMLAD(a02, b0, ch_0_out_0);
             ch_0_out_1 = SMLAD(a02, b1, ch_0_out_1);
@@ -142,8 +142,8 @@ int16_t *arm_nn_mat_mult_kernel_s16(const int8_t *input_a,
                 ch_1_out_1 += *bias_s32++;
             }
 
-            ch_0_out_0 = arm_nn_requantize(ch_0_out_0, *out_mult, *out_shift);
-            ch_0_out_1 = arm_nn_requantize(ch_0_out_1, *out_mult, *out_shift);
+            ch_0_out_0 = riscv_nn_requantize(ch_0_out_0, *out_mult, *out_shift);
+            ch_0_out_1 = riscv_nn_requantize(ch_0_out_1, *out_mult, *out_shift);
             out_mult++;
             out_shift++;
 
@@ -155,8 +155,8 @@ int16_t *arm_nn_mat_mult_kernel_s16(const int8_t *input_a,
             ch_0_out_1 = MIN(ch_0_out_1, activation_max);
             *out_1++ = (int16_t)ch_0_out_1;
 
-            ch_1_out_0 = arm_nn_requantize(ch_1_out_0, *out_mult, *out_shift);
-            ch_1_out_1 = arm_nn_requantize(ch_1_out_1, *out_mult, *out_shift);
+            ch_1_out_0 = riscv_nn_requantize(ch_1_out_0, *out_mult, *out_shift);
+            ch_1_out_1 = riscv_nn_requantize(ch_1_out_1, *out_mult, *out_shift);
             out_mult++;
             out_shift++;
 
@@ -202,14 +202,14 @@ int16_t *arm_nn_mat_mult_kernel_s16(const int8_t *input_a,
             }
 
             int32_t reduced_multiplier = REDUCE_MULTIPLIER(*out_mult);
-            ch_0_out_0 = arm_nn_requantize_s64(ch_0_out_0_s64, reduced_multiplier, *out_shift);
-            ch_0_out_1 = arm_nn_requantize_s64(ch_0_out_1_s64, reduced_multiplier, *out_shift);
+            ch_0_out_0 = riscv_nn_requantize_s64(ch_0_out_0_s64, reduced_multiplier, *out_shift);
+            ch_0_out_1 = riscv_nn_requantize_s64(ch_0_out_1_s64, reduced_multiplier, *out_shift);
             out_mult++;
             out_shift++;
 
             reduced_multiplier = REDUCE_MULTIPLIER(*out_mult);
-            ch_1_out_0 = arm_nn_requantize_s64(ch_1_out_0_s64, reduced_multiplier, *out_shift);
-            ch_1_out_1 = arm_nn_requantize_s64(ch_1_out_1_s64, reduced_multiplier, *out_shift);
+            ch_1_out_0 = riscv_nn_requantize_s64(ch_1_out_0_s64, reduced_multiplier, *out_shift);
+            ch_1_out_1 = riscv_nn_requantize_s64(ch_1_out_1_s64, reduced_multiplier, *out_shift);
 
             ch_0_out_0 = MAX(ch_0_out_0, activation_min);
             ch_0_out_0 = MIN(ch_0_out_0, activation_max);
@@ -251,16 +251,16 @@ int16_t *arm_nn_mat_mult_kernel_s16(const int8_t *input_a,
         while (col_count)
         {
             int32_t a01, a02;
-            int32_t b0 = arm_nn_read_q15x2_ia(&ip_b0);
-            int32_t b1 = arm_nn_read_q15x2_ia(&ip_b1);
+            int32_t b0 = riscv_nn_read_q15x2_ia(&ip_b0);
+            int32_t b1 = riscv_nn_read_q15x2_ia(&ip_b1);
 
             ip_a0 = read_and_pad(ip_a0, &a01, &a02);
 
             ch_0_out_0 = SMLAD(a01, b0, ch_0_out_0);
             ch_0_out_1 = SMLAD(a01, b1, ch_0_out_1);
 
-            b0 = arm_nn_read_q15x2_ia(&ip_b0);
-            b1 = arm_nn_read_q15x2_ia(&ip_b1);
+            b0 = riscv_nn_read_q15x2_ia(&ip_b0);
+            b1 = riscv_nn_read_q15x2_ia(&ip_b1);
             ch_0_out_0 = SMLAD(a02, b0, ch_0_out_0);
             ch_0_out_1 = SMLAD(a02, b1, ch_0_out_1);
 
@@ -289,8 +289,8 @@ int16_t *arm_nn_mat_mult_kernel_s16(const int8_t *input_a,
                 ch_0_out_1 += *bias_s32++;
             }
 
-            ch_0_out_0 = arm_nn_requantize(ch_0_out_0, *out_mult, *out_shift);
-            ch_0_out_1 = arm_nn_requantize(ch_0_out_1, *out_mult, *out_shift);
+            ch_0_out_0 = riscv_nn_requantize(ch_0_out_0, *out_mult, *out_shift);
+            ch_0_out_1 = riscv_nn_requantize(ch_0_out_1, *out_mult, *out_shift);
             out_mult++;
             out_shift++;
 
@@ -329,8 +329,8 @@ int16_t *arm_nn_mat_mult_kernel_s16(const int8_t *input_a,
             }
 
             int32_t reduced_multiplier = REDUCE_MULTIPLIER(*out_mult);
-            ch_0_out_0 = arm_nn_requantize_s64(ch_0_out_0_s64, reduced_multiplier, *out_shift);
-            ch_0_out_1 = arm_nn_requantize_s64(ch_0_out_1_s64, reduced_multiplier, *out_shift);
+            ch_0_out_0 = riscv_nn_requantize_s64(ch_0_out_0_s64, reduced_multiplier, *out_shift);
+            ch_0_out_1 = riscv_nn_requantize_s64(ch_0_out_1_s64, reduced_multiplier, *out_shift);
 
             ch_0_out_0 = MAX(ch_0_out_0, activation_min);
             ch_0_out_0 = MIN(ch_0_out_0, activation_max);

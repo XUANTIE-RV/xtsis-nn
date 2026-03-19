@@ -47,7 +47,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
+riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
                                                   const int8_t *rhs,
                                                   int16_t *dst,
                                                   const int32_t lhs_offset,
@@ -90,60 +90,60 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
         for (; rhs_cols_idx <= (rhs_cols - 16); rhs_cols_idx += 16)
         {
             // 4 x MAC acc_0, acc1
-            vec_0 = arm_nn_read_s8x4_ia(&lhs_vec);
+            vec_0 = riscv_nn_read_s8x4_ia(&lhs_vec);
             vec_1 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)vec_0, 8);
             vec_0 = SXTAB16(lhs_offset_s16x2, vec_0);
-            ker_0 = arm_nn_read_s8x4_ia(&rhs_0);
+            ker_0 = riscv_nn_read_s8x4_ia(&rhs_0);
             ker_1 = SXTB16_RORn((uint32_t)ker_0, 8);
             ker_0 = SXTB16(ker_0);
             acc_0 = SMLAD(ker_1, vec_1, acc_0);
             acc_0 = SMLAD(ker_0, vec_0, acc_0);
-            ker_0 = arm_nn_read_s8x4_ia(&rhs_1);
+            ker_0 = riscv_nn_read_s8x4_ia(&rhs_1);
             ker_1 = SXTB16_RORn((uint32_t)ker_0, 8);
             ker_0 = SXTB16(ker_0);
             acc_1 = SMLAD(ker_1, vec_1, acc_1);
             acc_1 = SMLAD(ker_0, vec_0, acc_1);
 
             // 4 x MAC acc_0, acc1
-            vec_0 = arm_nn_read_s8x4_ia(&lhs_vec);
+            vec_0 = riscv_nn_read_s8x4_ia(&lhs_vec);
             vec_1 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)vec_0, 8);
             vec_0 = SXTAB16(lhs_offset_s16x2, vec_0);
-            ker_0 = arm_nn_read_s8x4_ia(&rhs_0);
+            ker_0 = riscv_nn_read_s8x4_ia(&rhs_0);
             ker_1 = SXTB16_RORn((uint32_t)ker_0, 8);
             ker_0 = SXTB16(ker_0);
             acc_0 = SMLAD(ker_1, vec_1, acc_0);
             acc_0 = SMLAD(ker_0, vec_0, acc_0);
-            ker_0 = arm_nn_read_s8x4_ia(&rhs_1);
+            ker_0 = riscv_nn_read_s8x4_ia(&rhs_1);
             ker_1 = SXTB16_RORn((uint32_t)ker_0, 8);
             ker_0 = SXTB16(ker_0);
             acc_1 = SMLAD(ker_1, vec_1, acc_1);
             acc_1 = SMLAD(ker_0, vec_0, acc_1);
 
             // 4 x MAC acc_0, acc1
-            vec_0 = arm_nn_read_s8x4_ia(&lhs_vec);
+            vec_0 = riscv_nn_read_s8x4_ia(&lhs_vec);
             vec_1 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)vec_0, 8);
             vec_0 = SXTAB16(lhs_offset_s16x2, vec_0);
-            ker_0 = arm_nn_read_s8x4_ia(&rhs_0);
+            ker_0 = riscv_nn_read_s8x4_ia(&rhs_0);
             ker_1 = SXTB16_RORn((uint32_t)ker_0, 8);
             ker_0 = SXTB16(ker_0);
             acc_0 = SMLAD(ker_1, vec_1, acc_0);
             acc_0 = SMLAD(ker_0, vec_0, acc_0);
-            ker_0 = arm_nn_read_s8x4_ia(&rhs_1);
+            ker_0 = riscv_nn_read_s8x4_ia(&rhs_1);
             ker_1 = SXTB16_RORn((uint32_t)ker_0, 8);
             ker_0 = SXTB16(ker_0);
             acc_1 = SMLAD(ker_1, vec_1, acc_1);
             acc_1 = SMLAD(ker_0, vec_0, acc_1);
 
             // 4 x MAC acc_0, acc1
-            vec_0 = arm_nn_read_s8x4_ia(&lhs_vec);
+            vec_0 = riscv_nn_read_s8x4_ia(&lhs_vec);
             vec_1 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)vec_0, 8);
             vec_0 = SXTAB16(lhs_offset_s16x2, vec_0);
-            ker_0 = arm_nn_read_s8x4_ia(&rhs_0);
+            ker_0 = riscv_nn_read_s8x4_ia(&rhs_0);
             ker_1 = SXTB16_RORn((uint32_t)ker_0, 8);
             ker_0 = SXTB16(ker_0);
             acc_0 = SMLAD(ker_1, vec_1, acc_0);
             acc_0 = SMLAD(ker_0, vec_0, acc_0);
-            ker_0 = arm_nn_read_s8x4_ia(&rhs_1);
+            ker_0 = riscv_nn_read_s8x4_ia(&rhs_1);
             ker_1 = SXTB16_RORn((uint32_t)ker_0, 8);
             ker_0 = SXTB16(ker_0);
             acc_1 = SMLAD(ker_1, vec_1, acc_1);
@@ -155,19 +155,19 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
     #endif
         for (; rhs_cols_idx <= (rhs_cols - 4); rhs_cols_idx += 4)
         {
-            vec_0 = arm_nn_read_s8x4_ia(&lhs_vec);
+            vec_0 = riscv_nn_read_s8x4_ia(&lhs_vec);
             vec_1 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)vec_0, 8);
 
             vec_0 = SXTAB16(lhs_offset_s16x2, vec_0);
 
-            ker_0 = arm_nn_read_s8x4_ia(&rhs_0);
+            ker_0 = riscv_nn_read_s8x4_ia(&rhs_0);
             ker_1 = SXTB16_RORn((uint32_t)ker_0, 8);
             ker_0 = SXTB16(ker_0);
 
             acc_0 = SMLAD(ker_1, vec_1, acc_0);
             acc_0 = SMLAD(ker_0, vec_0, acc_0);
 
-            ker_0 = arm_nn_read_s8x4_ia(&rhs_1);
+            ker_0 = riscv_nn_read_s8x4_ia(&rhs_1);
             ker_1 = SXTB16_RORn((uint32_t)ker_0, 8);
             ker_0 = SXTB16(ker_0);
 
@@ -188,8 +188,8 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
             rhs_1++;
         }
 
-        acc_0 = arm_nn_requantize(acc_0, dst_multiplier, dst_shift);
-        acc_1 = arm_nn_requantize(acc_1, dst_multiplier, dst_shift);
+        acc_0 = riscv_nn_requantize(acc_0, dst_multiplier, dst_shift);
+        acc_1 = riscv_nn_requantize(acc_1, dst_multiplier, dst_shift);
 
         // Clamp the result
         acc_0 = MAX(acc_0, activation_min);
@@ -208,11 +208,11 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
         const int8_t *rhs_0 = rhs;
         for (int i = col_loop_cnt; i != 0; i--)
         {
-            int32_t vec_0 = arm_nn_read_s8x4_ia(&lhs_vec);
+            int32_t vec_0 = riscv_nn_read_s8x4_ia(&lhs_vec);
             int32_t vec_1 = SXTAB16(lhs_offset_s16x2, ROR((uint32_t)vec_0, 8));
             vec_0 = SXTAB16(lhs_offset_s16x2, vec_0);
 
-            int32_t ker_0 = arm_nn_read_s8x4_ia(&rhs_0);
+            int32_t ker_0 = riscv_nn_read_s8x4_ia(&rhs_0);
             int32_t ker_1 = SXTB16_RORn((uint32_t)ker_0, 8);
             ker_0 = SXTB16(ker_0);
 
@@ -226,7 +226,7 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
             acc_0 += lhs_temp * *rhs_0;
             rhs_0++;
         }
-        acc_0 = arm_nn_requantize(acc_0, dst_multiplier, dst_shift);
+        acc_0 = riscv_nn_requantize(acc_0, dst_multiplier, dst_shift);
 
         // Clamp the result
         acc_0 = MAX(acc_0, activation_min);
@@ -266,9 +266,9 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
             ++lhs_ptr;
         }
         // Quantize down
-        res00 = arm_nn_requantize(res00, dst_multiplier, dst_shift);
-        res01 = arm_nn_requantize(res01, dst_multiplier, dst_shift);
-        res02 = arm_nn_requantize(res02, dst_multiplier, dst_shift);
+        res00 = riscv_nn_requantize(res00, dst_multiplier, dst_shift);
+        res01 = riscv_nn_requantize(res01, dst_multiplier, dst_shift);
+        res02 = riscv_nn_requantize(res02, dst_multiplier, dst_shift);
 
         // Clamp the result
         res00 = MAX(res00, activation_min);
@@ -306,7 +306,7 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
         }
 
         // Quantize down
-        res00 = arm_nn_requantize(res00, dst_multiplier, dst_shift);
+        res00 = riscv_nn_requantize(res00, dst_multiplier, dst_shift);
 
         // Clamp the result
         res00 = MAX(res00, activation_min);

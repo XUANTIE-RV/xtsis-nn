@@ -219,7 +219,7 @@ riscv_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
                     {
                         if (groups > 1)
                         {
-                            out = arm_nn_mat_mult_kernel_row_offset_s8_s16(filter_data_ptr,
+                            out = riscv_nn_mat_mult_kernel_row_offset_s8_s16(filter_data_ptr,
                                                                            buffer_a,
                                                                            output_ch_per_group,
                                                                            output_shift_ptr,
@@ -235,7 +235,7 @@ riscv_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
                         }
                         else
                         {
-                            out = arm_nn_mat_mult_kernel_s8_s16(filter_data_ptr,
+                            out = riscv_nn_mat_mult_kernel_s8_s16(filter_data_ptr,
                                                                 buffer_a,
                                                                 output_ch_per_group,
                                                                 output_shift_ptr,
@@ -290,9 +290,9 @@ riscv_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
 
                         ker_a = read_and_pad_reordered(ker_a, &ker_a1, &ker_a2);
 
-                        ip_b1 = arm_nn_read_q15x2_ia(&ip_as_col);
+                        ip_b1 = riscv_nn_read_q15x2_ia(&ip_as_col);
                         sum = SMLAD(ker_a1, ip_b1, sum);
-                        ip_b2 = arm_nn_read_q15x2_ia(&ip_as_col);
+                        ip_b2 = riscv_nn_read_q15x2_ia(&ip_as_col);
                         sum = SMLAD(ker_a2, ip_b2, sum);
 
                         col_count--;
@@ -312,7 +312,7 @@ riscv_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
                         col_count--;
                     }
 
-                    sum = arm_nn_requantize(sum, output_mult_ptr[i], output_shift_ptr[i]);
+                    sum = riscv_nn_requantize(sum, output_mult_ptr[i], output_shift_ptr[i]);
                     sum += out_offset;
                     sum = MAX(sum, out_activation_min);
                     sum = MIN(sum, out_activation_max);

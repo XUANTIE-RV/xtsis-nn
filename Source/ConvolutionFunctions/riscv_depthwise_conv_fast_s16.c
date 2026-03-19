@@ -191,10 +191,10 @@ riscv_cmsis_nn_status arm_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
                         int32_t row_a1, row_a2, row_b1, row_b2, col_a, row_c, col_b, col_c;
 
                         /* Read 4 weights */
-                        row_b1 = arm_nn_read_s8x4(row_pos);
-                        row_a1 = arm_nn_read_s8x4(row_pos + input_ch);
-                        col_a = arm_nn_read_s16x2(col_pos);
-                        col_b = arm_nn_read_s16x2(col_pos + input_ch);
+                        row_b1 = riscv_nn_read_s8x4(row_pos);
+                        row_a1 = riscv_nn_read_s8x4(row_pos + input_ch);
+                        col_a = riscv_nn_read_s16x2(col_pos);
+                        col_b = riscv_nn_read_s16x2(col_pos + input_ch);
 
                         row_a2 = SXTB16(row_b1);
                         row_b1 = SXTB16(ROR(row_b1, 8));
@@ -210,8 +210,8 @@ riscv_cmsis_nn_status arm_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
                         row_c = PKHBT(row_b1, row_a1, 16);
                         sum_2 = SMLAD(col_a, row_c, sum_2);
 
-                        col_a = arm_nn_read_s16x2(col_pos + 2);
-                        col_b = arm_nn_read_s16x2(col_pos + input_ch + 2);
+                        col_a = riscv_nn_read_s16x2(col_pos + 2);
+                        col_b = riscv_nn_read_s16x2(col_pos + input_ch + 2);
 
                         col_c = PKHBT(col_b, col_a, 16);
                         col_a = PKHTB(col_b, col_a, 16);
@@ -253,22 +253,22 @@ riscv_cmsis_nn_status arm_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
                         acc_4 += *bias++;
                     }
 
-                    result = arm_nn_requantize_s64(acc_1, output_mult_1, *output_shift++);
+                    result = riscv_nn_requantize_s64(acc_1, output_mult_1, *output_shift++);
                     result = MAX(result, output_activation_min);
                     result = MIN(result, output_activation_max);
                     *output++ = (int16_t)result;
 
-                    result = arm_nn_requantize_s64(acc_2, output_mult_2, *output_shift++);
+                    result = riscv_nn_requantize_s64(acc_2, output_mult_2, *output_shift++);
                     result = MAX(result, output_activation_min);
                     result = MIN(result, output_activation_max);
                     *output++ = (int16_t)result;
 
-                    result = arm_nn_requantize_s64(acc_3, output_mult_3, *output_shift++);
+                    result = riscv_nn_requantize_s64(acc_3, output_mult_3, *output_shift++);
                     result = MAX(result, output_activation_min);
                     result = MIN(result, output_activation_max);
                     *output++ = (int16_t)result;
 
-                    result = arm_nn_requantize_s64(acc_4, output_mult_4, *output_shift++);
+                    result = riscv_nn_requantize_s64(acc_4, output_mult_4, *output_shift++);
                     result = MAX(result, output_activation_min);
                     result = MIN(result, output_activation_max);
                     *output++ = (int16_t)result;
@@ -294,7 +294,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
                     {
                         acc += *bias++;
                     }
-                    result = arm_nn_requantize_s64(acc, REDUCE_MULTIPLIER(*output_mult), *output_shift++);
+                    result = riscv_nn_requantize_s64(acc, REDUCE_MULTIPLIER(*output_mult), *output_shift++);
                     output_mult++;
                     result = MAX(result, output_activation_min);
                     result = MIN(result, output_activation_max);

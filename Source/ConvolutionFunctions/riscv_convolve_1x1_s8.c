@@ -84,7 +84,7 @@ riscv_cmsis_nn_status arm_convolve_1x1_s8(const cmsis_nn_context *ctx,
         for (int i_output_h = 0; i_output_h < output_h; i_output_h++)
         {
             // Process one input row
-            riscv_cmsis_nn_status result = arm_nn_mat_mult_nt_t_s8(input_data,
+            riscv_cmsis_nn_status result = riscv_nn_mat_mult_nt_t_s8(input_data,
                                                                  filter_data,
                                                                  bias_data,
                                                                  output_data,

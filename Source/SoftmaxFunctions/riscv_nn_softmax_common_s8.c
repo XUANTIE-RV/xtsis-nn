@@ -54,7 +54,7 @@
  * Refer header file for details.
  *
  */
-void arm_nn_softmax_common_s8(const int8_t *input,
+void riscv_nn_softmax_common_s8(const int8_t *input,
                               const int32_t num_rows,
                               const int32_t row_size,
                               const int32_t mult,

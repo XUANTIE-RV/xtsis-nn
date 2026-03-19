@@ -60,7 +60,7 @@ void arm_q7_to_q15_with_offset(const int8_t *src, int16_t *dst, int32_t block_si
     while (block_cnt > 0)
     {
         /* convert from s8 to s16 and then store the results in the destination buffer */
-        in_q7x4 = arm_nn_read_s8x4_ia(&src);
+        in_q7x4 = riscv_nn_read_s8x4_ia(&src);
 
         /* Extract and sign extend each of the four s8 values to s16 */
         in_q15x2_1 = SXTAB16(offset_q15x2, ROR(in_q7x4, 8));
@@ -69,8 +69,8 @@ void arm_q7_to_q15_with_offset(const int8_t *src, int16_t *dst, int32_t block_si
         out_q15x2_2 = PKHTB(in_q15x2_1, in_q15x2_2, 16);
         out_q15x2_1 = PKHBT(in_q15x2_2, in_q15x2_1, 16);
 
-        arm_nn_write_q15x2_ia(&dst, out_q15x2_1);
-        arm_nn_write_q15x2_ia(&dst, out_q15x2_2);
+        riscv_nn_write_q15x2_ia(&dst, out_q15x2_1);
+        riscv_nn_write_q15x2_ia(&dst, out_q15x2_2);
 
         block_cnt--;
     }

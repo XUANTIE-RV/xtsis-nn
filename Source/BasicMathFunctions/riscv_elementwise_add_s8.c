@@ -100,13 +100,13 @@ riscv_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
         /* Sum 1 */
         input_1 = (b_1 & 0x0FFFF) << left_shift;
 
-        input_1 = arm_nn_requantize(input_1, input_1_mult, input_1_shift);
+        input_1 = riscv_nn_requantize(input_1, input_1_mult, input_1_shift);
 
         input_2 = (b_2 & 0x0FFFF) << left_shift;
-        input_2 = arm_nn_requantize(input_2, input_2_mult, input_2_shift);
+        input_2 = riscv_nn_requantize(input_2, input_2_mult, input_2_shift);
 
         sum = input_1 + input_2;
-        sum = arm_nn_requantize(sum, out_mult, out_shift);
+        sum = riscv_nn_requantize(sum, out_mult, out_shift);
         sum += out_offset;
         sum = MAX(sum, out_activation_min);
         sum = MIN(sum, out_activation_max);
@@ -114,13 +114,13 @@ riscv_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
 
         /* Sum 3 */
         input_1 = ((b_1 >> 16) & 0x0FFFF) << left_shift;
-        input_1 = arm_nn_requantize(input_1, input_1_mult, input_1_shift);
+        input_1 = riscv_nn_requantize(input_1, input_1_mult, input_1_shift);
 
         input_2 = ((b_2 >> 16) & 0x0FFFF) << left_shift;
-        input_2 = arm_nn_requantize(input_2, input_2_mult, input_2_shift);
+        input_2 = riscv_nn_requantize(input_2, input_2_mult, input_2_shift);
 
         sum = input_1 + input_2;
-        sum = arm_nn_requantize(sum, out_mult, out_shift);
+        sum = riscv_nn_requantize(sum, out_mult, out_shift);
         sum += out_offset;
         sum = MAX(sum, out_activation_min);
         sum = MIN(sum, out_activation_max);
@@ -128,13 +128,13 @@ riscv_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
 
         /* Sum 2 */
         input_1 = (a_1 & 0x0FFFF) << left_shift;
-        input_1 = arm_nn_requantize(input_1, input_1_mult, input_1_shift);
+        input_1 = riscv_nn_requantize(input_1, input_1_mult, input_1_shift);
 
         input_2 = (a_2 & 0x0FFFF) << left_shift;
-        input_2 = arm_nn_requantize(input_2, input_2_mult, input_2_shift);
+        input_2 = riscv_nn_requantize(input_2, input_2_mult, input_2_shift);
 
         sum = input_1 + input_2;
-        sum = arm_nn_requantize(sum, out_mult, out_shift);
+        sum = riscv_nn_requantize(sum, out_mult, out_shift);
         sum += out_offset;
         sum = MAX(sum, out_activation_min);
         sum = MIN(sum, out_activation_max);
@@ -142,19 +142,19 @@ riscv_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
 
         /* Sum 4 */
         input_1 = ((a_1 >> 16) & 0x0FFFF) << left_shift;
-        input_1 = arm_nn_requantize(input_1, input_1_mult, input_1_shift);
+        input_1 = riscv_nn_requantize(input_1, input_1_mult, input_1_shift);
 
         input_2 = ((a_2 >> 16) & 0x0FFFF) << left_shift;
-        input_2 = arm_nn_requantize(input_2, input_2_mult, input_2_shift);
+        input_2 = riscv_nn_requantize(input_2, input_2_mult, input_2_shift);
 
         sum = input_1 + input_2;
-        sum = arm_nn_requantize(sum, out_mult, out_shift);
+        sum = riscv_nn_requantize(sum, out_mult, out_shift);
         sum += out_offset;
         sum = MAX(sum, out_activation_min);
         sum = MIN(sum, out_activation_max);
         r4 = (int8_t)sum;
 
-        arm_nn_write_s8x4_ia(&output, PACK_S8x4_32x1(r1, r2, r3, r4));
+        riscv_nn_write_s8x4_ia(&output, PACK_S8x4_32x1(r1, r2, r3, r4));
 
         loop_count--;
     }
@@ -171,11 +171,11 @@ riscv_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
         input_1 = (*input_1_vect++ + input_1_offset) << left_shift;
         input_2 = (*input_2_vect++ + input_2_offset) << left_shift;
 
-        input_1 = arm_nn_requantize(input_1, input_1_mult, input_1_shift);
-        input_2 = arm_nn_requantize(input_2, input_2_mult, input_2_shift);
+        input_1 = riscv_nn_requantize(input_1, input_1_mult, input_1_shift);
+        input_2 = riscv_nn_requantize(input_2, input_2_mult, input_2_shift);
 
         sum = input_1 + input_2;
-        sum = arm_nn_requantize(sum, out_mult, out_shift);
+        sum = riscv_nn_requantize(sum, out_mult, out_shift);
         sum += out_offset;
 
         sum = MAX(sum, out_activation_min);

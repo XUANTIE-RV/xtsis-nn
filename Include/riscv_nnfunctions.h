@@ -1966,7 +1966,7 @@ riscv_cmsis_nn_status riscv_nn_activation_s16(const int16_t *input,
                                             int16_t *output,
                                             const int32_t size,
                                             const int32_t left_shift,
-                                            const arm_nn_activation_type type);
+                                            const riscv_nn_activation_type type);
 
 /**
  * @defgroup Pooling Pooling Functions
@@ -2624,9 +2624,9 @@ int32_t arm_svdf_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
  *
  * @param[in]   input                      Pointer to input data
  * @param[out]  output                     Pointer to output data
- * @param[in]   params                     Struct containing all information about the lstm operator, see arm_nn_types.
+ * @param[in]   params                     Struct containing all information about the lstm operator, see riscv_nn_types.
  * @param[in]   buffers                    Struct containing pointers to all temporary scratch buffers needed for the
- * lstm operator, see arm_nn_types.
+ * lstm operator, see riscv_nn_types.
  *
  *
  * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
@@ -2645,9 +2645,9 @@ riscv_cmsis_nn_status arm_lstm_unidirectional_s8(const int8_t *input,
  *
  * @param[in]   input                      Pointer to input data
  * @param[out]  output                     Pointer to output data
- * @param[in]   params                     Struct containing all information about the lstm operator, see arm_nn_types.
+ * @param[in]   params                     Struct containing all information about the lstm operator, see riscv_nn_types.
  * @param[in]   buffers                    Struct containing pointers to all temporary scratch buffers needed for the
- * lstm operator, see arm_nn_types.
+ * lstm operator, see riscv_nn_types.
  *
  *
  * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>

@@ -117,7 +117,7 @@ riscv_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
         int8_t *res_ptr = state_data + (time_batches * i_batch * feature_batches) + (time_batches - 1);
         const int8_t *input = input_data + i_batch * input_height;
 
-        riscv_cmsis_nn_status res = arm_nn_vec_mat_mult_t_s8(input,
+        riscv_cmsis_nn_status res = riscv_nn_vec_mat_mult_t_s8(input,
                                                            weights_feature_data,
                                                            kernel_sum_data,
                                                            NULL,
@@ -247,7 +247,7 @@ riscv_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
     for (int i = 0; i < input_batches * unit_count; i++)
     {
         output_data[i] = (int8_t)CLAMP(
-            arm_nn_requantize(buffer_b[i], multiplier_out, shift_2) + zp_out, out_activation_max, out_activation_min);
+            riscv_nn_requantize(buffer_b[i], multiplier_out, shift_2) + zp_out, out_activation_max, out_activation_min);
     }
 
     return (RISCV_CMSIS_NN_SUCCESS);

@@ -45,7 +45,7 @@
  *
  */
 
-int8_t *arm_nn_mat_mul_core_4x_s8(const int32_t row_elements,
+int8_t *riscv_nn_mat_mul_core_4x_s8(const int32_t row_elements,
                                   const int32_t offset,
                                   const int8_t *row_base,
                                   const int8_t *col_base_ref,

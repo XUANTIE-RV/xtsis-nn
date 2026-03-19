@@ -47,7 +47,7 @@ typedef enum
 {
     ARM_SIGMOID = 0, /**< Sigmoid activation function */
     ARM_TANH = 1,    /**< Tanh activation function */
-} arm_nn_activation_type;
+} riscv_nn_activation_type;
 
 /** Function return codes */
 typedef enum
@@ -235,7 +235,7 @@ typedef struct
     const void *hidden_effective_bias; /**< Precomputed kernel_sum * lhs_offset*/
 
     const void *bias;
-    arm_nn_activation_type activation_type;
+    riscv_nn_activation_type activation_type;
 } cmsis_nn_lstm_gate;
 
 /** CMSIS-NN object for LSTM parameters*/

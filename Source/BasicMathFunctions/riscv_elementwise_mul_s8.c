@@ -93,7 +93,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s8(const int8_t *input_1_vect,
 
         /* Mul 1 */
         mul_res = SMULBB(b_1, b_2);
-        mul_res = arm_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
+        mul_res = riscv_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
 
         mul_res = MAX(mul_res, out_activation_min);
         mul_res = MIN(mul_res, out_activation_max);
@@ -101,26 +101,26 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s8(const int8_t *input_1_vect,
 
         /* Mul 3 */
         mul_res = SMULTT(b_1, b_2);
-        mul_res = arm_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
+        mul_res = riscv_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
         mul_res = MAX(mul_res, out_activation_min);
         mul_res = MIN(mul_res, out_activation_max);
         r3 = (int8_t)mul_res;
 
         /* Mul 2 */
         mul_res = SMULBB(a_1, a_2);
-        mul_res = arm_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
+        mul_res = riscv_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
         mul_res = MAX(mul_res, out_activation_min);
         mul_res = MIN(mul_res, out_activation_max);
         r2 = (int8_t)mul_res;
 
         /* Mul 4 */
         mul_res = SMULTT(a_1, a_2);
-        mul_res = arm_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
+        mul_res = riscv_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
         mul_res = MAX(mul_res, out_activation_min);
         mul_res = MIN(mul_res, out_activation_max);
         r4 = (int8_t)mul_res;
 
-        arm_nn_write_s8x4_ia(&output, PACK_S8x4_32x1(r1, r2, r3, r4));
+        riscv_nn_write_s8x4_ia(&output, PACK_S8x4_32x1(r1, r2, r3, r4));
 
         loop_count--;
     }
@@ -138,7 +138,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s8(const int8_t *input_1_vect,
         input_2 = *input_2_vect++ + input_2_offset;
 
         mul_res = input_1 * input_2;
-        mul_res = arm_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
+        mul_res = riscv_nn_requantize(mul_res, out_mult, out_shift) + out_offset;
 
         mul_res = MAX(mul_res, out_activation_min);
         mul_res = MIN(mul_res, out_activation_max);

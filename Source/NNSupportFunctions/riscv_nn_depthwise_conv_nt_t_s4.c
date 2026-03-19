@@ -47,7 +47,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status arm_nn_depthwise_conv_nt_t_s4(const int8_t *lhs,
+riscv_cmsis_nn_status riscv_nn_depthwise_conv_nt_t_s4(const int8_t *lhs,
                                                   const int8_t *rhs,
                                                   const int32_t input_offset,
                                                   const int32_t active_ch,

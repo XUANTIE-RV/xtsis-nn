@@ -69,7 +69,7 @@ riscv_cmsis_nn_status riscv_fully_connected_per_channel_s8(const cmsis_nn_contex
     while (batch_cnt)
     {
 
-        arm_nn_vec_mat_mult_t_per_ch_s8(input_data,
+        riscv_nn_vec_mat_mult_t_per_ch_s8(input_data,
                                         kernel,
                                         kernel_sum,
                                         bias_data,

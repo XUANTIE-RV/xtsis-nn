@@ -129,8 +129,8 @@ riscv_cmsis_nn_status arm_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
 
                     if (ker_w_start == 0)
                     {
-                        in_val = arm_nn_read_s8x4(input_ptr);
-                        ker_val = arm_nn_read_s8x4(kernel_ptr);
+                        in_val = riscv_nn_read_s8x4(input_ptr);
+                        ker_val = riscv_nn_read_s8x4(kernel_ptr);
 
                         in_val_1 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)in_val, 8);
                         ker_val_1 = SXTB16_RORn((uint32_t)ker_val, 8);
@@ -143,8 +143,8 @@ riscv_cmsis_nn_status arm_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
                         out_buff2 = SMLATT(in_val, ker_val, out_buff2);
                     }
 
-                    in_val = arm_nn_read_s8x4(input_ptr + input_ch);
-                    ker_val = arm_nn_read_s8x4(kernel_ptr + input_ch);
+                    in_val = riscv_nn_read_s8x4(input_ptr + input_ch);
+                    ker_val = riscv_nn_read_s8x4(kernel_ptr + input_ch);
                     in_val_1 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)in_val, 8);
                     ker_val_1 = SXTB16_RORn((uint32_t)ker_val, 8);
 
@@ -157,8 +157,8 @@ riscv_cmsis_nn_status arm_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
 
                     if ((input_x - in_w) >= 3)
                     {
-                        in_val = arm_nn_read_s8x4(input_ptr + (input_ch << 1));
-                        ker_val = arm_nn_read_s8x4(kernel_ptr + (input_ch << 1));
+                        in_val = riscv_nn_read_s8x4(input_ptr + (input_ch << 1));
+                        ker_val = riscv_nn_read_s8x4(kernel_ptr + (input_ch << 1));
                         in_val_1 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)in_val, 8);
                         ker_val_1 = SXTB16_RORn((uint32_t)ker_val, 8);
 
@@ -183,16 +183,16 @@ riscv_cmsis_nn_status arm_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
 
                     if (ker_w_start == 0)
                     {
-                        in_val = arm_nn_read_s8x4(input_ptr);
-                        ker_val = arm_nn_read_s8x4(kernel_ptr);
+                        in_val = riscv_nn_read_s8x4(input_ptr);
+                        ker_val = riscv_nn_read_s8x4(kernel_ptr);
                         out_buff0 += ((int8_t)in_val + input_offset) * (int8_t)ker_val;
                         out_buff1 += ((int8_t)(in_val >> 8) + input_offset) * (int8_t)(ker_val >> 8);
                         out_buff2 += ((int8_t)(in_val >> 16) + input_offset) * (int8_t)(ker_val >> 16);
                         out_buff3 += ((int8_t)(in_val >> 24) + input_offset) * (int8_t)(ker_val >> 24);
                     }
 
-                    in_val = arm_nn_read_s8x4(input_ptr + input_ch);
-                    ker_val = arm_nn_read_s8x4(kernel_ptr + input_ch);
+                    in_val = riscv_nn_read_s8x4(input_ptr + input_ch);
+                    ker_val = riscv_nn_read_s8x4(kernel_ptr + input_ch);
 
                     out_buff0 += ((int8_t)in_val + input_offset) * (int8_t)ker_val;
                     out_buff1 += ((int8_t)(in_val >> 8) + input_offset) * (int8_t)(ker_val >> 8);
@@ -201,8 +201,8 @@ riscv_cmsis_nn_status arm_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
 
                     if ((input_x - in_w) >= 3)
                     {
-                        in_val = arm_nn_read_s8x4(input_ptr + (input_ch << 1));
-                        ker_val = arm_nn_read_s8x4(kernel_ptr + (input_ch << 1));
+                        in_val = riscv_nn_read_s8x4(input_ptr + (input_ch << 1));
+                        ker_val = riscv_nn_read_s8x4(kernel_ptr + (input_ch << 1));
 
                         out_buff0 += ((int8_t)in_val + input_offset) * (int8_t)ker_val;
                         out_buff1 += ((int8_t)(in_val >> 8) + input_offset) * (int8_t)(ker_val >> 8);
@@ -215,10 +215,10 @@ riscv_cmsis_nn_status arm_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
                 }
 #endif
 
-                out_buff0 = arm_nn_requantize(out_buff0, output_mult[in_ch + 0], output_shift[in_ch + 0]);
-                out_buff1 = arm_nn_requantize(out_buff1, output_mult[in_ch + 1], output_shift[in_ch + 1]);
-                out_buff2 = arm_nn_requantize(out_buff2, output_mult[in_ch + 2], output_shift[in_ch + 2]);
-                out_buff3 = arm_nn_requantize(out_buff3, output_mult[in_ch + 3], output_shift[in_ch + 3]);
+                out_buff0 = riscv_nn_requantize(out_buff0, output_mult[in_ch + 0], output_shift[in_ch + 0]);
+                out_buff1 = riscv_nn_requantize(out_buff1, output_mult[in_ch + 1], output_shift[in_ch + 1]);
+                out_buff2 = riscv_nn_requantize(out_buff2, output_mult[in_ch + 2], output_shift[in_ch + 2]);
+                out_buff3 = riscv_nn_requantize(out_buff3, output_mult[in_ch + 3], output_shift[in_ch + 3]);
 
                 out_buff0 += output_offset;
                 out_buff1 += output_offset;
@@ -266,7 +266,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
                     kernel_ptr += (input_ch * 3);
                 }
 
-                out_buff = arm_nn_requantize(out_buff, output_mult[in_ch], output_shift[in_ch]);
+                out_buff = riscv_nn_requantize(out_buff, output_mult[in_ch], output_shift[in_ch]);
                 out_buff += output_offset;
                 out_buff = MIN(MAX(out_buff, output_activation_min), output_activation_max);
                 output[out_idx++] = (int8_t)out_buff;

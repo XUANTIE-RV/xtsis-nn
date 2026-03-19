@@ -159,13 +159,13 @@ static void depthwise_conv_s4_generic(const int8_t *input,
                             }
 
                             /* Requantize and clamp output to provided range */
-                            acc_0 = arm_nn_requantize(acc_0, output_mult[i_input_ch], output_shift[i_input_ch]);
+                            acc_0 = riscv_nn_requantize(acc_0, output_mult[i_input_ch], output_shift[i_input_ch]);
                             acc_0 += output_offset;
                             acc_0 = MAX(acc_0, output_activation_min);
                             acc_0 = MIN(acc_0, output_activation_max);
                             output[i_out++] = acc_0;
 
-                            acc_1 = arm_nn_requantize(acc_1, output_mult[i_input_ch + 1], output_shift[i_input_ch + 1]);
+                            acc_1 = riscv_nn_requantize(acc_1, output_mult[i_input_ch + 1], output_shift[i_input_ch + 1]);
                             acc_1 += output_offset;
                             acc_1 = MAX(acc_1, output_activation_min);
                             acc_1 = MIN(acc_1, output_activation_max);
@@ -257,7 +257,7 @@ static void depthwise_conv_s4_generic(const int8_t *input,
                                 get_low_nibble = !get_low_nibble;
 
                                 /* Requantize and clamp output to provided range */
-                                acc_0 = arm_nn_requantize(acc_0, output_mult[idx_out_ch], output_shift[idx_out_ch]);
+                                acc_0 = riscv_nn_requantize(acc_0, output_mult[idx_out_ch], output_shift[idx_out_ch]);
                                 acc_0 += output_offset;
                                 acc_0 = MAX(acc_0, output_activation_min);
                                 acc_0 = MIN(acc_0, output_activation_max);
@@ -344,14 +344,14 @@ static void depthwise_conv_s4_generic(const int8_t *input,
                                 }
 
                                 /* Requantize and clamp output to provided range */
-                                acc_0 = arm_nn_requantize(acc_0, output_mult[idx_out_ch], output_shift[idx_out_ch]);
+                                acc_0 = riscv_nn_requantize(acc_0, output_mult[idx_out_ch], output_shift[idx_out_ch]);
                                 acc_0 += output_offset;
                                 acc_0 = MAX(acc_0, output_activation_min);
                                 acc_0 = MIN(acc_0, output_activation_max);
                                 output[i_out++] = acc_0;
 
                                 acc_1 =
-                                    arm_nn_requantize(acc_1, output_mult[idx_out_ch + 1], output_shift[idx_out_ch + 1]);
+                                    riscv_nn_requantize(acc_1, output_mult[idx_out_ch + 1], output_shift[idx_out_ch + 1]);
                                 acc_1 += output_offset;
                                 acc_1 = MAX(acc_1, output_activation_min);
                                 acc_1 = MIN(acc_1, output_activation_max);
@@ -466,7 +466,7 @@ static void depthwise_conv_s4_generic(const int8_t *input,
                             get_low_nibble = !get_low_nibble;
 
                             /* Requantize and clamp output to provided range */
-                            acc_0 = arm_nn_requantize(acc_0, output_mult[idx_out_ch], output_shift[idx_out_ch]);
+                            acc_0 = riscv_nn_requantize(acc_0, output_mult[idx_out_ch], output_shift[idx_out_ch]);
                             acc_0 += output_offset;
                             acc_0 = MAX(acc_0, output_activation_min);
                             acc_0 = MIN(acc_0, output_activation_max);

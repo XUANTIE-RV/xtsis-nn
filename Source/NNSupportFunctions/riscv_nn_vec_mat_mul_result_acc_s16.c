@@ -46,7 +46,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status arm_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
+riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
                                                       const int8_t *rhs,
                                                       const int64_t *effective_bias,
                                                       int16_t *dst,
@@ -98,8 +98,8 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
             {
                 int32_t ker_0, ker_1, vec_part_0, vec_part_1;
 
-                vec_part_0 = arm_nn_read_q15x2_ia(&lhs_vec);
-                vec_part_1 = arm_nn_read_q15x2_ia(&lhs_vec);
+                vec_part_0 = riscv_nn_read_q15x2_ia(&lhs_vec);
+                vec_part_1 = riscv_nn_read_q15x2_ia(&lhs_vec);
 
                 rhs_0 = read_and_pad(rhs_0, &ker_0, &ker_1);
 
@@ -129,13 +129,13 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
             acc_64_1 += *effective_bias_ptr++;
             int32_t tmp;
 
-            tmp = arm_nn_requantize_s64(acc_64_0, reduced_multiplier, dst_shift);
+            tmp = riscv_nn_requantize_s64(acc_64_0, reduced_multiplier, dst_shift);
             tmp += (int64_t)*dst;
             tmp = MAX(tmp, NN_Q15_MIN);
             tmp = MIN(tmp, NN_Q15_MAX);
             *dst++ = (int16_t)tmp;
 
-            tmp = arm_nn_requantize_s64(acc_64_1, reduced_multiplier, dst_shift);
+            tmp = riscv_nn_requantize_s64(acc_64_1, reduced_multiplier, dst_shift);
             tmp += (int64_t)*dst;
             tmp = MAX(tmp, NN_Q15_MIN);
             tmp = MIN(tmp, NN_Q15_MAX);
@@ -156,10 +156,10 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
                 int32_t ker_0, ker_1, vec;
                 rhs_0 = read_and_pad(rhs_0, &ker_0, &ker_1);
 
-                vec = arm_nn_read_q15x2_ia(&lhs_vec);
+                vec = riscv_nn_read_q15x2_ia(&lhs_vec);
                 acc_0 = SMLAD(ker_0, vec, acc_0);
 
-                vec = arm_nn_read_q15x2_ia(&lhs_vec);
+                vec = riscv_nn_read_q15x2_ia(&lhs_vec);
                 acc_0 = SMLAD(ker_1, vec, acc_0);
             }
 
@@ -176,7 +176,7 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
             acc_64_0 += *effective_bias_ptr++;
 
             int32_t tmp;
-            tmp = arm_nn_requantize_s64(acc_64_0, reduced_multiplier, dst_shift);
+            tmp = riscv_nn_requantize_s64(acc_64_0, reduced_multiplier, dst_shift);
             tmp += (int64_t)*dst;
             tmp = MAX(tmp, NN_Q15_MIN);
             tmp = MIN(tmp, NN_Q15_MAX);
@@ -201,7 +201,7 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
             }
 
             // Quantize down
-            result = arm_nn_requantize_s64(result, reduced_multiplier, dst_shift);
+            result = riscv_nn_requantize_s64(result, reduced_multiplier, dst_shift);
             result += (int64_t)*dst;
 
             // Clamp the result

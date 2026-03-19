@@ -45,7 +45,7 @@
  * Refer header file for details.
  *
  */
-int16_t *arm_nn_depthwise_conv_nt_t_s16(const int16_t *lhs,
+int16_t *riscv_nn_depthwise_conv_nt_t_s16(const int16_t *lhs,
                                         const int8_t *rhs,
                                         const uint16_t num_ch,
                                         const int32_t *out_shift,

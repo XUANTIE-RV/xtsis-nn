@@ -46,7 +46,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
+riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                                             const int8_t *packed_rhs,
                                             const int32_t *bias,
                                             int8_t *dst,
@@ -110,7 +110,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -121,7 +121,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 res01 = SMLAD(rhs_high1, lhs_high, res01);
 
                 // 4 x MAC res10, res11
-                lhs_high = arm_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
+                lhs_high = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -134,7 +134,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -145,7 +145,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 res01 = SMLAD(rhs_high1, lhs_high, res01);
 
                 // 4 x MAC res10, res11
-                lhs_high = arm_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
+                lhs_high = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -158,7 +158,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -169,7 +169,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 res01 = SMLAD(rhs_high1, lhs_high, res01);
 
                 // 4 x MAC res10, res11
-                lhs_high = arm_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
+                lhs_high = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -182,7 +182,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -193,7 +193,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 res01 = SMLAD(rhs_high1, lhs_high, res01);
 
                 // 4 x MAC res10, res11
-                lhs_high = arm_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
+                lhs_high = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -208,7 +208,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -219,7 +219,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 res01 = SMLAD(rhs_high1, lhs_high, res01);
 
                 // 4 x MAC res10, res11
-                lhs_high = arm_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
+                lhs_high = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
                 res10 = SMLAD(rhs_low0, lhs_low, res10);
@@ -289,10 +289,10 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
             }
 
             // Quantize down
-            res00 = arm_nn_requantize(res00, dst_multipliers[rhs_rows_idx], dst_shifts[rhs_rows_idx]);
-            res01 = arm_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 2], dst_shifts[rhs_rows_idx + 2]);
-            res10 = arm_nn_requantize(res10, dst_multipliers[rhs_rows_idx], dst_shifts[rhs_rows_idx]);
-            res11 = arm_nn_requantize(res11, dst_multipliers[rhs_rows_idx + 2], dst_shifts[rhs_rows_idx + 2]);
+            res00 = riscv_nn_requantize(res00, dst_multipliers[rhs_rows_idx], dst_shifts[rhs_rows_idx]);
+            res01 = riscv_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 2], dst_shifts[rhs_rows_idx + 2]);
+            res10 = riscv_nn_requantize(res10, dst_multipliers[rhs_rows_idx], dst_shifts[rhs_rows_idx]);
+            res11 = riscv_nn_requantize(res11, dst_multipliers[rhs_rows_idx + 2], dst_shifts[rhs_rows_idx + 2]);
 
             // Add offset
             res00 += dst_offset;
@@ -330,7 +330,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -341,7 +341,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 res01 = SMLAD(rhs_high1, lhs_high, res01);
 
                 // 4 x MAC res10, res11
-                lhs_high = arm_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
+                lhs_high = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -354,7 +354,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -365,7 +365,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 res01 = SMLAD(rhs_high1, lhs_high, res01);
 
                 // 4 x MAC res10, res11
-                lhs_high = arm_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
+                lhs_high = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -378,7 +378,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -389,7 +389,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 res01 = SMLAD(rhs_high1, lhs_high, res01);
 
                 // 4 x MAC res10, res11
-                lhs_high = arm_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
+                lhs_high = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -402,7 +402,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -413,7 +413,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 res01 = SMLAD(rhs_high1, lhs_high, res01);
 
                 // 4 x MAC res10, res11
-                lhs_high = arm_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
+                lhs_high = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -428,7 +428,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -439,7 +439,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 res01 = SMLAD(rhs_high1, lhs_high, res01);
 
                 // 4 x MAC res10, res11
-                lhs_high = arm_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
+                lhs_high = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
                 res10 = SMLAD(rhs_low0, lhs_low, res10);
@@ -475,10 +475,10 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
             }
 
             // Quantize down
-            res00 = arm_nn_requantize(res00, dst_multipliers[rhs_rows_idx + 1], dst_shifts[rhs_rows_idx + 1]);
-            res01 = arm_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 3], dst_shifts[rhs_rows_idx + 3]);
-            res10 = arm_nn_requantize(res10, dst_multipliers[rhs_rows_idx + 1], dst_shifts[rhs_rows_idx + 1]);
-            res11 = arm_nn_requantize(res11, dst_multipliers[rhs_rows_idx + 3], dst_shifts[rhs_rows_idx + 3]);
+            res00 = riscv_nn_requantize(res00, dst_multipliers[rhs_rows_idx + 1], dst_shifts[rhs_rows_idx + 1]);
+            res01 = riscv_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 3], dst_shifts[rhs_rows_idx + 3]);
+            res10 = riscv_nn_requantize(res10, dst_multipliers[rhs_rows_idx + 1], dst_shifts[rhs_rows_idx + 1]);
+            res11 = riscv_nn_requantize(res11, dst_multipliers[rhs_rows_idx + 3], dst_shifts[rhs_rows_idx + 3]);
 
             // Add offset
             res00 += dst_offset;
@@ -538,7 +538,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -552,7 +552,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -566,7 +566,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -580,7 +580,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -596,7 +596,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -650,8 +650,8 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
             }
 
             // Quantize down
-            res00 = arm_nn_requantize(res00, dst_multipliers[rhs_rows_idx], dst_shifts[rhs_rows_idx]);
-            res01 = arm_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 2], dst_shifts[rhs_rows_idx + 2]);
+            res00 = riscv_nn_requantize(res00, dst_multipliers[rhs_rows_idx], dst_shifts[rhs_rows_idx]);
+            res01 = riscv_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 2], dst_shifts[rhs_rows_idx + 2]);
 
             // Add offset
             res00 += dst_offset;
@@ -677,7 +677,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -691,7 +691,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -705,7 +705,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -719,7 +719,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -735,7 +735,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4((const int8_t *)&packed_rhs_ptr[rhs_cols], &rhs_low1, &rhs_high1);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -766,8 +766,8 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
             }
 
             // Quantize down
-            res00 = arm_nn_requantize(res00, dst_multipliers[rhs_rows_idx + 1], dst_shifts[rhs_rows_idx + 1]);
-            res01 = arm_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 3], dst_shifts[rhs_rows_idx + 3]);
+            res00 = riscv_nn_requantize(res00, dst_multipliers[rhs_rows_idx + 1], dst_shifts[rhs_rows_idx + 1]);
+            res01 = riscv_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 3], dst_shifts[rhs_rows_idx + 3]);
 
             // Add offset
             res00 += dst_offset;
@@ -831,7 +831,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4(packed_rhs_ptr, &rhs_low0, &rhs_high0);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -840,7 +840,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 res00 = SMLAD(rhs_high0, lhs_high, res00);
 
                 // 2 x MAC res10
-                lhs_high = arm_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
+                lhs_high = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -850,7 +850,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4(packed_rhs_ptr, &rhs_low0, &rhs_high0);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -859,7 +859,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 res00 = SMLAD(rhs_high0, lhs_high, res00);
 
                 // 2 x MAC res10
-                lhs_high = arm_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
+                lhs_high = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -869,7 +869,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4(packed_rhs_ptr, &rhs_low0, &rhs_high0);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -878,7 +878,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 res00 = SMLAD(rhs_high0, lhs_high, res00);
 
                 // 2 x MAC res10
-                lhs_high = arm_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
+                lhs_high = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -888,7 +888,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4(packed_rhs_ptr, &rhs_low0, &rhs_high0);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -897,7 +897,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 res00 = SMLAD(rhs_high0, lhs_high, res00);
 
                 // 2 x MAC res10
-                lhs_high = arm_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
+                lhs_high = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -910,7 +910,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4(packed_rhs_ptr, &rhs_low0, &rhs_high0);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -919,7 +919,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 res00 = SMLAD(rhs_high0, lhs_high, res00);
 
                 // 2 x MAC res10
-                lhs_high = arm_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
+                lhs_high = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_cols_off1]);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
                 res10 = SMLAD(rhs_low0, lhs_low, res10);
@@ -963,9 +963,9 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
             lhs_ptr += 2 * lhs_cols_offset;
 
             // Quantize down
-            res00 = arm_nn_requantize(
+            res00 = riscv_nn_requantize(
                 res00, dst_multipliers[rhs_rows_finished + rhs_rows_idx], dst_shifts[rhs_rows_finished + rhs_rows_idx]);
-            res10 = arm_nn_requantize(
+            res10 = riscv_nn_requantize(
                 res10, dst_multipliers[rhs_rows_finished + rhs_rows_idx], dst_shifts[rhs_rows_finished + rhs_rows_idx]);
 
             // Add offset
@@ -1015,7 +1015,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4(packed_rhs_ptr, &rhs_low0, &rhs_high0);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -1026,7 +1026,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4(packed_rhs_ptr, &rhs_low0, &rhs_high0);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -1037,7 +1037,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4(packed_rhs_ptr, &rhs_low0, &rhs_high0);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -1048,7 +1048,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4(packed_rhs_ptr, &rhs_low0, &rhs_high0);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -1062,7 +1062,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                 read_and_pad_s4(packed_rhs_ptr, &rhs_low0, &rhs_high0);
                 packed_rhs_ptr += 2;
 
-                lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
                 lhs_low = SXTAB16(ui32_lhs_offset_i16x2, lhs_high);
                 lhs_high = SXTAB16_RORn(ui32_lhs_offset_i16x2, lhs_high, 8);
 
@@ -1099,7 +1099,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
             }
 
             // Quantize down
-            res00 = arm_nn_requantize(
+            res00 = riscv_nn_requantize(
                 res00, dst_multipliers[rhs_rows_finished + rhs_rows_idx], dst_shifts[rhs_rows_finished + rhs_rows_idx]);
 
             // Add offset
@@ -1222,10 +1222,10 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
             }
 
             // Quantize down
-            res00 = arm_nn_requantize(res00, dst_multipliers[rhs_rows_idx], dst_shifts[rhs_rows_idx]);
-            res01 = arm_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 2], dst_shifts[rhs_rows_idx + 2]);
-            res10 = arm_nn_requantize(res10, dst_multipliers[rhs_rows_idx], dst_shifts[rhs_rows_idx]);
-            res11 = arm_nn_requantize(res11, dst_multipliers[rhs_rows_idx + 2], dst_shifts[rhs_rows_idx + 2]);
+            res00 = riscv_nn_requantize(res00, dst_multipliers[rhs_rows_idx], dst_shifts[rhs_rows_idx]);
+            res01 = riscv_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 2], dst_shifts[rhs_rows_idx + 2]);
+            res10 = riscv_nn_requantize(res10, dst_multipliers[rhs_rows_idx], dst_shifts[rhs_rows_idx]);
+            res11 = riscv_nn_requantize(res11, dst_multipliers[rhs_rows_idx + 2], dst_shifts[rhs_rows_idx + 2]);
 
             // Add offset
             res00 += dst_offset;
@@ -1291,10 +1291,10 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
             }
 
             // Quantize down
-            res00 = arm_nn_requantize(res00, dst_multipliers[rhs_rows_idx + 1], dst_shifts[rhs_rows_idx + 1]);
-            res01 = arm_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 3], dst_shifts[rhs_rows_idx + 3]);
-            res10 = arm_nn_requantize(res10, dst_multipliers[rhs_rows_idx + 1], dst_shifts[rhs_rows_idx + 1]);
-            res11 = arm_nn_requantize(res11, dst_multipliers[rhs_rows_idx + 3], dst_shifts[rhs_rows_idx + 3]);
+            res00 = riscv_nn_requantize(res00, dst_multipliers[rhs_rows_idx + 1], dst_shifts[rhs_rows_idx + 1]);
+            res01 = riscv_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 3], dst_shifts[rhs_rows_idx + 3]);
+            res10 = riscv_nn_requantize(res10, dst_multipliers[rhs_rows_idx + 1], dst_shifts[rhs_rows_idx + 1]);
+            res11 = riscv_nn_requantize(res11, dst_multipliers[rhs_rows_idx + 3], dst_shifts[rhs_rows_idx + 3]);
 
             // Add offset
             res00 += dst_offset;
@@ -1385,8 +1385,8 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
             }
 
             // Quantize down
-            res00 = arm_nn_requantize(res00, dst_multipliers[rhs_rows_idx], dst_shifts[rhs_rows_idx]);
-            res01 = arm_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 2], dst_shifts[rhs_rows_idx + 2]);
+            res00 = riscv_nn_requantize(res00, dst_multipliers[rhs_rows_idx], dst_shifts[rhs_rows_idx]);
+            res01 = riscv_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 2], dst_shifts[rhs_rows_idx + 2]);
 
             // Add offset
             res00 += dst_offset;
@@ -1432,8 +1432,8 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
             }
 
             // Quantize down
-            res00 = arm_nn_requantize(res00, dst_multipliers[rhs_rows_idx + 1], dst_shifts[rhs_rows_idx + 1]);
-            res01 = arm_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 3], dst_shifts[rhs_rows_idx + 3]);
+            res00 = riscv_nn_requantize(res00, dst_multipliers[rhs_rows_idx + 1], dst_shifts[rhs_rows_idx + 1]);
+            res01 = riscv_nn_requantize(res01, dst_multipliers[rhs_rows_idx + 3], dst_shifts[rhs_rows_idx + 3]);
 
             // Add offset
             res00 += dst_offset;
@@ -1522,9 +1522,9 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
             lhs_ptr += 2 * lhs_cols_offset;
 
             // Quantize down
-            res00 = arm_nn_requantize(
+            res00 = riscv_nn_requantize(
                 res00, dst_multipliers[rhs_rows_finished + rhs_rows_idx], dst_shifts[rhs_rows_finished + rhs_rows_idx]);
-            res10 = arm_nn_requantize(
+            res10 = riscv_nn_requantize(
                 res10, dst_multipliers[rhs_rows_finished + rhs_rows_idx], dst_shifts[rhs_rows_finished + rhs_rows_idx]);
 
             // Add offset
@@ -1584,7 +1584,7 @@ riscv_cmsis_nn_status arm_nn_mat_mult_nt_t_s4(const int8_t *lhs,
             }
 
             // Quantize down
-            res00 = arm_nn_requantize(
+            res00 = riscv_nn_requantize(
                 res00, dst_multipliers[rhs_rows_finished + rhs_rows_idx], dst_shifts[rhs_rows_finished + rhs_rows_idx]);
 
             // Add offset

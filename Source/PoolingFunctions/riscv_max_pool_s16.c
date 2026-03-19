@@ -42,8 +42,8 @@ static void compare_and_replace_if_larger(int16_t *base, const int16_t *target, 
 
     while (cnt > 0l)
     {
-        ref_max.word = arm_nn_read_s16x2(dst);
-        comp_max.word = arm_nn_read_q15x2_ia(&src);
+        ref_max.word = riscv_nn_read_s16x2(dst);
+        comp_max.word = riscv_nn_read_q15x2_ia(&src);
 
         if (comp_max.half_words[0] > ref_max.half_words[0])
         {
@@ -54,7 +54,7 @@ static void compare_and_replace_if_larger(int16_t *base, const int16_t *target, 
             ref_max.half_words[1] = comp_max.half_words[1];
         }
 
-        arm_nn_write_q15x2_ia(&dst, ref_max.word);
+        riscv_nn_write_q15x2_ia(&dst, ref_max.word);
 
         cnt--;
     }
@@ -75,14 +75,14 @@ static void clamp_output(int16_t *source, int32_t length, const int16_t act_min,
 
     while (cnt > 0l)
     {
-        in.word = arm_nn_read_s16x2(source);
+        in.word = riscv_nn_read_s16x2(source);
 
         in.half_words[0] = MAX(in.half_words[0], act_min);
         in.half_words[0] = MIN(in.half_words[0], act_max);
         in.half_words[1] = MAX(in.half_words[1], act_min);
         in.half_words[1] = MIN(in.half_words[1], act_max);
 
-        arm_nn_write_q15x2_ia(&source, in.word);
+        riscv_nn_write_q15x2_ia(&source, in.word);
         cnt--;
     }
 

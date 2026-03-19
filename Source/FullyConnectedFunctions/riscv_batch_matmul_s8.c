@@ -76,7 +76,7 @@ riscv_cmsis_nn_status riscv_batch_matmul_s8(const cmsis_nn_context *ctx,
 
             for (int i_lhs_rows = 0; i_lhs_rows < lhs_rows; i_lhs_rows++)
             {
-                arm_nn_vec_mat_mult_t_s8(input_lhs,
+                riscv_nn_vec_mat_mult_t_s8(input_lhs,
                                          input_rhs,
                                          NULL,
                                          NULL,

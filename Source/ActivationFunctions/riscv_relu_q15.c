@@ -63,7 +63,7 @@ void riscv_relu_q15(int16_t *data, uint16_t size)
 
     while (i)
     {
-        in = arm_nn_read_q15x2_ia((const int16_t **)&input);
+        in = riscv_nn_read_q15x2_ia((const int16_t **)&input);
 
         /* extract the first bit */
         buf = ROR(in & 0x80008000, 15);
@@ -71,7 +71,7 @@ void riscv_relu_q15(int16_t *data, uint16_t size)
         /* if MSB=1, mask will be 0xFF, 0x0 otherwise */
         mask = QSUB16(0x00000000, buf);
 
-        arm_nn_write_q15x2_ia(&output, in & (~mask));
+        riscv_nn_write_q15x2_ia(&output, in & (~mask));
         i--;
     }
 

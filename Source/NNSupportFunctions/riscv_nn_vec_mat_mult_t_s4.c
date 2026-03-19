@@ -51,7 +51,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_s4(const int8_t *lhs,
+riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
                                              const int8_t *packed_rhs,
                                              const int32_t *bias,
                                              int8_t *dst,
@@ -100,7 +100,7 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_s4(const int8_t *lhs,
             read_and_pad_s4((const int8_t *)&rhs_ptr[rhs_offset], &rhs_low1, &rhs_high1);
             rhs_ptr += 2;
 
-            lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+            lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
             lhs_low = SXTAB16(lhs_offset_s16x2, lhs_high);
             lhs_high = SXTAB16_RORn(lhs_offset_s16x2, lhs_high, 8);
 
@@ -159,8 +159,8 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_s4(const int8_t *lhs,
         }
 
         // Quantize down
-        res0 = arm_nn_requantize(res0, dst_multiplier, dst_shift);
-        res1 = arm_nn_requantize(res1, dst_multiplier, dst_shift);
+        res0 = riscv_nn_requantize(res0, dst_multiplier, dst_shift);
+        res1 = riscv_nn_requantize(res1, dst_multiplier, dst_shift);
 
         // Add offset
         res0 += dst_offset;
@@ -194,7 +194,7 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_s4(const int8_t *lhs,
             read_and_pad_s4((const int8_t *)&rhs_ptr[rhs_offset], &rhs_low1, &rhs_high1);
             rhs_ptr += 2;
 
-            lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+            lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
             lhs_low = SXTAB16(lhs_offset_s16x2, lhs_high);
             lhs_high = SXTAB16_RORn(lhs_offset_s16x2, lhs_high, 8);
 
@@ -227,8 +227,8 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_s4(const int8_t *lhs,
         }
 
         // Quantize down
-        res0 = arm_nn_requantize(res0, dst_multiplier, dst_shift);
-        res1 = arm_nn_requantize(res1, dst_multiplier, dst_shift);
+        res0 = riscv_nn_requantize(res0, dst_multiplier, dst_shift);
+        res1 = riscv_nn_requantize(res1, dst_multiplier, dst_shift);
 
         // Add offset
         res0 += dst_offset;
@@ -308,8 +308,8 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_s4(const int8_t *lhs,
         }
 
         // Quantize down
-        res0 = arm_nn_requantize(res0, dst_multiplier, dst_shift);
-        res1 = arm_nn_requantize(res1, dst_multiplier, dst_shift);
+        res0 = riscv_nn_requantize(res0, dst_multiplier, dst_shift);
+        res1 = riscv_nn_requantize(res1, dst_multiplier, dst_shift);
 
         // Add offset
         res0 += dst_offset;
@@ -355,8 +355,8 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_s4(const int8_t *lhs,
         }
 
         // Quantize down
-        res0 = arm_nn_requantize(res0, dst_multiplier, dst_shift);
-        res1 = arm_nn_requantize(res1, dst_multiplier, dst_shift);
+        res0 = riscv_nn_requantize(res0, dst_multiplier, dst_shift);
+        res1 = riscv_nn_requantize(res1, dst_multiplier, dst_shift);
 
         // Add offset
         res0 += dst_offset;
@@ -395,7 +395,7 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_s4(const int8_t *lhs,
             read_and_pad_s4((const int8_t *)&rhs_ptr[rhs_offset], &rhs_high0, &rhs_low0);
             rhs_ptr += 2;
 
-            lhs_high = arm_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+            lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
             lhs_low = SXTAB16(lhs_offset_s16x2, lhs_high);
             lhs_high = SXTAB16_RORn(lhs_offset_s16x2, lhs_high, 8);
 
@@ -456,7 +456,7 @@ riscv_cmsis_nn_status arm_nn_vec_mat_mult_t_s4(const int8_t *lhs,
         }
 
         // Quantize down
-        res0 = arm_nn_requantize(res0, dst_multiplier, dst_shift);
+        res0 = riscv_nn_requantize(res0, dst_multiplier, dst_shift);
 
         // Add offset
         res0 += dst_offset;
