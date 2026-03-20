@@ -48,7 +48,7 @@
  *  Refer header file for details.
  *
  */
-riscv_cmsis_nn_status arm_transpose_conv_wrapper_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_transpose_conv_wrapper_s8(const cmsis_nn_context *ctx,
                                                   const cmsis_nn_context *reverse_conv_ctx,
                                                   const cmsis_nn_transpose_conv_params *transpose_conv_params,
                                                   const cmsis_nn_per_channel_quant_params *quant_params,
@@ -119,14 +119,14 @@ riscv_cmsis_nn_status arm_transpose_conv_wrapper_s8(const cmsis_nn_context *ctx,
                 for (int32_t x = 0; x < filter_w; x++)
                 {
                     out_ptr -= input_c;
-                    arm_memcpy_s8(out_ptr, in_ptr, input_c * sizeof(int8_t));
+                    riscv_memcpy_s8(out_ptr, in_ptr, input_c * sizeof(int8_t));
                     in_ptr += input_c;
                 }
             }
             out_ptr += 2 * filter_size;
         }
 
-        return arm_convolve_s8(ctx,
+        return riscv_convolve_s8(ctx,
                                &conv_params,
                                quant_params,
                                &transposed_input_dims,
@@ -142,7 +142,7 @@ riscv_cmsis_nn_status arm_transpose_conv_wrapper_s8(const cmsis_nn_context *ctx,
     else
     {
 
-        return arm_transpose_conv_s8(ctx,
+        return riscv_transpose_conv_s8(ctx,
                                      reverse_conv_ctx,
                                      transpose_conv_params,
                                      quant_params,

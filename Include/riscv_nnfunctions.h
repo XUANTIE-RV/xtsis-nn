@@ -68,7 +68,7 @@ extern "C" {
  *        cmsis-nn  to perform the convolution.
  *
  * @param[in, out] ctx            Function context that contains the additional buffer if required by the function.
- *                                arm_convolve_wrapper_s4_get_buffer_size will return the buffer_size if required.
+ *                                riscv_convolve_wrapper_s4_get_buffer_size will return the buffer_size if required.
  *                                The caller is expected to clear the buffer ,if applicable, for security reasons.
  * @param[in]      conv_params    Convolution parameters (e.g. strides, dilations, pads,...).
  *                                Range of conv_params->input_offset  : [-127, 128]
@@ -90,7 +90,7 @@ extern "C" {
  *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
  *
  */
-riscv_cmsis_nn_status arm_convolve_wrapper_s4(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_wrapper_s4(const cmsis_nn_context *ctx,
                                             const cmsis_nn_conv_params *conv_params,
                                             const cmsis_nn_per_channel_quant_params *quant_params,
                                             const cmsis_nn_dims *input_dims,
@@ -103,7 +103,7 @@ riscv_cmsis_nn_status arm_convolve_wrapper_s4(const cmsis_nn_context *ctx,
                                             int8_t *output_data);
 
 /**
- * @brief Get the required buffer size for arm_convolve_wrapper_s4
+ * @brief Get the required buffer size for riscv_convolve_wrapper_s4
  *
  * @param[in]      conv_params    Convolution parameters (e.g. strides, dilations, pads,...).
  *                                Range of conv_params->input_offset  : [-127, 128]
@@ -116,21 +116,21 @@ riscv_cmsis_nn_status arm_convolve_wrapper_s4(const cmsis_nn_context *ctx,
  * @return         The function returns required buffer size(bytes)
  *
  */
-int32_t arm_convolve_wrapper_s4_get_buffer_size(const cmsis_nn_conv_params *conv_params,
+int32_t riscv_convolve_wrapper_s4_get_buffer_size(const cmsis_nn_conv_params *conv_params,
                                                 const cmsis_nn_dims *input_dims,
                                                 const cmsis_nn_dims *filter_dims,
                                                 const cmsis_nn_dims *output_dims);
 
 
 /**
- * @brief Get the required buffer size for arm_convolve_wrapper_s4 for processors with DSP extension.
- *        Refer to arm_convolve_wrapper_s4_get_buffer_size() for function argument details.
+ * @brief Get the required buffer size for riscv_convolve_wrapper_s4 for processors with DSP extension.
+ *        Refer to riscv_convolve_wrapper_s4_get_buffer_size() for function argument details.
  *
  * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_convolve_wrapper_s4_get_buffer_size().
+ *             riscv_convolve_wrapper_s4_get_buffer_size().
  *
  */
-int32_t arm_convolve_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
+int32_t riscv_convolve_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
                                                     const cmsis_nn_dims *input_dims,
                                                     const cmsis_nn_dims *filter_dims,
                                                     const cmsis_nn_dims *output_dims);
@@ -140,7 +140,7 @@ int32_t arm_convolve_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_conv_params *
  *        cmsis-nn  to perform the convolution.
  *
  * @param[in, out] ctx            Function context that contains the additional buffer if required by the function.
- *                                arm_convolve_wrapper_s8_get_buffer_size will return the buffer_size if required.
+ *                                riscv_convolve_wrapper_s8_get_buffer_size will return the buffer_size if required.
  *                                The caller is expected to clear the buffer, if applicable, for security reasons.
  * @param[in]      conv_params    Convolution parameters (e.g. strides, dilations, pads,...).
  *                                Range of conv_params->input_offset  : [-127, 128]
@@ -162,7 +162,7 @@ int32_t arm_convolve_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_conv_params *
  *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
  *
  */
-riscv_cmsis_nn_status arm_convolve_wrapper_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_wrapper_s8(const cmsis_nn_context *ctx,
                                             const cmsis_nn_conv_params *conv_params,
                                             const cmsis_nn_per_channel_quant_params *quant_params,
                                             const cmsis_nn_dims *input_dims,
@@ -175,7 +175,7 @@ riscv_cmsis_nn_status arm_convolve_wrapper_s8(const cmsis_nn_context *ctx,
                                             int8_t *output_data);
 
 /**
- * @brief Get the required buffer size for arm_convolve_wrapper_s8
+ * @brief Get the required buffer size for riscv_convolve_wrapper_s8
  *
  * @param[in]      conv_params    Convolution parameters (e.g. strides, dilations, pads,...).
  *                                Range of conv_params->input_offset  : [-127, 128]
@@ -188,21 +188,21 @@ riscv_cmsis_nn_status arm_convolve_wrapper_s8(const cmsis_nn_context *ctx,
  * @return         The function returns required buffer size(bytes)
  *
  */
-int32_t arm_convolve_wrapper_s8_get_buffer_size(const cmsis_nn_conv_params *conv_params,
+int32_t riscv_convolve_wrapper_s8_get_buffer_size(const cmsis_nn_conv_params *conv_params,
                                                 const cmsis_nn_dims *input_dims,
                                                 const cmsis_nn_dims *filter_dims,
                                                 const cmsis_nn_dims *output_dims);
 
 
 /**
- * @brief Get the required buffer size for arm_convolve_wrapper_s8 for processors with DSP extension.
- *        Refer to arm_convolve_wrapper_s8_get_buffer_size() for function argument details.
+ * @brief Get the required buffer size for riscv_convolve_wrapper_s8 for processors with DSP extension.
+ *        Refer to riscv_convolve_wrapper_s8_get_buffer_size() for function argument details.
  *
  * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_convolve_wrapper_s8_get_buffer_size().
+ *             riscv_convolve_wrapper_s8_get_buffer_size().
  *
  */
-int32_t arm_convolve_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
+int32_t riscv_convolve_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
                                                     const cmsis_nn_dims *input_dims,
                                                     const cmsis_nn_dims *filter_dims,
                                                     const cmsis_nn_dims *output_dims);
@@ -212,7 +212,7 @@ int32_t arm_convolve_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_conv_params *
  *        cmsis-nn to perform the convolution.
  *
  * @param[in, out] ctx            Function context that contains the additional buffer if required by the function.
- *                                arm_convolve_wrapper_s8_get_buffer_size will return the buffer_size if required
+ *                                riscv_convolve_wrapper_s8_get_buffer_size will return the buffer_size if required
  *                                The caller is expected to clear the buffer, if applicable, for security reasons.
  * @param[in]      conv_params    Convolution parameters (e.g. strides, dilations, pads,...).
  *                                conv_params->input_offset  : Not used
@@ -235,7 +235,7 @@ int32_t arm_convolve_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_conv_params *
  *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
  *
  */
-riscv_cmsis_nn_status arm_convolve_wrapper_s16(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_wrapper_s16(const cmsis_nn_context *ctx,
                                              const cmsis_nn_conv_params *conv_params,
                                              const cmsis_nn_per_channel_quant_params *quant_params,
                                              const cmsis_nn_dims *input_dims,
@@ -248,7 +248,7 @@ riscv_cmsis_nn_status arm_convolve_wrapper_s16(const cmsis_nn_context *ctx,
                                              int16_t *output_data);
 
 /**
- * @brief Get the required buffer size for arm_convolve_wrapper_s16.
+ * @brief Get the required buffer size for riscv_convolve_wrapper_s16.
  *
  * @param[in]      conv_params    Convolution parameters (e.g. strides, dilations, pads,...).
  *                                conv_params->input_offset  : Not used
@@ -261,20 +261,20 @@ riscv_cmsis_nn_status arm_convolve_wrapper_s16(const cmsis_nn_context *ctx,
  * @return         The function returns required buffer size(bytes)
  *
  */
-int32_t arm_convolve_wrapper_s16_get_buffer_size(const cmsis_nn_conv_params *conv_params,
+int32_t riscv_convolve_wrapper_s16_get_buffer_size(const cmsis_nn_conv_params *conv_params,
                                                  const cmsis_nn_dims *input_dims,
                                                  const cmsis_nn_dims *filter_dims,
                                                  const cmsis_nn_dims *output_dims);
 
 /**
- * @brief Get the required buffer size for arm_convolve_wrapper_s16 for for processors with DSP extension.
- *        Refer to arm_convolve_wrapper_s16_get_buffer_size() for function argument details.
+ * @brief Get the required buffer size for riscv_convolve_wrapper_s16 for for processors with DSP extension.
+ *        Refer to riscv_convolve_wrapper_s16_get_buffer_size() for function argument details.
  *
  * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_convolve_wrapper_s16_get_buffer_size().
+ *             riscv_convolve_wrapper_s16_get_buffer_size().
  *
  */
-int32_t arm_convolve_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
+int32_t riscv_convolve_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
                                                      const cmsis_nn_dims *input_dims,
                                                      const cmsis_nn_dims *filter_dims,
                                                      const cmsis_nn_dims *output_dims);
@@ -283,7 +283,7 @@ int32_t arm_convolve_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_conv_params 
 /**
  * @brief Basic s4 convolution function
  * @param[in, out] ctx            Function context that contains the additional buffer if required by the function.
- *                                arm_convolve_s4_get_buffer_size will return the buffer_size if required.
+ *                                riscv_convolve_s4_get_buffer_size will return the buffer_size if required.
  *                                The caller is expected to clear the buffer ,if applicable, for security reasons.
  * @param[in]      conv_params    Convolution parameters (e.g. strides, dilations, pads,...).
  *                                Range of conv_params->input_offset  : [-127, 128]
@@ -307,7 +307,7 @@ int32_t arm_convolve_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_conv_params 
  *    2. Additional memory is required for optimization. Refer to argument 'ctx' for details.
  *
  */
-riscv_cmsis_nn_status arm_convolve_s4(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_s4(const cmsis_nn_context *ctx,
                                     const cmsis_nn_conv_params *conv_params,
                                     const cmsis_nn_per_channel_quant_params *quant_params,
                                     const cmsis_nn_dims *input_dims,
@@ -322,7 +322,7 @@ riscv_cmsis_nn_status arm_convolve_s4(const cmsis_nn_context *ctx,
 /**
  * @brief Basic s4 convolution function with a requirement of even number of kernels.
  * @param[in, out] ctx            Function context that contains the additional buffer if required by the function.
- *                                arm_convolve_s4_get_buffer_size will return the buffer_size if required.
+ *                                riscv_convolve_s4_get_buffer_size will return the buffer_size if required.
  *                                The caller is expected to clear the buffer ,if applicable, for security reasons.
  * @param[in]      conv_params    Convolution parameters (e.g. strides, dilations, pads,...).
  *                                Range of conv_params->input_offset  : [-127, 128]
@@ -348,7 +348,7 @@ riscv_cmsis_nn_status arm_convolve_s4(const cmsis_nn_context *ctx,
  *    2. Additional memory is required for optimization. Refer to argument 'ctx' for details.
  *
  */
-riscv_cmsis_nn_status arm_convolve_even_s4(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_even_s4(const cmsis_nn_context *ctx,
                                          const cmsis_nn_conv_params *conv_params,
                                          const cmsis_nn_per_channel_quant_params *quant_params,
                                          const cmsis_nn_dims *input_dims,
@@ -363,7 +363,7 @@ riscv_cmsis_nn_status arm_convolve_even_s4(const cmsis_nn_context *ctx,
 /**
  * @brief Basic s8 convolution function
  * @param[in, out] ctx            Function context that contains the additional buffer if required by the function.
- *                                arm_convolve_s8_get_buffer_size will return the buffer_size if required.
+ *                                riscv_convolve_s8_get_buffer_size will return the buffer_size if required.
  *                                The caller is expected to clear the buffer, if applicable, for security reasons.
  * @param[in]      conv_params    Convolution parameters (e.g. strides, dilations, pads,...).
  *                                Range of conv_params->input_offset  : [-127, 128]
@@ -393,7 +393,7 @@ riscv_cmsis_nn_status arm_convolve_even_s4(const cmsis_nn_context *ctx,
  *    2. Additional memory is required for optimization. Refer to argument 'ctx' for details.
  *
  */
-riscv_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
                                     const cmsis_nn_conv_params *conv_params,
                                     const cmsis_nn_per_channel_quant_params *quant_params,
                                     const cmsis_nn_dims *input_dims,
@@ -415,7 +415,7 @@ riscv_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
  * @return          The function returns required buffer size(bytes)
  *
  */
-int32_t arm_convolve_s4_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+int32_t riscv_convolve_s4_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
 
 /**
  * @brief Get the required buffer size for s8 convolution function
@@ -426,13 +426,13 @@ int32_t arm_convolve_s4_get_buffer_size(const cmsis_nn_dims *input_dims, const c
  * @return          The function returns required buffer size(bytes)
  *
  */
-int32_t arm_convolve_s8_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+int32_t riscv_convolve_s8_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
 
 /**
  * @brief Wrapper to select optimal transposed convolution algorithm depending on parameters.
  * @param[in, out] ctx                   Function context that contains the additional buffer if required by the
  *                                       function.
- *                                       arm_transpose_conv_s8_get_buffer_size will return the buffer_size if required.
+ *                                       riscv_transpose_conv_s8_get_buffer_size will return the buffer_size if required.
  *                                       The caller is expected to clear the buffer, if applicable, for security
  reasons.
  * @param[in, out] output_ctx            Temporary scratch buffer.
@@ -463,7 +463,7 @@ int32_t arm_convolve_s8_get_buffer_size(const cmsis_nn_dims *input_dims, const c
  *    2. Additional memory is required for optimization. Refer to arguments 'ctx' and 'output_ctx' for details.
  *
  */
-riscv_cmsis_nn_status arm_transpose_conv_wrapper_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_transpose_conv_wrapper_s8(const cmsis_nn_context *ctx,
                                                   const cmsis_nn_context *output_ctx,
                                                   const cmsis_nn_transpose_conv_params *transpose_conv_params,
                                                   const cmsis_nn_per_channel_quant_params *quant_params,
@@ -480,7 +480,7 @@ riscv_cmsis_nn_status arm_transpose_conv_wrapper_s8(const cmsis_nn_context *ctx,
  * @brief Basic s8 transpose convolution function
  * @param[in, out] ctx                   Function context that contains the additional buffer if required by the
  *                                       function.
- *                                       arm_transpose_conv_s8_get_buffer_size will return the buffer_size if required.
+ *                                       riscv_transpose_conv_s8_get_buffer_size will return the buffer_size if required.
  *                                       The caller is expected to clear the buffer, if applicable, for security
  reasons.
  * @param[in, out] output_ctx            Temporary scratch buffer.
@@ -511,7 +511,7 @@ riscv_cmsis_nn_status arm_transpose_conv_wrapper_s8(const cmsis_nn_context *ctx,
  *    2. Additional memory is required for optimization. Refer to arguments 'ctx' and 'output_ctx' for details.
  *
  */
-riscv_cmsis_nn_status arm_transpose_conv_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_transpose_conv_s8(const cmsis_nn_context *ctx,
                                           const cmsis_nn_context *output_ctx,
                                           const cmsis_nn_transpose_conv_params *transpose_conv_params,
                                           const cmsis_nn_per_channel_quant_params *quant_params,
@@ -535,7 +535,7 @@ riscv_cmsis_nn_status arm_transpose_conv_s8(const cmsis_nn_context *ctx,
  * @return          The function returns required buffer size(bytes)
  *
  */
-int32_t arm_transpose_conv_s8_get_buffer_size(const cmsis_nn_transpose_conv_params *transposed_conv_params,
+int32_t riscv_transpose_conv_s8_get_buffer_size(const cmsis_nn_transpose_conv_params *transposed_conv_params,
                                               const cmsis_nn_dims *input_dims,
                                               const cmsis_nn_dims *filter_dims,
                                               const cmsis_nn_dims *out_dims);
@@ -550,19 +550,19 @@ int32_t arm_transpose_conv_s8_get_buffer_size(const cmsis_nn_transpose_conv_para
  * @return          The function returns required buffer size(bytes)
  *
  */
-int32_t arm_transpose_conv_s8_get_reverse_conv_buffer_size(const cmsis_nn_transpose_conv_params *transposed_conv_params,
+int32_t riscv_transpose_conv_s8_get_reverse_conv_buffer_size(const cmsis_nn_transpose_conv_params *transposed_conv_params,
                                                            const cmsis_nn_dims *input_dims,
                                                            const cmsis_nn_dims *filter_dims);
 
 /**
- * @brief Get size of additional buffer required by arm_transpose_conv_s8() for processors with DSP extension.
- *        Refer to arm_transpose_conv_s8_get_buffer_size() for function argument details.
+ * @brief Get size of additional buffer required by riscv_transpose_conv_s8() for processors with DSP extension.
+ *        Refer to riscv_transpose_conv_s8_get_buffer_size() for function argument details.
  *
  * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_transpose_conv_s8_get_buffer_size().
+ *             riscv_transpose_conv_s8_get_buffer_size().
  *
  */
-int32_t arm_transpose_conv_s8_get_buffer_size_dsp(const cmsis_nn_dims *input_dims,
+int32_t riscv_transpose_conv_s8_get_buffer_size_dsp(const cmsis_nn_dims *input_dims,
                                                   const cmsis_nn_dims *filter_dims,
                                                   const cmsis_nn_dims *out_dims);
 
@@ -570,7 +570,7 @@ int32_t arm_transpose_conv_s8_get_buffer_size_dsp(const cmsis_nn_dims *input_dim
 /**
  * @brief Basic s16 convolution function
  * @param[in, out] ctx            Function context that contains the additional buffer if required by the function.
- *                                arm_convolve_s16_get_buffer_size will return the buffer_size if required.
+ *                                riscv_convolve_s16_get_buffer_size will return the buffer_size if required.
  *                                The caller is expected to clear the buffer, if applicable, for security reasons.
  * @param[in]      conv_params    Convolution parameters (e.g. strides, dilations, pads,...).
  *                                conv_params->input_offset  : Not used
@@ -597,7 +597,7 @@ int32_t arm_transpose_conv_s8_get_buffer_size_dsp(const cmsis_nn_dims *input_dim
  *    2. Additional memory is required for optimization. Refer to argument 'ctx' for details.
  *
  */
-riscv_cmsis_nn_status arm_convolve_s16(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_s16(const cmsis_nn_context *ctx,
                                      const cmsis_nn_conv_params *conv_params,
                                      const cmsis_nn_per_channel_quant_params *quant_params,
                                      const cmsis_nn_dims *input_dims,
@@ -618,13 +618,13 @@ riscv_cmsis_nn_status arm_convolve_s16(const cmsis_nn_context *ctx,
  * @return          The function returns required buffer size(bytes)
  *
  */
-int32_t arm_convolve_s16_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+int32_t riscv_convolve_s16_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
 
 /**
  * @brief Fast s4 version for 1x1 convolution (non-square shape)
  *
  * @param[in, out] ctx           Function context that contains the additional buffer if required by the function.
- *                               arm_convolve_1x1_s4_fast_get_buffer_size will return the buffer_size if required.
+ *                               riscv_convolve_1x1_s4_fast_get_buffer_size will return the buffer_size if required.
  *                               The caller is expected to clear the buffer ,if applicable, for security reasons.
  * @param[in]      conv_params   Convolution parameters (e.g. strides, dilations, pads,...).
  *                               Range of conv_params->input_offset  : [-127, 128]
@@ -651,7 +651,7 @@ int32_t arm_convolve_s16_get_buffer_size(const cmsis_nn_dims *input_dims, const 
  *      -# conv_params->stride.w = conv_params->stride.h = 1
  *
  */
-riscv_cmsis_nn_status arm_convolve_1x1_s4_fast(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_1x1_s4_fast(const cmsis_nn_context *ctx,
                                              const cmsis_nn_conv_params *conv_params,
                                              const cmsis_nn_per_channel_quant_params *quant_params,
                                              const cmsis_nn_dims *input_dims,
@@ -691,7 +691,7 @@ riscv_cmsis_nn_status arm_convolve_1x1_s4_fast(const cmsis_nn_context *ctx,
  *      -# conv_params->padding.w = conv_params->padding.h = 0
  *
  */
-riscv_cmsis_nn_status arm_convolve_1x1_s4(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_1x1_s4(const cmsis_nn_context *ctx,
                                         const cmsis_nn_conv_params *conv_params,
                                         const cmsis_nn_per_channel_quant_params *quant_params,
                                         const cmsis_nn_dims *input_dims,
@@ -707,7 +707,7 @@ riscv_cmsis_nn_status arm_convolve_1x1_s4(const cmsis_nn_context *ctx,
  * @brief Fast s8 version for 1x1 convolution (non-square shape)
  *
  * @param[in, out] ctx           Function context that contains the additional buffer if required by the function.
- *                               arm_convolve_1x1_s8_fast_get_buffer_size will return the buffer_size if required.
+ *                               riscv_convolve_1x1_s8_fast_get_buffer_size will return the buffer_size if required.
  *                               The caller is expected to clear the buffer, if applicable, for security reasons.
  * @param[in]      conv_params   Convolution parameters (e.g. strides, dilations, pads,...).
  *                               Range of conv_params->input_offset  : [-127, 128]
@@ -734,7 +734,7 @@ riscv_cmsis_nn_status arm_convolve_1x1_s4(const cmsis_nn_context *ctx,
  *      -# conv_params->stride.w = conv_params->stride.h = 1
  *
  */
-riscv_cmsis_nn_status arm_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
                                              const cmsis_nn_conv_params *conv_params,
                                              const cmsis_nn_per_channel_quant_params *quant_params,
                                              const cmsis_nn_dims *input_dims,
@@ -747,22 +747,22 @@ riscv_cmsis_nn_status arm_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
                                              int8_t *output_data);
 
 /**
- * @brief Get the required buffer size for arm_convolve_1x1_s4_fast
+ * @brief Get the required buffer size for riscv_convolve_1x1_s4_fast
  *
  * @param[in]       input_dims            Input (activation) dimensions
  * @return          The function returns the required buffer size in bytes
  *
  */
-int32_t arm_convolve_1x1_s4_fast_get_buffer_size(const cmsis_nn_dims *input_dims);
+int32_t riscv_convolve_1x1_s4_fast_get_buffer_size(const cmsis_nn_dims *input_dims);
 
 /**
- * @brief Get the required buffer size for arm_convolve_1x1_s8_fast
+ * @brief Get the required buffer size for riscv_convolve_1x1_s8_fast
  *
  * @param[in]       input_dims            Input (activation) dimensions
  * @return          The function returns the required buffer size in bytes
  *
  */
-int32_t arm_convolve_1x1_s8_fast_get_buffer_size(const cmsis_nn_dims *input_dims);
+int32_t riscv_convolve_1x1_s8_fast_get_buffer_size(const cmsis_nn_dims *input_dims);
 
 /**
  * @brief s8 version for 1x1 convolution with support for non-unity stride values
@@ -792,7 +792,7 @@ int32_t arm_convolve_1x1_s8_fast_get_buffer_size(const cmsis_nn_dims *input_dims
  *      -# conv_params->padding.w = conv_params->padding.h = 0
  *
  */
-riscv_cmsis_nn_status arm_convolve_1x1_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_1x1_s8(const cmsis_nn_context *ctx,
                                         const cmsis_nn_conv_params *conv_params,
                                         const cmsis_nn_per_channel_quant_params *quant_params,
                                         const cmsis_nn_dims *input_dims,
@@ -808,7 +808,7 @@ riscv_cmsis_nn_status arm_convolve_1x1_s8(const cmsis_nn_context *ctx,
  * @brief 1xn convolution
  *
  * @param[in, out] ctx           Function context that contains the additional buffer if required by the function.
- *                               arm_convolve_1_x_n_s8_get_buffer_size will return the buffer_size if required
+ *                               riscv_convolve_1_x_n_s8_get_buffer_size will return the buffer_size if required
  *                               The caller is expected to clear the buffer, if applicable, for security reasons.
  * @param[in]      conv_params   Convolution parameters (e.g. strides, dilations, pads,...).
  *                               Range of conv_params->input_offset  : [-127, 128]
@@ -841,7 +841,7 @@ riscv_cmsis_nn_status arm_convolve_1x1_s8(const cmsis_nn_context *ctx,
  *@todo  Remove constraint on output_dims->w to make the function generic.
  *
  */
-riscv_cmsis_nn_status arm_convolve_1_x_n_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_1_x_n_s8(const cmsis_nn_context *ctx,
                                           const cmsis_nn_conv_params *conv_params,
                                           const cmsis_nn_per_channel_quant_params *quant_params,
                                           const cmsis_nn_dims *input_dims,
@@ -857,7 +857,7 @@ riscv_cmsis_nn_status arm_convolve_1_x_n_s8(const cmsis_nn_context *ctx,
  * @brief 1xn convolution for s4 weights
  *
  * @param[in, out] ctx           Function context that contains the additional buffer if required by the function.
- *                               arm_convolve_1_x_n_s4_get_buffer_size will return the buffer_size if required
+ *                               riscv_convolve_1_x_n_s4_get_buffer_size will return the buffer_size if required
  *                               The caller is expected to clear the buffer, if applicable, for security reasons.
  * @param[in]      conv_params   Convolution parameters (e.g. strides, dilations, pads,...).
  *                               Range of conv_params->input_offset  : [-127, 128]
@@ -889,7 +889,7 @@ riscv_cmsis_nn_status arm_convolve_1_x_n_s8(const cmsis_nn_context *ctx,
  *@todo  Remove constraint on output_dims->w to make the function generic.
  *
  */
-riscv_cmsis_nn_status arm_convolve_1_x_n_s4(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_1_x_n_s4(const cmsis_nn_context *ctx,
                                           const cmsis_nn_conv_params *conv_params,
                                           const cmsis_nn_per_channel_quant_params *quant_params,
                                           const cmsis_nn_dims *input_dims,
@@ -915,7 +915,7 @@ riscv_cmsis_nn_status arm_convolve_1_x_n_s4(const cmsis_nn_context *ctx,
  * @return          The function returns required buffer size(bytes)
  *
  */
-int32_t arm_convolve_1_x_n_s8_get_buffer_size(const cmsis_nn_conv_params *conv_params,
+int32_t riscv_convolve_1_x_n_s8_get_buffer_size(const cmsis_nn_conv_params *conv_params,
                                               const cmsis_nn_dims *input_dims,
                                               const cmsis_nn_dims *filter_dims,
                                               const cmsis_nn_dims *output_dims);
@@ -934,7 +934,7 @@ int32_t arm_convolve_1_x_n_s8_get_buffer_size(const cmsis_nn_conv_params *conv_p
  * @return          The function returns required buffer size(bytes)
  *
  */
-int32_t arm_convolve_1_x_n_s4_get_buffer_size(const cmsis_nn_conv_params *conv_params,
+int32_t riscv_convolve_1_x_n_s4_get_buffer_size(const cmsis_nn_conv_params *conv_params,
                                               const cmsis_nn_dims *input_dims,
                                               const cmsis_nn_dims *filter_dims,
                                               const cmsis_nn_dims *output_dims);
@@ -969,13 +969,13 @@ int32_t arm_convolve_1_x_n_s4_get_buffer_size(const cmsis_nn_conv_params *conv_p
  * @details
  *    - Supported framework: TensorFlow Lite
  *    - Picks one of the the following functions
- *        -# arm_depthwise_conv_s8()
- *        -# arm_depthwise_conv_3x3_s8() - Cortex-M CPUs with DSP extension only
- *        -# arm_depthwise_conv_s8_opt()
- *    - Check details of arm_depthwise_conv_s8_opt() for potential data that can be accessed outside of the
+ *        -# riscv_depthwise_conv_s8()
+ *        -# riscv_depthwise_conv_3x3_s8() - Cortex-M CPUs with DSP extension only
+ *        -# riscv_depthwise_conv_s8_opt()
+ *    - Check details of riscv_depthwise_conv_s8_opt() for potential data that can be accessed outside of the
  * boundary.
  */
-riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s8(const cmsis_nn_context *ctx,
                                                   const cmsis_nn_dw_conv_params *dw_conv_params,
                                                   const cmsis_nn_per_channel_quant_params *quant_params,
                                                   const cmsis_nn_dims *input_dims,
@@ -1018,7 +1018,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s8(const cmsis_nn_context *ctx,
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s4(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s4(const cmsis_nn_context *ctx,
                                                   const cmsis_nn_dw_conv_params *dw_conv_params,
                                                   const cmsis_nn_per_channel_quant_params *quant_params,
                                                   const cmsis_nn_dims *input_dims,
@@ -1031,7 +1031,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s4(const cmsis_nn_context *ctx,
                                                   int8_t *output_data);
 
 /**
- * @brief Get size of additional buffer required by arm_depthwise_conv_wrapper_s8()
+ * @brief Get size of additional buffer required by riscv_depthwise_conv_wrapper_s8()
  *
  * @param[in]      dw_conv_params  Depthwise convolution parameters (e.g. strides, dilations, pads,...)
  *                                 Range of dw_conv_params->input_offset : [-127, 128]
@@ -1043,27 +1043,27 @@ riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s4(const cmsis_nn_context *ctx,
  * @return                         Size of additional memory required for optimizations in bytes.
  *
  */
-int32_t arm_depthwise_conv_wrapper_s8_get_buffer_size(const cmsis_nn_dw_conv_params *dw_conv_params,
+int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size(const cmsis_nn_dw_conv_params *dw_conv_params,
                                                       const cmsis_nn_dims *input_dims,
                                                       const cmsis_nn_dims *filter_dims,
                                                       const cmsis_nn_dims *output_dims);
 
 /**
- * @brief Get size of additional buffer required by arm_depthwise_conv_wrapper_s8() for processors with DSP extension.
- *        Refer to arm_depthwise_conv_wrapper_s8_get_buffer_size() for function argument details.
+ * @brief Get size of additional buffer required by riscv_depthwise_conv_wrapper_s8() for processors with DSP extension.
+ *        Refer to riscv_depthwise_conv_wrapper_s8_get_buffer_size() for function argument details.
  *
  * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_depthwise_conv_wrapper_s8_get_buffer_size().
+ *             riscv_depthwise_conv_wrapper_s8_get_buffer_size().
  *
  */
-int32_t arm_depthwise_conv_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
+int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
                                                           const cmsis_nn_dims *input_dims,
                                                           const cmsis_nn_dims *filter_dims,
                                                           const cmsis_nn_dims *output_dims);
 
 
 /**
- * @brief Get size of additional buffer required by arm_depthwise_conv_wrapper_s4()
+ * @brief Get size of additional buffer required by riscv_depthwise_conv_wrapper_s4()
  *
  * @param[in]      dw_conv_params  Depthwise convolution parameters (e.g. strides, dilations, pads,...)
  *                                 Range of dw_conv_params->input_offset : [-127, 128]
@@ -1075,20 +1075,20 @@ int32_t arm_depthwise_conv_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_dw_conv
  * @return                         Size of additional memory required for optimizations in bytes.
  *
  */
-int32_t arm_depthwise_conv_wrapper_s4_get_buffer_size(const cmsis_nn_dw_conv_params *dw_conv_params,
+int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size(const cmsis_nn_dw_conv_params *dw_conv_params,
                                                       const cmsis_nn_dims *input_dims,
                                                       const cmsis_nn_dims *filter_dims,
                                                       const cmsis_nn_dims *output_dims);
 
 /**
- * @brief Get size of additional buffer required by arm_depthwise_conv_wrapper_s4() for processors with DSP extension.
- *        Refer to arm_depthwise_conv_wrapper_s4_get_buffer_size() for function argument details.
+ * @brief Get size of additional buffer required by riscv_depthwise_conv_wrapper_s4() for processors with DSP extension.
+ *        Refer to riscv_depthwise_conv_wrapper_s4_get_buffer_size() for function argument details.
  *
  * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_depthwise_conv_wrapper_s4_get_buffer_size().
+ *             riscv_depthwise_conv_wrapper_s4_get_buffer_size().
  *
  */
-int32_t arm_depthwise_conv_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
+int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
                                                           const cmsis_nn_dims *input_dims,
                                                           const cmsis_nn_dims *filter_dims,
                                                           const cmsis_nn_dims *output_dims);
@@ -1123,7 +1123,7 @@ int32_t arm_depthwise_conv_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_dw_conv
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-riscv_cmsis_nn_status arm_depthwise_conv_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_depthwise_conv_s8(const cmsis_nn_context *ctx,
                                           const cmsis_nn_dw_conv_params *dw_conv_params,
                                           const cmsis_nn_per_channel_quant_params *quant_params,
                                           const cmsis_nn_dims *input_dims,
@@ -1165,7 +1165,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_s8(const cmsis_nn_context *ctx,
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-riscv_cmsis_nn_status arm_depthwise_conv_s4(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_depthwise_conv_s4(const cmsis_nn_context *ctx,
                                           const cmsis_nn_dw_conv_params *dw_conv_params,
                                           const cmsis_nn_per_channel_quant_params *quant_params,
                                           const cmsis_nn_dims *input_dims,
@@ -1206,7 +1206,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_s4(const cmsis_nn_context *ctx,
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-riscv_cmsis_nn_status arm_depthwise_conv_s16(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_depthwise_conv_s16(const cmsis_nn_context *ctx,
                                            const cmsis_nn_dw_conv_params *dw_conv_params,
                                            const cmsis_nn_per_channel_quant_params *quant_params,
                                            const cmsis_nn_dims *input_dims,
@@ -1248,10 +1248,10 @@ riscv_cmsis_nn_status arm_depthwise_conv_s16(const cmsis_nn_context *ctx,
  * @details
  *    - Supported framework: TensorFlow Lite
  *    - Picks one of the the following functions
- *        -# arm_depthwise_conv_s16()
- *        -# arm_depthwise_conv_fast_s16()  - Cortex-M CPUs with DSP extension only
+ *        -# riscv_depthwise_conv_s16()
+ *        -# riscv_depthwise_conv_fast_s16()  - Cortex-M CPUs with DSP extension only
  */
-riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s16(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s16(const cmsis_nn_context *ctx,
                                                    const cmsis_nn_dw_conv_params *dw_conv_params,
                                                    const cmsis_nn_per_channel_quant_params *quant_params,
                                                    const cmsis_nn_dims *input_dims,
@@ -1264,7 +1264,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s16(const cmsis_nn_context *ctx
                                                    int16_t *output_data);
 
 /**
- * @brief Get size of additional buffer required by arm_depthwise_conv_wrapper_s16()
+ * @brief Get size of additional buffer required by riscv_depthwise_conv_wrapper_s16()
  *
  * @param[in]      dw_conv_params  Depthwise convolution parameters (e.g. strides, dilations, pads,...)
  *                                 Range of dw_conv_params->input_offset : Not used
@@ -1276,20 +1276,20 @@ riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s16(const cmsis_nn_context *ctx
  * @return                         Size of additional memory required for optimizations in bytes.
  *
  */
-int32_t arm_depthwise_conv_wrapper_s16_get_buffer_size(const cmsis_nn_dw_conv_params *dw_conv_params,
+int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size(const cmsis_nn_dw_conv_params *dw_conv_params,
                                                        const cmsis_nn_dims *input_dims,
                                                        const cmsis_nn_dims *filter_dims,
                                                        const cmsis_nn_dims *output_dims);
 
 /**
- * @brief Get size of additional buffer required by arm_depthwise_conv_wrapper_s16() for processors with DSP extension.
- *        Refer to arm_depthwise_conv_wrapper_s16_get_buffer_size() for function argument details.
+ * @brief Get size of additional buffer required by riscv_depthwise_conv_wrapper_s16() for processors with DSP extension.
+ *        Refer to riscv_depthwise_conv_wrapper_s16_get_buffer_size() for function argument details.
  *
  * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_depthwise_conv_wrapper_s16_get_buffer_size().
+ *             riscv_depthwise_conv_wrapper_s16_get_buffer_size().
  *
  */
-int32_t arm_depthwise_conv_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
+int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
                                                            const cmsis_nn_dims *input_dims,
                                                            const cmsis_nn_dims *filter_dims,
                                                            const cmsis_nn_dims *output_dims);
@@ -1297,11 +1297,11 @@ int32_t arm_depthwise_conv_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_dw_con
 
 /**
  * @brief Optimized s16 depthwise convolution function with constraint that in_channel equals out_channel.
- *        Refer arm_depthwise_conv_s16() for function argument details.
+ *        Refer riscv_depthwise_conv_s16() for function argument details.
  *
  * @return     The function returns one of the following
  *                <code>RISCV_CMSIS_NN_ARG_ERROR</code> - ctx-buff == NULL and
- *                                                      arm_depthwise_conv_fast_s16_get_buffer_size() > 0 or
+ *                                                      riscv_depthwise_conv_fast_s16_get_buffer_size() > 0 or
  *                                                      input channel != output channel or
  *                                                      ch_mult != 1
  *
@@ -1314,7 +1314,7 @@ int32_t arm_depthwise_conv_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_dw_con
  *    - Reccomended when number of channels is 4 or greater.
  *
  */
-riscv_cmsis_nn_status arm_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
                                                 const cmsis_nn_dw_conv_params *dw_conv_params,
                                                 const cmsis_nn_per_channel_quant_params *quant_params,
                                                 const cmsis_nn_dims *input_dims,
@@ -1335,11 +1335,11 @@ riscv_cmsis_nn_status arm_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
  * @return          The function returns required buffer size in bytes
  *
  */
-int32_t arm_depthwise_conv_fast_s16_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+int32_t riscv_depthwise_conv_fast_s16_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
 
 /**
  * @brief Optimized s8 depthwise convolution function for 3x3 kernel size with some constraints on
- *        the input arguments(documented below). Refer arm_depthwise_conv_s8() for function
+ *        the input arguments(documented below). Refer riscv_depthwise_conv_s8() for function
  *        argument details.
  *
  * @return     The function returns one of the following
@@ -1355,7 +1355,7 @@ int32_t arm_depthwise_conv_fast_s16_get_buffer_size(const cmsis_nn_dims *input_d
  *      -# Padding along x is either 0 or 1.
  *
  */
-riscv_cmsis_nn_status arm_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
                                               const cmsis_nn_dw_conv_params *dw_conv_params,
                                               const cmsis_nn_per_channel_quant_params *quant_params,
                                               const cmsis_nn_dims *input_dims,
@@ -1369,7 +1369,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
 
 /**
  * @brief Optimized s8 depthwise convolution function with constraint that in_channel equals out_channel.
- *        Refer arm_depthwise_conv_s8() for function argument details.
+ *        Refer riscv_depthwise_conv_s8() for function argument details.
  *
  * @return     The function returns one of the following
  *                <code>RISCV_CMSIS_NN_ARG_ERROR</code> - input channel != output channel or
@@ -1383,7 +1383,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
  *    - Reccomended when number of channels is 4 or greater.
  *
  */
-riscv_cmsis_nn_status arm_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
                                               const cmsis_nn_dw_conv_params *dw_conv_params,
                                               const cmsis_nn_per_channel_quant_params *quant_params,
                                               const cmsis_nn_dims *input_dims,
@@ -1397,7 +1397,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
 
 /**
  * @brief Optimized s4 depthwise convolution function with constraint that in_channel equals out_channel.
- *        Refer arm_depthwise_conv_s4() for function argument details.
+ *        Refer riscv_depthwise_conv_s4() for function argument details.
  *
  * @return     The function returns one of the following
  *                <code>RISCV_CMSIS_NN_ARG_ERROR</code> - input channel != output channel or
@@ -1411,7 +1411,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
  *    - Reccomended when number of channels is 4 or greater.
  *
  */
-riscv_cmsis_nn_status arm_depthwise_conv_s4_opt(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_depthwise_conv_s4_opt(const cmsis_nn_context *ctx,
                                               const cmsis_nn_dw_conv_params *dw_conv_params,
                                               const cmsis_nn_per_channel_quant_params *quant_params,
                                               const cmsis_nn_dims *input_dims,
@@ -1432,7 +1432,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_s4_opt(const cmsis_nn_context *ctx,
  * @return          The function returns required buffer size in bytes
  *
  */
-int32_t arm_depthwise_conv_s8_opt_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+int32_t riscv_depthwise_conv_s8_opt_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
 
 /**
  * @brief Get the required buffer size for optimized s4 depthwise convolution
@@ -1443,7 +1443,7 @@ int32_t arm_depthwise_conv_s8_opt_get_buffer_size(const cmsis_nn_dims *input_dim
  * @return          The function returns required buffer size in bytes
  *
  */
-int32_t arm_depthwise_conv_s4_opt_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+int32_t riscv_depthwise_conv_s4_opt_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
 
 /**
  * @defgroup FC Fully-connected Layer Functions
@@ -2001,7 +2001,7 @@ riscv_cmsis_nn_status riscv_nn_activation_s16(const int16_t *input,
  *    - Supported Framework: TensorFlow Lite
  *
  */
-riscv_cmsis_nn_status arm_avgpool_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_avgpool_s8(const cmsis_nn_context *ctx,
                                    const cmsis_nn_pool_params *pool_params,
                                    const cmsis_nn_dims *input_dims,
                                    const int8_t *input_data,
@@ -2016,17 +2016,17 @@ riscv_cmsis_nn_status arm_avgpool_s8(const cmsis_nn_context *ctx,
  * @return          The function returns required buffer size in bytes
  *
  */
-int32_t arm_avgpool_s8_get_buffer_size(const int dim_dst_width, const int ch_src);
+int32_t riscv_avgpool_s8_get_buffer_size(const int dim_dst_width, const int ch_src);
 
 /**
  * @brief Get the required buffer size for S8 average pooling function for processors with DSP extension.
- *        Refer to arm_avgpool_s8_get_buffer_size() for function argument details.
+ *        Refer to riscv_avgpool_s8_get_buffer_size() for function argument details.
  *
  * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_avgpool_s8_get_buffer_size().
+ *             riscv_avgpool_s8_get_buffer_size().
  *
  */
-int32_t arm_avgpool_s8_get_buffer_size_dsp(const int dim_dst_width, const int ch_src);
+int32_t riscv_avgpool_s8_get_buffer_size_dsp(const int dim_dst_width, const int ch_src);
 
 
 /**
@@ -2055,7 +2055,7 @@ int32_t arm_avgpool_s8_get_buffer_size_dsp(const int dim_dst_width, const int ch
  *    - Supported Framework: TensorFlow Lite
  *
  */
-riscv_cmsis_nn_status arm_avgpool_s16(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_avgpool_s16(const cmsis_nn_context *ctx,
                                     const cmsis_nn_pool_params *pool_params,
                                     const cmsis_nn_dims *input_dims,
                                     const int16_t *input_data,
@@ -2070,17 +2070,17 @@ riscv_cmsis_nn_status arm_avgpool_s16(const cmsis_nn_context *ctx,
  * @return          The function returns required buffer size in bytes
  *
  */
-int32_t arm_avgpool_s16_get_buffer_size(const int dim_dst_width, const int ch_src);
+int32_t riscv_avgpool_s16_get_buffer_size(const int dim_dst_width, const int ch_src);
 
 /**
  * @brief Get the required buffer size for S16 average pooling function for processors with DSP extension.
- *        Refer to arm_avgpool_s16_get_buffer_size() for function argument details.
+ *        Refer to riscv_avgpool_s16_get_buffer_size() for function argument details.
  *
  * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_avgpool_s16_get_buffer_size().
+ *             riscv_avgpool_s16_get_buffer_size().
  *
  */
-int32_t arm_avgpool_s16_get_buffer_size_dsp(const int dim_dst_width, const int ch_src);
+int32_t riscv_avgpool_s16_get_buffer_size_dsp(const int dim_dst_width, const int ch_src);
 
 
 /**
@@ -2110,7 +2110,7 @@ int32_t arm_avgpool_s16_get_buffer_size_dsp(const int dim_dst_width, const int c
  *    - Supported Framework: TensorFlow Lite
  *
  */
-riscv_cmsis_nn_status arm_max_pool_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_max_pool_s8(const cmsis_nn_context *ctx,
                                     const cmsis_nn_pool_params *pool_params,
                                     const cmsis_nn_dims *input_dims,
                                     const int8_t *input_data,
@@ -2145,7 +2145,7 @@ riscv_cmsis_nn_status arm_max_pool_s8(const cmsis_nn_context *ctx,
  *    - Supported Framework: TensorFlow Lite
  *
  */
-riscv_cmsis_nn_status arm_max_pool_s16(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_max_pool_s16(const cmsis_nn_context *ctx,
                                      const cmsis_nn_pool_params *pool_params,
                                      const cmsis_nn_dims *input_dims,
                                      const int16_t *src,
@@ -2173,7 +2173,7 @@ riscv_cmsis_nn_status arm_max_pool_s16(const cmsis_nn_context *ctx,
  * @note Supported framework: TensorFlow Lite micro (bit-accurate)
  *
  */
-void arm_softmax_s8(const int8_t *input,
+void riscv_softmax_s8(const int8_t *input,
                     const int32_t num_rows,
                     const int32_t row_size,
                     const int32_t mult,
@@ -2195,7 +2195,7 @@ void arm_softmax_s8(const int8_t *input,
  * @note Supported framework: TensorFlow Lite micro (bit-accurate)
  *
  */
-void arm_softmax_s8_s16(const int8_t *input,
+void riscv_softmax_s8_s16(const int8_t *input,
                         const int32_t num_rows,
                         const int32_t row_size,
                         const int32_t mult,
@@ -2224,7 +2224,7 @@ void arm_softmax_s8_s16(const int8_t *input,
  * @note Supported framework: TensorFlow Lite micro (bit-accurate)
  *
  */
-riscv_cmsis_nn_status arm_softmax_s16(const int16_t *input,
+riscv_cmsis_nn_status riscv_softmax_s16(const int16_t *input,
                                     const int32_t num_rows,
                                     const int32_t row_size,
                                     const int32_t mult,
@@ -2247,7 +2247,7 @@ riscv_cmsis_nn_status arm_softmax_s16(const int16_t *input,
  *
  */
 
-void arm_softmax_u8(const uint8_t *input,
+void riscv_softmax_u8(const uint8_t *input,
                     const int32_t num_rows,
                     const int32_t row_size,
                     const int32_t mult,
@@ -2269,7 +2269,7 @@ void arm_softmax_u8(const uint8_t *input,
  * @note The output is expected to be in a memory area that does not overlap with the input's
  *
  */
-void arm_reshape_s8(const int8_t *input, int8_t *output, const uint32_t total_size);
+void riscv_reshape_s8(const int8_t *input, int8_t *output, const uint32_t total_size);
 
 /**
  * @defgroup Transpose Transpose Functions
@@ -2293,7 +2293,7 @@ void arm_reshape_s8(const int8_t *input, int8_t *output, const uint32_t total_si
  *                      <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
  *
  */
-riscv_cmsis_nn_status arm_transpose_s8(const int8_t *input_data,
+riscv_cmsis_nn_status riscv_transpose_s8(const int8_t *input_data,
                                      int8_t *const output_data,
                                      const cmsis_nn_dims *const input_dims,
                                      const cmsis_nn_dims *const output_dims,
@@ -2312,7 +2312,7 @@ riscv_cmsis_nn_status arm_transpose_s8(const int8_t *input_data,
  *        i.e.    offset_x = 0
  *                for(i = 0 i < num_input_tensors; ++i)
  *                {
- *                    arm_concatenation_s8_x(&input[i], ..., &output, ..., ..., offset_x)
+ *                    riscv_concatenation_s8_x(&input[i], ..., &output, ..., ..., offset_x)
  *                    offset_x += input_x[i]
  *                }
  *
@@ -2359,7 +2359,7 @@ void riscv_concatenation_s8_x(const int8_t *input,
  *        i.e.    offset_y = 0
  *                for(i = 0 i < num_input_tensors; ++i)
  *                {
- *                    arm_concatenation_s8_y(&input[i], ..., &output, ..., ..., offset_y)
+ *                    riscv_concatenation_s8_y(&input[i], ..., &output, ..., ..., offset_y)
  *                    offset_y += input_y[i]
  *                }
  *
@@ -2406,7 +2406,7 @@ void riscv_concatenation_s8_y(const int8_t *input,
  *        i.e.    offset_z = 0
  *                for(i = 0 i < num_input_tensors; ++i)
  *                {
- *                    arm_concatenation_s8_z(&input[i], ..., &output, ..., ..., offset_z)
+ *                    riscv_concatenation_s8_z(&input[i], ..., &output, ..., ..., offset_z)
  *                    offset_z += input_z[i]
  *                }
  *
@@ -2453,7 +2453,7 @@ void riscv_concatenation_s8_z(const int8_t *input,
  *        i.e.    offset_w = 0
  *                for(i = 0 i < num_input_tensors; ++i)
  *                {
- *                    arm_concatenation_s8_w(&input[i], ..., &output, ..., ..., offset_w)
+ *                    riscv_concatenation_s8_w(&input[i], ..., &output, ..., ..., offset_w)
  *                    offset_w += input_w[i]
  *                }
  *
@@ -2528,7 +2528,7 @@ void riscv_concatenation_s8_w(const int8_t *input,
  * @details
  *    1. Supported framework: TensorFlow Lite micro
  */
-riscv_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_svdf_s8(const cmsis_nn_context *ctx,
                                 const cmsis_nn_context *input_ctx,
                                 const cmsis_nn_context *output_ctx,
                                 const cmsis_nn_svdf_params *svdf_params,
@@ -2577,7 +2577,7 @@ riscv_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
  * @details
  *    1. Supported framework: TensorFlow Lite micro
  */
-riscv_cmsis_nn_status arm_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
+riscv_cmsis_nn_status riscv_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
                                           const cmsis_nn_context *output_ctx,
                                           const cmsis_nn_svdf_params *svdf_params,
                                           const cmsis_nn_per_tensor_quant_params *input_quant_params,
@@ -2596,22 +2596,22 @@ riscv_cmsis_nn_status arm_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
                                           int8_t *output_data);
 
 /**
- * @brief Get size of additional buffer required by arm_svdf_s8().
+ * @brief Get size of additional buffer required by riscv_svdf_s8().
  * @param[in]      filter_dims             dimension of filter
  * @return         The function returns    required buffer size in bytes
  *
  */
-int32_t arm_svdf_s8_get_buffer_size(const cmsis_nn_dims *filter_dims);
+int32_t riscv_svdf_s8_get_buffer_size(const cmsis_nn_dims *filter_dims);
 
 /**
- * @brief Get size of additional buffer required by arm_svdf_s8() for processors with DSP extension.
- *        Refer to arm_svdf_s8_get_buffer_size() for function argument details.
+ * @brief Get size of additional buffer required by riscv_svdf_s8() for processors with DSP extension.
+ *        Refer to riscv_svdf_s8_get_buffer_size() for function argument details.
  *
  * @note       Intended for compilation on Host. If compiling for an Arm target, use
- *             arm_svdf_s8_get_buffer_size().
+ *             riscv_svdf_s8_get_buffer_size().
  *
  */
-int32_t arm_svdf_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
+int32_t riscv_svdf_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
 
 
 /**
@@ -2753,7 +2753,7 @@ riscv_cmsis_nn_status riscv_batch_matmul_s16(const cmsis_nn_context *ctx,
  * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status arm_pad_s8(const int8_t *input,
+riscv_cmsis_nn_status riscv_pad_s8(const int8_t *input,
                                int8_t *output,
                                const int8_t pad_value,
                                const cmsis_nn_dims *input_size,

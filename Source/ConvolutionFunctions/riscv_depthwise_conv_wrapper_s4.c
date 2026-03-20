@@ -47,7 +47,7 @@
  *  Refer header file for details.
  *
  */
-riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s4(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s4(const cmsis_nn_context *ctx,
                                                   const cmsis_nn_dw_conv_params *dw_conv_params,
                                                   const cmsis_nn_per_channel_quant_params *quant_params,
                                                   const cmsis_nn_dims *input_dims,
@@ -63,7 +63,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s4(const cmsis_nn_context *ctx,
     if (1 == dw_conv_params->ch_mult && input_dims->n == 1 && dw_conv_params->dilation.w == 1 &&
         dw_conv_params->dilation.h == 1)
     {
-        status = arm_depthwise_conv_s4_opt(ctx,
+        status = riscv_depthwise_conv_s4_opt(ctx,
                                            dw_conv_params,
                                            quant_params,
                                            input_dims,
@@ -77,7 +77,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s4(const cmsis_nn_context *ctx,
     }
     else
     {
-        status = arm_depthwise_conv_s4(ctx,
+        status = riscv_depthwise_conv_s4(ctx,
                                        dw_conv_params,
                                        quant_params,
                                        input_dims,

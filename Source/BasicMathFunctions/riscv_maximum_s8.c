@@ -100,7 +100,7 @@ riscv_cmsis_nn_status riscv_maximum_s8(const cmsis_nn_context *ctx,
     int32_t flat_size_1 = input_1_batch * input_1_height * input_1_width * input_1_channels;
     int32_t flat_size_2 = input_2_batch * input_2_height * input_2_width * input_2_channels;
 
-    if (arm_check_broadcast_required(input_1_dims, input_2_dims))
+    if (riscv_check_broadcast_required(input_1_dims, input_2_dims))
     {
         if (flat_size_1 == 1)
         {

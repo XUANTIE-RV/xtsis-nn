@@ -71,13 +71,13 @@ void depthwise_int4_1_arm_depthwise_conv_s4_opt(void)
     quant_params.multiplier = (int32_t *)depthwise_int4_1_output_mult;
     quant_params.shift = (int32_t *)depthwise_int4_1_output_shift;
 
-    ctx.size = arm_depthwise_conv_s4_opt_get_buffer_size(&input_dims, &filter_dims);
+    ctx.size = riscv_depthwise_conv_s4_opt_get_buffer_size(&input_dims, &filter_dims);
 
     TEST_ASSERT_TRUE(ctx.size > 0);
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_s4_opt(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_s4_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -99,7 +99,7 @@ void depthwise_int4_1_arm_depthwise_conv_s4_opt(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_int4_1_output_ref, DEPTHWISE_INT4_1_DST_SIZE));
 
     ctx.buf = malloc(ctx.size);
-    result = arm_depthwise_conv_wrapper_s4(&ctx,
+    result = riscv_depthwise_conv_wrapper_s4(&ctx,
                                            &dw_conv_params,
                                            &quant_params,
                                            &input_dims,
@@ -122,7 +122,7 @@ void depthwise_int4_1_arm_depthwise_conv_s4_opt(void)
 
     ctx.size = 0;
     ctx.buf = malloc(ctx.size);
-    result = arm_depthwise_conv_s4(&ctx,
+    result = riscv_depthwise_conv_s4(&ctx,
                                    &dw_conv_params,
                                    &quant_params,
                                    &input_dims,
@@ -188,13 +188,13 @@ void depthwise_int4_2_arm_depthwise_conv_s4_opt(void)
     quant_params.multiplier = (int32_t *)depthwise_int4_2_output_mult;
     quant_params.shift = (int32_t *)depthwise_int4_2_output_shift;
 
-    ctx.size = arm_depthwise_conv_s4_opt_get_buffer_size(&input_dims, &filter_dims);
+    ctx.size = riscv_depthwise_conv_s4_opt_get_buffer_size(&input_dims, &filter_dims);
 
     TEST_ASSERT_TRUE(ctx.size > 0);
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_s4_opt(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_s4_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -215,7 +215,7 @@ void depthwise_int4_2_arm_depthwise_conv_s4_opt(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_int4_2_output_ref, DEPTHWISE_INT4_2_DST_SIZE));
 
     ctx.buf = malloc(ctx.size);
-    result = arm_depthwise_conv_wrapper_s4(&ctx,
+    result = riscv_depthwise_conv_wrapper_s4(&ctx,
                                            &dw_conv_params,
                                            &quant_params,
                                            &input_dims,
@@ -238,7 +238,7 @@ void depthwise_int4_2_arm_depthwise_conv_s4_opt(void)
 
     ctx.size = 0;
     ctx.buf = malloc(ctx.size);
-    result = arm_depthwise_conv_s4(&ctx,
+    result = riscv_depthwise_conv_s4(&ctx,
                                    &dw_conv_params,
                                    &quant_params,
                                    &input_dims,
@@ -304,13 +304,13 @@ void depthwise_int4_3_arm_depthwise_conv_s4_opt(void)
     quant_params.multiplier = (int32_t *)depthwise_int4_3_output_mult;
     quant_params.shift = (int32_t *)depthwise_int4_3_output_shift;
 
-    ctx.size = arm_depthwise_conv_s4_opt_get_buffer_size(&input_dims, &filter_dims);
+    ctx.size = riscv_depthwise_conv_s4_opt_get_buffer_size(&input_dims, &filter_dims);
 
     TEST_ASSERT_TRUE(ctx.size > 0);
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_s4_opt(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_s4_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -332,7 +332,7 @@ void depthwise_int4_3_arm_depthwise_conv_s4_opt(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_int4_3_output_ref, DEPTHWISE_INT4_3_DST_SIZE));
 
     ctx.buf = malloc(ctx.size);
-    result = arm_depthwise_conv_wrapper_s4(&ctx,
+    result = riscv_depthwise_conv_wrapper_s4(&ctx,
                                            &dw_conv_params,
                                            &quant_params,
                                            &input_dims,
@@ -355,7 +355,7 @@ void depthwise_int4_3_arm_depthwise_conv_s4_opt(void)
 
     ctx.size = 0;
     ctx.buf = malloc(ctx.size);
-    result = arm_depthwise_conv_s4(&ctx,
+    result = riscv_depthwise_conv_s4(&ctx,
                                    &dw_conv_params,
                                    &quant_params,
                                    &input_dims,
@@ -421,11 +421,11 @@ void depthwise_int4_4_arm_depthwise_conv_s4_opt(void)
     quant_params.multiplier = (int32_t *)depthwise_int4_4_output_mult;
     quant_params.shift = (int32_t *)depthwise_int4_4_output_shift;
 
-    ctx.size = arm_depthwise_conv_s4_opt_get_buffer_size(&input_dims, &filter_dims);
+    ctx.size = riscv_depthwise_conv_s4_opt_get_buffer_size(&input_dims, &filter_dims);
     TEST_ASSERT_TRUE(ctx.size > 0);
 
     ctx.buf = malloc(ctx.size);
-    riscv_cmsis_nn_status result = arm_depthwise_conv_s4_opt(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_s4_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -448,7 +448,7 @@ void depthwise_int4_4_arm_depthwise_conv_s4_opt(void)
     memset(output, 0, DEPTHWISE_INT4_4_DST_SIZE);
 
     ctx.buf = malloc(ctx.size);
-    result = arm_depthwise_conv_wrapper_s4(&ctx,
+    result = riscv_depthwise_conv_wrapper_s4(&ctx,
                                            &dw_conv_params,
                                            &quant_params,
                                            &input_dims,
@@ -471,7 +471,7 @@ void depthwise_int4_4_arm_depthwise_conv_s4_opt(void)
 
     ctx.size = 0;
     ctx.buf = malloc(ctx.size);
-    result = arm_depthwise_conv_s4(&ctx,
+    result = riscv_depthwise_conv_s4(&ctx,
                                    &dw_conv_params,
                                    &quant_params,
                                    &input_dims,

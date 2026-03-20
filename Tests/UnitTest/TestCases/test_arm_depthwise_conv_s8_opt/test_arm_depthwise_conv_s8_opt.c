@@ -73,7 +73,7 @@ void basic_arm_depthwise_conv_s8_opt(void)
     quant_params.multiplier = (int32_t *)basic_output_mult;
     quant_params.shift = (int32_t *)basic_output_shift;
 
-    ctx.size = arm_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
+    ctx.size = riscv_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
 
 #if defined(ARM_MATH_DSP)
     TEST_ASSERT_TRUE(ctx.size > 0);
@@ -83,7 +83,7 @@ void basic_arm_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -105,13 +105,13 @@ void basic_arm_depthwise_conv_s8_opt(void)
     TEST_ASSERT_TRUE(validate(output, basic_output_ref, BASIC_DST_SIZE));
 
     const int32_t wrapper_buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(wrapper_buf_size, ctx.size);
 
     ctx.buf = malloc(wrapper_buf_size);
 
-    result = arm_depthwise_conv_wrapper_s8(&ctx,
+    result = riscv_depthwise_conv_wrapper_s8(&ctx,
                                            &dw_conv_params,
                                            &quant_params,
                                            &input_dims,
@@ -175,7 +175,7 @@ void depthwise_eq_in_out_ch_arm_depthwise_conv_s8_opt(void)
     quant_params.multiplier = (int32_t *)depthwise_eq_in_out_ch_output_mult;
     quant_params.shift = (int32_t *)depthwise_eq_in_out_ch_output_shift;
 
-    ctx.size = arm_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
+    ctx.size = riscv_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
 
 #if defined(ARM_MATH_DSP)
     TEST_ASSERT_TRUE(ctx.size > 0);
@@ -185,7 +185,7 @@ void depthwise_eq_in_out_ch_arm_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -206,13 +206,13 @@ void depthwise_eq_in_out_ch_arm_depthwise_conv_s8_opt(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_eq_in_out_ch_output_ref, DEPTHWISE_EQ_IN_OUT_CH_DST_SIZE));
 
     const int32_t wrapper_buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(wrapper_buf_size, ctx.size);
 
     ctx.buf = malloc(wrapper_buf_size);
 
-    result = arm_depthwise_conv_wrapper_s8(&ctx,
+    result = riscv_depthwise_conv_wrapper_s8(&ctx,
                                            &dw_conv_params,
                                            &quant_params,
                                            &input_dims,
@@ -276,7 +276,7 @@ void depthwise_sub_block_arm_depthwise_conv_s8_opt(void)
     quant_params.multiplier = (int32_t *)depthwise_sub_block_output_mult;
     quant_params.shift = (int32_t *)depthwise_sub_block_output_shift;
 
-    ctx.size = arm_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
+    ctx.size = riscv_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
 
 #if defined(ARM_MATH_DSP)
     TEST_ASSERT_TRUE(ctx.size > 0);
@@ -286,7 +286,7 @@ void depthwise_sub_block_arm_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -306,13 +306,13 @@ void depthwise_sub_block_arm_depthwise_conv_s8_opt(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_sub_block_output_ref, DEPTHWISE_SUB_BLOCK_DST_SIZE));
 
     const int32_t wrapper_buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(wrapper_buf_size, ctx.size);
 
     ctx.buf = malloc(wrapper_buf_size);
 
-    result = arm_depthwise_conv_wrapper_s8(&ctx,
+    result = riscv_depthwise_conv_wrapper_s8(&ctx,
                                            &dw_conv_params,
                                            &quant_params,
                                            &input_dims,
@@ -376,7 +376,7 @@ void depthwise_out_activation_arm_depthwise_conv_s8_opt(void)
     quant_params.multiplier = (int32_t *)depthwise_out_activation_output_mult;
     quant_params.shift = (int32_t *)depthwise_out_activation_output_shift;
 
-    ctx.size = arm_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
+    ctx.size = riscv_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
 
 #if defined(ARM_MATH_DSP)
     TEST_ASSERT_TRUE(ctx.size > 0);
@@ -386,7 +386,7 @@ void depthwise_out_activation_arm_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -408,14 +408,14 @@ void depthwise_out_activation_arm_depthwise_conv_s8_opt(void)
     memset(output, 0, sizeof(output));
 
     const int32_t buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(buf_size, ctx.size);
 
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    result = arm_depthwise_conv_wrapper_s8(&ctx,
+    result = riscv_depthwise_conv_wrapper_s8(&ctx,
                                            &dw_conv_params,
                                            &quant_params,
                                            &input_dims,
@@ -479,7 +479,7 @@ void depthwise_null_bias_0_arm_depthwise_conv_s8_opt(void)
     quant_params.multiplier = (int32_t *)depthwise_null_bias_0_output_mult;
     quant_params.shift = (int32_t *)depthwise_null_bias_0_output_shift;
 
-    ctx.size = arm_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
+    ctx.size = riscv_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
 
 #if defined(ARM_MATH_DSP)
     TEST_ASSERT_TRUE(ctx.size > 0);
@@ -489,7 +489,7 @@ void depthwise_null_bias_0_arm_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -510,14 +510,14 @@ void depthwise_null_bias_0_arm_depthwise_conv_s8_opt(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_null_bias_0_output_ref, DEPTHWISE_NULL_BIAS_0_DST_SIZE));
 
     const int32_t buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(buf_size, ctx.size);
 
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    result = arm_depthwise_conv_wrapper_s8(&ctx,
+    result = riscv_depthwise_conv_wrapper_s8(&ctx,
                                            &dw_conv_params,
                                            &quant_params,
                                            &input_dims,
@@ -581,7 +581,7 @@ void depthwise_x_stride_arm_depthwise_conv_s8_opt(void)
     quant_params.multiplier = (int32_t *)depthwise_x_stride_output_mult;
     quant_params.shift = (int32_t *)depthwise_x_stride_output_shift;
 
-    ctx.size = arm_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
+    ctx.size = riscv_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
 
 #if defined(ARM_MATH_DSP)
     TEST_ASSERT_TRUE(ctx.size > 0);
@@ -591,7 +591,7 @@ void depthwise_x_stride_arm_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_s8_opt(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -611,13 +611,13 @@ void depthwise_x_stride_arm_depthwise_conv_s8_opt(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_x_stride_output_ref, DEPTHWISE_X_STRIDE_DST_SIZE));
 
     const int32_t wrapper_buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(wrapper_buf_size, ctx.size);
 
     ctx.buf = malloc(wrapper_buf_size);
 
-    result = arm_depthwise_conv_wrapper_s8(&ctx,
+    result = riscv_depthwise_conv_wrapper_s8(&ctx,
                                            &dw_conv_params,
                                            &quant_params,
                                            &input_dims,
@@ -667,9 +667,9 @@ void buffer_size_arm_depthwise_conv_s8_opt(void)
     conv_params.activation.min = DEPTHWISE_X_STRIDE_OUT_ACTIVATION_MIN;
     conv_params.activation.max = DEPTHWISE_X_STRIDE_OUT_ACTIVATION_MAX;
 
-    const int32_t buf_size = arm_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
+    const int32_t buf_size = riscv_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
     const int32_t wrapper_buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(wrapper_buf_size, buf_size);
 }
@@ -708,9 +708,9 @@ void buffer_size_dsp_arm_depthwise_conv_s8_opt(void)
     conv_params.activation.max = DEPTHWISE_X_STRIDE_OUT_ACTIVATION_MAX;
 
     const int32_t wrapper_buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     const int32_t dsp_wrapper_buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size_dsp(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size_dsp(&conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(wrapper_buf_size, dsp_wrapper_buf_size);
 #endif

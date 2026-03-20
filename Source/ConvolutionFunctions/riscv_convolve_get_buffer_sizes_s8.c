@@ -41,7 +41,7 @@
  * @addtogroup GetBufferSizeNNConv
  * @{
  */
-__STATIC_INLINE int32_t arm_convolve_1x1_s8_fast_get_buffer_size_dsp(const cmsis_nn_dims *input_dims)
+__STATIC_INLINE int32_t riscv_convolve_1x1_s8_fast_get_buffer_size_dsp(const cmsis_nn_dims *input_dims)
 {
 #if defined(__ARMCC_VERSION) && (__ARMCC_VERSION >= 6010050)
     return (2 * input_dims->c) * (int32_t)sizeof(int16_t);
@@ -51,7 +51,7 @@ __STATIC_INLINE int32_t arm_convolve_1x1_s8_fast_get_buffer_size_dsp(const cmsis
 #endif
 }
 
-int32_t arm_convolve_s8_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
+int32_t riscv_convolve_s8_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
 {
     const int32_t rhs_cols = filter_dims->w * filter_dims->h * input_dims->c;
     const int32_t remainder = rhs_cols % 4;
@@ -59,7 +59,7 @@ int32_t arm_convolve_s8_get_buffer_size(const cmsis_nn_dims *input_dims, const c
     return (2 * aligned_rhs_cols) * (int32_t)sizeof(int16_t);
 }
 
-int32_t arm_convolve_1_x_n_s8_get_buffer_size(const cmsis_nn_conv_params *conv_params,
+int32_t riscv_convolve_1_x_n_s8_get_buffer_size(const cmsis_nn_conv_params *conv_params,
                                               const cmsis_nn_dims *input_dims,
                                               const cmsis_nn_dims *filter_dims,
                                               const cmsis_nn_dims *output_dims)
@@ -67,13 +67,13 @@ int32_t arm_convolve_1_x_n_s8_get_buffer_size(const cmsis_nn_conv_params *conv_p
     (void)conv_params;
     (void)output_dims;
 
-    return arm_convolve_s8_get_buffer_size(input_dims, filter_dims);
+    return riscv_convolve_s8_get_buffer_size(input_dims, filter_dims);
 }
 
-int32_t arm_convolve_1x1_s8_fast_get_buffer_size(const cmsis_nn_dims *input_dims)
+int32_t riscv_convolve_1x1_s8_fast_get_buffer_size(const cmsis_nn_dims *input_dims)
 {
 #if defined(ARM_MATH_DSP)
-    return arm_convolve_1x1_s8_fast_get_buffer_size_dsp(input_dims);
+    return riscv_convolve_1x1_s8_fast_get_buffer_size_dsp(input_dims);
 #else
     (void)input_dims;
 #endif
@@ -81,19 +81,19 @@ int32_t arm_convolve_1x1_s8_fast_get_buffer_size(const cmsis_nn_dims *input_dims
 }
 
 /*
- * Get the required buffer size for arm_convolve_wrapper_s8. This is the recommended function convolve wrapper s8
+ * Get the required buffer size for riscv_convolve_wrapper_s8. This is the recommended function convolve wrapper s8
  * function.
  *
  * Refer to header file for details.
  *
  */
-int32_t arm_convolve_wrapper_s8_get_buffer_size(const cmsis_nn_conv_params *conv_params,
+int32_t riscv_convolve_wrapper_s8_get_buffer_size(const cmsis_nn_conv_params *conv_params,
                                                 const cmsis_nn_dims *input_dims,
                                                 const cmsis_nn_dims *filter_dims,
                                                 const cmsis_nn_dims *output_dims)
 {
 #if defined(ARM_MATH_DSP)
-    return arm_convolve_wrapper_s8_get_buffer_size_dsp(conv_params, input_dims, filter_dims, output_dims);
+    return riscv_convolve_wrapper_s8_get_buffer_size_dsp(conv_params, input_dims, filter_dims, output_dims);
 #else
     (void)output_dims;
     if ((conv_params->padding.w == 0) && (conv_params->padding.h == 0) && (filter_dims->w == 1) &&
@@ -101,7 +101,7 @@ int32_t arm_convolve_wrapper_s8_get_buffer_size(const cmsis_nn_conv_params *conv
     {
         if ((conv_params->stride.w == 1) && (conv_params->stride.h == 1))
         {
-            return arm_convolve_1x1_s8_fast_get_buffer_size(input_dims);
+            return riscv_convolve_1x1_s8_fast_get_buffer_size(input_dims);
         }
         else
         {
@@ -111,16 +111,16 @@ int32_t arm_convolve_wrapper_s8_get_buffer_size(const cmsis_nn_conv_params *conv
     else if ((input_dims->h == 1) && (conv_params->dilation.w == 1) && (filter_dims->h == 1) &&
              (conv_params->stride.w * input_dims->c % 4 == 0))
     {
-        return arm_convolve_1_x_n_s8_get_buffer_size(conv_params, input_dims, filter_dims, output_dims);
+        return riscv_convolve_1_x_n_s8_get_buffer_size(conv_params, input_dims, filter_dims, output_dims);
     }
     else
     {
-        return arm_convolve_s8_get_buffer_size(input_dims, filter_dims);
+        return riscv_convolve_s8_get_buffer_size(input_dims, filter_dims);
     }
 #endif
 }
 
-int32_t arm_convolve_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
+int32_t riscv_convolve_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
                                                     const cmsis_nn_dims *input_dims,
                                                     const cmsis_nn_dims *filter_dims,
                                                     const cmsis_nn_dims *output_dims)
@@ -131,7 +131,7 @@ int32_t arm_convolve_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_conv_params *
     {
         if ((conv_params->stride.w == 1) && (conv_params->stride.h == 1))
         {
-            return arm_convolve_1x1_s8_fast_get_buffer_size_dsp(input_dims);
+            return riscv_convolve_1x1_s8_fast_get_buffer_size_dsp(input_dims);
         }
         else
         {
@@ -141,11 +141,11 @@ int32_t arm_convolve_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_conv_params *
     else if ((input_dims->h == 1) && (conv_params->dilation.w == 1) && (filter_dims->h == 1) &&
              (conv_params->stride.w * input_dims->c % 4 == 0))
     {
-        return arm_convolve_1_x_n_s8_get_buffer_size(conv_params, input_dims, filter_dims, output_dims);
+        return riscv_convolve_1_x_n_s8_get_buffer_size(conv_params, input_dims, filter_dims, output_dims);
     }
     else
     {
-        return arm_convolve_s8_get_buffer_size(input_dims, filter_dims);
+        return riscv_convolve_s8_get_buffer_size(input_dims, filter_dims);
     }
 }
 

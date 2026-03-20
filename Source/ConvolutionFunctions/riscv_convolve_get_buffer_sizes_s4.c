@@ -42,13 +42,13 @@
  * @{
  */
 
-int32_t arm_convolve_s4_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
+int32_t riscv_convolve_s4_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
 {
     const int32_t rhs_cols = filter_dims->w * filter_dims->h * input_dims->c;
     return (2 * rhs_cols) * (int32_t)sizeof(int16_t);
 }
 
-int32_t arm_convolve_1_x_n_s4_get_buffer_size(const cmsis_nn_conv_params *conv_params,
+int32_t riscv_convolve_1_x_n_s4_get_buffer_size(const cmsis_nn_conv_params *conv_params,
                                               const cmsis_nn_dims *input_dims,
                                               const cmsis_nn_dims *filter_dims,
                                               const cmsis_nn_dims *output_dims)
@@ -56,23 +56,23 @@ int32_t arm_convolve_1_x_n_s4_get_buffer_size(const cmsis_nn_conv_params *conv_p
     (void)conv_params;
     (void)output_dims;
 
-    return arm_convolve_s4_get_buffer_size(input_dims, filter_dims);
+    return riscv_convolve_s4_get_buffer_size(input_dims, filter_dims);
 }
 
-int32_t arm_convolve_1x1_s4_fast_get_buffer_size(const cmsis_nn_dims *input_dims)
+int32_t riscv_convolve_1x1_s4_fast_get_buffer_size(const cmsis_nn_dims *input_dims)
 {
     (void)input_dims;
     return 0;
 }
 
 /*
- * Get the required buffer size for arm_convolve_wrapper_s4. This is the
+ * Get the required buffer size for riscv_convolve_wrapper_s4. This is the
  * recommended convolve wrapper s4 function.
  *
  * Refer to header file for details.
  *
  */
-int32_t arm_convolve_wrapper_s4_get_buffer_size(const cmsis_nn_conv_params *conv_params,
+int32_t riscv_convolve_wrapper_s4_get_buffer_size(const cmsis_nn_conv_params *conv_params,
                                                 const cmsis_nn_dims *input_dims,
                                                 const cmsis_nn_dims *filter_dims,
                                                 const cmsis_nn_dims *output_dims)
@@ -83,7 +83,7 @@ int32_t arm_convolve_wrapper_s4_get_buffer_size(const cmsis_nn_conv_params *conv
     {
         if ((conv_params->stride.w == 1) && (conv_params->stride.h == 1))
         {
-            return arm_convolve_1x1_s4_fast_get_buffer_size(input_dims);
+            return riscv_convolve_1x1_s4_fast_get_buffer_size(input_dims);
         }
         else
         {
@@ -92,16 +92,16 @@ int32_t arm_convolve_wrapper_s4_get_buffer_size(const cmsis_nn_conv_params *conv
     }
     else
     {
-        return arm_convolve_s4_get_buffer_size(input_dims, filter_dims);
+        return riscv_convolve_s4_get_buffer_size(input_dims, filter_dims);
     }
 }
 
-int32_t arm_convolve_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
+int32_t riscv_convolve_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
                                                     const cmsis_nn_dims *input_dims,
                                                     const cmsis_nn_dims *filter_dims,
                                                     const cmsis_nn_dims *output_dims)
 {
-    return arm_convolve_wrapper_s4_get_buffer_size(conv_params, input_dims, filter_dims, output_dims);
+    return riscv_convolve_wrapper_s4_get_buffer_size(conv_params, input_dims, filter_dims, output_dims);
 }
 /**
  * @} end of GetBufferSizeNNConv group

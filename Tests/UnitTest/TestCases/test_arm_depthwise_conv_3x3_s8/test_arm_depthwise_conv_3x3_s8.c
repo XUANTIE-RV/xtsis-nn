@@ -74,7 +74,7 @@ void depthwise_kernel_3x3_arm_depthwise_conv_3x3_s8(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_3x3_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_3x3_s8(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -97,14 +97,14 @@ void depthwise_kernel_3x3_arm_depthwise_conv_3x3_s8(void)
     memset(output, 0, sizeof(output));
 
     const int32_t buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(buf_size, 0);
 
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    result = arm_depthwise_conv_wrapper_s8(&ctx,
+    result = riscv_depthwise_conv_wrapper_s8(&ctx,
                                            &dw_conv_params,
                                            &quant_params,
                                            &input_dims,
@@ -172,7 +172,7 @@ void depthwise_kernel_3x3_arm_depthwise_conv_3x3_1_s8(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_3x3_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_3x3_s8(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -193,7 +193,7 @@ void depthwise_kernel_3x3_arm_depthwise_conv_3x3_1_s8(void)
 
     const riscv_cmsis_nn_status expected_wrapper = RISCV_CMSIS_NN_SUCCESS;
     const int32_t buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
     // Not 3x3 variant since negative test.
 #if defined(ARM_MATH_DSP)
@@ -205,7 +205,7 @@ void depthwise_kernel_3x3_arm_depthwise_conv_3x3_1_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    result = arm_depthwise_conv_wrapper_s8(&ctx,
+    result = riscv_depthwise_conv_wrapper_s8(&ctx,
                                            &dw_conv_params,
                                            &quant_params,
                                            &input_dims,
@@ -273,7 +273,7 @@ void depthwise_kernel_3x3_null_bias_arm_depthwise_conv_3x3_null_bias_s8(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_3x3_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_3x3_s8(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -296,14 +296,14 @@ void depthwise_kernel_3x3_null_bias_arm_depthwise_conv_3x3_null_bias_s8(void)
 
     const riscv_cmsis_nn_status expected_wrapper = RISCV_CMSIS_NN_SUCCESS;
     const int32_t buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(buf_size, 0);
 
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    result = arm_depthwise_conv_wrapper_s8(&ctx,
+    result = riscv_depthwise_conv_wrapper_s8(&ctx,
                                            &dw_conv_params,
                                            &quant_params,
                                            &input_dims,
@@ -371,7 +371,7 @@ void stride2pad1_arm_depthwise_conv_3x3_s8(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_3x3_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_3x3_s8(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -394,14 +394,14 @@ void stride2pad1_arm_depthwise_conv_3x3_s8(void)
     memset(output, 0, sizeof(output));
 
     const int32_t buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(buf_size, 0);
 
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    result = arm_depthwise_conv_wrapper_s8(&ctx,
+    result = riscv_depthwise_conv_wrapper_s8(&ctx,
                                            &dw_conv_params,
                                            &quant_params,
                                            &input_dims,
@@ -456,9 +456,9 @@ void buffer_size_dsp_arm_depthwise_conv_3x3_s8(void)
     conv_params.activation.max = DEPTHWISE_KERNEL_3X3_NULL_BIAS_OUT_ACTIVATION_MAX;
 
     const int32_t wrapper_buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     const int32_t dsp_wrapper_buf_size =
-        arm_depthwise_conv_wrapper_s8_get_buffer_size_dsp(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size_dsp(&conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(wrapper_buf_size, dsp_wrapper_buf_size);
 #endif

@@ -37,7 +37,7 @@
  * @{
  */
 
-riscv_cmsis_nn_status arm_softmax_s16(const int16_t *input,
+riscv_cmsis_nn_status riscv_softmax_s16(const int16_t *input,
                                     const int32_t num_rows,
                                     const int32_t row_size,
                                     const int32_t mult,

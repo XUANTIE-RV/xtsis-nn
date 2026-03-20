@@ -49,7 +49,7 @@
  *
  */
 
-riscv_cmsis_nn_status arm_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
                                                 const cmsis_nn_dw_conv_params *dw_conv_params,
                                                 const cmsis_nn_per_channel_quant_params *quant_params,
                                                 const cmsis_nn_dims *input_dims,
@@ -75,7 +75,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
         return RISCV_CMSIS_NN_ARG_ERROR;
     }
 
-    if (ctx->buf == NULL && arm_depthwise_conv_fast_s16_get_buffer_size(input_dims, filter_dims) > 0)
+    if (ctx->buf == NULL && riscv_depthwise_conv_fast_s16_get_buffer_size(input_dims, filter_dims) > 0)
     {
         return RISCV_CMSIS_NN_ARG_ERROR;
     }
@@ -146,7 +146,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
                         }
                         else
                         {
-                            arm_memcpy_q15(&col_buffer[index],
+                            riscv_memcpy_q15(&col_buffer[index],
                                            input + (idx_y * input_x + idx_x) * input_ch,
                                            input_ch * sizeof(int16_t));
                         }
@@ -312,7 +312,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
     }
 #else
     /* Run the following code as reference implementation for Cortex-M0 and Cortex-M3 */
-    return arm_depthwise_conv_s16(ctx,
+    return riscv_depthwise_conv_s16(ctx,
                                   dw_conv_params,
                                   quant_params,
                                   input_dims,

@@ -46,7 +46,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status arm_transpose_conv_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_transpose_conv_s8(const cmsis_nn_context *ctx,
                                           const cmsis_nn_context *output_ctx,
                                           const cmsis_nn_transpose_conv_params *transpose_conv_params,
                                           const cmsis_nn_per_channel_quant_params *quant_params,
@@ -107,12 +107,12 @@ riscv_cmsis_nn_status arm_transpose_conv_s8(const cmsis_nn_context *ctx,
         {
             for (int x = 0; x < buf_x_elements * buf_y; x++)
             {
-                arm_memcpy_s8((int8_t *)(buf + x * output_ch), (const int8_t *)bias_data, output_ch * sizeof(int32_t));
+                riscv_memcpy_s8((int8_t *)(buf + x * output_ch), (const int8_t *)bias_data, output_ch * sizeof(int32_t));
             }
         }
         else
         {
-            arm_memset_s8((int8_t *)buf, 0, buf_size * sizeof(int32_t));
+            riscv_memset_s8((int8_t *)buf, 0, buf_size * sizeof(int32_t));
         }
 
         int32_t buf_row = 0;
@@ -167,14 +167,14 @@ riscv_cmsis_nn_status arm_transpose_conv_s8(const cmsis_nn_context *ctx,
                     {
                         for (int x = 0; x < buf_x_elements; x++)
                         {
-                            arm_memcpy_s8((int8_t *)(buf + buf_row + x * output_ch),
+                            riscv_memcpy_s8((int8_t *)(buf + buf_row + x * output_ch),
                                           (const int8_t *)bias_data,
                                           output_ch * sizeof(int32_t));
                         }
                     }
                     else
                     {
-                        arm_memset_s8((int8_t *)(buf + buf_row), 0, buf_x * sizeof(int32_t));
+                        riscv_memset_s8((int8_t *)(buf + buf_row), 0, buf_x * sizeof(int32_t));
                     }
 
                     // Next row in the rolling buffer

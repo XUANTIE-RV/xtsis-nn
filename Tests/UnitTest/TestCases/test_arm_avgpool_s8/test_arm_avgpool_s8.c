@@ -59,11 +59,11 @@ void avgpooling_arm_avgpool_s8(void)
     pool_params.activation.min = AVGPOOLING_ACTIVATION_MIN;
     pool_params.activation.max = AVGPOOLING_ACTIVATION_MAX;
 
-    ctx.size = arm_avgpool_s8_get_buffer_size(AVGPOOLING_OUTPUT_W, AVGPOOLING_INPUT_C);
+    ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_OUTPUT_W, AVGPOOLING_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
     riscv_cmsis_nn_status result =
-        arm_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+        riscv_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
     {
@@ -109,11 +109,11 @@ void avgpooling_1_arm_avgpool_s8(void)
     pool_params.activation.min = AVGPOOLING_1_ACTIVATION_MIN;
     pool_params.activation.max = AVGPOOLING_1_ACTIVATION_MAX;
 
-    ctx.size = arm_avgpool_s8_get_buffer_size(AVGPOOLING_1_OUTPUT_W, AVGPOOLING_1_INPUT_C);
+    ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_1_OUTPUT_W, AVGPOOLING_1_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
     riscv_cmsis_nn_status result =
-        arm_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+        riscv_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
     {
@@ -159,11 +159,11 @@ void avgpooling_2_arm_avgpool_s8(void)
     pool_params.activation.min = AVGPOOLING_2_ACTIVATION_MIN;
     pool_params.activation.max = AVGPOOLING_2_ACTIVATION_MAX;
 
-    ctx.size = arm_avgpool_s8_get_buffer_size(AVGPOOLING_2_OUTPUT_W, AVGPOOLING_2_INPUT_C);
+    ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_2_OUTPUT_W, AVGPOOLING_2_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
     riscv_cmsis_nn_status result =
-        arm_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+        riscv_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
     {
@@ -209,11 +209,11 @@ void avgpooling_3_arm_avgpool_s8(void)
     pool_params.activation.min = AVGPOOLING_3_ACTIVATION_MIN;
     pool_params.activation.max = AVGPOOLING_3_ACTIVATION_MAX;
 
-    ctx.size = arm_avgpool_s8_get_buffer_size(AVGPOOLING_3_OUTPUT_W, AVGPOOLING_3_INPUT_C);
+    ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_3_OUTPUT_W, AVGPOOLING_3_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
     riscv_cmsis_nn_status result =
-        arm_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+        riscv_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
     {
@@ -259,11 +259,11 @@ void avgpooling_4_arm_avgpool_s8(void)
     pool_params.activation.min = AVGPOOLING_4_ACTIVATION_MIN;
     pool_params.activation.max = AVGPOOLING_4_ACTIVATION_MAX;
 
-    ctx.size = arm_avgpool_s8_get_buffer_size(AVGPOOLING_4_OUTPUT_W, AVGPOOLING_4_INPUT_C);
+    ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_4_OUTPUT_W, AVGPOOLING_4_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
     riscv_cmsis_nn_status result =
-        arm_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+        riscv_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
     {
@@ -309,11 +309,11 @@ void avgpooling_5_arm_avgpool_s8(void)
     pool_params.activation.min = AVGPOOLING_5_ACTIVATION_MIN;
     pool_params.activation.max = AVGPOOLING_5_ACTIVATION_MAX;
 
-    ctx.size = arm_avgpool_s8_get_buffer_size(AVGPOOLING_5_OUTPUT_W, AVGPOOLING_5_INPUT_C);
+    ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_5_OUTPUT_W, AVGPOOLING_5_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
     riscv_cmsis_nn_status result =
-        arm_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+        riscv_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
     {
@@ -331,8 +331,8 @@ void avgpooling_5_arm_avgpool_s8(void)
 void buffer_size_dsp_arm_avgpool_s8(void)
 {
 #if defined(ARM_MATH_DSP)
-    const int32_t buf_size = arm_avgpool_s8_get_buffer_size(AVGPOOLING_5_OUTPUT_W, AVGPOOLING_5_INPUT_C);
-    const int32_t dsp_buf_size = arm_avgpool_s8_get_buffer_size_dsp(AVGPOOLING_5_OUTPUT_W, AVGPOOLING_5_INPUT_C);
+    const int32_t buf_size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_5_OUTPUT_W, AVGPOOLING_5_INPUT_C);
+    const int32_t dsp_buf_size = riscv_avgpool_s8_get_buffer_size_dsp(AVGPOOLING_5_OUTPUT_W, AVGPOOLING_5_INPUT_C);
 
     TEST_ASSERT_EQUAL(buf_size, dsp_buf_size);
 #endif
@@ -370,11 +370,11 @@ void avgpooling_param_fail_arm_avgpool_s8(void)
     pool_params.activation.min = AVGPOOLING_5_ACTIVATION_MIN;
     pool_params.activation.max = AVGPOOLING_5_ACTIVATION_MAX;
 
-    ctx.size = arm_avgpool_s8_get_buffer_size(AVGPOOLING_5_OUTPUT_W, AVGPOOLING_5_INPUT_C);
+    ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_5_OUTPUT_W, AVGPOOLING_5_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
     riscv_cmsis_nn_status result =
-        arm_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+        riscv_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
     {

@@ -43,13 +43,13 @@
  */
 
 /*
- * Get the required buffer size for arm_transpose_conv_s8. This is the recommended transpose conv s8 get buffer size
+ * Get the required buffer size for riscv_transpose_conv_s8. This is the recommended transpose conv s8 get buffer size
  * function.
  *
  * Refer to header file for details.
  *
  */
-int32_t arm_transpose_conv_s8_get_buffer_size(const cmsis_nn_transpose_conv_params *transpose_conv_params,
+int32_t riscv_transpose_conv_s8_get_buffer_size(const cmsis_nn_transpose_conv_params *transpose_conv_params,
                                               const cmsis_nn_dims *input_dims,
                                               const cmsis_nn_dims *filter_dims,
                                               const cmsis_nn_dims *out_dims)
@@ -65,7 +65,7 @@ int32_t arm_transpose_conv_s8_get_buffer_size(const cmsis_nn_transpose_conv_para
                                                        input_dims->h * transpose_conv_params->stride.h,
                                                        input_dims->w * transpose_conv_params->stride.w,
                                                        input_dims->c};
-        return arm_convolve_s8_get_buffer_size(&reverse_conv_input_dims, filter_dims);
+        return riscv_convolve_s8_get_buffer_size(&reverse_conv_input_dims, filter_dims);
     }
     else
     {
@@ -77,7 +77,7 @@ int32_t arm_transpose_conv_s8_get_buffer_size(const cmsis_nn_transpose_conv_para
     }
 }
 
-int32_t arm_transpose_conv_s8_get_reverse_conv_buffer_size(const cmsis_nn_transpose_conv_params *transpose_conv_params,
+int32_t riscv_transpose_conv_s8_get_reverse_conv_buffer_size(const cmsis_nn_transpose_conv_params *transpose_conv_params,
                                                            const cmsis_nn_dims *input_dims,
                                                            const cmsis_nn_dims *filter_dims)
 {

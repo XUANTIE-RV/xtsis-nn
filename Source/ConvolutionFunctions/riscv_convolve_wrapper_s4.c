@@ -48,7 +48,7 @@
  *
  */
 
-riscv_cmsis_nn_status arm_convolve_wrapper_s4(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_wrapper_s4(const cmsis_nn_context *ctx,
                                             const cmsis_nn_conv_params *conv_params,
                                             const cmsis_nn_per_channel_quant_params *quant_params,
                                             const cmsis_nn_dims *input_dims,
@@ -65,7 +65,7 @@ riscv_cmsis_nn_status arm_convolve_wrapper_s4(const cmsis_nn_context *ctx,
     {
         if ((conv_params->stride.w == 1) && (conv_params->stride.h == 1))
         {
-            return arm_convolve_1x1_s4_fast(ctx,
+            return riscv_convolve_1x1_s4_fast(ctx,
                                             conv_params,
                                             quant_params,
                                             input_dims,
@@ -79,7 +79,7 @@ riscv_cmsis_nn_status arm_convolve_wrapper_s4(const cmsis_nn_context *ctx,
         }
         else
         {
-            return arm_convolve_1x1_s4(ctx,
+            return riscv_convolve_1x1_s4(ctx,
                                        conv_params,
                                        quant_params,
                                        input_dims,
@@ -95,7 +95,7 @@ riscv_cmsis_nn_status arm_convolve_wrapper_s4(const cmsis_nn_context *ctx,
     else if ((input_dims->h == 1) && conv_params->dilation.w == 1 && (filter_dims->h == 1) &&
              ((conv_params->stride.w * input_dims->c) % 4 == 0) && (input_dims->c == filter_dims->c))
     {
-        return arm_convolve_1_x_n_s4(ctx,
+        return riscv_convolve_1_x_n_s4(ctx,
                                      conv_params,
                                      quant_params,
                                      input_dims,
@@ -109,7 +109,7 @@ riscv_cmsis_nn_status arm_convolve_wrapper_s4(const cmsis_nn_context *ctx,
     }
     else
     {
-        return arm_convolve_s4(ctx,
+        return riscv_convolve_s4(ctx,
                                conv_params,
                                quant_params,
                                input_dims,

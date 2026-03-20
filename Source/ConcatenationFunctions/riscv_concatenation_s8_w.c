@@ -59,7 +59,7 @@ void riscv_concatenation_s8_w(const int8_t *input,
 
     output += offset_w * (input_x * input_y * input_z);
 
-    arm_memcpy_s8(output, input, input_copy_size);
+    riscv_memcpy_s8(output, input, input_copy_size);
 }
 
 /**

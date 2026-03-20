@@ -47,7 +47,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status arm_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
                                              const cmsis_nn_conv_params *conv_params,
                                              const cmsis_nn_per_channel_quant_params *quant_params,
                                              const cmsis_nn_dims *input_dims,
@@ -93,7 +93,7 @@ riscv_cmsis_nn_status arm_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
             {
                 for (int32_t k_x = 0, i_out_x = 0; i_out_x < output_w; i_out_x++, k_x += rhs_cols)
                 {
-                    arm_s8_to_s16_unordered_with_offset(ip + k_x, im2col_buf, rhs_cols, conv_params->input_offset);
+                    riscv_s8_to_s16_unordered_with_offset(ip + k_x, im2col_buf, rhs_cols, conv_params->input_offset);
                     im2col_buf += rhs_cols;
                     lhs_rows++;
                     if (lhs_rows == 2)

@@ -48,7 +48,7 @@
  *
  */
 
-riscv_cmsis_nn_status arm_convolve_wrapper_s16(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_wrapper_s16(const cmsis_nn_context *ctx,
                                              const cmsis_nn_conv_params *conv_params,
                                              const cmsis_nn_per_channel_quant_params *quant_params,
                                              const cmsis_nn_dims *input_dims,
@@ -60,7 +60,7 @@ riscv_cmsis_nn_status arm_convolve_wrapper_s16(const cmsis_nn_context *ctx,
                                              const cmsis_nn_dims *output_dims,
                                              int16_t *output_data)
 {
-    return arm_convolve_s16(ctx,
+    return riscv_convolve_s16(ctx,
                             conv_params,
                             quant_params,
                             input_dims,

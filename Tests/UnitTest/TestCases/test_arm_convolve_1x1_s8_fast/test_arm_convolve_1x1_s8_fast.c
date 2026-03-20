@@ -74,11 +74,11 @@ void kernel1x1_arm_convolve_1x1_s8_fast(void)
     quant_params.multiplier = (int32_t *)kernel1x1_output_mult;
     quant_params.shift = (int32_t *)kernel1x1_output_shift;
 
-    const int32_t buf_size = arm_convolve_1x1_s8_fast_get_buffer_size(&input_dims);
+    const int32_t buf_size = riscv_convolve_1x1_s8_fast_get_buffer_size(&input_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_1x1_s8_fast(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_1x1_s8_fast(&ctx,
                                                           &conv_params,
                                                           &quant_params,
                                                           &input_dims,
@@ -148,11 +148,11 @@ void kernel1x1_stride_x_arm_convolve_1x1_s8(void)
     quant_params.multiplier = (int32_t *)kernel1x1_stride_x_output_mult;
     quant_params.shift = (int32_t *)kernel1x1_stride_x_output_shift;
 
-    const int32_t buf_size = arm_convolve_1x1_s8_fast_get_buffer_size(&input_dims);
+    const int32_t buf_size = riscv_convolve_1x1_s8_fast_get_buffer_size(&input_dims);
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_1x1_s8_fast(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_1x1_s8_fast(&ctx,
                                                           &conv_params,
                                                           &quant_params,
                                                           &input_dims,
@@ -172,7 +172,7 @@ void kernel1x1_stride_x_arm_convolve_1x1_s8(void)
     }
     TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_ARG_ERROR, result);
 
-    result = arm_convolve_1x1_s8(&ctx,
+    result = riscv_convolve_1x1_s8(&ctx,
                                  &conv_params,
                                  &quant_params,
                                  &input_dims,
@@ -237,11 +237,11 @@ void kernel1x1_stride_x_y_arm_convolve_1x1_s8(void)
     quant_params.shift = (int32_t *)kernel1x1_stride_x_y_output_shift;
 
     const int32_t buf_size =
-        arm_convolve_wrapper_s8_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_convolve_wrapper_s8_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    riscv_cmsis_nn_status result = arm_convolve_wrapper_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_wrapper_s8(&ctx,
                                                          &conv_params,
                                                          &quant_params,
                                                          &input_dims,
@@ -263,7 +263,7 @@ void kernel1x1_stride_x_y_arm_convolve_1x1_s8(void)
     }
     memset(output, 0, sizeof(output));
 
-    result = arm_convolve_1x1_s8(&ctx,
+    result = riscv_convolve_1x1_s8(&ctx,
                                  &conv_params,
                                  &quant_params,
                                  &input_dims,
@@ -330,7 +330,7 @@ void kernel1x1_stride_x_y_1_arm_convolve_1x1_s8(void)
     ctx.size = 0;
     ctx.buf = NULL;
 
-    riscv_cmsis_nn_status result = arm_convolve_1x1_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_1x1_s8(&ctx,
                                                      &conv_params,
                                                      &quant_params,
                                                      &input_dims,
@@ -397,7 +397,7 @@ void kernel1x1_stride_x_y_2_arm_convolve_1x1_s8(void)
     ctx.size = 0;
     ctx.buf = NULL;
 
-    riscv_cmsis_nn_status result = arm_convolve_1x1_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_1x1_s8(&ctx,
                                                      &conv_params,
                                                      &quant_params,
                                                      &input_dims,
@@ -445,9 +445,9 @@ void buffer_size_arm_convolve_1x1_s8_fast(void)
     TEST_ASSERT_EQUAL(conv_params.stride.w, 1);
     TEST_ASSERT_EQUAL(conv_params.stride.h, 1);
 
-    const int32_t buf_size = arm_convolve_1x1_s8_fast_get_buffer_size(&input_dims);
+    const int32_t buf_size = riscv_convolve_1x1_s8_fast_get_buffer_size(&input_dims);
     const int32_t wrapper_buf_size =
-        arm_convolve_wrapper_s8_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_convolve_wrapper_s8_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(wrapper_buf_size, buf_size);
 }
@@ -484,9 +484,9 @@ void buffer_size_dsp_arm_convolve_1x1_s8_fast(void)
     conv_params.activation.max = KERNEL1X1_STRIDE_X_Y_2_OUT_ACTIVATION_MAX;
 
     const int32_t wrapper_buf_size =
-        arm_convolve_wrapper_s8_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_convolve_wrapper_s8_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     const int32_t dsp_wrapper_buf_size =
-        arm_convolve_wrapper_s8_get_buffer_size_dsp(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_convolve_wrapper_s8_get_buffer_size_dsp(&conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(wrapper_buf_size, dsp_wrapper_buf_size);
 #endif

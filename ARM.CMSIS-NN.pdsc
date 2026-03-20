@@ -84,8 +84,8 @@
         <file category="source" name="Source/SVDFunctions/riscv_svdf_s8.c"/>
         <file category="source" name="Source/SVDFunctions/riscv_svdf_state_s16_s8.c"/>
         <file category="source" name="Source/SVDFunctions/riscv_svdf_get_buffer_sizes_s8.c"/>
-        <file category="source" name="Source/PoolingFunctions/arm_max_pool_s8.c"/>
-        <file category="source" name="Source/PoolingFunctions/arm_max_pool_s16.c"/>
+        <file category="source" name="Source/PoolingFunctions/riscv_max_pool_s8.c"/>
+        <file category="source" name="Source/PoolingFunctions/riscv_max_pool_s16.c"/>
         <file category="source" name="Source/PoolingFunctions/arm_avgpool_s8.c"/>
         <file category="source" name="Source/PoolingFunctions/arm_avgpool_get_buffer_sizes_s16.c"/>
         <file category="source" name="Source/PoolingFunctions/arm_avgpool_get_buffer_sizes_s8.c"/>
@@ -152,7 +152,7 @@
         <file category="source" name="Source/SoftmaxFunctions/riscv_softmax_s8_s16.c"/>
         <file category="source" name="Source/SoftmaxFunctions/riscv_softmax_s16.c"/>
         <file category="source" name="Source/SoftmaxFunctions/riscv_softmax_u8.c"/>
-        <file category="source" name="Source/PadFunctions/arm_pad_s8.c"/>
+        <file category="source" name="Source/PadFunctions/riscv_pad_s8.c"/>
       </files>
     </component>
   </components>

@@ -71,7 +71,7 @@ static void scale_q31_to_q15_and_clamp(const int32_t *buffer,
  * Refer to header file for details.
  *
  */
-riscv_cmsis_nn_status arm_avgpool_s16(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_avgpool_s16(const cmsis_nn_context *ctx,
                                     const cmsis_nn_pool_params *pool_params,
                                     const cmsis_nn_dims *input_dims,
                                     const int16_t *src,

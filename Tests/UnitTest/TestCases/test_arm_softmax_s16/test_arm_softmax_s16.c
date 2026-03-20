@@ -40,7 +40,7 @@ void softmax_s16_arm_softmax_s16(void)
 
     for (int i = 0; i < REPEAT_NUM; i++)
     {
-        arm_softmax_s16(input_data, num_rows, row_size, mult, shift, &softmax_params, output);
+        riscv_softmax_s16(input_data, num_rows, row_size, mult, shift, &softmax_params, output);
         TEST_ASSERT_TRUE(validate_s16(output, softmax_s16_output_ref, SOFTMAX_S16_DST_SIZE));
     }
 }

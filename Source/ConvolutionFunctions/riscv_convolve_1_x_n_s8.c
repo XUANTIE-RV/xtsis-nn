@@ -46,7 +46,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status arm_convolve_1_x_n_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_1_x_n_s8(const cmsis_nn_context *ctx,
                                           const cmsis_nn_conv_params *conv_params,
                                           const cmsis_nn_per_channel_quant_params *quant_params,
                                           const cmsis_nn_dims *input_dims,
@@ -67,7 +67,7 @@ riscv_cmsis_nn_status arm_convolve_1_x_n_s8(const cmsis_nn_context *ctx,
         return RISCV_CMSIS_NN_ARG_ERROR;
     }
 
-    status = arm_convolve_s8(ctx,
+    status = riscv_convolve_s8(ctx,
                              conv_params,
                              quant_params,
                              input_dims,

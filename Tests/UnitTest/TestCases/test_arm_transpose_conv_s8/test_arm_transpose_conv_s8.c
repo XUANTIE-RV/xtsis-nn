@@ -78,16 +78,16 @@ void transpose_conv_1_arm_transpose_conv_s8(void)
     quant_params.shift = (int32_t *)transpose_conv_1_output_shift;
 
     const int32_t buf_size =
-        arm_transpose_conv_s8_get_buffer_size(&transpose_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_transpose_conv_s8_get_buffer_size(&transpose_conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
     const int32_t reverse_conv_buf_size =
-        arm_transpose_conv_s8_get_reverse_conv_buffer_size(&transpose_conv_params, &input_dims, &filter_dims);
+        riscv_transpose_conv_s8_get_reverse_conv_buffer_size(&transpose_conv_params, &input_dims, &filter_dims);
     reverse_conv_ctx.buf = malloc(reverse_conv_buf_size);
     reverse_conv_ctx.size = reverse_conv_buf_size;
 
-    riscv_cmsis_nn_status result = arm_transpose_conv_wrapper_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_transpose_conv_wrapper_s8(&ctx,
                                                                &reverse_conv_ctx,
                                                                &transpose_conv_params,
                                                                &quant_params,
@@ -169,16 +169,16 @@ void transpose_conv_2_arm_transpose_conv_s8(void)
     quant_params.shift = (int32_t *)transpose_conv_2_output_shift;
 
     const int32_t buf_size =
-        arm_transpose_conv_s8_get_buffer_size(&transpose_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_transpose_conv_s8_get_buffer_size(&transpose_conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
     const int32_t reverse_conv_buf_size =
-        arm_transpose_conv_s8_get_reverse_conv_buffer_size(&transpose_conv_params, &input_dims, &filter_dims);
+        riscv_transpose_conv_s8_get_reverse_conv_buffer_size(&transpose_conv_params, &input_dims, &filter_dims);
     reverse_conv_ctx.buf = malloc(reverse_conv_buf_size);
     reverse_conv_ctx.size = reverse_conv_buf_size;
 
-    riscv_cmsis_nn_status result = arm_transpose_conv_wrapper_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_transpose_conv_wrapper_s8(&ctx,
                                                                &reverse_conv_ctx,
                                                                &transpose_conv_params,
                                                                &quant_params,
@@ -259,16 +259,16 @@ void transpose_conv_3_arm_transpose_conv_s8(void)
     quant_params.shift = (int32_t *)transpose_conv_3_output_shift;
 
     const int32_t buf_size =
-        arm_transpose_conv_s8_get_buffer_size(&transpose_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_transpose_conv_s8_get_buffer_size(&transpose_conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
     const int32_t reverse_conv_buf_size =
-        arm_transpose_conv_s8_get_reverse_conv_buffer_size(&transpose_conv_params, &input_dims, &filter_dims);
+        riscv_transpose_conv_s8_get_reverse_conv_buffer_size(&transpose_conv_params, &input_dims, &filter_dims);
     reverse_conv_ctx.buf = malloc(reverse_conv_buf_size);
     reverse_conv_ctx.size = reverse_conv_buf_size;
 
-    riscv_cmsis_nn_status result = arm_transpose_conv_wrapper_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_transpose_conv_wrapper_s8(&ctx,
                                                                &reverse_conv_ctx,
                                                                &transpose_conv_params,
                                                                &quant_params,
@@ -349,16 +349,16 @@ void transpose_conv_4_arm_transpose_conv_s8(void)
     quant_params.shift = (int32_t *)transpose_conv_4_output_shift;
 
     const int32_t buf_size =
-        arm_transpose_conv_s8_get_buffer_size(&transpose_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_transpose_conv_s8_get_buffer_size(&transpose_conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
     const int32_t reverse_conv_buf_size =
-        arm_transpose_conv_s8_get_reverse_conv_buffer_size(&transpose_conv_params, &input_dims, &filter_dims);
+        riscv_transpose_conv_s8_get_reverse_conv_buffer_size(&transpose_conv_params, &input_dims, &filter_dims);
     reverse_conv_ctx.buf = malloc(reverse_conv_buf_size);
     reverse_conv_ctx.size = reverse_conv_buf_size;
 
-    riscv_cmsis_nn_status result = arm_transpose_conv_wrapper_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_transpose_conv_wrapper_s8(&ctx,
                                                                &reverse_conv_ctx,
                                                                &transpose_conv_params,
                                                                &quant_params,

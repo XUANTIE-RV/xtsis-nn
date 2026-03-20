@@ -71,7 +71,7 @@ void svdf_int8_arm_svdf_s8(void)
     const int scratch_size_out = SVDF_INT8_INPUT_BATCHES * number_units * sizeof(int32_t);
 
     cmsis_nn_context ctx;
-    const int32_t buf_size = arm_svdf_s8_get_buffer_size(&weights_feature_dims);
+    const int32_t buf_size = riscv_svdf_s8_get_buffer_size(&weights_feature_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
@@ -94,7 +94,7 @@ void svdf_int8_arm_svdf_s8(void)
         for (int j = 0; j < number_inputs; j++)
         {
             memcpy(input_data, svdf_int8_input_sequence + j * input_round_size, input_round_size);
-            riscv_cmsis_nn_status result = arm_svdf_s8(&ctx,
+            riscv_cmsis_nn_status result = riscv_svdf_s8(&ctx,
                                                      &input_ctx,
                                                      &output_ctx,
                                                      &svdf_int8_params,
@@ -182,7 +182,7 @@ void svdf_int8_2_arm_svdf_s8(void)
     const int scratch_size_out = SVDF_INT8_2_INPUT_BATCHES * number_units * sizeof(int32_t);
 
     cmsis_nn_context ctx;
-    const int32_t buf_size = arm_svdf_s8_get_buffer_size(&weights_feature_dims);
+    const int32_t buf_size = riscv_svdf_s8_get_buffer_size(&weights_feature_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
@@ -201,7 +201,7 @@ void svdf_int8_2_arm_svdf_s8(void)
         for (int j = 0; j < number_inputs; j++)
         {
             memcpy(input_data, svdf_int8_2_input_sequence + j * input_round_size, input_round_size);
-            riscv_cmsis_nn_status result = arm_svdf_s8(&ctx,
+            riscv_cmsis_nn_status result = riscv_svdf_s8(&ctx,
                                                      &input_ctx,
                                                      &output_ctx,
                                                      &svdf_int8_2_params,

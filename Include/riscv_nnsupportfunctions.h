@@ -107,7 +107,7 @@ extern "C" {
 /**
  * @brief Union for SIMD access of q31/s16/s8 types
  */
-union arm_nnword
+union riscv_nnword
 {
     int32_t word;
     /**< q31 type */
@@ -160,7 +160,7 @@ union riscv_nn_long_long
  * </pre>
  *
  */
-void arm_q7_to_q15_with_offset(const int8_t *src, int16_t *dst, int32_t block_size, int16_t offset);
+void riscv_q7_to_q15_with_offset(const int8_t *src, int16_t *dst, int32_t block_size, int16_t offset);
 
 #if defined(ARM_MATH_DSP)
 /**
@@ -185,7 +185,7 @@ void arm_q7_to_q15_with_offset(const int8_t *src, int16_t *dst, int32_t block_si
  * </pre>
  *
  */
-void arm_s8_to_s16_unordered_with_offset(const int8_t *src, int16_t *dst, int32_t block_size, int16_t offset);
+void riscv_s8_to_s16_unordered_with_offset(const int8_t *src, int16_t *dst, int32_t block_size, int16_t offset);
 
 #endif
 
@@ -194,14 +194,14 @@ void arm_s8_to_s16_unordered_with_offset(const int8_t *src, int16_t *dst, int32_
  * @brief Get the required buffer size for optimized s8 depthwise convolution
  *        function with constraint that in_channel equals out_channel.
  *        This is for processors with DSP extension.
- *        Refer to arm_depthwise_conv_s8_opt_get_buffer_size() for function argument details.
+ *        Refer to riscv_depthwise_conv_s8_opt_get_buffer_size() for function argument details.
  *
  * @note  Intended for compilation on Host. If compiling for an Arm target, use
- *        arm_depthwise_conv_s8_opt_get_buffer_size(). Note also this is a support function,
+ *        riscv_depthwise_conv_s8_opt_get_buffer_size(). Note also this is a support function,
  *        so not recommended to call directly even on Host.
  *
  */
-int32_t arm_depthwise_conv_s8_opt_get_buffer_size_dsp(const cmsis_nn_dims *input_dims,
+int32_t riscv_depthwise_conv_s8_opt_get_buffer_size_dsp(const cmsis_nn_dims *input_dims,
                                                       const cmsis_nn_dims *filter_dims);
 
 /**
@@ -1131,7 +1131,7 @@ __STATIC_FORCEINLINE void riscv_nn_write_s8x4_ia(int8_t **in, int32_t value)
  * @param[in]       block_size  Number of bytes to copy.
  *
  */
-__STATIC_FORCEINLINE void arm_memset_s8(int8_t *dst, const int8_t val, uint32_t block_size)
+__STATIC_FORCEINLINE void riscv_memset_s8(int8_t *dst, const int8_t val, uint32_t block_size)
 {
     memset(dst, val, block_size);
 }
@@ -1578,7 +1578,7 @@ __STATIC_FORCEINLINE int32_t riscv_nn_requantize_s64(const int64_t val,
  * @param[in]       block_size  Number of bytes to copy.
  *
  */
-__STATIC_FORCEINLINE void arm_memcpy_s8(int8_t *__RESTRICT dst, const int8_t *__RESTRICT src, uint32_t block_size)
+__STATIC_FORCEINLINE void riscv_memcpy_s8(int8_t *__RESTRICT dst, const int8_t *__RESTRICT src, uint32_t block_size)
 {
     memcpy(dst, src, block_size);
 }
@@ -1590,7 +1590,7 @@ __STATIC_FORCEINLINE void arm_memcpy_s8(int8_t *__RESTRICT dst, const int8_t *__
  * @param[in]       block_size  Number of bytes to copy.
  *
  */
-__STATIC_FORCEINLINE void arm_memcpy_q15(int16_t *__RESTRICT dst, const int16_t *__RESTRICT src, uint32_t block_size)
+__STATIC_FORCEINLINE void riscv_memcpy_q15(int16_t *__RESTRICT dst, const int16_t *__RESTRICT src, uint32_t block_size)
 {
     memcpy(dst, src, block_size);
 }
@@ -1919,7 +1919,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
  * @details   Compares each dimension and returns 1 if any dimension does not match.
  *            This function does not check that broadcast rules are met.
  */
-__STATIC_FORCEINLINE int32_t arm_check_broadcast_required(const cmsis_nn_dims *shape_1, const cmsis_nn_dims *shape_2)
+__STATIC_FORCEINLINE int32_t riscv_check_broadcast_required(const cmsis_nn_dims *shape_1, const cmsis_nn_dims *shape_2)
 {
     if ((shape_1->n != shape_2->n) || (shape_1->h != shape_2->h) || (shape_1->w != shape_2->w) ||
         (shape_1->c != shape_2->c))

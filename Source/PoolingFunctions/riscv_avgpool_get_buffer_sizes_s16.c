@@ -40,10 +40,10 @@
  * @{
  */
 
-int32_t arm_avgpool_s16_get_buffer_size(const int output_x, const int ch_src)
+int32_t riscv_avgpool_s16_get_buffer_size(const int output_x, const int ch_src)
 {
 #if defined(ARM_MATH_DSP)
-    return arm_avgpool_s16_get_buffer_size_dsp(output_x, ch_src);
+    return riscv_avgpool_s16_get_buffer_size_dsp(output_x, ch_src);
 #else
     (void)output_x;
     (void)ch_src;
@@ -51,7 +51,7 @@ int32_t arm_avgpool_s16_get_buffer_size(const int output_x, const int ch_src)
 #endif
 }
 
-int32_t arm_avgpool_s16_get_buffer_size_dsp(const int output_x, const int ch_src)
+int32_t riscv_avgpool_s16_get_buffer_size_dsp(const int output_x, const int ch_src)
 {
     (void)output_x;
     return (ch_src * sizeof(int32_t));

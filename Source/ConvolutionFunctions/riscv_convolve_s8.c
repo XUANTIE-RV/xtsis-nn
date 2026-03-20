@@ -47,7 +47,7 @@
  * are multiples of 4 or atleast greater than 4.
  *
  */
-riscv_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
                                     const cmsis_nn_conv_params *conv_params,
                                     const cmsis_nn_per_channel_quant_params *quant_params,
                                     const cmsis_nn_dims *input_dims,
@@ -146,7 +146,7 @@ riscv_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
                     if (y_rshift == 1 || x_rshift == 1)
                     {
                         // Fill complete buf with -input_offset
-                        arm_memset_s8(
+                        riscv_memset_s8(
                             im2col_buf, (int8_t)-input_offset, sizeof(int8_t) * kernel_ch * kernel_x * kernel_y);
                         for (int32_t i_ker_y = 0; i_ker_y < kernel_y; i_ker_y++)
                         {
@@ -168,7 +168,7 @@ riscv_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
                                     if ((k_x >= 0 && k_x < input_x) && ((k_x % 2 == 0) || x_rshift == 0))
                                     {
                                         const int32_t k_x_rshifted = k_x >> x_rshift;
-                                        arm_memcpy_s8(im2col_buf,
+                                        riscv_memcpy_s8(im2col_buf,
                                                       input_data +
                                                           (k_y_rshifted * input_x_rshifted + k_x_rshifted) * input_ch,
                                                       sizeof(int8_t) * kernel_ch);
@@ -189,11 +189,11 @@ riscv_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
 
                                 if (k_y < 0 || k_y >= input_y || k_x < 0 || k_x >= input_x)
                                 {
-                                    arm_memset_s8(im2col_buf, (int8_t)-input_offset, sizeof(int8_t) * kernel_ch);
+                                    riscv_memset_s8(im2col_buf, (int8_t)-input_offset, sizeof(int8_t) * kernel_ch);
                                 }
                                 else
                                 {
-                                    arm_memcpy_s8(im2col_buf,
+                                    riscv_memcpy_s8(im2col_buf,
                                                   input_data + (k_y * input_x + k_x) * input_ch + i_group * kernel_ch,
                                                   sizeof(int8_t) * kernel_ch);
                                 }
@@ -205,11 +205,11 @@ riscv_cmsis_nn_status arm_convolve_s8(const cmsis_nn_context *ctx,
 
     #if defined(ARM_MATH_DSP)
                     /* Copy one column with input offset and no ordering */
-                    arm_s8_to_s16_unordered_with_offset(
+                    riscv_s8_to_s16_unordered_with_offset(
                         im2col_buf - rhs_cols, im2col_buf_start_s16, rhs_cols, (int16_t)input_offset);
     #else
 
-                    arm_q7_to_q15_with_offset(
+                    riscv_q7_to_q15_with_offset(
                         im2col_buf - rhs_cols, im2col_buf_start_s16, rhs_cols, (int16_t)input_offset);
 
     #endif

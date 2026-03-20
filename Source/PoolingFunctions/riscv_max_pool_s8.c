@@ -36,8 +36,8 @@ static void compare_and_replace_if_larger_q7(int8_t *base, const int8_t *target,
 {
     int8_t *dst = base;
     const int8_t *src = target;
-    union arm_nnword ref_max;
-    union arm_nnword comp_max;
+    union riscv_nnword ref_max;
+    union riscv_nnword comp_max;
     int32_t cnt = length >> 2;
 
     while (cnt > 0l)
@@ -82,7 +82,7 @@ static void compare_and_replace_if_larger_q7(int8_t *base, const int8_t *target,
 
 static void clamp_output(int8_t *source, int32_t length, const int32_t act_min, const int32_t act_max)
 {
-    union arm_nnword in;
+    union riscv_nnword in;
     int32_t cnt = length >> 2;
 
     while (cnt > 0l)
@@ -128,7 +128,7 @@ static void clamp_output(int8_t *source, int32_t length, const int32_t act_min, 
  * Refer to header file for details.
  *
  */
-riscv_cmsis_nn_status arm_max_pool_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_max_pool_s8(const cmsis_nn_context *ctx,
                                     const cmsis_nn_pool_params *pool_params,
                                     const cmsis_nn_dims *input_dims,
                                     const int8_t *src,
@@ -184,7 +184,7 @@ riscv_cmsis_nn_status arm_max_pool_s8(const cmsis_nn_context *ctx,
 
                         if (count == 0)
                         {
-                            arm_memcpy_s8(dst, start, channel_in);
+                            riscv_memcpy_s8(dst, start, channel_in);
                             count++;
                         }
                         else

@@ -62,7 +62,7 @@ void maxpool_int16_arm_max_pool_s16(void)
     for (int i = 0; i < REPEAT_NUM; i++)
     {
         riscv_cmsis_nn_status result =
-            arm_max_pool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+            riscv_max_pool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
         TEST_ASSERT_EQUAL(expected, result);
         TEST_ASSERT_TRUE(validate_s16(output,
@@ -107,7 +107,7 @@ void maxpool_int16_1_arm_max_pool_s16(void)
     for (int i = 0; i < REPEAT_NUM; i++)
     {
         riscv_cmsis_nn_status result =
-            arm_max_pool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+            riscv_max_pool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
         TEST_ASSERT_EQUAL(expected, result);
         TEST_ASSERT_TRUE(validate_s16(output,
@@ -152,7 +152,7 @@ void maxpool_int16_2_arm_max_pool_s16(void)
     for (int i = 0; i < REPEAT_NUM; i++)
     {
         riscv_cmsis_nn_status result =
-            arm_max_pool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+            riscv_max_pool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
         TEST_ASSERT_EQUAL(expected, result);
         TEST_ASSERT_TRUE(validate_s16(output,
@@ -195,7 +195,7 @@ void maxpool_int16_param_fail_arm_max_pool_s16(void)
     pool_params.activation.max = MAXPOOL_INT16_2_ACTIVATION_MAX;
 
     riscv_cmsis_nn_status result =
-        arm_max_pool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+        riscv_max_pool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     TEST_ASSERT_EQUAL(expected, result);
 }

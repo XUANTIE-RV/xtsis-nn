@@ -72,11 +72,11 @@ void grouped_conv_arm_grouped_convolve_1_s8(void)
     quant_params.multiplier = (int32_t *)grouped_conv_1_output_mult;
     quant_params.shift = (int32_t *)grouped_conv_1_output_shift;
 
-    int32_t buf_size = arm_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s8(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -144,11 +144,11 @@ void grouped_conv_arm_grouped_convolve_2_s8(void)
     quant_params.multiplier = (int32_t *)grouped_conv_2_output_mult;
     quant_params.shift = (int32_t *)grouped_conv_2_output_shift;
 
-    int32_t buf_size = arm_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s8(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -216,11 +216,11 @@ void grouped_conv_arm_grouped_convolve_3_s8(void)
     quant_params.multiplier = (int32_t *)grouped_conv_3_output_mult;
     quant_params.shift = (int32_t *)grouped_conv_3_output_shift;
 
-    int32_t buf_size = arm_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s8(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -288,11 +288,11 @@ void grouped_conv_arm_grouped_convolve_4_s8(void)
     quant_params.multiplier = (int32_t *)grouped_conv_4_output_mult;
     quant_params.shift = (int32_t *)grouped_conv_4_output_shift;
 
-    int32_t buf_size = arm_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_s8(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s8(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,

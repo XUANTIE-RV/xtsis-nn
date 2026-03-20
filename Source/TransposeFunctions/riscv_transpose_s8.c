@@ -130,7 +130,7 @@ static riscv_cmsis_nn_status arm_transpose_s8_default(const int8_t *input,
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status arm_transpose_s8(const int8_t *input,
+riscv_cmsis_nn_status riscv_transpose_s8(const int8_t *input,
                                      int8_t *const output,
                                      const cmsis_nn_dims *const input_dims,
                                      const cmsis_nn_dims *const output_dims,
@@ -153,7 +153,7 @@ riscv_cmsis_nn_status arm_transpose_s8(const int8_t *input,
 
     if (transpose_params->num_dims == 1)
     {
-        arm_memcpy_s8(output, input, input_dims->n);
+        riscv_memcpy_s8(output, input, input_dims->n);
 
         return RISCV_CMSIS_NN_SUCCESS;
     }

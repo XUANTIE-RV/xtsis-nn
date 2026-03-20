@@ -49,7 +49,7 @@
  *
  */
 
-riscv_cmsis_nn_status arm_pad_s8(const int8_t *input,
+riscv_cmsis_nn_status riscv_pad_s8(const int8_t *input,
                                int8_t *output,
                                const int8_t pad_value,
                                const cmsis_nn_dims *input_size,
@@ -66,21 +66,21 @@ riscv_cmsis_nn_status arm_pad_s8(const int8_t *input,
     const int32_t row_block_size = output_size.w * output_size.c;
     const int32_t col_block_size = output_size.c;
 
-    arm_memset_s8(output, pad_value, batch_block_size * pre_pad->n);
+    riscv_memset_s8(output, pad_value, batch_block_size * pre_pad->n);
     output += batch_block_size * pre_pad->n;
     for (int32_t b = 0; b < input_size->n; b++)
     {
 
-        arm_memset_s8(output, pad_value, row_block_size * pre_pad->h);
+        riscv_memset_s8(output, pad_value, row_block_size * pre_pad->h);
         output += row_block_size * pre_pad->h;
         for (int32_t y = 0; y < input_size->h; y++)
         {
 
-            arm_memset_s8(output, pad_value, col_block_size * pre_pad->w);
+            riscv_memset_s8(output, pad_value, col_block_size * pre_pad->w);
             output += col_block_size * pre_pad->w;
             if (input_size->c == output_size.c)
             {
-                arm_memcpy_s8(output, input, input_size->w * input_size->c);
+                riscv_memcpy_s8(output, input, input_size->w * input_size->c);
                 output += input_size->w * input_size->c;
                 input += input_size->w * input_size->c;
             }
@@ -89,26 +89,26 @@ riscv_cmsis_nn_status arm_pad_s8(const int8_t *input,
                 for (int32_t x = 0; x < input_size->w; x++)
                 {
 
-                    arm_memset_s8(output, pad_value, pre_pad->c);
+                    riscv_memset_s8(output, pad_value, pre_pad->c);
                     output += pre_pad->c;
 
-                    arm_memcpy_s8(output, input, input_size->c);
+                    riscv_memcpy_s8(output, input, input_size->c);
                     output += input_size->c;
                     input += input_size->c;
 
-                    arm_memset_s8(output, pad_value, post_pad->c);
+                    riscv_memset_s8(output, pad_value, post_pad->c);
                     output += post_pad->c;
                 }
             }
 
-            arm_memset_s8(output, pad_value, col_block_size * post_pad->w);
+            riscv_memset_s8(output, pad_value, col_block_size * post_pad->w);
             output += col_block_size * post_pad->w;
         }
 
-        arm_memset_s8(output, pad_value, row_block_size * post_pad->h);
+        riscv_memset_s8(output, pad_value, row_block_size * post_pad->h);
         output += row_block_size * post_pad->h;
     }
-    arm_memset_s8(output, pad_value, batch_block_size * post_pad->n);
+    riscv_memset_s8(output, pad_value, batch_block_size * post_pad->n);
 
     return RISCV_CMSIS_NN_SUCCESS;
 }

@@ -41,7 +41,7 @@
  * @{
  */
 
-void arm_softmax_s8_s16(const int8_t *input,
+void riscv_softmax_s8_s16(const int8_t *input,
                         const int32_t num_rows,
                         const int32_t row_size,
                         const int32_t mult,

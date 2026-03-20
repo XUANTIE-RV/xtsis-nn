@@ -48,7 +48,7 @@
  * are multiples of 4 or atleast greater than 4.
  *
  */
-riscv_cmsis_nn_status arm_convolve_s16(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_s16(const cmsis_nn_context *ctx,
                                      const cmsis_nn_conv_params *conv_params,
                                      const cmsis_nn_per_channel_quant_params *quant_params,
                                      const cmsis_nn_dims *input_dims,
@@ -117,11 +117,11 @@ riscv_cmsis_nn_status arm_convolve_s16(const cmsis_nn_context *ctx,
                         if (k_y < 0 || k_y >= input_y || k_x < 0 || k_x >= input_x)
                         {
                             /* Filling 0 for out-of-bound paddings */
-                            arm_memset_s8((int8_t *)im2col, 0, sizeof(int16_t) * (uint32_t)input_ch);
+                            riscv_memset_s8((int8_t *)im2col, 0, sizeof(int16_t) * (uint32_t)input_ch);
                         }
                         else
                         {
-                            arm_memcpy_s8((int8_t *)im2col,
+                            riscv_memcpy_s8((int8_t *)im2col,
                                           (const int8_t *)(input_data + (k_y * input_x + k_x) * input_ch),
                                           (uint32_t)input_ch * sizeof(int16_t));
                         }

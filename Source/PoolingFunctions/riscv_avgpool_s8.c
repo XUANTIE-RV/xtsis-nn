@@ -70,7 +70,7 @@ static void scale_q31_to_q7_and_clamp(const int32_t *buffer,
  *
  */
 
-riscv_cmsis_nn_status arm_avgpool_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_avgpool_s8(const cmsis_nn_context *ctx,
                                    const cmsis_nn_pool_params *pool_params,
                                    const cmsis_nn_dims *input_dims,
                                    const int8_t *src,
@@ -98,7 +98,7 @@ riscv_cmsis_nn_status arm_avgpool_s8(const cmsis_nn_context *ctx,
         return RISCV_CMSIS_NN_ARG_ERROR;
     }
 
-    if (ctx->buf == NULL && arm_avgpool_s8_get_buffer_size(output_dims->w, input_dims->c))
+    if (ctx->buf == NULL && riscv_avgpool_s8_get_buffer_size(output_dims->w, input_dims->c))
     {
         return RISCV_CMSIS_NN_ARG_ERROR;
     }

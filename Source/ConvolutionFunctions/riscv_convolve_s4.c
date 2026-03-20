@@ -48,7 +48,7 @@
  * are multiples of 4 or at least greater than 4.
  *
  */
-riscv_cmsis_nn_status arm_convolve_s4(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_s4(const cmsis_nn_context *ctx,
                                     const cmsis_nn_conv_params *conv_params,
                                     const cmsis_nn_per_channel_quant_params *quant_params,
                                     const cmsis_nn_dims *input_dims,
@@ -123,7 +123,7 @@ riscv_cmsis_nn_status arm_convolve_s4(const cmsis_nn_context *ctx,
                         else
                         {
                             /* Copying the pixel data to column */
-                            arm_q7_to_q15_with_offset(
+                            riscv_q7_to_q15_with_offset(
                                 input_data + (k_y * input_x + k_x) * input_ch, two_column_buf, input_ch, input_offset);
                         }
                         two_column_buf += input_ch;

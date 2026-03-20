@@ -48,7 +48,7 @@
  *
  */
 
-riscv_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_svdf_s8(const cmsis_nn_context *ctx,
                                 const cmsis_nn_context *input_ctx,
                                 const cmsis_nn_context *output_ctx,
                                 const cmsis_nn_svdf_params *svdf_params,
@@ -105,7 +105,7 @@ riscv_cmsis_nn_status arm_svdf_s8(const cmsis_nn_context *ctx,
     int32_t *kernel_sum_data = (int32_t *)ctx->buf;
 
     // Left shift state
-    // Using memcpy on overlapping data is in general undefined behaviour, but since the behaviour of arm_memcpy_s8 is
+    // Using memcpy on overlapping data is in general undefined behaviour, but since the behaviour of riscv_memcpy_s8 is
     // known it is certain that the data has been copied before it is overwritten in this case.
     memmove(state_data,
             state_data + 1,

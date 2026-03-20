@@ -48,7 +48,7 @@
  *
  */
 
-riscv_cmsis_nn_status arm_convolve_1x1_s4_fast(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_convolve_1x1_s4_fast(const cmsis_nn_context *ctx,
                                              const cmsis_nn_conv_params *conv_params,
                                              const cmsis_nn_per_channel_quant_params *quant_params,
                                              const cmsis_nn_dims *input_dims,

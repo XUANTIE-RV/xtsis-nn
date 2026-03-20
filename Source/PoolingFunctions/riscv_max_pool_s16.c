@@ -36,8 +36,8 @@ static void compare_and_replace_if_larger(int16_t *base, const int16_t *target, 
 {
     int16_t *dst = base;
     const int16_t *src = target;
-    union arm_nnword ref_max;
-    union arm_nnword comp_max;
+    union riscv_nnword ref_max;
+    union riscv_nnword comp_max;
     int32_t cnt = length >> 1;
 
     while (cnt > 0l)
@@ -70,7 +70,7 @@ static void compare_and_replace_if_larger(int16_t *base, const int16_t *target, 
 
 static void clamp_output(int16_t *source, int32_t length, const int16_t act_min, const int16_t act_max)
 {
-    union arm_nnword in;
+    union riscv_nnword in;
     int32_t cnt = length >> 1;
 
     while (cnt > 0l)
@@ -111,7 +111,7 @@ static void clamp_output(int16_t *source, int32_t length, const int16_t act_min,
  *
  */
 
-riscv_cmsis_nn_status arm_max_pool_s16(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_max_pool_s16(const cmsis_nn_context *ctx,
                                      const cmsis_nn_pool_params *pool_params,
                                      const cmsis_nn_dims *input_dims,
                                      const int16_t *src,

@@ -73,7 +73,7 @@ void dw_int16xint8_arm_depthwise_conv_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_s16(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_s16(&ctx,
                                                         &dw_conv_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -95,13 +95,13 @@ void dw_int16xint8_arm_depthwise_conv_s16(void)
     memset(output, 0, sizeof(output));
 
     int buf_size =
-        arm_depthwise_conv_wrapper_s16_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s16_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(buf_size, 0);
 
     ctx.buf = malloc(buf_size);
 
-    result = arm_depthwise_conv_wrapper_s16(&ctx,
+    result = riscv_depthwise_conv_wrapper_s16(&ctx,
                                             &dw_conv_params,
                                             &quant_params,
                                             &input_dims,
@@ -170,7 +170,7 @@ void dw_int16xint8_dilation_arm_depthwise_conv_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_s16(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_s16(&ctx,
                                                         &dw_conv_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -192,13 +192,13 @@ void dw_int16xint8_dilation_arm_depthwise_conv_s16(void)
     memset(output, 0, sizeof(output));
 
     int buf_size =
-        arm_depthwise_conv_wrapper_s16_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s16_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(buf_size, 0);
 
     ctx.buf = malloc(buf_size);
 
-    result = arm_depthwise_conv_wrapper_s16(&ctx,
+    result = riscv_depthwise_conv_wrapper_s16(&ctx,
                                             &dw_conv_params,
                                             &quant_params,
                                             &input_dims,
@@ -267,7 +267,7 @@ void dw_int16xint8_mult4_arm_depthwise_conv_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_depthwise_conv_s16(&ctx,
+    riscv_cmsis_nn_status result = riscv_depthwise_conv_s16(&ctx,
                                                         &dw_conv_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -289,13 +289,13 @@ void dw_int16xint8_mult4_arm_depthwise_conv_s16(void)
     memset(output, 0, sizeof(output));
 
     int buf_size =
-        arm_depthwise_conv_wrapper_s16_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s16_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(buf_size, 0);
 
     ctx.buf = malloc(buf_size);
 
-    result = arm_depthwise_conv_wrapper_s16(&ctx,
+    result = riscv_depthwise_conv_wrapper_s16(&ctx,
                                             &dw_conv_params,
                                             &quant_params,
                                             &input_dims,
@@ -343,7 +343,7 @@ void arm_depthwise_conv_wrapper_s16_buffer(void)
     dw_conv_params.ch_mult = output_dims.c / input_dims.c;
 
     int32_t size =
-        arm_depthwise_conv_wrapper_s16_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s16_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
 #if defined(ARM_MATH_DSP)
     TEST_ASSERT_TRUE(size > 0);
@@ -353,7 +353,7 @@ void arm_depthwise_conv_wrapper_s16_buffer(void)
     input_dims.c = 513;
     output_dims.c = input_dims.c;
     dw_conv_params.ch_mult = output_dims.c / input_dims.c;
-    size = arm_depthwise_conv_wrapper_s16_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+    size = riscv_depthwise_conv_wrapper_s16_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
 #if defined(ARM_MATH_DSP)
     TEST_ASSERT_TRUE(size > 0);
@@ -396,9 +396,9 @@ void buffer_size_dsp_arm_depthwise_conv_s16(void)
     conv_params.activation.max = DW_INT16XINT8_MULT4_OUT_ACTIVATION_MAX;
 
     const int32_t wrapper_buf_size =
-        arm_depthwise_conv_wrapper_s16_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s16_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     const int32_t dsp_wrapper_buf_size =
-        arm_depthwise_conv_wrapper_s16_get_buffer_size_dsp(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp(&conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(wrapper_buf_size, dsp_wrapper_buf_size);
 #endif

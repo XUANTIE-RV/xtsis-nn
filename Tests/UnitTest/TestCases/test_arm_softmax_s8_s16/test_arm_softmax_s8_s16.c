@@ -37,7 +37,7 @@ void softmax_s8_s16_arm_softmax_s8_s16(void)
 
     for (int i = 0; i < REPEAT_NUM; i++)
     {
-        arm_softmax_s8_s16(input_data, num_rows, row_size, mult, shift, diff_min, output);
+        riscv_softmax_s8_s16(input_data, num_rows, row_size, mult, shift, diff_min, output);
         TEST_ASSERT_TRUE(validate_s16(output, softmax_s8_s16_output_ref, SOFTMAX_S8_S16_DST_SIZE));
     }
 }
@@ -60,7 +60,7 @@ void softmax_s8_s16_invalid_diff_min_arm_softmax_s8_s16(void)
 
     for (int i = 0; i < REPEAT_NUM; i++)
     {
-        arm_softmax_s8_s16(input_data, num_rows, row_size, mult, shift, diff_min, output);
+        riscv_softmax_s8_s16(input_data, num_rows, row_size, mult, shift, diff_min, output);
         TEST_ASSERT_TRUE(validate_s16(output, softmax_s8_s16_expect_invalid_output, SOFTMAX_S8_S16_DST_SIZE));
     }
     free(softmax_s8_s16_expect_invalid_output);

@@ -49,7 +49,7 @@
  *  Refer header file for details.
  *
  */
-riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s8(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s8(const cmsis_nn_context *ctx,
                                                   const cmsis_nn_dw_conv_params *dw_conv_params,
                                                   const cmsis_nn_per_channel_quant_params *quant_params,
                                                   const cmsis_nn_dims *input_dims,
@@ -70,7 +70,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s8(const cmsis_nn_context *ctx,
         if (filter_dims->w == 3 && filter_dims->h == 3 && dw_conv_params->padding.h <= 1 &&
             dw_conv_params->padding.w <= 1)
         {
-            status = arm_depthwise_conv_3x3_s8(ctx,
+            status = riscv_depthwise_conv_3x3_s8(ctx,
                                                dw_conv_params,
                                                quant_params,
                                                input_dims,
@@ -84,7 +84,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s8(const cmsis_nn_context *ctx,
         }
         else
         {
-            status = arm_depthwise_conv_s8_opt(ctx,
+            status = riscv_depthwise_conv_s8_opt(ctx,
                                                dw_conv_params,
                                                quant_params,
                                                input_dims,
@@ -99,7 +99,7 @@ riscv_cmsis_nn_status arm_depthwise_conv_wrapper_s8(const cmsis_nn_context *ctx,
     }
     else
     {
-        status = arm_depthwise_conv_s8(ctx,
+        status = riscv_depthwise_conv_s8(ctx,
                                        dw_conv_params,
                                        quant_params,
                                        input_dims,

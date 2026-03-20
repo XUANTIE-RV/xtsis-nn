@@ -66,7 +66,7 @@ void riscv_concatenation_s8_y(const int8_t *input,
     // Copy per tile
     for (i = 0; i < num_iterations; ++i)
     {
-        arm_memcpy_s8(output, input, input_copy_size);
+        riscv_memcpy_s8(output, input, input_copy_size);
         input += input_copy_size;
         output += output_stride;
     }

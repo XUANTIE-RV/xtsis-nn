@@ -242,7 +242,7 @@ static void depthwise_conv_s16_generic_s16(const int16_t *input,
  *  Refer header file for details.
  *
  */
-riscv_cmsis_nn_status arm_depthwise_conv_s16(const cmsis_nn_context *ctx,
+riscv_cmsis_nn_status riscv_depthwise_conv_s16(const cmsis_nn_context *ctx,
                                            const cmsis_nn_dw_conv_params *dw_conv_params,
                                            const cmsis_nn_per_channel_quant_params *quant_params,
                                            const cmsis_nn_dims *input_dims,

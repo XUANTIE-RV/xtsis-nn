@@ -67,7 +67,7 @@ int ds_cnn_s_s8_get_buffer_size(void)
     output_dims.w = CONV_2D_1_OUTPUT_W;
     output_dims.c = CONV_2D_1_OUT_CH;
 
-    int32_t size = arm_convolve_wrapper_s8_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    int32_t size = riscv_convolve_wrapper_s8_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
 
     max_buffer = size > max_buffer ? size : max_buffer;
 
@@ -97,7 +97,7 @@ int ds_cnn_s_s8_get_buffer_size(void)
     output_dims.w = DEPTHWISE_CONV_2D_2_OUTPUT_W;
     output_dims.c = DEPTHWISE_CONV_2D_2_OUT_CH;
 
-    size = arm_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+    size = riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
     max_buffer = size > max_buffer ? size : max_buffer;
 
@@ -163,7 +163,7 @@ void ds_cnn_s_s8_inference(void)
     in_out_dim_1.c = CONV_2D_1_OUT_CH;
     bias_dims.c = CONV_2D_1_OUT_CH;
 
-    riscv_cmsis_nn_status status = arm_convolve_wrapper_s8(&ctx,
+    riscv_cmsis_nn_status status = riscv_convolve_wrapper_s8(&ctx,
                                                          &conv_params,
                                                          &quant_params,
                                                          &in_out_dim_0,
@@ -206,7 +206,7 @@ void ds_cnn_s_s8_inference(void)
     // Same for all layers in DS block
     bias_dims.c = in_out_dim_0.c;
 
-    status |= arm_depthwise_conv_wrapper_s8(&ctx,
+    status |= riscv_depthwise_conv_wrapper_s8(&ctx,
                                             &dw_conv_params,
                                             &quant_params,
                                             &in_out_dim_1,
@@ -240,7 +240,7 @@ void ds_cnn_s_s8_inference(void)
     quant_params.multiplier = (int32_t *)ds_cnn_s_layer_3_conv_2d_output_mult;
     quant_params.shift = (int32_t *)ds_cnn_s_layer_3_conv_2d_output_shift;
 
-    status |= arm_convolve_wrapper_s8(&ctx,
+    status |= riscv_convolve_wrapper_s8(&ctx,
                                       &conv_params,
                                       &quant_params,
                                       &in_out_dim_0,
@@ -260,7 +260,7 @@ void ds_cnn_s_s8_inference(void)
     quant_params.multiplier = (int32_t *)ds_cnn_s_layer_4_depthwise_conv_2d_output_mult;
     quant_params.shift = (int32_t *)ds_cnn_s_layer_4_depthwise_conv_2d_output_shift;
 
-    status |= arm_depthwise_conv_wrapper_s8(&ctx,
+    status |= riscv_depthwise_conv_wrapper_s8(&ctx,
                                             &dw_conv_params,
                                             &quant_params,
                                             &in_out_dim_1,
@@ -279,7 +279,7 @@ void ds_cnn_s_s8_inference(void)
     quant_params.multiplier = (int32_t *)ds_cnn_s_layer_5_conv_2d_output_mult;
     quant_params.shift = (int32_t *)ds_cnn_s_layer_5_conv_2d_output_shift;
 
-    status |= arm_convolve_wrapper_s8(&ctx,
+    status |= riscv_convolve_wrapper_s8(&ctx,
                                       &conv_params,
                                       &quant_params,
                                       &in_out_dim_0,
@@ -299,7 +299,7 @@ void ds_cnn_s_s8_inference(void)
     quant_params.multiplier = (int32_t *)ds_cnn_s_layer_6_depthwise_conv_2d_output_mult;
     quant_params.shift = (int32_t *)ds_cnn_s_layer_6_depthwise_conv_2d_output_shift;
 
-    status |= arm_depthwise_conv_wrapper_s8(&ctx,
+    status |= riscv_depthwise_conv_wrapper_s8(&ctx,
                                             &dw_conv_params,
                                             &quant_params,
                                             &in_out_dim_1,
@@ -317,7 +317,7 @@ void ds_cnn_s_s8_inference(void)
     quant_params.multiplier = (int32_t *)ds_cnn_s_layer_7_conv_2d_output_mult;
     quant_params.shift = (int32_t *)ds_cnn_s_layer_7_conv_2d_output_shift;
 
-    status |= arm_convolve_wrapper_s8(&ctx,
+    status |= riscv_convolve_wrapper_s8(&ctx,
                                       &conv_params,
                                       &quant_params,
                                       &in_out_dim_0,
@@ -337,7 +337,7 @@ void ds_cnn_s_s8_inference(void)
     quant_params.multiplier = (int32_t *)ds_cnn_s_layer_8_depthwise_conv_2d_output_mult;
     quant_params.shift = (int32_t *)ds_cnn_s_layer_8_depthwise_conv_2d_output_shift;
 
-    status |= arm_depthwise_conv_wrapper_s8(&ctx,
+    status |= riscv_depthwise_conv_wrapper_s8(&ctx,
                                             &dw_conv_params,
                                             &quant_params,
                                             &in_out_dim_1,
@@ -355,7 +355,7 @@ void ds_cnn_s_s8_inference(void)
     quant_params.multiplier = (int32_t *)ds_cnn_s_layer_9_conv_2d_output_mult;
     quant_params.shift = (int32_t *)ds_cnn_s_layer_9_conv_2d_output_shift;
 
-    status |= arm_convolve_wrapper_s8(&ctx,
+    status |= riscv_convolve_wrapper_s8(&ctx,
                                       &conv_params,
                                       &quant_params,
                                       &in_out_dim_0,
@@ -386,7 +386,7 @@ void ds_cnn_s_s8_inference(void)
     in_out_dim_0.c = in_out_dim_1.c;
 
     status |=
-        arm_avgpool_s8(&ctx, &pool_params, &in_out_dim_1, in_out_buf_0, &conv_filter_dims, &in_out_dim_0, in_out_buf_1);
+        riscv_avgpool_s8(&ctx, &pool_params, &in_out_dim_1, in_out_buf_0, &conv_filter_dims, &in_out_dim_0, in_out_buf_1);
 
     /***************************** Fully Connected ****************/
     cmsis_nn_fc_params fc_params;
@@ -431,7 +431,7 @@ void ds_cnn_s_s8_inference(void)
 
     /***************************** Softmax *************** */
 
-    arm_softmax_s8(in_out_buf_0,
+    riscv_softmax_s8(in_out_buf_0,
                    SOFTMAX_13_NUM_ROWS,
                    SOFTMAX_13_ROW_SIZE,
                    SOFTMAX_13_MULT,

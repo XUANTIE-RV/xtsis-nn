@@ -58,11 +58,11 @@ void avgpooling_int16_arm_avgpool_s16(void)
     pool_params.activation.min = AVGPOOLING_INT16_ACTIVATION_MIN;
     pool_params.activation.max = AVGPOOLING_INT16_ACTIVATION_MAX;
 
-    ctx.size = arm_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_OUTPUT_W, AVGPOOLING_INT16_INPUT_C);
+    ctx.size = riscv_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_OUTPUT_W, AVGPOOLING_INT16_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
     riscv_cmsis_nn_status result =
-        arm_avgpool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+        riscv_avgpool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
     {
@@ -109,11 +109,11 @@ void avgpooling_int16_1_arm_avgpool_s16(void)
     pool_params.activation.min = AVGPOOLING_INT16_1_ACTIVATION_MIN;
     pool_params.activation.max = AVGPOOLING_INT16_1_ACTIVATION_MAX;
 
-    ctx.size = arm_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_1_OUTPUT_W, AVGPOOLING_INT16_1_INPUT_C);
+    ctx.size = riscv_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_1_OUTPUT_W, AVGPOOLING_INT16_1_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
     riscv_cmsis_nn_status result =
-        arm_avgpool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+        riscv_avgpool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
     {
@@ -159,11 +159,11 @@ void avgpooling_int16_2_arm_avgpool_s16(void)
     pool_params.activation.min = AVGPOOLING_INT16_2_ACTIVATION_MIN;
     pool_params.activation.max = AVGPOOLING_INT16_2_ACTIVATION_MAX;
 
-    ctx.size = arm_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_2_OUTPUT_W, AVGPOOLING_INT16_2_INPUT_C);
+    ctx.size = riscv_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_2_OUTPUT_W, AVGPOOLING_INT16_2_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
     riscv_cmsis_nn_status result =
-        arm_avgpool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+        riscv_avgpool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
     {
@@ -209,11 +209,11 @@ void avgpooling_int16_3_arm_avgpool_s16(void)
     pool_params.activation.min = AVGPOOLING_INT16_3_ACTIVATION_MIN;
     pool_params.activation.max = AVGPOOLING_INT16_3_ACTIVATION_MAX;
 
-    ctx.size = arm_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
+    ctx.size = riscv_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
     riscv_cmsis_nn_status result =
-        arm_avgpool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+        riscv_avgpool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
     {
@@ -231,9 +231,9 @@ void avgpooling_int16_3_arm_avgpool_s16(void)
 void buffer_size_dsp_arm_avgpool_s16(void)
 {
 #if defined(ARM_MATH_DSP)
-    const int32_t buf_size = arm_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
+    const int32_t buf_size = riscv_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
     const int32_t dsp_buf_size =
-        arm_avgpool_s16_get_buffer_size_dsp(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
+        riscv_avgpool_s16_get_buffer_size_dsp(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
 
     TEST_ASSERT_EQUAL(buf_size, dsp_buf_size);
 #endif
@@ -271,11 +271,11 @@ void avgpooling_int16_param_fail_arm_avgpool_s16(void)
     pool_params.activation.min = AVGPOOLING_INT16_3_ACTIVATION_MIN;
     pool_params.activation.max = AVGPOOLING_INT16_3_ACTIVATION_MAX;
 
-    ctx.size = arm_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
+    ctx.size = riscv_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
     riscv_cmsis_nn_status result =
-        arm_avgpool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+        riscv_avgpool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
     {

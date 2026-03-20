@@ -86,11 +86,11 @@ void basic_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)basic_int4_output_mult;
     quant_params.shift = (int32_t *)basic_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s4(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -112,11 +112,11 @@ void basic_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    result = arm_convolve_wrapper_s4(&ctx,
+    result = riscv_convolve_wrapper_s4(&ctx,
                                      &conv_params,
                                      &quant_params,
                                      &input_dims,
@@ -180,11 +180,11 @@ void basic_2_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)basic_2_int4_output_mult;
     quant_params.shift = (int32_t *)basic_2_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s4(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -206,11 +206,11 @@ void basic_2_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    result = arm_convolve_wrapper_s4(&ctx,
+    result = riscv_convolve_wrapper_s4(&ctx,
                                      &conv_params,
                                      &quant_params,
                                      &input_dims,
@@ -274,11 +274,11 @@ void stride2pad1_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)stride2pad1_int4_output_mult;
     quant_params.shift = (int32_t *)stride2pad1_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s4(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -299,11 +299,11 @@ void stride2pad1_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    result = arm_convolve_wrapper_s4(&ctx,
+    result = riscv_convolve_wrapper_s4(&ctx,
                                      &conv_params,
                                      &quant_params,
                                      &input_dims,
@@ -367,11 +367,11 @@ void conv_2_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_2_int4_output_mult;
     quant_params.shift = (int32_t *)conv_2_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s4(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -392,11 +392,11 @@ void conv_2_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    result = arm_convolve_wrapper_s4(&ctx,
+    result = riscv_convolve_wrapper_s4(&ctx,
                                      &conv_params,
                                      &quant_params,
                                      &input_dims,
@@ -460,11 +460,11 @@ void conv_3_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_3_int4_output_mult;
     quant_params.shift = (int32_t *)conv_3_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s4(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -485,11 +485,11 @@ void conv_3_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    result = arm_convolve_wrapper_s4(&ctx,
+    result = riscv_convolve_wrapper_s4(&ctx,
                                      &conv_params,
                                      &quant_params,
                                      &input_dims,
@@ -553,11 +553,11 @@ void conv_4_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_4_int4_output_mult;
     quant_params.shift = (int32_t *)conv_4_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s4(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -578,11 +578,11 @@ void conv_4_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    result = arm_convolve_wrapper_s4(&ctx,
+    result = riscv_convolve_wrapper_s4(&ctx,
                                      &conv_params,
                                      &quant_params,
                                      &input_dims,
@@ -645,10 +645,10 @@ void conv_out_activation_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_out_activation_int4_output_mult;
     quant_params.shift = (int32_t *)conv_out_activation_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    int32_t buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
 
-    riscv_cmsis_nn_status result = arm_convolve_wrapper_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_wrapper_s4(&ctx,
                                                          &conv_params,
                                                          &quant_params,
                                                          &input_dims,
@@ -711,11 +711,11 @@ void conv_2x2_dilation_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_2x2_dilation_int4_output_mult;
     quant_params.shift = (int32_t *)conv_2x2_dilation_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s4(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -736,11 +736,11 @@ void conv_2x2_dilation_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    result = arm_convolve_wrapper_s4(&ctx,
+    result = riscv_convolve_wrapper_s4(&ctx,
                                      &conv_params,
                                      &quant_params,
                                      &input_dims,
@@ -804,10 +804,10 @@ void conv_2x2_dilation_5x5_input_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_2x2_dilation_5x5_input_int4_output_mult;
     quant_params.shift = (int32_t *)conv_2x2_dilation_5x5_input_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    riscv_cmsis_nn_status result = arm_convolve_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s4(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -827,11 +827,11 @@ void conv_2x2_dilation_5x5_input_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    result = arm_convolve_wrapper_s4(&ctx,
+    result = riscv_convolve_wrapper_s4(&ctx,
                                      &conv_params,
                                      &quant_params,
                                      &input_dims,
@@ -895,10 +895,10 @@ void conv_3x3_dilation_5x5_input_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_3x3_dilation_5x5_input_int4_output_mult;
     quant_params.shift = (int32_t *)conv_3x3_dilation_5x5_input_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    riscv_cmsis_nn_status result = arm_convolve_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s4(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -918,11 +918,11 @@ void conv_3x3_dilation_5x5_input_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    result = arm_convolve_wrapper_s4(&ctx,
+    result = riscv_convolve_wrapper_s4(&ctx,
                                      &conv_params,
                                      &quant_params,
                                      &input_dims,
@@ -986,10 +986,10 @@ void conv_2x3_dilation_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_2x3_dilation_int4_output_mult;
     quant_params.shift = (int32_t *)conv_2x3_dilation_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    riscv_cmsis_nn_status result = arm_convolve_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s4(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -1009,11 +1009,11 @@ void conv_2x3_dilation_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    result = arm_convolve_wrapper_s4(&ctx,
+    result = riscv_convolve_wrapper_s4(&ctx,
                                      &conv_params,
                                      &quant_params,
                                      &input_dims,
@@ -1077,10 +1077,10 @@ void conv_3x2_dilation_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_3x2_dilation_int4_output_mult;
     quant_params.shift = (int32_t *)conv_3x2_dilation_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    riscv_cmsis_nn_status result = arm_convolve_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s4(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -1100,11 +1100,11 @@ void conv_3x2_dilation_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    result = arm_convolve_wrapper_s4(&ctx,
+    result = riscv_convolve_wrapper_s4(&ctx,
                                      &conv_params,
                                      &quant_params,
                                      &input_dims,
@@ -1168,10 +1168,10 @@ void conv_dilation_golden_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_dilation_golden_int4_output_mult;
     quant_params.shift = (int32_t *)conv_dilation_golden_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    riscv_cmsis_nn_status result = arm_convolve_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s4(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -1191,11 +1191,11 @@ void conv_dilation_golden_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    result = arm_convolve_wrapper_s4(&ctx,
+    result = riscv_convolve_wrapper_s4(&ctx,
                                      &conv_params,
                                      &quant_params,
                                      &input_dims,
@@ -1259,11 +1259,11 @@ void conv_5_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_5_int4_output_mult;
     quant_params.shift = (int32_t *)conv_5_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_s4(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -1284,11 +1284,11 @@ void conv_5_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    result = arm_convolve_wrapper_s4(&ctx,
+    result = riscv_convolve_wrapper_s4(&ctx,
                                      &conv_params,
                                      &quant_params,
                                      &input_dims,
@@ -1338,9 +1338,9 @@ void buffer_size_arm_convolve_s4(void)
     conv_params.activation.min = CONV_5_INT4_OUT_ACTIVATION_MIN;
     conv_params.activation.max = CONV_5_INT4_OUT_ACTIVATION_MAX;
 
-    const int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    const int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     const int32_t wrapper_buf_size =
-        arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(wrapper_buf_size, buf_size);
 }
@@ -1377,7 +1377,7 @@ void buffer_size_dsp_arm_convolve_s4(void)
     conv_params.activation.max = CONV_5_INT4_OUT_ACTIVATION_MAX;
 
     const int32_t wrapper_buf_size =
-        arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     const int32_t dsp_wrapper_buf_size =
         arm_convolve_wrapper_s4_get_buffer_size_dsp(&conv_params, &input_dims, &filter_dims, &output_dims);
 
@@ -1428,11 +1428,11 @@ void conv_1_x_n_1_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_1_x_n_1_int4_output_mult;
     quant_params.shift = (int32_t *)conv_1_x_n_1_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_wrapper_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_wrapper_s4(&ctx,
                                                          &conv_params,
                                                          &quant_params,
                                                          &input_dims,
@@ -1453,10 +1453,10 @@ void conv_1_x_n_1_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
 
-    result = arm_convolve_1_x_n_s4(&ctx,
+    result = riscv_convolve_1_x_n_s4(&ctx,
                                    &conv_params,
                                    &quant_params,
                                    &input_dims,
@@ -1519,11 +1519,11 @@ void conv_1_x_n_2_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_1_x_n_2_int4_output_mult;
     quant_params.shift = (int32_t *)conv_1_x_n_2_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_wrapper_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_wrapper_s4(&ctx,
                                                          &conv_params,
                                                          &quant_params,
                                                          &input_dims,
@@ -1543,11 +1543,11 @@ void conv_1_x_n_2_arm_convolve_s4(void)
     TEST_ASSERT_EQUAL(expected, result);
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
 
     ctx.buf = malloc(buf_size);
 
-    result = arm_convolve_1_x_n_s4(&ctx,
+    result = riscv_convolve_1_x_n_s4(&ctx,
                                    &conv_params,
                                    &quant_params,
                                    &input_dims,
@@ -1609,11 +1609,11 @@ void conv_1_x_n_3_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_1_x_n_3_int4_output_mult;
     quant_params.shift = (int32_t *)conv_1_x_n_3_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_wrapper_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_wrapper_s4(&ctx,
                                                          &conv_params,
                                                          &quant_params,
                                                          &input_dims,
@@ -1634,10 +1634,10 @@ void conv_1_x_n_3_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
 
-    result = arm_convolve_1_x_n_s4(&ctx,
+    result = riscv_convolve_1_x_n_s4(&ctx,
                                    &conv_params,
                                    &quant_params,
                                    &input_dims,
@@ -1700,12 +1700,12 @@ void conv_1_x_n_4_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_1_x_n_4_int4_output_mult;
     quant_params.shift = (int32_t *)conv_1_x_n_4_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
 
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_wrapper_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_wrapper_s4(&ctx,
                                                          &conv_params,
                                                          &quant_params,
                                                          &input_dims,
@@ -1726,11 +1726,11 @@ void conv_1_x_n_4_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
 
     ctx.buf = malloc(buf_size);
 
-    result = arm_convolve_1_x_n_s4(&ctx,
+    result = riscv_convolve_1_x_n_s4(&ctx,
                                    &conv_params,
                                    &quant_params,
                                    &input_dims,
@@ -1793,11 +1793,11 @@ void conv_1_x_n_5_arm_convolve_s4(void)
     quant_params.multiplier = (int32_t *)conv_1_x_n_5_int4_output_mult;
     quant_params.shift = (int32_t *)conv_1_x_n_5_int4_output_shift;
 
-    int32_t buf_size = arm_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = arm_convolve_wrapper_s4(&ctx,
+    riscv_cmsis_nn_status result = riscv_convolve_wrapper_s4(&ctx,
                                                          &conv_params,
                                                          &quant_params,
                                                          &input_dims,
@@ -1817,10 +1817,10 @@ void conv_1_x_n_5_arm_convolve_s4(void)
     TEST_ASSERT_EQUAL(expected, result);
     memset(output, 0, sizeof(output));
 
-    buf_size = arm_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
+    buf_size = riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = malloc(buf_size);
 
-    result = arm_convolve_1_x_n_s4(&ctx,
+    result = riscv_convolve_1_x_n_s4(&ctx,
                                    &conv_params,
                                    &quant_params,
                                    &input_dims,
