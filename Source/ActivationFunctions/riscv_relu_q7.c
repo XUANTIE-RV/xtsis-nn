@@ -22,8 +22,8 @@
  * Title:        riscv_relu_q7.c
  * Description:  Q7 version of ReLU
  *
- * $Date:        31 January 2023
- * $Revision:    V.1.2.1
+ * $Date:        25 March 2026
+ * $Revision:    V.1.2.3
  *
  * Target :  RISC-V Architecture
  *
@@ -51,27 +51,19 @@
 void riscv_relu_q7(int8_t *data, uint16_t size)
 {
 
-#if defined(ARM_MATH_DSP)
-    /* Run the following code for M cores with DSP extension */
+#if defined(RISCV_MATH_DSP)
+    /* Run the following code for RISC-V cores with DSP extension. */
 
     uint16_t i = size >> 2;
     int8_t *input = data;
     int8_t *output = data;
     int32_t in;
-    int32_t buf;
-    int32_t mask;
 
     while (i)
     {
         in = riscv_nn_read_s8x4_ia((const int8_t **)&input);
-
-        /* extract the first bit */
-        buf = (int32_t)ROR((uint32_t)in & 0x80808080, 7);
-
-        /* if MSB=1, mask will be 0xFF, 0x0 otherwise */
-        mask = QSUB8(0x00000000, buf);
-
-        riscv_nn_write_s8x4_ia(&output, in & (~mask));
+        __ASM volatile("smax8 %0, %1, %2" : "=r"(in) : "r"(in), "r"(0));
+        riscv_nn_write_s8x4_ia(&output, in);
 
         i--;
     }

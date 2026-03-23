@@ -53,6 +53,12 @@ extern "C" {
     #endif
 #endif
 
+#if defined(__riscv) && (defined(__riscv_dsp) || defined(__riscv_p) || defined(__riscv_zpn))
+    #ifndef RISCV_MATH_DSP
+        #define RISCV_MATH_DSP 1
+    #endif
+#endif
+
 /**
  *
  * @brief Limits macros

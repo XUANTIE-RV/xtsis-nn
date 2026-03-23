@@ -63,6 +63,50 @@ For any new features and bug fixes, new unit tests are needed. Improvements have
 not have the means to execute the tests, you can still make the PR and comment that you need help in completing/executing
 the unit tests.
 
+The `Tests/UnitTest` framework is registration-based. A function or function group is only covered if there is an explicit
+directory under `Tests/UnitTest/TestCases/` and that directory is added from `Tests/UnitTest/CMakeLists.txt`. In other
+words, adding a new source file under `Source/` does not automatically make it part of the unit test build.
+
+Test case directories are registration-based and are typically organized as one unit test target per function, such as
+`test_arm_convolve_s8` or `test_riscv_relu_q7`.
+
+When adding coverage for a new function or function group, the minimum required pieces are:
+* `Tests/UnitTest/TestCases/<test_target>/...` containing the actual test case `.c` files.
+* `Tests/UnitTest/TestCases/<test_target>/Unity/unity_<test_target>.c` with Unity wrappers.
+* `Tests/UnitTest/TestCases/<test_target>/CMakeLists.txt` defining the unit test target.
+* An `add_subdirectory(TestCases/<test_target>)` entry in `Tests/UnitTest/CMakeLists.txt`.
+
+The Unity test runners under `Tests/UnitTest/TestCases/*/Unity/TestRunner/` are generated. They can be generated with:
+
+```
+cd Tests/UnitTest
+python3 unittest_targets.py --download-and-generate-test-runners
+```
+
+If only one test target needs to be refreshed, use `-s`, for example:
+
+```
+cd Tests/UnitTest
+python3 unittest_targets.py --download-and-generate-test-runners -s test_riscv_relu_q7
+```
+
+For RISC-V validation of a single unit test target, the following flow can be used:
+
+```
+source ~/.bashrc
+cmake -S Tests/UnitTest -B build-test-rv \
+  -DBUILD_CMSIS_NN_UNIT=ON \
+  -DCMSIS_PATH=<path/to/CMSIS> \
+  -DCMAKE_SYSTEM_NAME=Linux \
+  -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
+  -DCMAKE_C_COMPILER=riscv64-unknown-linux-gnu-gcc \
+  -DCMAKE_CXX_COMPILER=riscv64-unknown-linux-gnu-g++ \
+  -DCMAKE_C_FLAGS="-mcpu=e907fp -mabi=ilp32 -static" \
+  -DCMAKE_CXX_FLAGS="-mcpu=e907fp -mabi=ilp32 -static"
+cmake --build build-test-rv --target test_riscv_relu_q7 -j
+qemu-riscv32 -cpu e907fp build-test-rv/TestCases/test_riscv_relu_q7/test_riscv_relu_q7
+```
+
 ### Version & Date
 Each File has a version number and a date field that must be updated when making any change to that file. The versioning
 follows Semantic Versioning 2.0.0 format. For details check: https://semver.org/
