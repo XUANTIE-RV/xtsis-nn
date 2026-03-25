@@ -22,8 +22,8 @@
  * Title:        riscv_nn_compiler.h
  * Description:  Generic compiler header
  *
- * $Date:        20 June 2024
- * $Revision:    V.1.3.0
+ * $Date:        25 March 2026
+ * $Revision:    V.1.3.1
  *
  * Target :  Arm(R) M-Profile Architecture
  * -------------------------------------------------------------------- */
@@ -307,6 +307,18 @@ __STATIC_FORCEINLINE uint32_t SMULTT(uint32_t op1, uint32_t op2)
     return (result);
 }
     #endif
+
+#endif
+
+#if defined(__riscv) && (defined(__riscv_dsp) || defined(__riscv_p) || defined(__riscv_zpn))
+
+__STATIC_FORCEINLINE uint32_t SMAX8(uint32_t op1, uint32_t op2)
+{
+    uint32_t result;
+
+    __ASM volatile("smax8 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
 
 #endif
 

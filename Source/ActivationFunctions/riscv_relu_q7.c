@@ -23,7 +23,7 @@
  * Description:  Q7 version of ReLU
  *
  * $Date:        25 March 2026
- * $Revision:    V.1.2.3
+ * $Revision:    V.1.2.1
  *
  * Target :  RISC-V Architecture
  *
@@ -62,8 +62,7 @@ void riscv_relu_q7(int8_t *data, uint16_t size)
     while (i)
     {
         in = riscv_nn_read_s8x4_ia((const int8_t **)&input);
-        __ASM volatile("smax8 %0, %1, %2" : "=r"(in) : "r"(in), "r"(0));
-        riscv_nn_write_s8x4_ia(&output, in);
+        riscv_nn_write_s8x4_ia(&output, (int32_t)SMAX8((uint32_t)in, 0U));
 
         i--;
     }
