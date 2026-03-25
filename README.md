@@ -93,7 +93,6 @@ python3 unittest_targets.py --download-and-generate-test-runners -s test_riscv_r
 For RISC-V validation of a single unit test target, the following flow can be used:
 
 ```
-source ~/.bashrc
 cmake -S Tests/UnitTest -B build-test-rv \
   -DBUILD_CMSIS_NN_UNIT=ON \
   -DCMSIS_PATH=<path/to/CMSIS> \
