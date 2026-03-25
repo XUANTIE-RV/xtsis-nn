@@ -22,8 +22,8 @@
  * Title:        riscv_relu_q15.c
  * Description:  Q15 version of ReLU
  *
- * $Date:        31 January 2023
- * $Revision:    V.1.1.1
+ * $Date:        25 March 2026
+ * $Revision:    V.1.2.1
  *
  * Target :  RISC-V Architecture
  *
@@ -51,27 +51,18 @@
 void riscv_relu_q15(int16_t *data, uint16_t size)
 {
 
-#if defined(ARM_MATH_DSP)
-    /* Run the following code for M cores with DSP extension */
+#if defined(RISCV_MATH_DSP)
+    /* Run the following code for RISC-V cores with DSP extension. */
 
     uint16_t i = size >> 1;
     int16_t *input = data;
     int16_t *output = data;
     int32_t in;
-    int32_t buf;
-    int32_t mask;
 
     while (i)
     {
         in = riscv_nn_read_q15x2_ia((const int16_t **)&input);
-
-        /* extract the first bit */
-        buf = ROR(in & 0x80008000, 15);
-
-        /* if MSB=1, mask will be 0xFF, 0x0 otherwise */
-        mask = QSUB16(0x00000000, buf);
-
-        riscv_nn_write_q15x2_ia(&output, in & (~mask));
+        riscv_nn_write_q15x2_ia(&output, (int32_t)SMAX16((uint32_t)in, 0U));
         i--;
     }
 
@@ -84,7 +75,7 @@ void riscv_relu_q15(int16_t *data, uint16_t size)
         input++;
     }
 #else
-    /* Run the following code as reference implementation for M cores without DSP extension */
+    /* Run the following code as reference implementation for cores without DSP extension */
     uint16_t i;
 
     for (i = 0; i < size; i++)
@@ -93,7 +84,7 @@ void riscv_relu_q15(int16_t *data, uint16_t size)
             data[i] = 0;
     }
 
-#endif /* ARM_MATH_DSP */
+#endif
 }
 
 /**

@@ -320,6 +320,14 @@ __STATIC_FORCEINLINE uint32_t SMAX8(uint32_t op1, uint32_t op2)
     return result;
 }
 
+__STATIC_FORCEINLINE uint32_t SMAX16(uint32_t op1, uint32_t op2)
+{
+    uint32_t result;
+
+    __ASM volatile("smax16 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
 #endif
 
 #endif /* #ifndef RISCV_NN_COMPILER_H */
