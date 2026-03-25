@@ -23,7 +23,7 @@
  * Description:  Generic compiler header
  *
  * $Date:        25 March 2026
- * $Revision:    V.1.3.1
+ * $Revision:    V.1.4.0
  *
  * Target :  Arm(R) M-Profile Architecture
  * -------------------------------------------------------------------- */

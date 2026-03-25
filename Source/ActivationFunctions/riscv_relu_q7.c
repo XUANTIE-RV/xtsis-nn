@@ -23,7 +23,7 @@
  * Description:  Q7 version of ReLU
  *
  * $Date:        25 March 2026
- * $Revision:    V.1.2.1
+ * $Revision:    V.1.3.1
  *
  * Target :  RISC-V Architecture
  *

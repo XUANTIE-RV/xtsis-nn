@@ -22,8 +22,8 @@
  * Title:        riscv_nn_math_types.h
  * Description:  Compiler include and basic types
  *
- * $Date:        15 August 2023
- * $Revision:    V.1.3.3
+ * $Date:        25 March 2026
+ * $Revision:    V.1.4.3
  *
  * Target :  Arm(R) M-Profile Architecture
  * -------------------------------------------------------------------- */
