@@ -73,21 +73,29 @@ riscv_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
     int32_t sum;
 
 #if defined(RISCV_MATH_DSP)
-    int32_t packed_input_1;
-    int32_t packed_input_2;
+    int32_t a_1, b_1, a_2, b_2;
+    int32_t offset_1_packed, offset_2_packed;
     int8_t r1, r2, r3, r4;
+
+    offset_1_packed = (input_1_offset << 16U) | (input_1_offset & 0x0FFFFL);
+    offset_2_packed = (input_2_offset << 16U) | (input_2_offset & 0x0FFFFL);
 
     loop_count = block_size >> 2;
 
     while (loop_count > 0)
     {
-        packed_input_1 = riscv_nn_read_s8x4_ia(&input_1_vect);
-        packed_input_2 = riscv_nn_read_s8x4_ia(&input_2_vect);
+        input_1_vect = read_and_pad_reordered(input_1_vect, &b_1, &a_1);
+        input_2_vect = read_and_pad_reordered(input_2_vect, &b_2, &a_2);
+
+        a_1 = SADD16(a_1, offset_1_packed);
+        b_1 = SADD16(b_1, offset_1_packed);
+        a_2 = SADD16(a_2, offset_2_packed);
+        b_2 = SADD16(b_2, offset_2_packed);
 
         /* Sum 1 */
-        input_1 = (((int8_t)(packed_input_1 & 0xFF)) + input_1_offset) << left_shift;
+        input_1 = (b_1 & 0x0FFFF) << left_shift;
         input_1 = riscv_nn_requantize(input_1, input_1_mult, input_1_shift);
-        input_2 = (((int8_t)(packed_input_2 & 0xFF)) + input_2_offset) << left_shift;
+        input_2 = (b_2 & 0x0FFFF) << left_shift;
         input_2 = riscv_nn_requantize(input_2, input_2_mult, input_2_shift);
 
         sum = input_1 + input_2;
@@ -97,23 +105,10 @@ riscv_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
         sum = MIN(sum, out_activation_max);
         r1 = (int8_t)sum;
 
-        /* Sum 2 */
-        input_1 = (((int8_t)((packed_input_1 >> 8) & 0xFF)) + input_1_offset) << left_shift;
-        input_1 = riscv_nn_requantize(input_1, input_1_mult, input_1_shift);
-        input_2 = (((int8_t)((packed_input_2 >> 8) & 0xFF)) + input_2_offset) << left_shift;
-        input_2 = riscv_nn_requantize(input_2, input_2_mult, input_2_shift);
-
-        sum = input_1 + input_2;
-        sum = riscv_nn_requantize(sum, out_mult, out_shift);
-        sum += out_offset;
-        sum = MAX(sum, out_activation_min);
-        sum = MIN(sum, out_activation_max);
-        r2 = (int8_t)sum;
-
         /* Sum 3 */
-        input_1 = (((int8_t)((packed_input_1 >> 16) & 0xFF)) + input_1_offset) << left_shift;
+        input_1 = ((b_1 >> 16) & 0x0FFFF) << left_shift;
         input_1 = riscv_nn_requantize(input_1, input_1_mult, input_1_shift);
-        input_2 = (((int8_t)((packed_input_2 >> 16) & 0xFF)) + input_2_offset) << left_shift;
+        input_2 = ((b_2 >> 16) & 0x0FFFF) << left_shift;
         input_2 = riscv_nn_requantize(input_2, input_2_mult, input_2_shift);
 
         sum = input_1 + input_2;
@@ -123,10 +118,23 @@ riscv_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
         sum = MIN(sum, out_activation_max);
         r3 = (int8_t)sum;
 
-        /* Sum 4 */
-        input_1 = (((int8_t)((packed_input_1 >> 24) & 0xFF)) + input_1_offset) << left_shift;
+        /* Sum 2 */
+        input_1 = (a_1 & 0x0FFFF) << left_shift;
         input_1 = riscv_nn_requantize(input_1, input_1_mult, input_1_shift);
-        input_2 = (((int8_t)((packed_input_2 >> 24) & 0xFF)) + input_2_offset) << left_shift;
+        input_2 = (a_2 & 0x0FFFF) << left_shift;
+        input_2 = riscv_nn_requantize(input_2, input_2_mult, input_2_shift);
+
+        sum = input_1 + input_2;
+        sum = riscv_nn_requantize(sum, out_mult, out_shift);
+        sum += out_offset;
+        sum = MAX(sum, out_activation_min);
+        sum = MIN(sum, out_activation_max);
+        r2 = (int8_t)sum;
+
+        /* Sum 4 */
+        input_1 = ((a_1 >> 16) & 0x0FFFF) << left_shift;
+        input_1 = riscv_nn_requantize(input_1, input_1_mult, input_1_shift);
+        input_2 = ((a_2 >> 16) & 0x0FFFF) << left_shift;
         input_2 = riscv_nn_requantize(input_2, input_2_mult, input_2_shift);
 
         sum = input_1 + input_2;

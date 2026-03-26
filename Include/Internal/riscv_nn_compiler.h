@@ -23,7 +23,7 @@
  * Description:  Generic compiler header
  *
  * $Date:        26 March 2026
- * $Revision:    V.1.5.0
+ * $Revision:    V.1.6.0
  *
  * Target :  Arm(R) M-Profile Architecture
  * -------------------------------------------------------------------- */
@@ -311,6 +311,92 @@ __STATIC_FORCEINLINE uint32_t SMULTT(uint32_t op1, uint32_t op2)
 #endif
 
 #if defined(__riscv) && (defined(__riscv_dsp) || defined(__riscv_p) || defined(__riscv_zpn))
+
+__STATIC_FORCEINLINE uint32_t SADD16(uint32_t op1, uint32_t op2)
+{
+    uint32_t result;
+
+    __ASM volatile("add16 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
+__STATIC_FORCEINLINE uint32_t SXTB16(uint32_t op1)
+{
+    uint32_t result;
+
+    __ASM volatile("sunpkd820 %0, %1" : "=r"(result) : "r"(op1));
+    return result;
+}
+
+__STATIC_FORCEINLINE uint32_t SXTAB16(uint32_t op1, uint32_t op2)
+{
+    return SADD16(op1, SXTB16(op2));
+}
+
+__STATIC_FORCEINLINE uint32_t ROR(uint32_t op1, uint32_t op2)
+{
+    op2 %= 32U;
+    if (op2 == 0U)
+    {
+        return op1;
+    }
+
+    return (op1 >> op2) | (op1 << (32U - op2));
+}
+
+__STATIC_FORCEINLINE uint32_t SXTB16_RORn(uint32_t op1, uint32_t rotate)
+{
+    return SXTB16(ROR(op1, rotate));
+}
+
+__STATIC_FORCEINLINE uint32_t SXTAB16_RORn(uint32_t op1, uint32_t op2, uint32_t rotate)
+{
+    return SXTAB16(op1, ROR(op2, rotate));
+}
+
+__STATIC_FORCEINLINE uint32_t PKBB16(uint32_t op1, uint32_t op2)
+{
+    uint32_t result;
+
+    __ASM volatile("pkbb16 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
+__STATIC_FORCEINLINE uint32_t PKBT16(uint32_t op1, uint32_t op2)
+{
+    uint32_t result;
+
+    __ASM volatile("pkbt16 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
+__STATIC_FORCEINLINE uint32_t PKTT16(uint32_t op1, uint32_t op2)
+{
+    uint32_t result;
+
+    __ASM volatile("pktt16 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
+__STATIC_FORCEINLINE uint32_t PKTB16(uint32_t op1, uint32_t op2)
+{
+    uint32_t result;
+
+    __ASM volatile("pktb16 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
+#define PKHBT(ARG1, ARG2, ARG3)                                                                                      \
+    (((ARG3) == 0) ? PKTB16((ARG2), (ARG1))                                                                          \
+                   : (((ARG3) == 16) ? PKBB16((ARG2), (ARG1))                                                        \
+                                     : (((((uint32_t)(ARG1))) & 0x0000FFFFUL) |                                      \
+                                        ((((uint32_t)(ARG2)) << (ARG3)) & 0xFFFF0000UL))))
+
+#define PKHTB(ARG1, ARG2, ARG3)                                                                                      \
+    (((ARG3) == 0) ? PKTB16((ARG1), (ARG2))                                                                          \
+                   : (((ARG3) == 16) ? PKTT16((ARG1), (ARG2))                                                        \
+                                     : (((((uint32_t)(ARG1))) & 0xFFFF0000UL) |                                      \
+                                        ((((uint32_t)(ARG2)) >> (ARG3)) & 0x0000FFFFUL))))
 
 __STATIC_FORCEINLINE uint32_t SMAX8(uint32_t op1, uint32_t op2)
 {
