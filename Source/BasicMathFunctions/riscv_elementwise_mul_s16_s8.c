@@ -22,10 +22,10 @@
  * Title:        riscv_elementwise_mul_s16_s8.c
  * Description:  Elementwise multiplication of 16 bit input with 8 bit output
  *
- * $Date:        20 January 2023
- * $Revision:    V.2.0.0
+ * $Date:        26 March 2026
+ * $Revision:    V.2.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Architecture
  *
  * -------------------------------------------------------------------- */
 
@@ -60,7 +60,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
     for (int i = 0; i < batch_size; i++)
     {
         int32_t loop_count = block_size;
-    #if defined(ARM_MATH_DSP)
+    #if defined(RISCV_MATH_DSP)
 
         while (loop_count > 1)
         {
