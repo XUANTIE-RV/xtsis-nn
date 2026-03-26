@@ -22,10 +22,10 @@
  * Title:        riscv_elementwise_mul_s16_batch_offset
  * Description:  Element wise multiplication
  *
- * $Date:        18 March 2024
- * $Revision:    V.1.0.0
+ * $Date:        26 March 2026
+ * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Architecture
  *
  * -------------------------------------------------------------------- */
 
@@ -75,7 +75,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s16_batch_offset(const int16_t *inpu
             two_halfword_1 = riscv_nn_read_q15x2_ia(&input_1_vect);
             two_halfword_2 = riscv_nn_read_q15x2_ia(&input_2_vect);
 
-    #if defined(ARM_MATH_DSP)
+    #if defined(RISCV_MATH_DSP)
             mul_res = SMULBB(two_halfword_1, two_halfword_2);
     #else
             input_1 = (int16_t)(two_halfword_1 & 0xFFFF);
@@ -87,7 +87,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s16_batch_offset(const int16_t *inpu
             mul_res = MIN(mul_res, NN_Q15_MAX);
             mul_1 = (int16_t)mul_res;
 
-    #if defined(ARM_MATH_DSP)
+    #if defined(RISCV_MATH_DSP)
             mul_res = SMULTT(two_halfword_1, two_halfword_2);
     #else
             input_1 = (int16_t)(two_halfword_1 >> 16);
