@@ -23,8 +23,8 @@
  * Description:  Public header file to contain the CMSIS-NN structs for the
  *               TensorFlowLite micro compliant functions
  *
- * $Date:        21 Oct 2024
- * $Revision:    V.3.5.0
+ * $Date:        26 March 2026
+ * $Revision:    V.3.6.0
  *
  * Target :  Arm(R) M-Profile Architecture
  * -------------------------------------------------------------------- */
@@ -45,8 +45,8 @@
 /** Enum for specifying activation function types */
 typedef enum
 {
-    ARM_SIGMOID = 0, /**< Sigmoid activation function */
-    ARM_TANH = 1,    /**< Tanh activation function */
+    RISCV_SIGMOID = 0, /**< Sigmoid activation function */
+    RISCV_TANH = 1,    /**< Tanh activation function */
 } riscv_nn_activation_type;
 
 /** Function return codes */

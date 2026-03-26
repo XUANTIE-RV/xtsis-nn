@@ -111,7 +111,7 @@ void lstm_1_s16(void)
                                            &lstm_1_s16_input_gate_hidden_weights[0],
                                            &input_hidden_kernel_sum[0],
                                            &lstm_1_s16_input_gate_bias[0],
-                                           ARM_SIGMOID};
+                                           RISCV_SIGMOID};
 
     // FORGET GATE
     const cmsis_nn_lstm_gate gate_forget = {LSTM_1_S16_FORGET_GATE_INPUT_MULTIPLIER,
@@ -123,7 +123,7 @@ void lstm_1_s16(void)
                                             &lstm_1_s16_forget_gate_hidden_weights[0],
                                             &forget_hidden_kernel_sum[0],
                                             &lstm_1_s16_forget_gate_bias[0],
-                                            ARM_SIGMOID};
+                                            RISCV_SIGMOID};
 
     // CELL GATE
     const cmsis_nn_lstm_gate gate_cell = {LSTM_1_S16_CELL_GATE_INPUT_MULTIPLIER,
@@ -135,7 +135,7 @@ void lstm_1_s16(void)
                                           &lstm_1_s16_cell_gate_hidden_weights[0],
                                           &cell_hidden_kernel_sum[0],
                                           &lstm_1_s16_cell_gate_bias[0],
-                                          ARM_TANH};
+                                          RISCV_TANH};
 
     // OUTPUT GATE
     const cmsis_nn_lstm_gate gate_output = {LSTM_1_S16_OUTPUT_GATE_INPUT_MULTIPLIER,
@@ -147,7 +147,7 @@ void lstm_1_s16(void)
                                             &lstm_1_s16_output_gate_hidden_weights[0],
                                             &output_hidden_kernel_sum[0],
                                             &lstm_1_s16_output_gate_bias[0],
-                                            ARM_SIGMOID};
+                                            RISCV_SIGMOID};
 
     // LSTM DATA
     const cmsis_nn_lstm_params params = {LSTM_1_S16_TIME_MAJOR,
@@ -257,7 +257,7 @@ void lstm_2_s16(void)
                                            &lstm_2_s16_input_gate_hidden_weights[0],
                                            &input_hidden_kernel_sum[0],
                                            &lstm_2_s16_input_gate_bias[0],
-                                           ARM_SIGMOID};
+                                           RISCV_SIGMOID};
 
     // FORGET GATE
     const cmsis_nn_lstm_gate gate_forget = {LSTM_2_S16_FORGET_GATE_INPUT_MULTIPLIER,
@@ -269,7 +269,7 @@ void lstm_2_s16(void)
                                             &lstm_2_s16_forget_gate_hidden_weights[0],
                                             &forget_hidden_kernel_sum[0],
                                             &lstm_2_s16_forget_gate_bias[0],
-                                            ARM_SIGMOID};
+                                            RISCV_SIGMOID};
 
     // CELL GATE
     const cmsis_nn_lstm_gate gate_cell = {LSTM_2_S16_CELL_GATE_INPUT_MULTIPLIER,
@@ -281,7 +281,7 @@ void lstm_2_s16(void)
                                           &lstm_2_s16_cell_gate_hidden_weights[0],
                                           &cell_hidden_kernel_sum[0],
                                           &lstm_2_s16_cell_gate_bias[0],
-                                          ARM_TANH};
+                                          RISCV_TANH};
 
     // OUTPUT GATE
     const cmsis_nn_lstm_gate gate_output = {LSTM_2_S16_OUTPUT_GATE_INPUT_MULTIPLIER,
@@ -293,7 +293,7 @@ void lstm_2_s16(void)
                                             &lstm_2_s16_output_gate_hidden_weights[0],
                                             &output_hidden_kernel_sum[0],
                                             &lstm_2_s16_output_gate_bias[0],
-                                            ARM_SIGMOID};
+                                            RISCV_SIGMOID};
 
     // LSTM DATA
     const cmsis_nn_lstm_params params = {LSTM_2_S16_TIME_MAJOR,
@@ -405,7 +405,7 @@ void lstm_one_time_step_s16(void)
                                            &lstm_one_time_step_s16_input_gate_hidden_weights[0],
                                            &input_hidden_kernel_sum[0],
                                            &lstm_one_time_step_s16_input_gate_bias[0],
-                                           ARM_SIGMOID};
+                                           RISCV_SIGMOID};
 
     // FORGET GATE
     const cmsis_nn_lstm_gate gate_forget = {LSTM_ONE_TIME_STEP_S16_FORGET_GATE_INPUT_MULTIPLIER,
@@ -417,7 +417,7 @@ void lstm_one_time_step_s16(void)
                                             &lstm_one_time_step_s16_forget_gate_hidden_weights[0],
                                             &forget_hidden_kernel_sum[0],
                                             &lstm_one_time_step_s16_forget_gate_bias[0],
-                                            ARM_SIGMOID};
+                                            RISCV_SIGMOID};
 
     // CELL GATE
     const cmsis_nn_lstm_gate gate_cell = {LSTM_ONE_TIME_STEP_S16_CELL_GATE_INPUT_MULTIPLIER,
@@ -429,7 +429,7 @@ void lstm_one_time_step_s16(void)
                                           &lstm_one_time_step_s16_cell_gate_hidden_weights[0],
                                           &cell_hidden_kernel_sum[0],
                                           &lstm_one_time_step_s16_cell_gate_bias[0],
-                                          ARM_TANH};
+                                          RISCV_TANH};
 
     // OUTPUT GATE
     const cmsis_nn_lstm_gate gate_output = {LSTM_ONE_TIME_STEP_S16_OUTPUT_GATE_INPUT_MULTIPLIER,
@@ -441,7 +441,7 @@ void lstm_one_time_step_s16(void)
                                             &lstm_one_time_step_s16_output_gate_hidden_weights[0],
                                             &output_hidden_kernel_sum[0],
                                             &lstm_one_time_step_s16_output_gate_bias[0],
-                                            ARM_SIGMOID};
+                                            RISCV_SIGMOID};
 
     // LSTM DATA
     const cmsis_nn_lstm_params params = {LSTM_ONE_TIME_STEP_S16_TIME_MAJOR,

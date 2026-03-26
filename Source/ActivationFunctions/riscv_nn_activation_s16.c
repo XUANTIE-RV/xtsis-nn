@@ -23,10 +23,10 @@
  * Title:        riscv_nn_activation_s16.c
  * Description:  Q15 neural network activation function using direct table look-up
  *
- * $Date:        19 January 2024
- * $Revision:    V.2.0.0
+ * $Date:        26 March 2026
+ * $Revision:    V.2.1.0
  *
- * Target Processor:  Cortex-M cores
+ * Target :  RISC-V Architecture
  *
  * -------------------------------------------------------------------- */
 
@@ -58,11 +58,11 @@ riscv_cmsis_nn_status riscv_nn_activation_s16(const int16_t *input,
     uint32_t abs_input_shift, max_saturation;
     switch (type)
     {
-    case ARM_SIGMOID:
+    case RISCV_SIGMOID:
         abs_input_shift = 9;
         max_saturation = 0x7FFF << 10;
         break;
-    case ARM_TANH:
+    case RISCV_TANH:
     default:
         abs_input_shift = 8;
         max_saturation = 0xFFFF << 8;
@@ -91,7 +91,7 @@ riscv_cmsis_nn_status riscv_nn_activation_s16(const int16_t *input,
             const uint32_t ua = sigmoid_table_uint16[uh];
             const uint32_t ub = sigmoid_table_uint16[uh + 1];
             uint32_t ut;
-            if (type == ARM_SIGMOID)
+            if (type == RISCV_SIGMOID)
             {
                 ut = abs_input_data & 0x1ff;
             }
@@ -101,7 +101,7 @@ riscv_cmsis_nn_status riscv_nn_activation_s16(const int16_t *input,
             }
             result = (ua << abs_input_shift) + ut * (ub - ua);
         }
-        if (type == ARM_SIGMOID)
+        if (type == RISCV_SIGMOID)
         {
             result = (input_data >= 0) ? (result + (1 << 9)) : ((1 << 25) - result + (1 << 9) - 1);
             result >>= 10;

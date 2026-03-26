@@ -120,7 +120,7 @@ void lstm_1(void)
                                            &lstm_1_input_gate_hidden_weights[0],
                                            &input_hidden_kernel_sum[0],
                                            &lstm_1_input_gate_bias[0],
-                                           ARM_SIGMOID};
+                                           RISCV_SIGMOID};
 
     // FORGET GATE
     const cmsis_nn_lstm_gate gate_forget = {LSTM_1_FORGET_GATE_INPUT_MULTIPLIER,
@@ -132,7 +132,7 @@ void lstm_1(void)
                                             &lstm_1_forget_gate_hidden_weights[0],
                                             &forget_hidden_kernel_sum[0],
                                             &lstm_1_forget_gate_bias[0],
-                                            ARM_SIGMOID};
+                                            RISCV_SIGMOID};
 
     // CELL GATE
     const cmsis_nn_lstm_gate gate_cell = {LSTM_1_CELL_GATE_INPUT_MULTIPLIER,
@@ -144,7 +144,7 @@ void lstm_1(void)
                                           &lstm_1_cell_gate_hidden_weights[0],
                                           &cell_hidden_kernel_sum[0],
                                           &lstm_1_cell_gate_bias[0],
-                                          ARM_TANH};
+                                          RISCV_TANH};
 
     // OUTPUT GATE
     const cmsis_nn_lstm_gate gate_output = {LSTM_1_OUTPUT_GATE_INPUT_MULTIPLIER,
@@ -156,7 +156,7 @@ void lstm_1(void)
                                             &lstm_1_output_gate_hidden_weights[0],
                                             &output_hidden_kernel_sum[0],
                                             &lstm_1_output_gate_bias[0],
-                                            ARM_SIGMOID};
+                                            RISCV_SIGMOID};
 
     // LSTM DATA
     const cmsis_nn_lstm_params params = {LSTM_1_TIME_MAJOR,
@@ -274,7 +274,7 @@ void lstm_2(void)
                                            &lstm_2_input_gate_hidden_weights[0],
                                            &input_hidden_kernel_sum[0],
                                            &lstm_2_input_gate_bias[0],
-                                           ARM_SIGMOID};
+                                           RISCV_SIGMOID};
 
     // FORGET GATE
     const cmsis_nn_lstm_gate gate_forget = {LSTM_2_FORGET_GATE_INPUT_MULTIPLIER,
@@ -286,7 +286,7 @@ void lstm_2(void)
                                             &lstm_2_forget_gate_hidden_weights[0],
                                             &forget_hidden_kernel_sum[0],
                                             &lstm_2_forget_gate_bias[0],
-                                            ARM_SIGMOID};
+                                            RISCV_SIGMOID};
 
     // CELL GATE
     const cmsis_nn_lstm_gate gate_cell = {LSTM_2_CELL_GATE_INPUT_MULTIPLIER,
@@ -298,7 +298,7 @@ void lstm_2(void)
                                           &lstm_2_cell_gate_hidden_weights[0],
                                           &cell_hidden_kernel_sum[0],
                                           &lstm_2_cell_gate_bias[0],
-                                          ARM_TANH};
+                                          RISCV_TANH};
 
     // OUTPUT GATE
     const cmsis_nn_lstm_gate gate_output = {LSTM_2_OUTPUT_GATE_INPUT_MULTIPLIER,
@@ -310,7 +310,7 @@ void lstm_2(void)
                                             &lstm_2_output_gate_hidden_weights[0],
                                             &output_hidden_kernel_sum[0],
                                             &lstm_2_output_gate_bias[0],
-                                            ARM_SIGMOID};
+                                            RISCV_SIGMOID};
 
     // LSTM DATA
     const cmsis_nn_lstm_params params = {LSTM_2_TIME_MAJOR,
@@ -429,7 +429,7 @@ void lstm_one_time_step(void)
                                            &lstm_one_time_step_input_gate_hidden_weights[0],
                                            &input_hidden_kernel_sum[0],
                                            &lstm_one_time_step_input_gate_bias[0],
-                                           ARM_SIGMOID};
+                                           RISCV_SIGMOID};
 
     // FORGET GATE
     const cmsis_nn_lstm_gate gate_forget = {LSTM_ONE_TIME_STEP_FORGET_GATE_INPUT_MULTIPLIER,
@@ -441,7 +441,7 @@ void lstm_one_time_step(void)
                                             &lstm_one_time_step_forget_gate_hidden_weights[0],
                                             &forget_hidden_kernel_sum[0],
                                             &lstm_one_time_step_forget_gate_bias[0],
-                                            ARM_SIGMOID};
+                                            RISCV_SIGMOID};
 
     // CELL GATE
     const cmsis_nn_lstm_gate gate_cell = {LSTM_ONE_TIME_STEP_CELL_GATE_INPUT_MULTIPLIER,
@@ -453,7 +453,7 @@ void lstm_one_time_step(void)
                                           &lstm_one_time_step_cell_gate_hidden_weights[0],
                                           &cell_hidden_kernel_sum[0],
                                           &lstm_one_time_step_cell_gate_bias[0],
-                                          ARM_TANH};
+                                          RISCV_TANH};
 
     // OUTPUT GATE
     const cmsis_nn_lstm_gate gate_output = {LSTM_ONE_TIME_STEP_OUTPUT_GATE_INPUT_MULTIPLIER,
@@ -465,7 +465,7 @@ void lstm_one_time_step(void)
                                             &lstm_one_time_step_output_gate_hidden_weights[0],
                                             &output_hidden_kernel_sum[0],
                                             &lstm_one_time_step_output_gate_bias[0],
-                                            ARM_SIGMOID};
+                                            RISCV_SIGMOID};
 
     // LSTM DATA
     const cmsis_nn_lstm_params params = {LSTM_ONE_TIME_STEP_TIME_MAJOR,
