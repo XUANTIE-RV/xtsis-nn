@@ -320,6 +320,22 @@ __STATIC_FORCEINLINE uint32_t SADD16(uint32_t op1, uint32_t op2)
     return result;
 }
 
+__STATIC_FORCEINLINE int32_t SMULBB(uint32_t op1, uint32_t op2)
+{
+    int32_t result;
+
+    __ASM volatile("smbb16 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
+__STATIC_FORCEINLINE int32_t SMULTT(uint32_t op1, uint32_t op2)
+{
+    int32_t result;
+
+    __ASM volatile("smtt16 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
 __STATIC_FORCEINLINE uint32_t SXTB16(uint32_t op1)
 {
     uint32_t result;

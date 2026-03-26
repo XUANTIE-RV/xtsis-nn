@@ -19,6 +19,7 @@ import os
 import sys
 import json
 import math
+import shutil
 import subprocess
 import keras
 
@@ -299,6 +300,9 @@ class TestSettings(ABC):
     def format_output_file(self, file):
         command_list = self.CLANG_FORMAT.split(' ')
         command_list.append(file)
+        if shutil.which(command_list[0]) is None:
+            print("WARNING: {} not found, skipping formatting for {}".format(command_list[0], file))
+            return
         try:
             process = subprocess.run(command_list)
             if process.returncode != 0:

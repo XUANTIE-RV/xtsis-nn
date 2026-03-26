@@ -30,6 +30,7 @@ from pooling_settings import PoolingSettings
 from softmax_settings import SoftmaxSettings
 from svdf_settings import SVDFSettings
 from add_mul_settings import AddMulSettings
+from mul_acc_settings import MulAccSettings
 from lstm_settings import LSTMSettings
 from fully_connected_settings import FullyConnectedSettings
 
@@ -50,7 +51,7 @@ def parse_args() -> argparse.Namespace:
                         default=None,
                         choices=[
                             'conv', 'depthwise_conv', 'avgpool', 'maxpool', 'fully_connected', 'softmax', 'svdf', 'add',
-                            'mul', 'lstm', 'transpose_conv'
+                            'mul', 'mul_acc', 'lstm', 'transpose_conv'
                         ],
                         help='Type of test. There are the operators that have unit tests.')
     parser.add_argument('--run-all-testsets',
@@ -3238,6 +3239,46 @@ def load_testdata_sets(regenerate_input, regenerate_weights, regenerate_biases, 
                                             int16xint8=True,
                                             interpreter=interpreter)
 
+    type_of_test = 'mul_acc'
+    dataset = 'mul_acc_s16'
+    testdata_sets[dataset] = MulAccSettings(dataset,
+                                            type_of_test,
+                                            regenerate_weights,
+                                            regenerate_input,
+                                            regenerate_biases,
+                                            schema_file,
+                                            channels=1,
+                                            x_in=8,
+                                            y_in=1,
+                                            randmin=-100,
+                                            randmax=100,
+                                            output_init_min=-1000,
+                                            output_init_max=1000,
+                                            out_activation_min=-10000,
+                                            out_activation_max=10000,
+                                            output_mult=1073741824,
+                                            output_shift=1,
+                                            interpreter=interpreter)
+    dataset = 'mul_acc_s16_spill'
+    testdata_sets[dataset] = MulAccSettings(dataset,
+                                            type_of_test,
+                                            regenerate_weights,
+                                            regenerate_input,
+                                            regenerate_biases,
+                                            schema_file,
+                                            channels=1,
+                                            x_in=9,
+                                            y_in=1,
+                                            randmin=-40,
+                                            randmax=40,
+                                            output_init_min=-450,
+                                            output_init_max=450,
+                                            out_activation_min=-500,
+                                            out_activation_max=500,
+                                            output_mult=1073741824,
+                                            output_shift=1,
+                                            interpreter=interpreter)
+
     type_of_test = 'lstm'
     dataset = 'lstm_1'
     testdata_sets[dataset] = LSTMSettings(dataset,
@@ -3341,6 +3382,8 @@ def main():
                 generator = SVDFSettings(testdataset, test_type, True, True, True, schema_file)
             elif test_type == 'add' or test_type == 'mul':
                 generator = AddMulSettings(testdataset, test_type, True, True, True, schema_file)
+            elif test_type == 'mul_acc':
+                generator = MulAccSettings(testdataset, test_type, True, True, True, schema_file)
             elif test_type == 'lstm':
                 generator = LSTMSettings(testdataset, test_type, True, True, True, schema_file)
             else:
