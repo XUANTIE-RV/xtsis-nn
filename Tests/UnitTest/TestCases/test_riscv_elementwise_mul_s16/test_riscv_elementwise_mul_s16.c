@@ -24,7 +24,7 @@
 #include "../TestData/mul_s16_spill/test_data.h"
 #include "../Utils/validate.h"
 
-void mul_s16_arm_elementwise_mul_s16(void)
+void mul_s16_riscv_elementwise_mul_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[MUL_S16_DST_SIZE] = {0};
@@ -58,7 +58,7 @@ void mul_s16_arm_elementwise_mul_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, mul_s16_output_ref, MUL_S16_DST_SIZE));
 }
 
-void mul_s16_spill_arm_elementwise_mul_s16(void)
+void mul_s16_spill_riscv_elementwise_mul_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[MUL_S16_SPILL_DST_SIZE] = {0};

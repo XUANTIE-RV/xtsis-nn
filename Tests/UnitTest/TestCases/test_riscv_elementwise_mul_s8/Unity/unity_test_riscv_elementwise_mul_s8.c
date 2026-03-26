@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_elementwise_mul_s16.c"
+#include "../test_riscv_elementwise_mul_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,6 +45,4 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_mul_s16_arm_elementwise_mul_s16(void) { mul_s16_arm_elementwise_mul_s16(); }
-
-void test_mul_s16_spill_arm_elementwise_mul_s16(void) { mul_s16_spill_arm_elementwise_mul_s16(); }
+void test_mul_riscv_elementwise_mul_s8(void) { mul_riscv_elementwise_mul_s8(); }

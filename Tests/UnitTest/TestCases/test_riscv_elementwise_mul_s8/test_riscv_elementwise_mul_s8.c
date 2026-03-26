@@ -23,7 +23,7 @@
 #include "../TestData/mul/test_data.h"
 #include "../Utils/validate.h"
 
-void mul_arm_elementwise_mul_s8(void)
+void mul_riscv_elementwise_mul_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[MUL_DST_SIZE] = {0};

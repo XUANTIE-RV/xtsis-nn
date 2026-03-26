@@ -22,10 +22,10 @@
  * Title:        riscv_elementwise_mul_s8
  * Description:  Element wise multiplication
  *
- * $Date:        20 January 2023
- * $Revision:    V.2.2.0
+ * $Date:        26 March 2026
+ * $Revision:    V.2.2.1
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Architecture
  *
  * -------------------------------------------------------------------- */
 
@@ -66,7 +66,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s8(const int8_t *input_1_vect,
     int32_t input_2;
     int32_t mul_res;
 
-    #if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     int32_t a_1, b_1, a_2, b_2;
 
     int32_t offset_1_packed, offset_2_packed;
@@ -126,9 +126,9 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s8(const int8_t *input_1_vect,
     }
 
     loop_count = block_size & 0x3;
-    #else
+#else
     loop_count = block_size;
-    #endif
+#endif
 
     while (loop_count > 0)
     {
