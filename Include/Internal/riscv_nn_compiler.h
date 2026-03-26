@@ -22,8 +22,8 @@
  * Title:        riscv_nn_compiler.h
  * Description:  Generic compiler header
  *
- * $Date:        25 March 2026
- * $Revision:    V.1.4.0
+ * $Date:        26 March 2026
+ * $Revision:    V.1.5.0
  *
  * Target :  Arm(R) M-Profile Architecture
  * -------------------------------------------------------------------- */
@@ -320,11 +320,54 @@ __STATIC_FORCEINLINE uint32_t SMAX8(uint32_t op1, uint32_t op2)
     return result;
 }
 
+__STATIC_FORCEINLINE uint32_t UCLIP8(uint32_t op, uint32_t imm3u)
+{
+    uint32_t result;
+
+    switch (imm3u)
+    {
+    case 0:
+        __ASM volatile("uclip8 %0, %1, 0" : "=r"(result) : "r"(op));
+        break;
+    case 1:
+        __ASM volatile("uclip8 %0, %1, 1" : "=r"(result) : "r"(op));
+        break;
+    case 2:
+        __ASM volatile("uclip8 %0, %1, 2" : "=r"(result) : "r"(op));
+        break;
+    case 3:
+        __ASM volatile("uclip8 %0, %1, 3" : "=r"(result) : "r"(op));
+        break;
+    case 4:
+        __ASM volatile("uclip8 %0, %1, 4" : "=r"(result) : "r"(op));
+        break;
+    case 5:
+        __ASM volatile("uclip8 %0, %1, 5" : "=r"(result) : "r"(op));
+        break;
+    case 6:
+        __ASM volatile("uclip8 %0, %1, 6" : "=r"(result) : "r"(op));
+        break;
+    default:
+        __ASM volatile("uclip8 %0, %1, 7" : "=r"(result) : "r"(op));
+        break;
+    }
+
+    return result;
+}
+
 __STATIC_FORCEINLINE uint32_t SMAX16(uint32_t op1, uint32_t op2)
 {
     uint32_t result;
 
     __ASM volatile("smax16 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
+__STATIC_FORCEINLINE uint32_t UMIN8(uint32_t op1, uint32_t op2)
+{
+    uint32_t result;
+
+    __ASM volatile("umin8 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
     return result;
 }
 

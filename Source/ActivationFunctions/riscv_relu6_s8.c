@@ -22,10 +22,10 @@
  * Title:        riscv_relu6_s8.c
  * Description:  Basic s8 version of ReLU6
  *
- * $Date:        26 October 2022
- * $Revision:    V.1.0.2
+ * $Date:        26 March 2026
+ * $Revision:    V.1.2.0
  *
- * Target Processor:  Cortex-M cores
+ * Target :  RISC-V Architecture
  *
  * -------------------------------------------------------------------- */
 
@@ -50,6 +50,32 @@
 
 void riscv_relu6_s8(int8_t *data, uint16_t size)
 {
+#if defined(RISCV_MATH_DSP)
+    uint16_t i = size >> 2;
+    int8_t *input = data;
+    int8_t *output = data;
+    int32_t in;
+    const uint32_t relu6_max = 0x06060606U;
+
+    while (i)
+    {
+        in = riscv_nn_read_s8x4_ia((const int8_t **)&input);
+        in = (int32_t)UCLIP8((uint32_t)in, 3U);
+        riscv_nn_write_s8x4_ia(&output, (int32_t)UMIN8((uint32_t)in, relu6_max));
+        i--;
+    }
+
+    i = size & 0x3;
+    while (i)
+    {
+        int32_t ip = *input;
+
+        ip = MAX(ip, 0);
+        *input = MIN(ip, 6);
+        input++;
+        i--;
+    }
+#else
     int32_t i;
 
     for (i = 0; i < size; i++)
@@ -59,6 +85,7 @@ void riscv_relu6_s8(int8_t *data, uint16_t size)
         ip = MAX(ip, 0);
         data[i] = MIN(ip, 6);
     }
+#endif
 }
 
 /**
