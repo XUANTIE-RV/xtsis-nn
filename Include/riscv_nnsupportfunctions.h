@@ -1277,13 +1277,8 @@ __STATIC_FORCEINLINE const int8_t *read_and_pad(const int8_t *source, int32_t *o
     int32_t inAbuf1 = SXTB16_RORn((uint32_t)inA, 8);
     int32_t inAbuf2 = SXTB16(inA);
 
-    #ifndef ARM_MATH_BIG_ENDIAN
-    *out2 = (int32_t)(PKHTB(inAbuf1, inAbuf2, 16));
-    *out1 = (int32_t)(PKHBT(inAbuf2, inAbuf1, 16));
-    #else
     *out1 = (int32_t)(PKHTB(inAbuf1, inAbuf2, 16));
     *out2 = (int32_t)(PKHBT(inAbuf2, inAbuf1, 16));
-    #endif
 
     return source;
 }
@@ -1297,13 +1292,9 @@ __STATIC_FORCEINLINE void read_pad_and_add_s8(const int8_t *source, int32_t *out
     int32_t inAbuf1 = SXTAB16_RORn(add, (uint32_t)inA, 8);
     int32_t inAbuf2 = SXTAB16(add, inA);
 
-    #ifndef ARM_MATH_BIG_ENDIAN
-    *out2 = (int32_t)(PKHTB(inAbuf1, inAbuf2, 16));
-    *out1 = (int32_t)(PKHBT(inAbuf2, inAbuf1, 16));
-    #else
     *out1 = (int32_t)(PKHTB(inAbuf1, inAbuf2, 16));
     *out2 = (int32_t)(PKHBT(inAbuf2, inAbuf1, 16));
-    #endif
+
 }
 
 /**
@@ -1332,13 +1323,9 @@ __STATIC_FORCEINLINE void read_pad_and_add_s8x2(const int8_t *source, int32_t *o
 __STATIC_FORCEINLINE const int8_t *read_and_pad_reordered(const int8_t *source, int32_t *out1, int32_t *out2)
 {
     int32_t inA = riscv_nn_read_s8x4_ia(&source);
-    #ifndef ARM_MATH_BIG_ENDIAN
-    *out2 = SXTB16(ROR((uint32_t)inA, 8));
-    *out1 = SXTB16(inA);
-    #else
+
     *out1 = SXTB16(ROR((uint32_t)inA, 8));
     *out2 = SXTB16(inA);
-    #endif
 
     return source;
 }
