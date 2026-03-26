@@ -111,7 +111,7 @@ class MulAccSettings(TestSettings):
         left_shift = shift if shift > 0 else 0
         right_shift = -shift if shift < 0 else 0
 
-        shifted_value = cls._to_int32(value * (1 << left_shift))
+        shifted_value = cls._to_int32(int(np.int64(value)) * (1 << left_shift))
         multiplied = cls._doubling_high_mult_no_sat(shifted_value, multiplier)
         return cls._divide_by_power_of_two(multiplied, right_shift)
 
