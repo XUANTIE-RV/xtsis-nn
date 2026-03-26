@@ -56,7 +56,7 @@ void strided_riscv_elementwise_mul_s16_batch_offset(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[sizeof(mul_s16_batch_offset_strided_output_ref) /
-                   sizeof(mul_s16_batch_offset_strided_output_ref[0])];
+                   sizeof(mul_s16_batch_offset_strided_output_ref[0])] = {0};
 
     for (int i = 0; i < (int)(sizeof(output) / sizeof(output[0])); i++)
     {
