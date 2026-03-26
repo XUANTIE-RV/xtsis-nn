@@ -23,7 +23,7 @@
  * Description:  Public header file of support functions for CMSIS NN Library
  *
  * $Date:        26 March 2026
- * $Revision:    V.22.8.0
+ * $Revision:    V.22.8.1
  *
  * Target :  Arm(R) M-Profile Architecture
  * -------------------------------------------------------------------- */
@@ -1324,8 +1324,8 @@ __STATIC_FORCEINLINE const int8_t *read_and_pad_reordered(const int8_t *source, 
 {
     int32_t inA = riscv_nn_read_s8x4_ia(&source);
 
-    *out1 = SXTB16(ROR((uint32_t)inA, 8));
-    *out2 = SXTB16(inA);
+    *out2 = SXTB16(ROR((uint32_t)inA, 8));
+    *out1 = SXTB16(inA);
 
     return source;
 }
