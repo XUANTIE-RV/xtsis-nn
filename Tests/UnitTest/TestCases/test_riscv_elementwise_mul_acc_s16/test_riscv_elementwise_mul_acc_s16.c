@@ -28,6 +28,11 @@
 void riscv_elementwise_mul_acc_s16_test(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    // 添加大小检查以防止栈溢出
+    #define MAX_STACK_BUFFER_SIZE 4096
+    #if MUL_ACC_S16_DST_SIZE > MAX_STACK_BUFFER_SIZE
+    #error "MUL_ACC_S16_DST_SIZE is too large for stack allocation"
+    #endif
     int16_t output[MUL_ACC_S16_DST_SIZE];
 
     for (int i = 0; i < MUL_ACC_S16_DST_SIZE; i++)
