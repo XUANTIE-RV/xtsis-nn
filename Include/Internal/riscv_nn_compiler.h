@@ -23,7 +23,7 @@
  * Description:  Generic compiler header
  *
  * $Date:        26 March 2026
- * $Revision:    V.1.6.0
+ * $Revision:    V.1.7.0
  *
  * Target :  Arm(R) M-Profile Architecture
  * -------------------------------------------------------------------- */
@@ -446,6 +446,14 @@ __STATIC_FORCEINLINE uint32_t SMAX16(uint32_t op1, uint32_t op2)
     uint32_t result;
 
     __ASM volatile("smax16 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
+__STATIC_FORCEINLINE uint32_t SMIN16(uint32_t op1, uint32_t op2)
+{
+    uint32_t result;
+
+    __ASM volatile("smin16 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
     return result;
 }
 

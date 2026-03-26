@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_elementwise_add_s16.c"
+#include "../test_riscv_elementwise_add_s16.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,5 +45,5 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_add_s16_arm_elementwise_add_s16(void) { add_s16_arm_elementwise_add_s16(); }
-void test_add_s16_spill_arm_elementwise_add_s16(void) { add_s16_spill_arm_elementwise_add_s16(); }
+void test_add_riscv_elementwise_add_s16(void) { add_riscv_elementwise_add_s16(); }
+void test_add_riscv_elementwise_add_s16_spill(void) { add_riscv_elementwise_add_s16_spill(); }
