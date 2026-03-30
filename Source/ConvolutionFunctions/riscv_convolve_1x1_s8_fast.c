@@ -22,10 +22,10 @@
  * Title:        riscv_convolve_1x1_s8_fast.c
  * Description:  Fast s8 version of 1x1 convolution (non-square shape)
  *
- * $Date:        05 November 2024
- * $Revision:    V.3.6.0
+ * $Date:        30 March 2026
+ * $Revision:    V.3.7.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -72,7 +72,7 @@ riscv_cmsis_nn_status riscv_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
     const int32_t rhs_rows = output_dims->c;
     int32_t lhs_rows = input_dims->w * input_dims->h * input_dims->n;
 
-#if defined(ARM_MATH_DSP) && defined(__ARMCC_VERSION) && (__ARMCC_VERSION >= 6010050)
+#if defined(RISCV_MATH_DSP)
     if (ctx->buf != NULL) /* Fall back to non buffered version if no additional memory buffer provided */
     {
         const int32_t batch = input_dims->n;

@@ -22,10 +22,10 @@
  * Title:        riscv_convolve_get_buffer_sizes_s8.c
  * Description:  Collection of get buffer size functions for the various s8 convolution layer functions.
  *
- * $Date:        31 October 2024
- * $Revision:    V.2.2.1
+ * $Date:        30 March 2026
+ * $Revision:    V.2.3.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -43,12 +43,7 @@
  */
 __STATIC_INLINE int32_t riscv_convolve_1x1_s8_fast_get_buffer_size_dsp(const cmsis_nn_dims *input_dims)
 {
-#if defined(__ARMCC_VERSION) && (__ARMCC_VERSION >= 6010050)
     return (2 * input_dims->c) * (int32_t)sizeof(int16_t);
-#else
-    (void)input_dims;
-    return 0;
-#endif
 }
 
 int32_t riscv_convolve_s8_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
@@ -72,7 +67,7 @@ int32_t riscv_convolve_1_x_n_s8_get_buffer_size(const cmsis_nn_conv_params *conv
 
 int32_t riscv_convolve_1x1_s8_fast_get_buffer_size(const cmsis_nn_dims *input_dims)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     return riscv_convolve_1x1_s8_fast_get_buffer_size_dsp(input_dims);
 #else
     (void)input_dims;
@@ -92,7 +87,7 @@ int32_t riscv_convolve_wrapper_s8_get_buffer_size(const cmsis_nn_conv_params *co
                                                 const cmsis_nn_dims *filter_dims,
                                                 const cmsis_nn_dims *output_dims)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     return riscv_convolve_wrapper_s8_get_buffer_size_dsp(conv_params, input_dims, filter_dims, output_dims);
 #else
     (void)output_dims;
