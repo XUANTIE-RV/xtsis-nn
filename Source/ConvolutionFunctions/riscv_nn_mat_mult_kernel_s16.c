@@ -85,7 +85,7 @@ int16_t *riscv_nn_mat_mult_kernel_s16(const int8_t *input_a,
         int32_t ch_1_out_0 = 0;
         int32_t ch_1_out_1 = 0;
 
-    #if defined(ARM_MATH_DSP)
+    #if defined(RISCV_MATH_DSP)
         uint16_t col_count = num_col_a_fast / 4;
 
         /* Accumulate over the vector */
@@ -246,7 +246,7 @@ int16_t *riscv_nn_mat_mult_kernel_s16(const int8_t *input_a,
         int32_t ch_0_out_0 = 0;
         int32_t ch_0_out_1 = 0;
 
-    #if defined(ARM_MATH_DSP)
+    #if defined(RISCV_MATH_DSP)
         uint16_t col_count = num_col_a_fast >> 2;
         while (col_count)
         {
