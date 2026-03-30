@@ -39,8 +39,8 @@
  * @addtogroup supportConversion
  * @{
  */
-#if defined(ARM_MATH_DSP)
-void arm_s8_to_s16_unordered_with_offset(const int8_t *src, int16_t *dst, int32_t block_size, int16_t offset)
+#if defined(RISCV_MATH_DSP)
+void riscv_s8_to_s16_unordered_with_offset(const int8_t *src, int16_t *dst, int32_t block_size, int16_t offset)
 {
     int32_t in_s8x4;
     int32_t in_s16x2_1;

@@ -83,7 +83,7 @@ int8_t *riscv_nn_mat_mult_kernel_row_offset_s8_s16(const int8_t *input_a,
             ch_1_out_1 = *bias++;
         }
 
-    #if defined(ARM_MATH_DSP)
+    #if defined(RISCV_MATH_DSP)
         int32_t col_count = num_col_a / 4;
         /* accumulate over the vector */
         while (col_count)
@@ -180,7 +180,7 @@ int8_t *riscv_nn_mat_mult_kernel_row_offset_s8_s16(const int8_t *input_a,
             ch_0_out_1 = *bias++;
         }
 
-    #if defined(ARM_MATH_DSP)
+    #if defined(RISCV_MATH_DSP)
         int32_t col_count = num_col_a >> 2;
         while (col_count)
         {

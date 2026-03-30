@@ -1,0 +1,188 @@
+/*
+ * SPDX-FileCopyrightText: Copyright 2010-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2024-2026 C-SKY Microsystems Co., Ltd. All rights reserved.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Licensed under the Apache License, Version 2.0 (the License); you may
+ * not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an AS IS BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include <limits.h>
+
+#include "riscv_nnsupportfunctions.h"
+#include "unity.h"
+
+static void copy_column_with_padding_s16(const int16_t *src,
+                                         int32_t num_col_a,
+                                         int32_t aligned_num_col_a,
+                                         int16_t *dst)
+{
+    int32_t col = 0;
+
+    for (; col < num_col_a; col++)
+    {
+        dst[col] = src[col];
+    }
+
+    for (; col < aligned_num_col_a; col++)
+    {
+        dst[col] = 0;
+    }
+}
+
+static void copy_column_unordered_s16(const int16_t *src,
+                                      int32_t num_col_a,
+                                      int32_t aligned_num_col_a,
+                                      int16_t *dst)
+{
+    int32_t col = 0;
+    int32_t dst_idx = 0;
+
+    for (; col + 3 < num_col_a; col += 4)
+    {
+        dst[dst_idx++] = src[col];
+        dst[dst_idx++] = src[col + 2];
+        dst[dst_idx++] = src[col + 1];
+        dst[dst_idx++] = src[col + 3];
+    }
+
+    for (; col < num_col_a; col++)
+    {
+        dst[dst_idx++] = src[col];
+    }
+
+    for (; dst_idx < aligned_num_col_a; dst_idx++)
+    {
+        dst[dst_idx] = 0;
+    }
+}
+
+static int8_t reference_output_value(int32_t sum,
+                                     int32_t out_mult,
+                                     int32_t out_shift,
+                                     int32_t out_offset,
+                                     int16_t activation_min,
+                                     int16_t activation_max)
+{
+    sum = riscv_nn_requantize(sum, out_mult, out_shift);
+    sum += out_offset;
+    sum = MAX(sum, activation_min);
+    sum = MIN(sum, activation_max);
+
+    return (int8_t)sum;
+}
+
+static void reference_mat_mult_kernel_s8_s16(const int8_t *input_a,
+                                             const int16_t *input_b,
+                                             uint16_t output_ch,
+                                             const int32_t *out_shift,
+                                             const int32_t *out_mult,
+                                             int32_t out_offset,
+                                             int16_t activation_min,
+                                             int16_t activation_max,
+                                             int32_t num_col_a,
+                                             int32_t aligned_num_col_a,
+                                             const int32_t *output_bias,
+                                             int8_t *out)
+{
+    const int16_t *col_0 = input_b;
+    const int16_t *col_1 = input_b + aligned_num_col_a;
+
+    for (int32_t ch = 0; ch < output_ch; ch++)
+    {
+        int32_t acc_0 = output_bias ? output_bias[ch] : 0;
+        int32_t acc_1 = acc_0;
+        const int8_t *row = input_a + ch * num_col_a;
+
+        for (int32_t col = 0; col < num_col_a; col++)
+        {
+            acc_0 += row[col] * col_0[col];
+            acc_1 += row[col] * col_1[col];
+        }
+
+        out[ch] = reference_output_value(acc_0,
+                                         out_mult[ch],
+                                         out_shift[ch],
+                                         out_offset,
+                                         activation_min,
+                                         activation_max);
+        out[output_ch + ch] = reference_output_value(acc_1,
+                                                     out_mult[ch],
+                                                     out_shift[ch],
+                                                     out_offset,
+                                                     activation_min,
+                                                     activation_max);
+    }
+}
+
+void mat_mult_kernel_tail_no_bias_riscv(void)
+{
+    const int8_t input_a[] = {
+        1, -2, 3, -4, 5,
+        -6, 7, -8, 9, -10,
+        11, -12, 13, -14, 15,
+    };
+    const int16_t ordered_col_0[] = {2, -3, 4, -5, 6};
+    const int16_t ordered_col_1[] = {-7, 8, -9, 10, -11};
+    const int32_t out_shift[] = {0, 0, 0};
+    const int32_t out_mult[] = {INT32_MAX, INT32_MAX, INT32_MAX};
+    int16_t reference_input_b[16] = {0};
+    int16_t kernel_input_b[16] = {0};
+    int8_t expected[6] = {0};
+    int8_t output[6] = {0};
+
+    copy_column_with_padding_s16(ordered_col_0, 5, 8, reference_input_b);
+    copy_column_with_padding_s16(ordered_col_1, 5, 8, reference_input_b + 8);
+    copy_column_unordered_s16(ordered_col_0, 5, 8, kernel_input_b);
+    copy_column_unordered_s16(ordered_col_1, 5, 8, kernel_input_b + 8);
+
+    reference_mat_mult_kernel_s8_s16(
+        input_a, reference_input_b, 3, out_shift, out_mult, 0, -128, 127, 5, 8, NULL, expected);
+
+    int8_t *out = riscv_nn_mat_mult_kernel_s8_s16(
+        input_a, kernel_input_b, 3, out_shift, out_mult, 0, -128, 127, 5, 8, NULL, output);
+
+    TEST_ASSERT_EQUAL_PTR(output + 6, out);
+    TEST_ASSERT_EQUAL_INT8_ARRAY(expected, output, 6);
+}
+
+void mat_mult_kernel_exact_block_with_bias_riscv(void)
+{
+    const int8_t input_a[] = {
+        4, -3, 2, -1,
+        -5, 6, -7, 8,
+    };
+    const int16_t ordered_col_0[] = {3, -2, 1, 5};
+    const int16_t ordered_col_1[] = {-4, 6, -8, 10};
+    const int32_t output_bias[] = {120, -180};
+    const int32_t out_shift[] = {0, 0};
+    const int32_t out_mult[] = {INT32_MAX, INT32_MAX};
+    int16_t reference_input_b[8] = {0};
+    int16_t kernel_input_b[8] = {0};
+    int8_t expected[4] = {0};
+    int8_t output[4] = {0};
+
+    copy_column_with_padding_s16(ordered_col_0, 4, 4, reference_input_b);
+    copy_column_with_padding_s16(ordered_col_1, 4, 4, reference_input_b + 4);
+    copy_column_unordered_s16(ordered_col_0, 4, 4, kernel_input_b);
+    copy_column_unordered_s16(ordered_col_1, 4, 4, kernel_input_b + 4);
+
+    reference_mat_mult_kernel_s8_s16(
+        input_a, reference_input_b, 2, out_shift, out_mult, 3, -64, 63, 4, 4, output_bias, expected);
+
+    int8_t *out = riscv_nn_mat_mult_kernel_s8_s16(
+        input_a, kernel_input_b, 2, out_shift, out_mult, 3, -64, 63, 4, 4, output_bias, output);
+
+    TEST_ASSERT_EQUAL_PTR(output + 4, out);
+    TEST_ASSERT_EQUAL_INT8_ARRAY(expected, output, 4);
+}
