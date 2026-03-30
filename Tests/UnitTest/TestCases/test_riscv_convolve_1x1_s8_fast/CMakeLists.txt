@@ -1,6 +1,6 @@
 #
-# SPDX-FileCopyrightText: Copyright 2010-2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
-# SPDX-FileCopyrightText: Copyright 2024-2026 C-SKY Microsystems Co., Ltd. All rights reserved.
+# Copyright (C) 2010-2022 Arm Limited or its affiliates.
+# Copyright 2024-2026 C-SKY Microsystems Co., Ltd. All rights reserved.
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -22,3 +22,6 @@ add_cmsis_nn_unit_test_executable(test_riscv_convolve_1x1_s8_fast)
 target_sources(test_riscv_convolve_1x1_s8_fast PRIVATE
     Unity/unity_test_riscv_convolve_1x1_s8_fast.c
     Unity/TestRunner/unity_test_riscv_convolve_1x1_s8_fast_runner.c)
+
+
+
