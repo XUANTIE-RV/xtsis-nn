@@ -1348,7 +1348,7 @@ void buffer_size_riscv_convolve_s4(void)
 
 void buffer_size_dsp_riscv_convolve_s4(void)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     cmsis_nn_conv_params conv_params;
     cmsis_nn_dims input_dims;
     cmsis_nn_dims filter_dims;
@@ -1379,7 +1379,7 @@ void buffer_size_dsp_riscv_convolve_s4(void)
     const int32_t wrapper_buf_size =
         riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     const int32_t dsp_wrapper_buf_size =
-        arm_convolve_wrapper_s4_get_buffer_size_dsp(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_convolve_wrapper_s4_get_buffer_size_dsp(&conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(wrapper_buf_size, dsp_wrapper_buf_size);
 #endif
