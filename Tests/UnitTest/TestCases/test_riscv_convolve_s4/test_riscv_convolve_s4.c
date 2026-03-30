@@ -43,7 +43,7 @@
 #include "../TestData/stride2pad1_int4/test_data.h"
 #include "../Utils/validate.h"
 
-void basic_arm_convolve_s4(void)
+void basic_riscv_convolve_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[BASIC_INT4_DST_SIZE] = {0};
@@ -137,7 +137,7 @@ void basic_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void basic_2_arm_convolve_s4(void)
+void basic_2_riscv_convolve_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[BASIC_2_INT4_DST_SIZE] = {0};
@@ -231,7 +231,7 @@ void basic_2_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void stride2pad1_arm_convolve_s4(void)
+void stride2pad1_riscv_convolve_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[STRIDE2PAD1_INT4_DST_SIZE] = {0};
@@ -324,7 +324,7 @@ void stride2pad1_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void conv_2_arm_convolve_s4(void)
+void conv_2_riscv_convolve_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[CONV_2_INT4_DST_SIZE] = {0};
@@ -417,7 +417,7 @@ void conv_2_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void conv_3_arm_convolve_s4(void)
+void conv_3_riscv_convolve_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[CONV_3_INT4_DST_SIZE] = {0};
@@ -510,7 +510,7 @@ void conv_3_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void conv_4_arm_convolve_s4(void)
+void conv_4_riscv_convolve_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[CONV_4_INT4_DST_SIZE] = {0};
@@ -603,7 +603,7 @@ void conv_4_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void conv_out_activation_arm_convolve_s4(void)
+void conv_out_activation_riscv_convolve_s4(void)
 {
     int8_t output[CONV_OUT_ACTIVATION_INT4_DST_SIZE] = {0};
 
@@ -668,7 +668,7 @@ void conv_out_activation_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void conv_2x2_dilation_arm_convolve_s4(void)
+void conv_2x2_dilation_riscv_convolve_s4(void)
 {
     int8_t output[CONV_2X2_DILATION_INT4_DST_SIZE] = {0};
 
@@ -761,7 +761,7 @@ void conv_2x2_dilation_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void conv_2x2_dilation_5x5_input_arm_convolve_s4(void)
+void conv_2x2_dilation_5x5_input_riscv_convolve_s4(void)
 {
     int8_t output[CONV_2X2_DILATION_5X5_INPUT_INT4_DST_SIZE] = {0};
 
@@ -852,7 +852,7 @@ void conv_2x2_dilation_5x5_input_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void conv_3x3_dilation_5x5_input_arm_convolve_s4(void)
+void conv_3x3_dilation_5x5_input_riscv_convolve_s4(void)
 {
     int8_t output[CONV_3X3_DILATION_5X5_INPUT_INT4_DST_SIZE] = {0};
 
@@ -943,7 +943,7 @@ void conv_3x3_dilation_5x5_input_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void conv_2x3_dilation_arm_convolve_s4(void)
+void conv_2x3_dilation_riscv_convolve_s4(void)
 {
     int8_t output[CONV_2X3_DILATION_INT4_DST_SIZE] = {0};
 
@@ -1034,7 +1034,7 @@ void conv_2x3_dilation_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void conv_3x2_dilation_arm_convolve_s4(void)
+void conv_3x2_dilation_riscv_convolve_s4(void)
 {
     int8_t output[CONV_3X2_DILATION_INT4_DST_SIZE] = {0};
 
@@ -1125,7 +1125,7 @@ void conv_3x2_dilation_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void conv_dilation_golden_arm_convolve_s4(void)
+void conv_dilation_golden_riscv_convolve_s4(void)
 {
     int8_t output[CONV_DILATION_GOLDEN_INT4_DST_SIZE] = {0};
 
@@ -1216,7 +1216,7 @@ void conv_dilation_golden_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void conv_5_arm_convolve_s4(void)
+void conv_5_riscv_convolve_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[CONV_5_INT4_DST_SIZE] = {0};
@@ -1309,7 +1309,7 @@ void conv_5_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void buffer_size_arm_convolve_s4(void)
+void buffer_size_riscv_convolve_s4(void)
 {
     cmsis_nn_conv_params conv_params;
     cmsis_nn_dims input_dims;
@@ -1346,7 +1346,7 @@ void buffer_size_arm_convolve_s4(void)
 }
 
 
-void buffer_size_dsp_arm_convolve_s4(void)
+void buffer_size_dsp_riscv_convolve_s4(void)
 {
 #if defined(ARM_MATH_DSP)
     cmsis_nn_conv_params conv_params;
@@ -1385,7 +1385,7 @@ void buffer_size_dsp_arm_convolve_s4(void)
 #endif
 }
 
-void conv_1_x_n_1_arm_convolve_s4(void)
+void conv_1_x_n_1_riscv_convolve_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[CONV_1_X_N_1_INT4_DST_SIZE] = {0};
@@ -1476,7 +1476,7 @@ void conv_1_x_n_1_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void conv_1_x_n_2_arm_convolve_s4(void)
+void conv_1_x_n_2_riscv_convolve_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[CONV_1_X_N_2_INT4_DST_SIZE] = {0};
@@ -1567,7 +1567,7 @@ void conv_1_x_n_2_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void conv_1_x_n_3_arm_convolve_s4(void)
+void conv_1_x_n_3_riscv_convolve_s4(void)
 {
     int8_t output[CONV_1_X_N_3_INT4_DST_SIZE] = {0};
 
@@ -1657,7 +1657,7 @@ void conv_1_x_n_3_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void conv_1_x_n_4_arm_convolve_s4(void)
+void conv_1_x_n_4_riscv_convolve_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[CONV_1_X_N_4_INT4_DST_SIZE] = {0};
@@ -1750,7 +1750,7 @@ void conv_1_x_n_4_arm_convolve_s4(void)
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
-void conv_1_x_n_5_arm_convolve_s4(void)
+void conv_1_x_n_5_riscv_convolve_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[CONV_1_X_N_5_INT4_DST_SIZE] = {0};

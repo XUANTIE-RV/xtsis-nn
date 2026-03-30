@@ -85,7 +85,7 @@ int8_t *riscv_nn_mat_mult_kernel_s4_s16(const int8_t *packed_input_a,
             ch_1_out_1 = *bias--;
         }
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
         int32_t col_count = num_col_a / 4;
         /* accumulate over the vector */
 
@@ -232,7 +232,7 @@ int8_t *riscv_nn_mat_mult_kernel_s4_s16(const int8_t *packed_input_a,
             ch_1_out_1 += spillover1 * b1;
         }
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
         col_count = num_col_a / 4;
         /* accumulate over the vector */
         while (col_count)
@@ -359,7 +359,7 @@ int8_t *riscv_nn_mat_mult_kernel_s4_s16(const int8_t *packed_input_a,
             ch_0_out_1 += spilled_column * b1;
         }
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
         int32_t col_count = num_col_a / 4;
         while (col_count)
         {

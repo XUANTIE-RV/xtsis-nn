@@ -1,6 +1,6 @@
 [
 {
-    "suite_name" : "test_arm_convolve_s4",
+    "suite_name" : "test_riscv_convolve_s4",
     "op_type" : "conv",
     "input_data_type": "int8_t",
     "weights_data_type": "int4_t",

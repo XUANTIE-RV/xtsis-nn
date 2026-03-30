@@ -162,7 +162,7 @@ union riscv_nn_long_long
  */
 void riscv_q7_to_q15_with_offset(const int8_t *src, int16_t *dst, int32_t block_size, int16_t offset);
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
 /**
  * @brief Converts the elements from a s8 vector to a s16 vector with an added offset
  * @param[in]    src        pointer to the s8 input vector
@@ -1136,7 +1136,7 @@ __STATIC_FORCEINLINE void riscv_memset_s8(int8_t *dst, const int8_t val, uint32_
     memset(dst, val, block_size);
 }
 
-#if defined(ARM_MATH_DSP)
+#if defined(ARM_MATH_DSP) || defined(RISCV_MATH_DSP)
 
 /**
  * @brief read and expand one s4 word into two s8 words.
@@ -1146,8 +1146,8 @@ __STATIC_FORCEINLINE void read_and_pad_s4(const int8_t *source, int32_t *out1, i
     int16_t in = riscv_nn_read_s8x2(source);
     int32_t inA = (in & 0x00FF) | ((in & 0xFF00) << 8);
 
-    *out1 = SXTB16_RORn(__sxtb16(inA << 4), 4);
-    *out2 = SXTB16_RORn(__sxtb16(inA), 4);
+    *out1 = SXTB16_RORn(SXTB16(inA << 4), 4);
+    *out2 = SXTB16_RORn(SXTB16(inA), 4);
 }
 
 /**
@@ -1167,8 +1167,8 @@ __STATIC_FORCEINLINE void read_and_pad_s4_uneven(const int8_t *source, int32_t *
     int32_t inA1 = (source[0] & 0xFF) | ((source[1] & 0xFF) << 16);
     int32_t inA2 = (source[1] & 0xFF) | ((source[2] & 0xFF) << 16);
 
-    *out1 = SXTB16_RORn(__sxtb16(inA2 << 4), 4);
-    *out2 = SXTB16_RORn(__sxtb16(inA1), 4);
+    *out1 = SXTB16_RORn(SXTB16(inA2 << 4), 4);
+    *out2 = SXTB16_RORn(SXTB16(inA1), 4);
 }
 
 /**
@@ -1178,8 +1178,8 @@ __STATIC_FORCEINLINE void read_and_pad_s4_ordered(const int8_t *source, int32_t 
 {
     int16_t in = riscv_nn_read_s8x2(source);
     int32_t inA = (in & 0x00FF) | ((in & 0xFF00) << 8);
-    int32_t inAbuf1 = SXTB16_RORn(__sxtb16(inA), 4);
-    int32_t inAbuf2 = SXTB16_RORn(__sxtb16(inA << 4), 4);
+    int32_t inAbuf1 = SXTB16_RORn(SXTB16(inA), 4);
+    int32_t inAbuf2 = SXTB16_RORn(SXTB16(inA << 4), 4);
     #ifndef ARM_MATH_BIG_ENDIAN
     *out2 = (int32_t)(PKHTB(inAbuf1, inAbuf2, 16));
     *out1 = (int32_t)(PKHBT(inAbuf2, inAbuf1, 16));
@@ -1188,6 +1188,8 @@ __STATIC_FORCEINLINE void read_and_pad_s4_ordered(const int8_t *source, int32_t 
     *out2 = (int32_t)(PKHBT(inAbuf2, inAbuf1, 16));
     #endif
 }
+
+#if defined(ARM_MATH_DSP)
 
 /**
  * @brief read and expand one s8 word into two s16 words with ordering.
@@ -1263,6 +1265,8 @@ __STATIC_FORCEINLINE const int8_t *read_and_pad_reordered(const int8_t *source, 
 
     return source;
 }
+
+#endif
 
 #endif
 

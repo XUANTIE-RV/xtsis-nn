@@ -349,6 +349,12 @@ __STATIC_FORCEINLINE uint32_t SXTAB16(uint32_t op1, uint32_t op2)
     return SADD16(op1, SXTB16(op2));
 }
 
+__STATIC_FORCEINLINE uint32_t SMLAD(uint32_t op1, uint32_t op2, uint32_t op3)
+{
+    __ASM volatile("kmada %0, %1, %2" : "+r"(op3) : "r"(op1), "r"(op2));
+    return op3;
+}
+
 __STATIC_FORCEINLINE uint32_t ROR(uint32_t op1, uint32_t op2)
 {
     op2 %= 32U;

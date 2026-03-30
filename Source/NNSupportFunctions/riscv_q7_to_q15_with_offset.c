@@ -44,7 +44,7 @@ void riscv_q7_to_q15_with_offset(const int8_t *src, int16_t *dst, int32_t block_
 {
     int32_t block_cnt;
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     /* Run the below code for cores that support SIMD instructions  */
     int32_t in_q7x4;
     int32_t in_q15x2_1;

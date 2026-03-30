@@ -180,7 +180,7 @@ riscv_cmsis_nn_status riscv_convolve_s4(const cmsis_nn_context *ctx,
                     sum += spilled_ker_a * ip_b0;
                 }
 
-    #if defined(ARM_MATH_DSP)
+    #if defined(RISCV_MATH_DSP)
                 /* 4 multiply and accumulates are done in one loop. */
                 uint16_t col_count = rhs_cols / 4;
                 while (col_count)
