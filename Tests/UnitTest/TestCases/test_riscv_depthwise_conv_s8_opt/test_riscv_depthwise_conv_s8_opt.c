@@ -30,7 +30,7 @@
 #include "../Utils/utils.h"
 #include "../Utils/validate.h"
 
-void basic_arm_depthwise_conv_s8_opt(void)
+void basic_riscv_depthwise_conv_s8_opt(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[BASIC_DST_SIZE] = {0};
@@ -75,7 +75,7 @@ void basic_arm_depthwise_conv_s8_opt(void)
 
     ctx.size = riscv_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     TEST_ASSERT_TRUE(ctx.size > 0);
 #else
     TEST_ASSERT_EQUAL(ctx.size, 0);
@@ -132,7 +132,7 @@ void basic_arm_depthwise_conv_s8_opt(void)
     TEST_ASSERT_TRUE(validate(output, basic_output_ref, BASIC_DST_SIZE));
 }
 
-void depthwise_eq_in_out_ch_arm_depthwise_conv_s8_opt(void)
+void depthwise_eq_in_out_ch_riscv_depthwise_conv_s8_opt(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_EQ_IN_OUT_CH_DST_SIZE] = {0};
@@ -177,7 +177,7 @@ void depthwise_eq_in_out_ch_arm_depthwise_conv_s8_opt(void)
 
     ctx.size = riscv_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     TEST_ASSERT_TRUE(ctx.size > 0);
 #else
     TEST_ASSERT_EQUAL(ctx.size, 0);
@@ -233,7 +233,7 @@ void depthwise_eq_in_out_ch_arm_depthwise_conv_s8_opt(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_eq_in_out_ch_output_ref, DEPTHWISE_EQ_IN_OUT_CH_DST_SIZE));
 }
 
-void depthwise_sub_block_arm_depthwise_conv_s8_opt(void)
+void depthwise_sub_block_riscv_depthwise_conv_s8_opt(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_SUB_BLOCK_DST_SIZE] = {0};
@@ -278,7 +278,7 @@ void depthwise_sub_block_arm_depthwise_conv_s8_opt(void)
 
     ctx.size = riscv_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     TEST_ASSERT_TRUE(ctx.size > 0);
 #else
     TEST_ASSERT_EQUAL(ctx.size, 0);
@@ -333,7 +333,7 @@ void depthwise_sub_block_arm_depthwise_conv_s8_opt(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_sub_block_output_ref, DEPTHWISE_SUB_BLOCK_DST_SIZE));
 }
 
-void depthwise_out_activation_arm_depthwise_conv_s8_opt(void)
+void depthwise_out_activation_riscv_depthwise_conv_s8_opt(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_OUT_ACTIVATION_DST_SIZE] = {0};
@@ -378,7 +378,7 @@ void depthwise_out_activation_arm_depthwise_conv_s8_opt(void)
 
     ctx.size = riscv_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     TEST_ASSERT_TRUE(ctx.size > 0);
 #else
     TEST_ASSERT_EQUAL(ctx.size, 0);
@@ -436,7 +436,7 @@ void depthwise_out_activation_arm_depthwise_conv_s8_opt(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_out_activation_output_ref, output_ref_size));
 }
 
-void depthwise_null_bias_0_arm_depthwise_conv_s8_opt(void)
+void depthwise_null_bias_0_riscv_depthwise_conv_s8_opt(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_NULL_BIAS_0_DST_SIZE] = {0};
@@ -481,7 +481,7 @@ void depthwise_null_bias_0_arm_depthwise_conv_s8_opt(void)
 
     ctx.size = riscv_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     TEST_ASSERT_TRUE(ctx.size > 0);
 #else
     TEST_ASSERT_EQUAL(ctx.size, 0);
@@ -538,7 +538,7 @@ void depthwise_null_bias_0_arm_depthwise_conv_s8_opt(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_null_bias_0_output_ref, DEPTHWISE_NULL_BIAS_0_DST_SIZE));
 }
 
-void depthwise_x_stride_arm_depthwise_conv_s8_opt(void)
+void depthwise_x_stride_riscv_depthwise_conv_s8_opt(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_X_STRIDE_DST_SIZE] = {0};
@@ -583,7 +583,7 @@ void depthwise_x_stride_arm_depthwise_conv_s8_opt(void)
 
     ctx.size = riscv_depthwise_conv_s8_opt_get_buffer_size(&input_dims, &filter_dims);
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     TEST_ASSERT_TRUE(ctx.size > 0);
 #else
     TEST_ASSERT_EQUAL(ctx.size, 0);
@@ -638,7 +638,7 @@ void depthwise_x_stride_arm_depthwise_conv_s8_opt(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_x_stride_output_ref, DEPTHWISE_X_STRIDE_DST_SIZE));
 }
 
-void buffer_size_arm_depthwise_conv_s8_opt(void)
+void buffer_size_riscv_depthwise_conv_s8_opt(void)
 {
     cmsis_nn_dw_conv_params conv_params;
     cmsis_nn_dims input_dims;
@@ -675,9 +675,9 @@ void buffer_size_arm_depthwise_conv_s8_opt(void)
 }
 
 
-void buffer_size_dsp_arm_depthwise_conv_s8_opt(void)
+void buffer_size_dsp_riscv_depthwise_conv_s8_opt(void)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     cmsis_nn_dw_conv_params conv_params;
     cmsis_nn_dims input_dims;
     cmsis_nn_dims filter_dims;

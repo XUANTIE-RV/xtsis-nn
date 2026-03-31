@@ -23,10 +23,10 @@
  * Description:  Optimized s8 depthwise separable convolution function for
  *               channel multiplier of 1.
  *
- * $Date:        22 March 2023
- * $Revision:    V.3.5.0
+ * $Date:        31 March 2026
+ * $Revision:    V.3.6.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -74,7 +74,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
     {
         return RISCV_CMSIS_NN_ARG_ERROR;
     }
-#ifdef ARM_MATH_DSP
+#ifdef RISCV_MATH_DSP
     (void)bias_dims;
     const int32_t input_x = input_dims->w;
     const int32_t input_y = input_dims->h;
@@ -288,7 +288,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
         }
     }
 #else
-    /* Run the following code as reference implementation for Cortex-M0 and Cortex-M3 */
+    /* Run the following code as reference implementation for non-DSP RISC-V cores */
     return riscv_depthwise_conv_s8(ctx,
                                  dw_conv_params,
                                  quant_params,
@@ -300,7 +300,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
                                  bias,
                                  output_dims,
                                  output);
-#endif /* ARM_MATH_DSP */
+#endif /* RISCV_MATH_DSP */
 
     /* Return to application */
     return RISCV_CMSIS_NN_SUCCESS;

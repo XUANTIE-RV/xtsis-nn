@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_depthwise_conv_s8_opt.c"
+#include "../test_riscv_depthwise_conv_s8_opt.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,21 +45,21 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_basic_arm_depthwise_conv_s8_opt(void) { basic_arm_depthwise_conv_s8_opt(); }
+void test_basic_riscv_depthwise_conv_s8_opt(void) { basic_riscv_depthwise_conv_s8_opt(); }
 
-void test_depthwise_eq_in_out_ch_arm_depthwise_conv_s8_opt(void) { depthwise_eq_in_out_ch_arm_depthwise_conv_s8_opt(); }
+void test_depthwise_eq_in_out_ch_riscv_depthwise_conv_s8_opt(void) { depthwise_eq_in_out_ch_riscv_depthwise_conv_s8_opt(); }
 
-void test_depthwise_sub_block_arm_depthwise_conv_s8_opt(void) { depthwise_sub_block_arm_depthwise_conv_s8_opt(); }
+void test_depthwise_sub_block_riscv_depthwise_conv_s8_opt(void) { depthwise_sub_block_riscv_depthwise_conv_s8_opt(); }
 
-void test_depthwise_out_activation_arm_depthwise_conv_s8_opt(void)
+void test_depthwise_out_activation_riscv_depthwise_conv_s8_opt(void)
 {
-    depthwise_out_activation_arm_depthwise_conv_s8_opt();
+    depthwise_out_activation_riscv_depthwise_conv_s8_opt();
 }
 
-void test_depthwise_null_bias_0_arm_depthwise_conv_s8_opt(void) { depthwise_null_bias_0_arm_depthwise_conv_s8_opt(); }
+void test_depthwise_null_bias_0_riscv_depthwise_conv_s8_opt(void) { depthwise_null_bias_0_riscv_depthwise_conv_s8_opt(); }
 
-void test_depthwise_x_stride_arm_depthwise_conv_s8_opt(void) { depthwise_x_stride_arm_depthwise_conv_s8_opt(); }
+void test_depthwise_x_stride_riscv_depthwise_conv_s8_opt(void) { depthwise_x_stride_riscv_depthwise_conv_s8_opt(); }
 
-void test_buffer_size_arm_depthwise_conv_s8_opt(void) { buffer_size_arm_depthwise_conv_s8_opt(); }
+void test_buffer_size_riscv_depthwise_conv_s8_opt(void) { buffer_size_riscv_depthwise_conv_s8_opt(); }
 
-void test_buffer_size_dsp_arm_depthwise_conv_s8_opt(void) { buffer_size_dsp_arm_depthwise_conv_s8_opt(); }
+void test_buffer_size_dsp_riscv_depthwise_conv_s8_opt(void) { buffer_size_dsp_riscv_depthwise_conv_s8_opt(); }
