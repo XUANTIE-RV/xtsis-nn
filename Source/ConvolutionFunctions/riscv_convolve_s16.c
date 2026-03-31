@@ -22,10 +22,10 @@
  * Title:        riscv_convolve_s16.c
  * Description:  s16 version of convolution.
  *
- * $Date:        22 April 2024
- * $Revision:    V.4.0.0
+ * $Date:        31 March 2026
+ * $Revision:    V.4.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -174,7 +174,7 @@ riscv_cmsis_nn_status riscv_convolve_s16(const cmsis_nn_context *ctx,
                 /* Point to the beginning of the im2col buffer where the input is available as a rearranged column */
                 const int16_t *ip_as_col = buffer_a;
 
-    #if defined(ARM_MATH_DSP)
+    #if defined(RISCV_MATH_DSP)
                 /* 4 multiply and accumulates are done in one loop. */
                 int32_t col_count = rhs_cols >> 2;
 

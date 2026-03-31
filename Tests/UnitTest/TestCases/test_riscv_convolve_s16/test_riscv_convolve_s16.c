@@ -38,7 +38,7 @@
 #include "../TestData/requantize_s64/test_data.h"
 #include "../Utils/validate.h"
 
-void int16xint8_arm_convolve_s16(void)
+void int16xint8_riscv_convolve_s16(void)
 {
     int16_t output[INT16XINT8_DST_SIZE] = {0};
 
@@ -128,7 +128,7 @@ void int16xint8_arm_convolve_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void requantize_s64_arm_convolve_s16(void)
+void requantize_s64_riscv_convolve_s16(void)
 {
     int16_t output[REQUANTIZE_S64_DST_SIZE] = {0};
 
@@ -218,7 +218,7 @@ void requantize_s64_arm_convolve_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void int16xint8_dilation_1_arm_convolve_s16(void)
+void int16xint8_dilation_1_riscv_convolve_s16(void)
 {
     int16_t output[INT16XINT8_DILATION_1_DST_SIZE] = {0};
 
@@ -308,7 +308,7 @@ void int16xint8_dilation_1_arm_convolve_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void int16xint8_dilation_2_arm_convolve_s16(void)
+void int16xint8_dilation_2_riscv_convolve_s16(void)
 {
     int16_t output[INT16XINT8_DILATION_2_DST_SIZE] = {0};
 
@@ -398,7 +398,7 @@ void int16xint8_dilation_2_arm_convolve_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void int16xint8_dilation_3_arm_convolve_s16(void)
+void int16xint8_dilation_3_riscv_convolve_s16(void)
 {
     int16_t output[INT16XINT8_DILATION_3_DST_SIZE] = {0};
 
@@ -488,7 +488,7 @@ void int16xint8_dilation_3_arm_convolve_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void buffer_size_arm_convolve_s16(void)
+void buffer_size_riscv_convolve_s16(void)
 {
     cmsis_nn_conv_params conv_params;
     cmsis_nn_dims input_dims;
@@ -525,9 +525,9 @@ void buffer_size_arm_convolve_s16(void)
 }
 
 
-void buffer_size_dsp_arm_convolve_s16(void)
+void buffer_size_dsp_riscv_convolve_s16(void)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     cmsis_nn_conv_params conv_params;
     cmsis_nn_dims input_dims;
     cmsis_nn_dims filter_dims;
@@ -558,13 +558,13 @@ void buffer_size_dsp_arm_convolve_s16(void)
     const int32_t wrapper_buf_size =
         riscv_convolve_wrapper_s16_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     const int32_t dsp_wrapper_buf_size =
-        arm_convolve_wrapper_s16_get_buffer_size_dsp(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_convolve_wrapper_s16_get_buffer_size_dsp(&conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(wrapper_buf_size, dsp_wrapper_buf_size);
 #endif
 }
 
-void int16xint8_spill_arm_convolve_s16(void)
+void int16xint8_spill_riscv_convolve_s16(void)
 {
     int16_t output[INT16XINT8_SPILL_DST_SIZE] = {0};
 
@@ -654,7 +654,7 @@ void int16xint8_spill_arm_convolve_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void int16xint8_spill2_arm_convolve_s16(void)
+void int16xint8_spill2_riscv_convolve_s16(void)
 {
     int16_t output[INT16XINT8_SPILL2_DST_SIZE] = {0};
 
@@ -744,7 +744,7 @@ void int16xint8_spill2_arm_convolve_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void int16xint8xint32_1_arm_convolve_s16(void)
+void int16xint8xint32_1_riscv_convolve_s16(void)
 {
     int16_t output[INT16XINT8XINT32_1_DST_SIZE] = {0};
 
@@ -834,7 +834,7 @@ void int16xint8xint32_1_arm_convolve_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void int16xint8xint32_2_arm_convolve_s16(void)
+void int16xint8xint32_2_riscv_convolve_s16(void)
 {
     int16_t output[INT16XINT8XINT32_2_DST_SIZE] = {0};
 
@@ -924,7 +924,7 @@ void int16xint8xint32_2_arm_convolve_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void int16xint8xint32_3_arm_convolve_s16(void)
+void int16xint8xint32_3_riscv_convolve_s16(void)
 {
     int16_t output[INT16XINT8XINT32_3_DST_SIZE] = {0};
 
@@ -1014,7 +1014,7 @@ void int16xint8xint32_3_arm_convolve_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void int16xint8xint32_4_arm_convolve_s16(void)
+void int16xint8xint32_4_riscv_convolve_s16(void)
 {
     int16_t output[INT16XINT8XINT32_4_DST_SIZE] = {0};
 
@@ -1104,7 +1104,7 @@ void int16xint8xint32_4_arm_convolve_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void int16xint8xint32_5_arm_convolve_s16(void)
+void int16xint8xint32_5_riscv_convolve_s16(void)
 {
     int16_t output[INT16XINT8XINT32_5_DST_SIZE] = {0};
 
@@ -1194,7 +1194,7 @@ void int16xint8xint32_5_arm_convolve_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void int16xint8xint32_6_arm_convolve_s16(void)
+void int16xint8xint32_6_riscv_convolve_s16(void)
 {
     int16_t output[INT16XINT8XINT32_6_DST_SIZE] = {0};
 
