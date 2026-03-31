@@ -17,11 +17,11 @@
 # limitations under the License.
 #
 
-add_cmsis_nn_unit_test_executable(test_arm_convolve_1x1_s4_fast)
+add_cmsis_nn_unit_test_executable(test_riscv_convolve_1x1_s4_fast)
 
-target_sources(test_arm_convolve_1x1_s4_fast PRIVATE
-    Unity/unity_test_arm_convolve_1x1_s4_fast.c
-    Unity/TestRunner/unity_test_arm_convolve_1x1_s4_fast_runner.c)
+target_sources(test_riscv_convolve_1x1_s4_fast PRIVATE
+    Unity/unity_test_riscv_convolve_1x1_s4_fast.c
+    Unity/TestRunner/unity_test_riscv_convolve_1x1_s4_fast_runner.c)
 
 
 

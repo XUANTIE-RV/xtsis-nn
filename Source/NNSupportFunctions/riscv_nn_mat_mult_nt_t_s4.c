@@ -22,10 +22,10 @@
  * Title:        riscv_nn_mat_mult_nt_t_s4.c
  * Description:  Matrix multiplication support function with the right-hand-side (rhs) matrix transposed, and 4 bit rhs.
  *
- * $Date:        27 May 2024
- * $Revision:    V.1.2.0
+ * $Date:        31 March 2026
+ * $Revision:    V.1.3.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -61,7 +61,7 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                                             const int32_t activation_max,
                                             const int32_t lhs_cols_offset)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     const int32_t lhs_cols_off1 = lhs_cols_offset - 4;
     const int16_t i16_lhs_offset = (int16_t)lhs_offset;
     const uint32_t ui32_lhs_offset_i16x2 = PKHBT(i16_lhs_offset, i16_lhs_offset, 16);

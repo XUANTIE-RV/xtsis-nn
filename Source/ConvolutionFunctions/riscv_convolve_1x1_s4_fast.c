@@ -22,10 +22,10 @@
  * Title:        riscv_convolve_1x1_s4_fast.c
  * Description:  Fast s4 version of 1x1 convolution (non-square shape)
  *
- * $Date:        01 November 2023
- * $Revision:    V.1.0.0
+ * $Date:        31 March 2026
+ * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

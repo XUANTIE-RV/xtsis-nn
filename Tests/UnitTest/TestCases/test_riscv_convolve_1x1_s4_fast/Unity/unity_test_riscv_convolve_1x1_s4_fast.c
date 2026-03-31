@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_convolve_1x1_s4_fast.c"
+#include "../test_riscv_convolve_1x1_s4_fast.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,12 +45,12 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_kernel1x1_arm_convolve_1x1_s4_fast(void) { kernel1x1_arm_convolve_1x1_s4_fast(); }
-void test_kernel1x1_2_arm_convolve_1x1_s4_fast(void) { kernel1x1_2_arm_convolve_1x1_s4_fast(); }
-void test_kernel1x1_3_arm_convolve_1x1_s4_fast(void) { kernel1x1_3_arm_convolve_1x1_s4_fast(); }
-void test_kernel1x1_stride_x_arm_convolve_1x1_s4(void) { kernel1x1_stride_x_arm_convolve_1x1_s4(); }
-void test_kernel1x1_stride_x_y_arm_convolve_1x1_s4(void) { kernel1x1_stride_x_y_arm_convolve_1x1_s4(); }
-void test_kernel1x1_stride_x_y_1_arm_convolve_1x1_s4(void) { kernel1x1_stride_x_y_1_arm_convolve_1x1_s4(); }
-void test_kernel1x1_stride_x_y_2_arm_convolve_1x1_s4(void) { kernel1x1_stride_x_y_2_arm_convolve_1x1_s4(); }
-void test_buffer_size_arm_convolve_1x1_s4_fast(void) { buffer_size_arm_convolve_1x1_s4_fast(); }
-void test_buffer_size_dsp_arm_convolve_1x1_s4_fast(void) { buffer_size_dsp_arm_convolve_1x1_s4_fast(); }
+void test_kernel1x1_riscv_convolve_1x1_s4_fast(void) { kernel1x1_riscv_convolve_1x1_s4_fast(); }
+void test_kernel1x1_2_riscv_convolve_1x1_s4_fast(void) { kernel1x1_2_riscv_convolve_1x1_s4_fast(); }
+void test_kernel1x1_3_riscv_convolve_1x1_s4_fast(void) { kernel1x1_3_riscv_convolve_1x1_s4_fast(); }
+void test_kernel1x1_stride_x_riscv_convolve_1x1_s4(void) { kernel1x1_stride_x_riscv_convolve_1x1_s4(); }
+void test_kernel1x1_stride_x_y_riscv_convolve_1x1_s4(void) { kernel1x1_stride_x_y_riscv_convolve_1x1_s4(); }
+void test_kernel1x1_stride_x_y_1_riscv_convolve_1x1_s4(void) { kernel1x1_stride_x_y_1_riscv_convolve_1x1_s4(); }
+void test_kernel1x1_stride_x_y_2_riscv_convolve_1x1_s4(void) { kernel1x1_stride_x_y_2_riscv_convolve_1x1_s4(); }
+void test_buffer_size_riscv_convolve_1x1_s4_fast(void) { buffer_size_riscv_convolve_1x1_s4_fast(); }
+void test_buffer_size_dsp_riscv_convolve_1x1_s4_fast(void) { buffer_size_dsp_riscv_convolve_1x1_s4_fast(); }

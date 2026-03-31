@@ -30,7 +30,7 @@
 #include "../TestData/kernel1x1_stride_x_y_int4/test_data.h"
 #include "../Utils/validate.h"
 
-void kernel1x1_arm_convolve_1x1_s4_fast(void)
+void kernel1x1_riscv_convolve_1x1_s4_fast(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_INT4_DST_SIZE] = {0};
@@ -104,7 +104,7 @@ void kernel1x1_arm_convolve_1x1_s4_fast(void)
     TEST_ASSERT_TRUE(validate(output, kernel1x1_int4_output_ref, KERNEL1X1_INT4_DST_SIZE));
 }
 
-void kernel1x1_2_arm_convolve_1x1_s4_fast(void)
+void kernel1x1_2_riscv_convolve_1x1_s4_fast(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_INT4_2_DST_SIZE] = {0};
@@ -177,7 +177,7 @@ void kernel1x1_2_arm_convolve_1x1_s4_fast(void)
     TEST_ASSERT_EQUAL(expected, result);
     TEST_ASSERT_TRUE(validate(output, kernel1x1_int4_2_output_ref, KERNEL1X1_INT4_2_DST_SIZE));
 }
-void kernel1x1_3_arm_convolve_1x1_s4_fast(void)
+void kernel1x1_3_riscv_convolve_1x1_s4_fast(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_INT4_3_DST_SIZE] = {0};
@@ -251,7 +251,7 @@ void kernel1x1_3_arm_convolve_1x1_s4_fast(void)
     TEST_ASSERT_TRUE(validate(output, kernel1x1_int4_3_output_ref, KERNEL1X1_INT4_3_DST_SIZE));
 }
 
-void kernel1x1_stride_x_arm_convolve_1x1_s4(void)
+void kernel1x1_stride_x_riscv_convolve_1x1_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_INT4_DST_SIZE] = {0};
@@ -341,7 +341,7 @@ void kernel1x1_stride_x_arm_convolve_1x1_s4(void)
     TEST_ASSERT_TRUE(validate(output, kernel1x1_stride_x_int4_output_ref, KERNEL1X1_STRIDE_X_INT4_DST_SIZE));
 }
 
-void kernel1x1_stride_x_y_arm_convolve_1x1_s4(void)
+void kernel1x1_stride_x_y_riscv_convolve_1x1_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_Y_INT4_DST_SIZE] = {0};
@@ -434,7 +434,7 @@ void kernel1x1_stride_x_y_arm_convolve_1x1_s4(void)
     TEST_ASSERT_TRUE(validate(output, kernel1x1_stride_x_y_int4_output_ref, KERNEL1X1_STRIDE_X_Y_INT4_DST_SIZE));
 }
 
-void kernel1x1_stride_x_y_1_arm_convolve_1x1_s4(void)
+void kernel1x1_stride_x_y_1_riscv_convolve_1x1_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_Y_1_INT4_DST_SIZE] = {0};
@@ -503,7 +503,7 @@ void kernel1x1_stride_x_y_1_arm_convolve_1x1_s4(void)
     TEST_ASSERT_TRUE(validate(output, kernel1x1_stride_x_y_1_int4_output_ref, KERNEL1X1_STRIDE_X_Y_1_INT4_DST_SIZE));
 }
 
-void kernel1x1_stride_x_y_2_arm_convolve_1x1_s4(void)
+void kernel1x1_stride_x_y_2_riscv_convolve_1x1_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_Y_2_INT4_DST_SIZE] = {0};
@@ -572,7 +572,7 @@ void kernel1x1_stride_x_y_2_arm_convolve_1x1_s4(void)
     TEST_ASSERT_TRUE(validate(output, kernel1x1_stride_x_y_2_int4_output_ref, KERNEL1X1_STRIDE_X_Y_2_INT4_DST_SIZE));
 }
 
-void buffer_size_arm_convolve_1x1_s4_fast(void)
+void buffer_size_riscv_convolve_1x1_s4_fast(void)
 {
     cmsis_nn_conv_params conv_params;
     cmsis_nn_dims input_dims;
@@ -609,9 +609,9 @@ void buffer_size_arm_convolve_1x1_s4_fast(void)
 }
 
 
-void buffer_size_dsp_arm_convolve_1x1_s4_fast(void)
+void buffer_size_dsp_riscv_convolve_1x1_s4_fast(void)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     cmsis_nn_conv_params conv_params;
     cmsis_nn_dims input_dims;
     cmsis_nn_dims filter_dims;
@@ -642,7 +642,7 @@ void buffer_size_dsp_arm_convolve_1x1_s4_fast(void)
     const int32_t wrapper_buf_size =
         riscv_convolve_wrapper_s4_get_buffer_size(&conv_params, &input_dims, &filter_dims, &output_dims);
     const int32_t dsp_wrapper_buf_size =
-        arm_convolve_wrapper_s4_get_buffer_size_dsp(&conv_params, &input_dims, &filter_dims, &output_dims);
+        riscv_convolve_wrapper_s4_get_buffer_size_dsp(&conv_params, &input_dims, &filter_dims, &output_dims);
 
     TEST_ASSERT_EQUAL(wrapper_buf_size, dsp_wrapper_buf_size);
 #endif
