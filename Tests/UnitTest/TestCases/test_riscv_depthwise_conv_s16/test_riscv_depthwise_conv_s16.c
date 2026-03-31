@@ -25,7 +25,7 @@
 #include "../TestData/dw_int16xint8_mult4/test_data.h"
 #include "../Utils/validate.h"
 
-void dw_int16xint8_arm_depthwise_conv_s16(void)
+void dw_int16xint8_riscv_depthwise_conv_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_DST_SIZE] = {0};
@@ -122,7 +122,7 @@ void dw_int16xint8_arm_depthwise_conv_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void dw_int16xint8_dilation_arm_depthwise_conv_s16(void)
+void dw_int16xint8_dilation_riscv_depthwise_conv_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_DILATION_DST_SIZE] = {0};
@@ -219,7 +219,7 @@ void dw_int16xint8_dilation_arm_depthwise_conv_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void dw_int16xint8_mult4_arm_depthwise_conv_s16(void)
+void dw_int16xint8_mult4_riscv_depthwise_conv_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_MULT4_DST_SIZE] = {0};
@@ -316,7 +316,7 @@ void dw_int16xint8_mult4_arm_depthwise_conv_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void arm_depthwise_conv_wrapper_s16_buffer(void)
+void riscv_depthwise_conv_wrapper_s16_buffer(void)
 {
     cmsis_nn_dims input_dims;
     cmsis_nn_dims filter_dims;
@@ -345,7 +345,7 @@ void arm_depthwise_conv_wrapper_s16_buffer(void)
     int32_t size =
         riscv_depthwise_conv_wrapper_s16_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     TEST_ASSERT_TRUE(size > 0);
 #else
     TEST_ASSERT_TRUE(size == 0);
@@ -355,7 +355,7 @@ void arm_depthwise_conv_wrapper_s16_buffer(void)
     dw_conv_params.ch_mult = output_dims.c / input_dims.c;
     size = riscv_depthwise_conv_wrapper_s16_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     TEST_ASSERT_TRUE(size > 0);
 #else
     TEST_ASSERT_TRUE(size == 0);
@@ -363,9 +363,9 @@ void arm_depthwise_conv_wrapper_s16_buffer(void)
 }
 
 
-void buffer_size_dsp_arm_depthwise_conv_s16(void)
+void buffer_size_dsp_riscv_depthwise_conv_s16(void)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     cmsis_nn_dw_conv_params conv_params;
     cmsis_nn_dims input_dims;
     cmsis_nn_dims filter_dims;

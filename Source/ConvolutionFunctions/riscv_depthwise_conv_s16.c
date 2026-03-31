@@ -22,10 +22,10 @@
  * Title:        riscv_depthwise_conv_s16.c
  * Description:  s16 version of depthwise convolution.
  *
- * $Date:        26 October 2022
- * $Revision:    V.2.0.1
+ * $Date:        31 March 2026
+ * $Revision:    V.2.1.0
  *
- * Target Processor:  Cortex-M CPUs
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -91,9 +91,6 @@ static void __attribute__((unused)) depthwise_conv_s16_mult_4_s16(const int16_t 
                     {
                         int32_t ker_idx = ker_h * (output_ch * kernel_x) + ker_w_start * output_ch + out_ch;
                         int32_t in_idx = (in_h + ker_h) * (input_ch * input_x) + in_w * input_ch + in_ch;
-#if defined(__ARMCC_VERSION) && (__ARMCC_VERSION >= 6010050)
-#pragma clang loop unroll(disable)
-#endif
                         for (int32_t ker_w = ker_w_start; ker_w < MIN(kernel_x, input_x - in_w);
                              ++ker_w, ker_idx += output_ch)
                         {

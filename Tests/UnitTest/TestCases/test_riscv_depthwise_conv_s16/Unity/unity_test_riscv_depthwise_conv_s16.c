@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_depthwise_conv_s16.c"
+#include "../test_riscv_depthwise_conv_s16.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,8 +45,8 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_dw_int16xint8_arm_depthwise_conv_s16(void) { dw_int16xint8_arm_depthwise_conv_s16(); }
-void test_dw_int16xint8_dilation_arm_depthwise_conv_s16(void) { dw_int16xint8_dilation_arm_depthwise_conv_s16(); }
-void test_dw_int16xint8_mult4_arm_depthwise_conv_s16(void) { dw_int16xint8_mult4_arm_depthwise_conv_s16(); }
-void test_arm_depthwise_conv_wrapper_s16_buffer(void) { arm_depthwise_conv_wrapper_s16_buffer(); }
-void test_buffer_size_dsp_arm_depthwise_conv_s16(void) { buffer_size_dsp_arm_depthwise_conv_s16(); }
+void test_dw_int16xint8_riscv_depthwise_conv_s16(void) { dw_int16xint8_riscv_depthwise_conv_s16(); }
+void test_dw_int16xint8_dilation_riscv_depthwise_conv_s16(void) { dw_int16xint8_dilation_riscv_depthwise_conv_s16(); }
+void test_dw_int16xint8_mult4_riscv_depthwise_conv_s16(void) { dw_int16xint8_mult4_riscv_depthwise_conv_s16(); }
+void test_riscv_depthwise_conv_wrapper_s16_buffer(void) { riscv_depthwise_conv_wrapper_s16_buffer(); }
+void test_buffer_size_dsp_riscv_depthwise_conv_s16(void) { buffer_size_dsp_riscv_depthwise_conv_s16(); }
