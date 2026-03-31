@@ -126,7 +126,7 @@ add_subdirectory(TestCases/test_arm_softmax_s8)
 add_subdirectory(TestCases/test_arm_softmax_s8_s16)
 add_subdirectory(TestCases/test_arm_svdf_s8)
 add_subdirectory(TestCases/test_arm_svdf_state_s16_s8)
-add_subdirectory(TestCases/test_arm_transpose_conv_s8)
+add_subdirectory(TestCases/test_riscv_transpose_conv_s8)
 add_subdirectory(TestCases/test_arm_transpose_s8)
 
 set(MAKE_CMD "python3")

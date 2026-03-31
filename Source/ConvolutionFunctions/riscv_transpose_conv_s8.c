@@ -22,10 +22,10 @@
  * Title:        riscv_transpose_conv_s8.c
  * Description:  s8 version of transposed convolution using symmetric quantization.
  *
- * $Date:        29 October 2024
- * $Revision:    V.2.0.0
+ * $Date:        31 March 2026
+ * $Revision:    V.2.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

@@ -22,10 +22,10 @@
  * Title:        riscv_nn_transpose_conv_row_s8_s32.c
  * Description:  Transpose covolution help function.
  *
- * $Date:        22 Oct 2024
- * $Revision:    V.1.0.0
+ * $Date:        31 March 2026
+ * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -90,7 +90,7 @@ riscv_cmsis_nn_status riscv_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                     int32_t result2 = 0;
                     int32_t result3 = 0;
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
                     const int16_t lhs_offset_s16 = (int16_t)lhs_offset;
                     const uint32_t lhs_offset_s16x2 = PKHBT(lhs_offset_s16, lhs_offset_s16, 16);
 
@@ -270,7 +270,7 @@ riscv_cmsis_nn_status riscv_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                     int32_t result0 = 0;
                     int32_t result1 = 0;
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
                     const int16_t lhs_offset_s16 = (int16_t)lhs_offset;
                     const uint32_t lhs_offset_s16x2 = PKHBT(lhs_offset_s16, lhs_offset_s16, 16);
 
@@ -374,7 +374,7 @@ riscv_cmsis_nn_status riscv_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                     const int8_t *lhs_ptr0 = lhs;
 
                     int32_t result0 = 0;
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
                     const int16_t lhs_offset_s16 = (int16_t)lhs_offset;
                     const uint32_t lhs_offset_s16x2 = PKHBT(lhs_offset_s16, lhs_offset_s16, 16);
 
