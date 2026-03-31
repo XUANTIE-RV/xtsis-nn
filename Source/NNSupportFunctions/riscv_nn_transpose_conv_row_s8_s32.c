@@ -20,7 +20,7 @@
 /* ----------------------------------------------------------------------
  * Project:      CMSIS NN Library
  * Title:        riscv_nn_transpose_conv_row_s8_s32.c
- * Description:  Transpose covolution help function.
+ * Description:  Transpose convolution help function.
  *
  * $Date:        31 March 2026
  * $Revision:    V.1.1.0
