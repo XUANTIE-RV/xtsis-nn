@@ -23,10 +23,10 @@
  * Description:  Optimized s4 depthwise separable convolution function for
  *               channel multiplier of 1.
  *
- * $Date:        17 April 2024
- * $Revision:    V.1.1.0
+ * $Date:        31 March 2026
+ * $Revision:    V.1.2.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -187,7 +187,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s4_opt(const cmsis_nn_context *ctx,
 
                     while (col_count)
                     {
-    #ifdef ARM_MATH_DSP
+    #ifdef RISCV_MATH_DSP
                         /* General idea is to read 4 + 4 (input, kernel) pair and re-arrange them in the right order to
                            use in a SMLAD instruction . One run of this loop produces 4 partial outputs with 8 MACs. */
                         /* Note: variable names can be improved here to align with rows and columns. */
@@ -385,7 +385,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s4_opt(const cmsis_nn_context *ctx,
                     row_shift += 2;
                     col_shift += 4;
 
-    #ifdef ARM_MATH_DSP
+    #ifdef RISCV_MATH_DSP
                     while (col_count)
                     {
                         /* General idea is to read 4 + 4 (input, kernel) pair and re-arrange them in the right order to

@@ -17,8 +17,8 @@
 # limitations under the License.
 #
 
-add_cmsis_nn_unit_test_executable(test_arm_depthwise_conv_s4_opt)
+add_cmsis_nn_unit_test_executable(test_riscv_depthwise_conv_s4_opt)
 
-target_sources(test_arm_depthwise_conv_s4_opt PRIVATE
-    Unity/unity_test_arm_depthwise_conv_s4_opt.c
-    Unity/TestRunner/unity_test_arm_depthwise_conv_s4_opt_runner.c)
+target_sources(test_riscv_depthwise_conv_s4_opt PRIVATE
+    Unity/unity_test_riscv_depthwise_conv_s4_opt.c
+    Unity/TestRunner/unity_test_riscv_depthwise_conv_s4_opt_runner.c)
