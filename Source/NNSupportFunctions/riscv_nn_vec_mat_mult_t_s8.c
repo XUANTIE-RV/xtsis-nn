@@ -22,10 +22,10 @@
  * Title:        riscv_nn_vec_mat_mult_t_s8.c
  * Description:  s8 vector by matrix (transposed) multiplication
  *
- * $Date:        5 Sep 2024
- * $Revision:    V.6.2.0
+ * $Date:        31 March 2026
+ * $Revision:    V.6.3.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -53,7 +53,7 @@
  * Refer header file for details.
  *
  */
-#if defined(ARM_MATH_DSP) && !defined(__ARMCC_VERSION) && !defined(__ICCARM__)
+#if defined(RISCV_MATH_DSP)
     #pragma GCC optimize("unroll-loops")
 #endif
 riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
@@ -74,7 +74,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
 {
     if (rhs_offset)
     {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
         (void)kernel_sum;
 
         const int32_t row_loop_cnt = rhs_rows / 2;
@@ -301,7 +301,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
 
     else
     {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
         (void)kernel_sum;
 
         const int32_t row_loop_cnt = rhs_rows / 2;

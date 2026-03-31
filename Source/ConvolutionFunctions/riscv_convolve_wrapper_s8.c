@@ -23,10 +23,10 @@
  * Description:  s8 convolution layer wrapper function with the main purpose to call the optimal kernel available in
  * cmsis-nn to perform the convolution.
  *
- * $Date:        04 November 2024
- * $Revision:    V.2.5.1
+ * $Date:        31 March 2026
+ * $Revision:    V.2.6.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
