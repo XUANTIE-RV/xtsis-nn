@@ -22,10 +22,10 @@
  * Title:        riscv_convolve_1_x_n_s8.c
  * Description:  s8 version of 1xN convolution using symmetric quantization.
  *
- * $Date:        04 November 2024
- * $Revision:    V.3.6.1
+ * $Date:        31 March 2026
+ * $Revision:    V.3.7.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

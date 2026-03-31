@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_convolve_1_x_n_s8.c"
+#include "../test_riscv_convolve_1_x_n_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,20 +45,20 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_conv_1_x_n_1_arm_convolve_s8(void) { conv_1_x_n_1_arm_convolve_s8(); }
+void test_conv_1_x_n_1_riscv_convolve_s8(void) { conv_1_x_n_1_riscv_convolve_s8(); }
 
-void test_conv_1_x_n_2_arm_convolve_s8(void) { conv_1_x_n_2_arm_convolve_s8(); }
+void test_conv_1_x_n_2_riscv_convolve_s8(void) { conv_1_x_n_2_riscv_convolve_s8(); }
 
-void test_conv_1_x_n_3_arm_convolve_s8(void) { conv_1_x_n_3_arm_convolve_s8(); }
+void test_conv_1_x_n_3_riscv_convolve_s8(void) { conv_1_x_n_3_riscv_convolve_s8(); }
 
-void test_conv_1_x_n_4_arm_convolve_s8(void) { conv_1_x_n_4_arm_convolve_s8(); }
+void test_conv_1_x_n_4_riscv_convolve_s8(void) { conv_1_x_n_4_riscv_convolve_s8(); }
 
-void test_conv_1_x_n_5_arm_convolve_s8(void) { conv_1_x_n_5_arm_convolve_s8(); }
+void test_conv_1_x_n_5_riscv_convolve_s8(void) { conv_1_x_n_5_riscv_convolve_s8(); }
 
-void test_conv_1_x_n_6_arm_convolve_s8(void) { conv_1_x_n_6_arm_convolve_s8(); }
+void test_conv_1_x_n_6_riscv_convolve_s8(void) { conv_1_x_n_6_riscv_convolve_s8(); }
 
-void test_conv_1_x_n_6_generic_arm_convolve_s8(void) { conv_1_x_n_6_generic_arm_convolve_s8(); }
+void test_conv_1_x_n_6_generic_riscv_convolve_s8(void) { conv_1_x_n_6_generic_riscv_convolve_s8(); }
 
-void test_conv_1_x_n_7_arm_convolve_s8(void) { conv_1_x_n_7_arm_convolve_s8(); }
+void test_conv_1_x_n_7_riscv_convolve_s8(void) { conv_1_x_n_7_riscv_convolve_s8(); }
 
-void test_conv_1_x_n_8_arm_convolve_s8(void) { conv_1_x_n_8_arm_convolve_s8(); }
+void test_conv_1_x_n_8_riscv_convolve_s8(void) { conv_1_x_n_8_riscv_convolve_s8(); }
