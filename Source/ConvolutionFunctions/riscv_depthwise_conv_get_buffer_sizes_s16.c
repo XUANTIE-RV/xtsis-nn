@@ -22,10 +22,10 @@
  * Title:        riscv_depthwise_conv_get_buffer_sizes_s16.c
  * Description:  Collection of get buffer size functions for the various s16 convolution layer functions.
  *
- * $Date:        13 January 2023
- * $Revision:    V.1.0.0
+ * $Date:        31 March 2026
+ * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -48,7 +48,7 @@ __STATIC_INLINE int32_t riscv_depthwise_conv_fast_s16_get_buffer_size_dsp(const 
 
 int32_t riscv_depthwise_conv_fast_s16_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     return riscv_depthwise_conv_fast_s16_get_buffer_size_dsp(input_dims, filter_dims);
 #else
     (void)input_dims;

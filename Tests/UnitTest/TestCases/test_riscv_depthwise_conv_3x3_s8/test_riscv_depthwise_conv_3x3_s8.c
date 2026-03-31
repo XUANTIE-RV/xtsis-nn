@@ -27,7 +27,7 @@
 #include "../Utils/utils.h"
 #include "../Utils/validate.h"
 
-void depthwise_kernel_3x3_arm_depthwise_conv_3x3_s8(void)
+void depthwise_kernel_3x3_riscv_depthwise_conv_3x3_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_KERNEL_3X3_DST_SIZE] = {0};
@@ -126,7 +126,7 @@ void depthwise_kernel_3x3_arm_depthwise_conv_3x3_s8(void)
 }
 
 // Negative check to see non 3x3 dimensions return an error
-void depthwise_kernel_3x3_arm_depthwise_conv_3x3_1_s8(void)
+void depthwise_kernel_3x3_riscv_depthwise_conv_3x3_1_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_ARG_ERROR;
     int8_t output[DEPTHWISE_KERNEL_3X3_DST_SIZE] = {0};
@@ -196,7 +196,7 @@ void depthwise_kernel_3x3_arm_depthwise_conv_3x3_1_s8(void)
         riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
     // Not 3x3 variant since negative test.
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     TEST_ASSERT_TRUE(buf_size > 0);
 #else
     TEST_ASSERT_EQUAL(buf_size, 0);
@@ -225,7 +225,7 @@ void depthwise_kernel_3x3_arm_depthwise_conv_3x3_1_s8(void)
     TEST_ASSERT_EQUAL(expected_wrapper, result);
 }
 
-void depthwise_kernel_3x3_null_bias_arm_depthwise_conv_3x3_null_bias_s8(void)
+void depthwise_kernel_3x3_null_bias_riscv_depthwise_conv_3x3_null_bias_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_KERNEL_3X3_NULL_BIAS_DST_SIZE] = {0};
@@ -324,7 +324,7 @@ void depthwise_kernel_3x3_null_bias_arm_depthwise_conv_3x3_null_bias_s8(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_kernel_3x3_null_bias_output_ref, output_ref_size));
 }
 
-void stride2pad1_arm_depthwise_conv_3x3_s8(void)
+void stride2pad1_riscv_depthwise_conv_3x3_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[STRIDE2PAD1_DST_SIZE] = {0};
@@ -423,9 +423,9 @@ void stride2pad1_arm_depthwise_conv_3x3_s8(void)
 }
 
 
-void buffer_size_dsp_arm_depthwise_conv_3x3_s8(void)
+void buffer_size_dsp_riscv_depthwise_conv_3x3_s8(void)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     cmsis_nn_dw_conv_params conv_params;
     cmsis_nn_dims input_dims;
     cmsis_nn_dims filter_dims;

@@ -23,10 +23,10 @@
  * Description:  Optimized s8 depthwise convolution function for channel
  *               multiplier of 1 and 3x3 kernel size.
  *
- * $Date:        5 January 2023
- * $Revision:    V.3.2.0
+ * $Date:        31 March 2026
+ * $Revision:    V.3.3.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -117,7 +117,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
 
                 const int8_t *input_ptr = input + (in_h + ker_h_start) * (input_ch * input_x) + in_w * input_ch + in_ch;
                 const int8_t *kernel_ptr = kernel + ker_h_start * (input_ch * 3) + in_ch;
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
                 const uint32_t lhs_offset_s16x2 = PKHBT(input_offset, input_offset, 16);
 
                 for (int32_t ker_h = ker_h_start; ker_h < MIN(3, input_y - in_h); ++ker_h)

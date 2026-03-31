@@ -22,10 +22,10 @@
  * Title:        riscv_depthwise_conv_get_buffer_sizes_s8.c
  * Description:  Collection of get buffer size functions for the various s8 convolution layer functions.
  *
- * $Date:        1 November 2024
- * $Revision:    V.1.3.0
+ * $Date:        31 March 2026
+ * $Revision:    V.1.4.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -48,7 +48,7 @@ int32_t riscv_depthwise_conv_s8_opt_get_buffer_size_dsp(const cmsis_nn_dims *inp
 
 int32_t riscv_depthwise_conv_s8_opt_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     return riscv_depthwise_conv_s8_opt_get_buffer_size_dsp(input_dims, filter_dims);
 #else
     (void)input_dims;

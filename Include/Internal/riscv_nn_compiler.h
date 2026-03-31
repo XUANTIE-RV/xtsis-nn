@@ -336,6 +336,18 @@ __STATIC_FORCEINLINE int32_t SMULTT(uint32_t op1, uint32_t op2)
     return result;
 }
 
+__STATIC_FORCEINLINE int32_t SMLABB(uint32_t op1, uint32_t op2, int32_t op3)
+{
+    __ASM volatile("kmabb %0, %1, %2" : "+r"(op3) : "r"(op1), "r"(op2));
+    return op3;
+}
+
+__STATIC_FORCEINLINE int32_t SMLATT(uint32_t op1, uint32_t op2, int32_t op3)
+{
+    __ASM volatile("kmatt %0, %1, %2" : "+r"(op3) : "r"(op1), "r"(op2));
+    return op3;
+}
+
 __STATIC_FORCEINLINE uint32_t SXTB16(uint32_t op1)
 {
     uint32_t result;

@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_depthwise_conv_3x3_s8.c"
+#include "../test_riscv_depthwise_conv_3x3_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,15 +45,15 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_depthwise_kernel_3x3_arm_depthwise_conv_3x3_s8(void) { depthwise_kernel_3x3_arm_depthwise_conv_3x3_s8(); }
+void test_depthwise_kernel_3x3_riscv_depthwise_conv_3x3_s8(void) { depthwise_kernel_3x3_riscv_depthwise_conv_3x3_s8(); }
 
-void test_depthwise_kernel_3x3_arm_depthwise_conv_3x3_1_s8(void) { depthwise_kernel_3x3_arm_depthwise_conv_3x3_1_s8(); }
+void test_depthwise_kernel_3x3_riscv_depthwise_conv_3x3_1_s8(void) { depthwise_kernel_3x3_riscv_depthwise_conv_3x3_1_s8(); }
 
-void test_depthwise_kernel_3x3_arm_depthwise_conv_3x3_null_bias_s8(void)
+void test_depthwise_kernel_3x3_riscv_depthwise_conv_3x3_null_bias_s8(void)
 {
-    depthwise_kernel_3x3_null_bias_arm_depthwise_conv_3x3_null_bias_s8();
+    depthwise_kernel_3x3_null_bias_riscv_depthwise_conv_3x3_null_bias_s8();
 }
 
-void test_stride2pad1_arm_depthwise_conv_3x3_s8(void) { stride2pad1_arm_depthwise_conv_3x3_s8(); }
+void test_stride2pad1_riscv_depthwise_conv_3x3_s8(void) { stride2pad1_riscv_depthwise_conv_3x3_s8(); }
 
-void test_buffer_size_dsp_arm_depthwise_conv_3x3_s8(void) { buffer_size_dsp_arm_depthwise_conv_3x3_s8(); }
+void test_buffer_size_dsp_riscv_depthwise_conv_3x3_s8(void) { buffer_size_dsp_riscv_depthwise_conv_3x3_s8(); }

@@ -22,10 +22,10 @@
  * Title:        riscv_avgpool_get_buffer_sizes_s8.c
  * Description:  Collection of get buffer size functions for avgpool s8 layer function.
  *
- * $Date:        25 January 2023
- * $Revision:    V.1.0.0
+ * $Date:        31 March 2026
+ * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -42,7 +42,7 @@
 
 int32_t riscv_avgpool_s8_get_buffer_size(const int output_x, const int ch_src)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     return riscv_avgpool_s8_get_buffer_size_dsp(output_x, ch_src);
 #else
     (void)output_x;
