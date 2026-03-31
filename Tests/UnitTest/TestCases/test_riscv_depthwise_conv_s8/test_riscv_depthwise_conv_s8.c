@@ -28,7 +28,7 @@
 #include "../Utils/utils.h"
 #include "../Utils/validate.h"
 
-void depthwise_2_arm_depthwise_conv_s8(void)
+void depthwise_2_riscv_depthwise_conv_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_2_DST_SIZE] = {0};
@@ -124,7 +124,7 @@ void depthwise_2_arm_depthwise_conv_s8(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_2_output_ref, output_ref_size));
 }
 
-void depthwise_mult_batches_arm_depthwise_conv_s8(void)
+void depthwise_mult_batches_riscv_depthwise_conv_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_MULT_BATCHES_DST_SIZE] = {0};
@@ -220,7 +220,7 @@ void depthwise_mult_batches_arm_depthwise_conv_s8(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_mult_batches_output_ref, output_ref_size));
 }
 
-void depthwise_null_bias_1_arm_depthwise_conv_s8(void)
+void depthwise_null_bias_1_riscv_depthwise_conv_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_NULL_BIAS_1_DST_SIZE] = {0};
@@ -315,7 +315,7 @@ void depthwise_null_bias_1_arm_depthwise_conv_s8(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_null_bias_1_output_ref, DEPTHWISE_NULL_BIAS_1_DST_SIZE));
 }
 
-void depthwise_dilation_arm_depthwise_conv_s8(void)
+void depthwise_dilation_riscv_depthwise_conv_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_DILATION_DST_SIZE] = {0};
@@ -406,9 +406,9 @@ void depthwise_dilation_arm_depthwise_conv_s8(void)
 }
 
 
-void buffer_size_dsp_arm_depthwise_conv_s8(void)
+void buffer_size_dsp_riscv_depthwise_conv_s8(void)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     cmsis_nn_dw_conv_params conv_params;
     cmsis_nn_dims input_dims;
     cmsis_nn_dims filter_dims;
@@ -447,7 +447,7 @@ void buffer_size_dsp_arm_depthwise_conv_s8(void)
 #endif
 }
 
-void in_ch_one_out_ch_larger_one_arm_depthwise_conv_s8(void)
+void in_ch_one_out_ch_larger_one_riscv_depthwise_conv_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[IN_CH_ONE_OUT_CH_LARGER_ONE_DST_SIZE] = {0};

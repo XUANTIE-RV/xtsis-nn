@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_depthwise_conv_s8.c"
+#include "../test_riscv_depthwise_conv_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,17 +45,17 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_depthwise_2_arm_depthwise_conv_s8(void) { depthwise_2_arm_depthwise_conv_s8(); }
+void test_depthwise_2_riscv_depthwise_conv_s8(void) { depthwise_2_riscv_depthwise_conv_s8(); }
 
-void test_depthwise_mult_batches_arm_depthwise_conv_s8(void) { depthwise_mult_batches_arm_depthwise_conv_s8(); }
+void test_depthwise_mult_batches_riscv_depthwise_conv_s8(void) { depthwise_mult_batches_riscv_depthwise_conv_s8(); }
 
-void test_depthwise_null_bias_1_arm_depthwise_conv_s8(void) { depthwise_null_bias_1_arm_depthwise_conv_s8(); }
+void test_depthwise_null_bias_1_riscv_depthwise_conv_s8(void) { depthwise_null_bias_1_riscv_depthwise_conv_s8(); }
 
-void test_depthwise_dilation_arm_depthwise_conv_s8(void) { depthwise_dilation_arm_depthwise_conv_s8(); }
+void test_depthwise_dilation_riscv_depthwise_conv_s8(void) { depthwise_dilation_riscv_depthwise_conv_s8(); }
 
-void test_buffer_size_dsp_arm_depthwise_conv_s8(void) { buffer_size_dsp_arm_depthwise_conv_s8(); }
+void test_buffer_size_dsp_riscv_depthwise_conv_s8(void) { buffer_size_dsp_riscv_depthwise_conv_s8(); }
 
-void test_in_ch_one_out_ch_larger_one_arm_depthwise_conv_s8(void)
+void test_in_ch_one_out_ch_larger_one_riscv_depthwise_conv_s8(void)
 {
-    in_ch_one_out_ch_larger_one_arm_depthwise_conv_s8();
+    in_ch_one_out_ch_larger_one_riscv_depthwise_conv_s8();
 }
