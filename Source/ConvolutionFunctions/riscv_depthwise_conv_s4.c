@@ -22,10 +22,10 @@
  * Title:        riscv_depthwise_conv_s4.c
  * Description:  s4 version of depthwise convolution.
  *
- * $Date:        13 February 2024
- * $Revision:    V.1.1.0
+ * $Date:        31 March 2026
+ * $Revision:    V.1.2.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_depthwise_conv_s4.c"
+#include "../test_riscv_depthwise_conv_s4.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,9 +45,9 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_depthwise_int4_generic_arm_depthwise_conv_s4(void) { depthwise_int4_generic_arm_depthwise_conv_s4(); }
-void test_depthwise_int4_generic_2_arm_depthwise_conv_s4(void) { depthwise_int4_generic_2_arm_depthwise_conv_s4(); }
-void test_depthwise_int4_generic_3_arm_depthwise_conv_s4(void) { depthwise_int4_generic_3_arm_depthwise_conv_s4(); }
-void test_depthwise_int4_generic_4_arm_depthwise_conv_s4(void) { depthwise_int4_generic_4_arm_depthwise_conv_s4(); }
-void test_depthwise_int4_generic_5_arm_depthwise_conv_s4(void) { depthwise_int4_generic_5_arm_depthwise_conv_s4(); }
-void test_depthwise_int4_generic_6_arm_depthwise_conv_s4(void) { depthwise_int4_generic_6_arm_depthwise_conv_s4(); }
+void test_depthwise_int4_generic_riscv_depthwise_conv_s4(void) { depthwise_int4_generic_riscv_depthwise_conv_s4(); }
+void test_depthwise_int4_generic_2_riscv_depthwise_conv_s4(void) { depthwise_int4_generic_2_riscv_depthwise_conv_s4(); }
+void test_depthwise_int4_generic_3_riscv_depthwise_conv_s4(void) { depthwise_int4_generic_3_riscv_depthwise_conv_s4(); }
+void test_depthwise_int4_generic_4_riscv_depthwise_conv_s4(void) { depthwise_int4_generic_4_riscv_depthwise_conv_s4(); }
+void test_depthwise_int4_generic_5_riscv_depthwise_conv_s4(void) { depthwise_int4_generic_5_riscv_depthwise_conv_s4(); }
+void test_depthwise_int4_generic_6_riscv_depthwise_conv_s4(void) { depthwise_int4_generic_6_riscv_depthwise_conv_s4(); }

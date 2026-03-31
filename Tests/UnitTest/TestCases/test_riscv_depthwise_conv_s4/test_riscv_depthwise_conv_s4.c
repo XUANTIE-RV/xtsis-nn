@@ -30,7 +30,7 @@
 #include "../Utils/utils.h"
 #include "../Utils/validate.h"
 
-void depthwise_int4_generic_arm_depthwise_conv_s4(void)
+void depthwise_int4_generic_riscv_depthwise_conv_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_DST_SIZE] = {0};
@@ -123,7 +123,7 @@ void depthwise_int4_generic_arm_depthwise_conv_s4(void)
     memset(output, 0, DEPTHWISE_INT4_GENERIC_DST_SIZE);
 }
 
-void depthwise_int4_generic_2_arm_depthwise_conv_s4(void)
+void depthwise_int4_generic_2_riscv_depthwise_conv_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_2_DST_SIZE] = {0};
@@ -216,7 +216,7 @@ void depthwise_int4_generic_2_arm_depthwise_conv_s4(void)
     memset(output, 0, DEPTHWISE_INT4_GENERIC_2_DST_SIZE);
 }
 
-void depthwise_int4_generic_3_arm_depthwise_conv_s4(void)
+void depthwise_int4_generic_3_riscv_depthwise_conv_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_3_DST_SIZE] = {0};
@@ -309,7 +309,7 @@ void depthwise_int4_generic_3_arm_depthwise_conv_s4(void)
     memset(output, 0, DEPTHWISE_INT4_GENERIC_3_DST_SIZE);
 }
 
-void depthwise_int4_generic_4_arm_depthwise_conv_s4(void)
+void depthwise_int4_generic_4_riscv_depthwise_conv_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_4_DST_SIZE] = {0};
@@ -402,7 +402,7 @@ void depthwise_int4_generic_4_arm_depthwise_conv_s4(void)
     memset(output, 0, DEPTHWISE_INT4_GENERIC_4_DST_SIZE);
 }
 
-void depthwise_int4_generic_5_arm_depthwise_conv_s4(void)
+void depthwise_int4_generic_5_riscv_depthwise_conv_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_5_DST_SIZE] = {0};
@@ -495,7 +495,7 @@ void depthwise_int4_generic_5_arm_depthwise_conv_s4(void)
     memset(output, 0, DEPTHWISE_INT4_GENERIC_5_DST_SIZE);
 }
 
-void depthwise_int4_generic_6_arm_depthwise_conv_s4(void)
+void depthwise_int4_generic_6_riscv_depthwise_conv_s4(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_6_DST_SIZE] = {0};
