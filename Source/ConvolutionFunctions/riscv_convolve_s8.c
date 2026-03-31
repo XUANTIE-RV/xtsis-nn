@@ -22,10 +22,10 @@
  * Title:        riscv_convolve_s8.c
  * Description:  s8 version of convolution using symmetric quantization.
  *
- * $Date:        04 November 2024
- * $Revision:    V.4.0.0
+ * $Date:        31 March 2026
+ * $Revision:    V.4.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -203,7 +203,7 @@ riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
                     }
                     lhs_rows++;
 
-    #if defined(ARM_MATH_DSP)
+    #if defined(RISCV_MATH_DSP)
                     /* Copy one column with input offset and no ordering */
                     riscv_s8_to_s16_unordered_with_offset(
                         im2col_buf - rhs_cols, im2col_buf_start_s16, rhs_cols, (int16_t)input_offset);
@@ -280,7 +280,7 @@ riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
 
                     const int16_t *ip_as_col = buffer_a;
 
-    #if defined(ARM_MATH_DSP)
+    #if defined(RISCV_MATH_DSP)
                     /* 4 multiply and accumulates are done in one loop. */
                     uint16_t col_count = rhs_cols / 4;
                     while (col_count)
