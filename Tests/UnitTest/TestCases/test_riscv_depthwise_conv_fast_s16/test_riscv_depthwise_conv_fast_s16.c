@@ -32,7 +32,7 @@
 #include "../Utils/utils.h"
 #include "../Utils/validate.h"
 
-void dw_int16xint8_fast_arm_depthwise_conv_fast_s16(void)
+void dw_int16xint8_fast_riscv_depthwise_conv_fast_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_DST_SIZE] = {0};
@@ -129,7 +129,7 @@ void dw_int16xint8_fast_arm_depthwise_conv_fast_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void dw_int16xint8_fast_spill_arm_depthwise_conv_fast_s16(void)
+void dw_int16xint8_fast_spill_riscv_depthwise_conv_fast_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_SPILL_DST_SIZE] = {0};
@@ -225,7 +225,7 @@ void dw_int16xint8_fast_spill_arm_depthwise_conv_fast_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void dw_int16xint8_fast_stride_arm_depthwise_conv_fast_s16(void)
+void dw_int16xint8_fast_stride_riscv_depthwise_conv_fast_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_STRIDE_DST_SIZE] = {0};
@@ -321,7 +321,7 @@ void dw_int16xint8_fast_stride_arm_depthwise_conv_fast_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void dw_int16xint8_fast_null_bias_arm_depthwise_conv_fast_s16(void)
+void dw_int16xint8_fast_null_bias_riscv_depthwise_conv_fast_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_NULL_BIAS_DST_SIZE] = {0};
@@ -418,7 +418,7 @@ void dw_int16xint8_fast_null_bias_arm_depthwise_conv_fast_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void dw_int16xint8_fast_stride_null_bias_arm_depthwise_conv_fast_s16(void)
+void dw_int16xint8_fast_stride_null_bias_riscv_depthwise_conv_fast_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_STRIDE_NULL_BIAS_DST_SIZE] = {0};
@@ -515,7 +515,7 @@ void dw_int16xint8_fast_stride_null_bias_arm_depthwise_conv_fast_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void dw_int16xint8_fast_spill_null_bias_arm_depthwise_conv_fast_s16(void)
+void dw_int16xint8_fast_spill_null_bias_riscv_depthwise_conv_fast_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_SPILL_NULL_BIAS_DST_SIZE] = {0};
@@ -612,7 +612,7 @@ void dw_int16xint8_fast_spill_null_bias_arm_depthwise_conv_fast_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void dw_int16xint8_fast_test_bias_arm_depthwise_conv_fast_s16(void)
+void dw_int16xint8_fast_test_bias_riscv_depthwise_conv_fast_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_TEST_BIAS_DST_SIZE] = {0};
@@ -709,7 +709,7 @@ void dw_int16xint8_fast_test_bias_arm_depthwise_conv_fast_s16(void)
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void dw_int16xint8_fast_multiple_batches_uneven_buffers_arm_depthwise_conv_fast_s16(void)
+void dw_int16xint8_fast_multiple_batches_uneven_buffers_riscv_depthwise_conv_fast_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_MULTIPLE_BATCHES_UNEVEN_BUFFERS_DST_SIZE] = {0};
@@ -806,7 +806,7 @@ void dw_int16xint8_fast_multiple_batches_uneven_buffers_arm_depthwise_conv_fast_
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void dw_int16xint8_fast_multiple_batches_uneven_buffers_null_bias_arm_depthwise_conv_fast_s16(void)
+void dw_int16xint8_fast_multiple_batches_uneven_buffers_null_bias_riscv_depthwise_conv_fast_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_MULTIPLE_BATCHES_UNEVEN_BUFFERS_NULL_BIAS_DST_SIZE] = {0};
@@ -904,7 +904,7 @@ void dw_int16xint8_fast_multiple_batches_uneven_buffers_null_bias_arm_depthwise_
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
-void buffer_size_arm_depthwise_conv_fast_s16(void)
+void buffer_size_riscv_depthwise_conv_fast_s16(void)
 {
     cmsis_nn_dw_conv_params conv_params;
     cmsis_nn_dims input_dims;
@@ -941,9 +941,9 @@ void buffer_size_arm_depthwise_conv_fast_s16(void)
 }
 
 
-void buffer_size_dsp_arm_depthwise_conv_fast_s16(void)
+void buffer_size_dsp_riscv_depthwise_conv_fast_s16(void)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     cmsis_nn_dw_conv_params conv_params;
     cmsis_nn_dims input_dims;
     cmsis_nn_dims filter_dims;
