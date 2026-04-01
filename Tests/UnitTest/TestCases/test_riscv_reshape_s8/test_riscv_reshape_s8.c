@@ -27,7 +27,7 @@ void reshape_int8_1_riscv_reshape_s8(void)
 {
     int8_t output[RESHAPE_INT8_1_TOTAL_SIZE] = {0};
 
-    riscv_reshape_s8(reshape_int8_1_input, output, RESHAPE_INT8_1_TOTAL_SIZE);
+    riscv_reshape_s8(reshape_int8_1_input_tensor, output, RESHAPE_INT8_1_TOTAL_SIZE);
 
     TEST_ASSERT_TRUE(validate(output, reshape_int8_1_output, RESHAPE_INT8_1_TOTAL_SIZE));
 }
@@ -36,7 +36,7 @@ void reshape_int8_2_riscv_reshape_s8(void)
 {
     int8_t output[RESHAPE_INT8_2_TOTAL_SIZE] = {0};
 
-    riscv_reshape_s8(reshape_int8_2_input, output, RESHAPE_INT8_2_TOTAL_SIZE);
+    riscv_reshape_s8(reshape_int8_2_input_tensor, output, RESHAPE_INT8_2_TOTAL_SIZE);
 
     TEST_ASSERT_TRUE(validate(output, reshape_int8_2_output, RESHAPE_INT8_2_TOTAL_SIZE));
 }
