@@ -41,7 +41,7 @@ class Op_reshape(Lib.op_utils.Op_type):
 
         # Generate random int8 input
         rng = np.random.default_rng(seed=params.get("seed", 42))
-        input_data = rng.integers(-128, 128, size=total_size, dtype=np.int8)
+        input_data = rng.integers(-128, 127, size=total_size, dtype=np.int8)
         tensors["input_tensor"] = input_data
 
         # Reshape output is identical to input (memcpy)
