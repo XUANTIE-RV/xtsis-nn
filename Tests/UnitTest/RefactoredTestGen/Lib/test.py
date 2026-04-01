@@ -130,11 +130,11 @@ def generate(params, args, fpaths):
         if not input_tensors:
             raise ValueError("Op_type must initialize at least one input shape")
 
-        if params["interpreter"] == "tensorflow":
+        if params.get("interpreter") == "tensorflow":
             data.tensors["output"] = invoke_tflite(fpaths["tflite"], input_tensors)
-        elif params["interpreter"] == "tflite_runtime":
+        elif params.get("interpreter") == "tflite_runtime":
             data.tensors["output"] = invoke_tflite_runtime(fpaths["tflite"], input_tensors)
-        elif params["interpreter"] == "tflite_micro":
+        elif params.get("interpreter") == "tflite_micro":
             if "arena_size" in params:
                 data.tensors["output"] = invoke_tflite_micro(fpaths["tflite"], input_tensors, params["arena_size"])
             else:
