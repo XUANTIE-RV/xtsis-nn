@@ -34,7 +34,7 @@
 #include "../TestData/transpose_wchn/test_data.h"
 #include "../Utils/validate.h"
 
-void transpose_default_arm_transpose_s8(void)
+void transpose_default_riscv_transpose_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output_data[TRANSPOSE_DEFAULT_SIZE] = {0};
@@ -56,7 +56,7 @@ void transpose_default_arm_transpose_s8(void)
     TEST_ASSERT_TRUE(validate(output_data, output_ref, output_ref_size));
 }
 
-void transpose_nhcw_arm_transpose_s8(void)
+void transpose_nhcw_riscv_transpose_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output_data[TRANSPOSE_NHCW_SIZE] = {0};
@@ -78,7 +78,7 @@ void transpose_nhcw_arm_transpose_s8(void)
     TEST_ASSERT_TRUE(validate(output_data, output_ref, output_ref_size));
 }
 
-void transpose_wchn_arm_transpose_s8(void)
+void transpose_wchn_riscv_transpose_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output_data[TRANSPOSE_WCHN_SIZE] = {0};
@@ -100,7 +100,7 @@ void transpose_wchn_arm_transpose_s8(void)
     TEST_ASSERT_TRUE(validate(output_data, output_ref, output_ref_size));
 }
 
-void transpose_nchw_arm_transpose_s8(void)
+void transpose_nchw_riscv_transpose_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output_data[TRANSPOSE_NCHW_SIZE] = {0};
@@ -122,7 +122,7 @@ void transpose_nchw_arm_transpose_s8(void)
     TEST_ASSERT_TRUE(validate(output_data, output_ref, output_ref_size));
 }
 
-void transpose_chwn_arm_transpose_s8(void)
+void transpose_chwn_riscv_transpose_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output_data[TRANSPOSE_CHWN_SIZE] = {0};
@@ -144,7 +144,7 @@ void transpose_chwn_arm_transpose_s8(void)
     TEST_ASSERT_TRUE(validate(output_data, output_ref, output_ref_size));
 }
 
-void transpose_matrix_arm_transpose_s8(void)
+void transpose_matrix_riscv_transpose_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output_data[TRANSPOSE_MATRIX_SIZE] = {0};
@@ -166,7 +166,7 @@ void transpose_matrix_arm_transpose_s8(void)
     TEST_ASSERT_TRUE(validate(output_data, output_ref, output_ref_size));
 }
 
-void transpose_ncwh_arm_transpose_s8(void)
+void transpose_ncwh_riscv_transpose_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output_data[TRANSPOSE_NCWH_SIZE] = {0};
@@ -188,7 +188,7 @@ void transpose_ncwh_arm_transpose_s8(void)
     TEST_ASSERT_TRUE(validate(output_data, output_ref, output_ref_size));
 }
 
-void transpose_nwhc_arm_transpose_s8(void)
+void transpose_nwhc_riscv_transpose_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output_data[TRANSPOSE_NWHC_SIZE] = {0};
@@ -210,7 +210,7 @@ void transpose_nwhc_arm_transpose_s8(void)
     TEST_ASSERT_TRUE(validate(output_data, output_ref, output_ref_size));
 }
 
-void transpose_3dim_arm_transpose_s8(void)
+void transpose_3dim_riscv_transpose_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output_data[TRANSPOSE_3DIM_SIZE] = {0};
@@ -232,7 +232,7 @@ void transpose_3dim_arm_transpose_s8(void)
     TEST_ASSERT_TRUE(validate(output_data, output_ref, output_ref_size));
 }
 
-void transpose_3dim2_arm_transpose_s8(void)
+void transpose_3dim2_riscv_transpose_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output_data[TRANSPOSE_3DIM2_SIZE] = {0};

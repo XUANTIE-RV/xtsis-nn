@@ -22,10 +22,10 @@
  * Title:        riscv_transpose_s8.c
  * Description:  Transpose a s8 vector
  *
- * $Date:        30 October 2024
- * $Revision:    V.1.0.1
+ * $Date:        01 April 2026
+ * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -41,7 +41,7 @@
  * @{
  */
 
-static riscv_cmsis_nn_status arm_transpose_s8_nhcw(const int8_t *input,
+static riscv_cmsis_nn_status riscv_transpose_s8_nhcw(const int8_t *input,
                                                  int8_t *const output,
                                                  const cmsis_nn_dims *const input_dims,
                                                  const int32_t *const in_strides,
@@ -90,7 +90,7 @@ static riscv_cmsis_nn_status arm_transpose_s8_nhcw(const int8_t *input,
     return RISCV_CMSIS_NN_SUCCESS;
 }
 
-static riscv_cmsis_nn_status arm_transpose_s8_default(const int8_t *input,
+static riscv_cmsis_nn_status riscv_transpose_s8_default(const int8_t *input,
                                                     int8_t *const output,
                                                     const cmsis_nn_dims *const input_dims,
                                                     const int32_t *const in_strides,
@@ -161,7 +161,7 @@ riscv_cmsis_nn_status riscv_transpose_s8(const int8_t *input,
     {
         const cmsis_nn_dims smaller_input_dims = {1, 1, n, h};
 
-        return arm_transpose_s8_nhcw(input, output, &smaller_input_dims, in_strides, out_strides);
+        return riscv_transpose_s8_nhcw(input, output, &smaller_input_dims, in_strides, out_strides);
     }
     else if (transpose_params->num_dims == 3)
     {
@@ -182,7 +182,7 @@ riscv_cmsis_nn_status riscv_transpose_s8(const int8_t *input,
         out_strides[perm[1] + 1] = output_dims->w;
         out_strides[perm[2] + 1] = 1;
 
-        return arm_transpose_s8_default(input, output, &smaller_input_dims, in_strides, out_strides);
+        return riscv_transpose_s8_default(input, output, &smaller_input_dims, in_strides, out_strides);
     }
 
     if (perm[0] > 3 || perm[1] > 3 || perm[2] > 3 || perm[3] > 3)
@@ -196,7 +196,7 @@ riscv_cmsis_nn_status riscv_transpose_s8(const int8_t *input,
     out_strides[perm[3]] = 1;
 
 
-    return arm_transpose_s8_default(input, output, input_dims, in_strides, out_strides);
+    return riscv_transpose_s8_default(input, output, input_dims, in_strides, out_strides);
 }
 
 /**

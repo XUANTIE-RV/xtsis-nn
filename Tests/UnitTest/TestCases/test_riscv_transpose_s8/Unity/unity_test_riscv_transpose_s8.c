@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_transpose_s8.c"
+#include "../test_riscv_transpose_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,13 +45,13 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_transpose_default_arm_transpose_s8(void) { transpose_default_arm_transpose_s8(); }
-void test_transpose_nhcw_arm_transpose_s8(void) { transpose_nhcw_arm_transpose_s8(); }
-void test_transpose_wchn_arm_transpose_s8(void) { transpose_wchn_arm_transpose_s8(); }
-void test_transpose_nchw_arm_transpose_s8(void) { transpose_nchw_arm_transpose_s8(); }
-void test_transpose_chwn_arm_transpose_s8(void) { transpose_chwn_arm_transpose_s8(); }
-void test_transpose_matrix_arm_transpose_s8(void) { transpose_matrix_arm_transpose_s8(); }
-void test_transpose_ncwh_arm_transpose_s8(void) { transpose_ncwh_arm_transpose_s8(); }
-void test_transpose_nwhc_arm_transpose_s8(void) { transpose_nwhc_arm_transpose_s8(); }
-void test_transpose_3dim_arm_transpose_s8(void) { transpose_3dim_arm_transpose_s8(); }
-void test_transpose_3dim2_arm_transpose_s8(void) { transpose_3dim2_arm_transpose_s8(); }
+void test_transpose_default_riscv_transpose_s8(void) { transpose_default_riscv_transpose_s8(); }
+void test_transpose_nhcw_riscv_transpose_s8(void) { transpose_nhcw_riscv_transpose_s8(); }
+void test_transpose_wchn_riscv_transpose_s8(void) { transpose_wchn_riscv_transpose_s8(); }
+void test_transpose_nchw_riscv_transpose_s8(void) { transpose_nchw_riscv_transpose_s8(); }
+void test_transpose_chwn_riscv_transpose_s8(void) { transpose_chwn_riscv_transpose_s8(); }
+void test_transpose_matrix_riscv_transpose_s8(void) { transpose_matrix_riscv_transpose_s8(); }
+void test_transpose_ncwh_riscv_transpose_s8(void) { transpose_ncwh_riscv_transpose_s8(); }
+void test_transpose_nwhc_riscv_transpose_s8(void) { transpose_nwhc_riscv_transpose_s8(); }
+void test_transpose_3dim_riscv_transpose_s8(void) { transpose_3dim_riscv_transpose_s8(); }
+void test_transpose_3dim2_riscv_transpose_s8(void) { transpose_3dim2_riscv_transpose_s8(); }
