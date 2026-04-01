@@ -1191,7 +1191,7 @@
     ]
 },
 {
-    "suite_name" : "test_riscv_transpose_conv_s8",
+    "suite_name" : "test_arm_transpose_s8",
     "op_type" : "transpose",
     "input_data_type": "int8_t",
     "bias_data_type": "int32_t",
