@@ -23,8 +23,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_maximum_s8.c"
-#include "../test_arm_minimum_s8.c"
+#include "../test_riscv_maximum_s8.c"
+#include "../test_riscv_minimum_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -46,18 +46,18 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_arm_minimum_scalar_1_int8(void) { minimum_scalar_1_int8(); }
-void test_arm_minimum_scalar_2_int8(void) { minimum_scalar_2_int8(); }
-void test_arm_minimum_no_broadcast_int8(void) { minimum_no_broadcast_int8(); }
-void test_arm_minimum_broadcast_batch_int8(void) { minimum_broadcast_batch_int8(); }
-void test_arm_minimum_broadcast_height_int8(void) { minimum_broadcast_height_int8(); }
-void test_arm_minimum_broadcast_width_int8(void) { minimum_broadcast_width_int8(); }
-void test_arm_minimum_broadcast_ch_int8(void) { minimum_broadcast_ch_int8(); }
+void test_riscv_minimum_scalar_1_int8(void) { minimum_scalar_1_int8(); }
+void test_riscv_minimum_scalar_2_int8(void) { minimum_scalar_2_int8(); }
+void test_riscv_minimum_no_broadcast_int8(void) { minimum_no_broadcast_int8(); }
+void test_riscv_minimum_broadcast_batch_int8(void) { minimum_broadcast_batch_int8(); }
+void test_riscv_minimum_broadcast_height_int8(void) { minimum_broadcast_height_int8(); }
+void test_riscv_minimum_broadcast_width_int8(void) { minimum_broadcast_width_int8(); }
+void test_riscv_minimum_broadcast_ch_int8(void) { minimum_broadcast_ch_int8(); }
 
-void test_arm_maximum_scalar_1_int8(void) { maximum_scalar_1_int8(); }
-void test_arm_maximum_scalar_2_int8(void) { maximum_scalar_2_int8(); }
-void test_arm_maximum_no_broadcast_int8(void) { maximum_no_broadcast_int8(); }
-void test_arm_maximum_broadcast_batch_int8(void) { maximum_broadcast_batch_int8(); }
-void test_arm_maximum_broadcast_height_int8(void) { maximum_broadcast_height_int8(); }
-void test_arm_maximum_broadcast_width_int8(void) { maximum_broadcast_width_int8(); }
-void test_arm_maximum_broadcast_ch_int8(void) { maximum_broadcast_ch_int8(); }
+void test_riscv_maximum_scalar_1_int8(void) { maximum_scalar_1_int8(); }
+void test_riscv_maximum_scalar_2_int8(void) { maximum_scalar_2_int8(); }
+void test_riscv_maximum_no_broadcast_int8(void) { maximum_no_broadcast_int8(); }
+void test_riscv_maximum_broadcast_batch_int8(void) { maximum_broadcast_batch_int8(); }
+void test_riscv_maximum_broadcast_height_int8(void) { maximum_broadcast_height_int8(); }
+void test_riscv_maximum_broadcast_width_int8(void) { maximum_broadcast_width_int8(); }
+void test_riscv_maximum_broadcast_ch_int8(void) { maximum_broadcast_ch_int8(); }

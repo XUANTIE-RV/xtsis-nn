@@ -22,10 +22,10 @@
  * Title:        riscv_maximum_s8
  * Description:  Minimum and Maximum
  *
- * $Date:        08 October 2024
+ * $Date:        01 April 2026
  * $Revision:    V.1.0.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -42,7 +42,7 @@
  */
 
 static riscv_cmsis_nn_status
-arm_max_no_broadcast_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output, int32_t flat_size)
+riscv_max_no_broadcast_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output, int32_t flat_size)
 {
     while (flat_size > 0)
     {
@@ -56,7 +56,7 @@ arm_max_no_broadcast_s8(const int8_t *input_1, const int8_t *input_2, int8_t *ou
 }
 
 static riscv_cmsis_nn_status
-arm_max_scalar_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output, int32_t flat_size)
+riscv_max_scalar_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output, int32_t flat_size)
 {
     int8_t in1 = *input_1;
     while (flat_size > 0)
@@ -104,13 +104,13 @@ riscv_cmsis_nn_status riscv_maximum_s8(const cmsis_nn_context *ctx,
     {
         if (flat_size_1 == 1)
         {
-            // arm_max_scalar expects the tensor with the scalar value to be provided first
-            arm_max_scalar_s8(input_1_data, input_2_data, output_data, flat_size_2);
+            // riscv_max_scalar expects the tensor with the scalar value to be provided first
+            riscv_max_scalar_s8(input_1_data, input_2_data, output_data, flat_size_2);
         }
         else if (flat_size_2 == 1)
         {
-            // arm_max_scalar expects the tensor with the scalar value to be provided first
-            arm_max_scalar_s8(input_2_data, input_1_data, output_data, flat_size_1);
+            // riscv_max_scalar expects the tensor with the scalar value to be provided first
+            riscv_max_scalar_s8(input_2_data, input_1_data, output_data, flat_size_1);
         }
         else
         {
@@ -136,19 +136,19 @@ riscv_cmsis_nn_status riscv_maximum_s8(const cmsis_nn_context *ctx,
                 if (input_1_height == input_2_height && input_1_width == input_2_width &&
                     input_1_channels == input_2_channels)
                 {
-                    arm_max_no_broadcast_s8(input_1_ptr, input_2_ptr, output_data, flat_size_1);
+                    riscv_max_no_broadcast_s8(input_1_ptr, input_2_ptr, output_data, flat_size_1);
                     output_data += flat_size_1;
                 }
                 else if (flat_size_1 == 1)
                 {
-                    // arm_max_scalar expects the tensor with the scalar value to be provided first
-                    arm_max_scalar_s8(input_1_ptr, input_2_ptr, output_data, flat_size_2);
+                    // riscv_max_scalar expects the tensor with the scalar value to be provided first
+                    riscv_max_scalar_s8(input_1_ptr, input_2_ptr, output_data, flat_size_2);
                     output_data += flat_size_2;
                 }
                 else if (flat_size_2 == 1)
                 {
-                    // arm_max_scalar expects the tensor with the scalar value to be provided first
-                    arm_max_scalar_s8(input_2_ptr, input_1_ptr, output_data, flat_size_1);
+                    // riscv_max_scalar expects the tensor with the scalar value to be provided first
+                    riscv_max_scalar_s8(input_2_ptr, input_1_ptr, output_data, flat_size_1);
                     output_data += flat_size_1;
                 }
                 else
@@ -159,23 +159,23 @@ riscv_cmsis_nn_status riscv_maximum_s8(const cmsis_nn_context *ctx,
                     {
                         if (input_1_width == input_2_width && input_1_channels == input_2_channels)
                         {
-                            arm_max_no_broadcast_s8(input_1_ptr, input_2_ptr, output_data, flat_size_1);
+                            riscv_max_no_broadcast_s8(input_1_ptr, input_2_ptr, output_data, flat_size_1);
                             output_data += flat_size_1;
                             input_1_ptr += flat_size_1;
                             input_2_ptr += flat_size_1;
                         }
                         else if (flat_size_1 == 1)
                         {
-                            // arm_max_scalar expects the tensor with the scalar value to be provided first
-                            arm_max_scalar_s8(input_1_ptr, input_2_ptr, output_data, flat_size_2);
+                            // riscv_max_scalar expects the tensor with the scalar value to be provided first
+                            riscv_max_scalar_s8(input_1_ptr, input_2_ptr, output_data, flat_size_2);
                             output_data += flat_size_2;
                             ++input_1_ptr;
                             input_2_ptr += flat_size_2;
                         }
                         else if (flat_size_2 == 1)
                         {
-                            // arm_max_scalar expects the tensor with the scalar value to be provided first
-                            arm_max_scalar_s8(input_2_ptr, input_1_ptr, output_data, flat_size_1);
+                            // riscv_max_scalar expects the tensor with the scalar value to be provided first
+                            riscv_max_scalar_s8(input_2_ptr, input_1_ptr, output_data, flat_size_1);
                             output_data += flat_size_1;
                             ++input_2_ptr;
                             input_1_ptr += flat_size_1;
@@ -186,23 +186,23 @@ riscv_cmsis_nn_status riscv_maximum_s8(const cmsis_nn_context *ctx,
                             {
                                 if (input_1_channels == input_2_channels)
                                 {
-                                    arm_max_no_broadcast_s8(input_1_ptr, input_2_ptr, output_data, input_1_channels);
+                                    riscv_max_no_broadcast_s8(input_1_ptr, input_2_ptr, output_data, input_1_channels);
                                     output_data += input_1_channels;
                                     input_1_ptr += input_1_channels;
                                     input_2_ptr += input_1_channels;
                                 }
                                 else if (input_1_channels == 1)
                                 {
-                                    // arm_max_scalar expects the tensor with the scalar value to be provided first
-                                    arm_max_scalar_s8(input_1_ptr, input_2_ptr, output_data, input_2_channels);
+                                    // riscv_max_scalar expects the tensor with the scalar value to be provided first
+                                    riscv_max_scalar_s8(input_1_ptr, input_2_ptr, output_data, input_2_channels);
                                     output_data += input_2_channels;
                                     input_1_ptr++;
                                     input_2_ptr += input_2_channels;
                                 }
                                 else if (input_2_channels == 1)
                                 {
-                                    // arm_max_scalar expects the tensor with the scalar value to be provided first
-                                    arm_max_scalar_s8(input_2_ptr, input_1_ptr, output_data, input_1_channels);
+                                    // riscv_max_scalar expects the tensor with the scalar value to be provided first
+                                    riscv_max_scalar_s8(input_2_ptr, input_1_ptr, output_data, input_1_channels);
                                     output_data += input_1_channels;
                                     input_1_ptr += input_1_channels;
                                     input_2_ptr++;
@@ -222,7 +222,7 @@ riscv_cmsis_nn_status riscv_maximum_s8(const cmsis_nn_context *ctx,
     }
     else
     {
-        arm_max_no_broadcast_s8(input_1_data, input_2_data, output_data, flat_size_1);
+        riscv_max_no_broadcast_s8(input_1_data, input_2_data, output_data, flat_size_1);
     }
 
     return (RISCV_CMSIS_NN_SUCCESS);
