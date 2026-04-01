@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_svdf_s8.c"
+#include "../test_riscv_svdf_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,5 +45,5 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_svdf_int8_arm_s8(void) { svdf_int8_arm_svdf_s8(); }
-void test_svdf_int8_2_arm_s8(void) { svdf_int8_2_arm_svdf_s8(); }
+void test_svdf_int8_riscv_s8(void) { svdf_int8_riscv_svdf_s8(); }
+void test_svdf_int8_2_riscv_s8(void) { svdf_int8_2_riscv_svdf_s8(); }

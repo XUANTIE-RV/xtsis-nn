@@ -26,7 +26,7 @@
 
 #define REPEAT_NUM (1)
 
-void svdf_int8_arm_svdf_s8(void)
+void svdf_int8_riscv_svdf_s8(void)
 {
     const int32_t output_ref_size = SVDF_INT8_DST_SIZE;
     const int8_t *output_ref = svdf_int8_output_ref;
@@ -137,7 +137,7 @@ void svdf_int8_arm_svdf_s8(void)
     free(output_ctx.buf);
 }
 
-void svdf_int8_2_arm_svdf_s8(void)
+void svdf_int8_2_riscv_svdf_s8(void)
 {
     const int32_t output_ref_size = SVDF_INT8_2_DST_SIZE;
     const int8_t *output_ref = svdf_int8_2_output_ref;
