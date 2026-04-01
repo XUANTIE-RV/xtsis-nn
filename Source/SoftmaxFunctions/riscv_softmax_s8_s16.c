@@ -22,10 +22,10 @@
  * Title:        riscv_softmax_s8_s16.c
  * Description:  S8 to s16 softmax function
  *
- * $Date:        7 January 2022
- * $Revision:    V.1.0.0
+ * $Date:        01 April 2026
+ * $Revision:    V.1.1.0
  *
- * Target Processor:  Cortex-M cores
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

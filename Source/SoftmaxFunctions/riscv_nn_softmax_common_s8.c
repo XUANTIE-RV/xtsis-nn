@@ -22,10 +22,10 @@
  * Title:        riscv_nn_softmax_common_s8.c
  * Description:  Softmax with s8 input and output of s8 or s16.
  *
- * $Date:        5 January 2023
- * $Revision:    V.1.1.0
+ * $Date:        01 April 2026
+ * $Revision:    V.1.2.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  * -------------------------------------------------------------------- */
 
 #include "riscv_nnsupportfunctions.h"

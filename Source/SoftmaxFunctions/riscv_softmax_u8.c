@@ -22,10 +22,10 @@
  * Title:        riscv_softmax_u8.c
  * Description:  U8 softmax function
  *
- * $Date:        5 January 2023
- * $Revision:    V.1.1.0
+ * $Date:        01 April 2026
+ * $Revision:    V.1.2.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -42,7 +42,7 @@
  * @addtogroup Softmax
  * @{
  */
-void arm_softmax_u8(const uint8_t *input,
+void riscv_softmax_u8(const uint8_t *input,
                     const int32_t num_rows,
                     const int32_t row_size,
                     const int32_t mult,

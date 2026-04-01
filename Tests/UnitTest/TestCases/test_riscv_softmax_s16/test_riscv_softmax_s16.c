@@ -27,7 +27,7 @@
 
 #define REPEAT_NUM (2)
 
-void softmax_s16_arm_softmax_s16(void)
+void softmax_s16_riscv_softmax_s16(void)
 {
     const int32_t num_rows = SOFTMAX_S16_NUM_ROWS;
     const int32_t row_size = SOFTMAX_S16_ROW_SIZE;

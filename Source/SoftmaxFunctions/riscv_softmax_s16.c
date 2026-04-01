@@ -22,10 +22,10 @@
  * Title:        riscv_softmax_s16.c
  * Description:  S16 softmax function
  *
- * $Date:        5 January 2023
- * $Revision:    V.2.1.0
+ * $Date:        01 April 2026
+ * $Revision:    V.2.2.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

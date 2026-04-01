@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_softmax_s8_s16.c"
+#include "../test_riscv_softmax_s8_s16.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,6 +45,6 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_softmax_arm_softmax_s8_s16(void) { softmax_s8_s16_arm_softmax_s8_s16(); }
+void test_softmax_riscv_softmax_s8_s16(void) { softmax_s8_s16_riscv_softmax_s8_s16(); }
 
-void test_softmax1_arm_softmax_s8_s16(void) { softmax_s8_s16_invalid_diff_min_arm_softmax_s8_s16(); }
+void test_softmax1_riscv_softmax_s8_s16(void) { softmax_s8_s16_invalid_diff_min_riscv_softmax_s8_s16(); }

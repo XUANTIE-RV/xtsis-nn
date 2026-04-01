@@ -25,7 +25,7 @@
 
 #define REPEAT_NUM (2)
 
-void softmax_arm_softmax_s8(void)
+void softmax_riscv_softmax_s8(void)
 {
     const int32_t num_rows = SOFTMAX_NUM_ROWS;
     const int32_t row_size = SOFTMAX_ROW_SIZE;
@@ -42,7 +42,7 @@ void softmax_arm_softmax_s8(void)
     }
 }
 
-void softmax_invalid_diff_min_arm_softmax_s8(void)
+void softmax_invalid_diff_min_riscv_softmax_s8(void)
 {
     const int32_t num_rows = SOFTMAX_NUM_ROWS;
     const int32_t row_size = SOFTMAX_ROW_SIZE;

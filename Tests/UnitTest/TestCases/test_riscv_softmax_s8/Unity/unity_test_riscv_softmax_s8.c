@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2010-2022 Arm Limited or its affiliates.
+ * Copyright (C) 2010-2020 Arm Limited or its affiliates. All rights reserved.
  * Copyright 2024-2026 C-SKY Microsystems Co., Ltd. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_softmax_s16.c"
+#include "../test_riscv_softmax_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,4 +45,6 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_softmax_s16_arm_softmax_s16(void) { softmax_s16_arm_softmax_s16(); }
+void test_softmax_riscv_softmax_s8(void) { softmax_riscv_softmax_s8(); }
+
+void test_softmax1_riscv_softmax_s8(void) { softmax_invalid_diff_min_riscv_softmax_s8(); }
