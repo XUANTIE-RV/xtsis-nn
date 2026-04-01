@@ -18,7 +18,6 @@
 
 import math
 import numpy as np
-import tensorflow as tf
 
 
 class Generated_data():
@@ -69,7 +68,10 @@ class Op_type():
         return generated_data
 
 
-def generate_tf_tensor(dims, minval, maxval, decimals=0, datatype=tf.float32):
+def generate_tf_tensor(dims, minval, maxval, decimals=0, datatype=None):
+    import tensorflow as tf
+    if datatype is None:
+        datatype = tf.float32
     array = minval + (maxval - minval) * np.random.rand(*dims)
     array = np.round(array, decimals=decimals)
     tensor = tf.convert_to_tensor(array, dtype=datatype)
@@ -93,6 +95,7 @@ def get_dtype(name, params):
 
 
 def get_tf_dtype(dtype):
+    import tensorflow as tf
     if dtype == "int8_t":
         return tf.int8
     if dtype == "int16_t":

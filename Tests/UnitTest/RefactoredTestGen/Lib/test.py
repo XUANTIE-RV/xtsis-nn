@@ -16,24 +16,12 @@
 # limitations under the License.
 #
 import os
-import Lib.op_lstm
-import Lib.op_conv
-import Lib.op_batch_matmul
-import Lib.op_fully_connected
-import Lib.op_pooling
-import Lib.op_pad
-import Lib.op_maximum_minimum
-import Lib.op_transpose
-import Lib.op_reshape
-import tensorflow as tf
 import numpy as np
-from tensorflow.lite.python.interpreter import Interpreter
-from tensorflow.lite.python.interpreter import OpResolverType
 import pathlib
 import subprocess
 import sys
 import math
-import keras
+import Lib.op_utils
 
 # Optional runtime interpreters
 try:
@@ -57,10 +45,10 @@ def generate(params, args, fpaths):
     """ Create a test with given parameters """
 
     # Check if test is valid, skip otherwise
-    if (params["interpreter"] == "tflite_runtime") and (not tflite_runtime_imported):
+    if (params.get("interpreter") == "tflite_runtime") and (not tflite_runtime_imported):
         print("Skipping due to tflite_runtime not being installed...")
         return
-    if (params["interpreter"] == "tflite_micro") and (not tflite_micro_imported):
+    if (params.get("interpreter") == "tflite_micro") and (not tflite_micro_imported):
         print("Skipping due to tflite_micro not being installed...")
         return
 
@@ -105,10 +93,14 @@ def generate(params, args, fpaths):
         replacements = {**params, **data.params, **data.scales}
         convert_json_to_tflite(json_template_fpath, json_output_fpath, data.tensors, replacements, args.schema)
 
+    elif params["tflite_generator"] == "direct":
+        data = op_type.generate_data_json(shapes, params)
+
     else:
         raise ValueError(f"Invalid tflite generator in {params['name']}")
 
-    data = op_type.post_model_update(fpaths["tflite"], data, params)
+    if params["tflite_generator"] != "direct":
+        data = op_type.post_model_update(fpaths["tflite"], data, params)
 
     params.update(data.params)
 
@@ -118,44 +110,45 @@ def generate(params, args, fpaths):
         params[name + "_multiplier"] = mult
         params[name + "_shift"] = shift
 
-    # Run reference model
-    minval = Lib.op_utils.get_dtype_min(params["input_data_type"]) if "input_min" not in params else params["input_min"]
-    maxval = Lib.op_utils.get_dtype_max(params["input_data_type"]) if "input_max" not in params else params["input_max"]
+    if params["tflite_generator"] != "direct":
+        # Run reference model
+        minval = Lib.op_utils.get_dtype_min(params["input_data_type"]) if "input_min" not in params else params["input_min"]
+        maxval = Lib.op_utils.get_dtype_max(params["input_data_type"]) if "input_max" not in params else params["input_max"]
 
-    dtype = Lib.op_utils.get_tf_dtype(params["input_data_type"])
+        dtype = Lib.op_utils.get_tf_dtype(params["input_data_type"])
 
-    # Initialize input tensors
-    input_tensors = {}
-    for shape_name, shape in shapes.items():
-        if "input_tensor" in shape_name:
-            if shape_name in data.tensors:
-                input_tensors[shape_name] = data.tensors[shape_name]
+        # Initialize input tensors
+        input_tensors = {}
+        for shape_name, shape in shapes.items():
+            if "input_tensor" in shape_name:
+                if shape_name in data.tensors:
+                    input_tensors[shape_name] = data.tensors[shape_name]
+                else:
+                    input_tensors[shape_name] = Lib.op_utils.generate_tf_tensor(shape, minval, maxval, decimals=0, datatype=dtype)
+                    data.tensors[shape_name] = input_tensors[shape_name].numpy()
+
+        if not input_tensors:
+            raise ValueError("Op_type must initialize at least one input shape")
+
+        if params["interpreter"] == "tensorflow":
+            data.tensors["output"] = invoke_tflite(fpaths["tflite"], input_tensors)
+        elif params["interpreter"] == "tflite_runtime":
+            data.tensors["output"] = invoke_tflite_runtime(fpaths["tflite"], input_tensors)
+        elif params["interpreter"] == "tflite_micro":
+            if "arena_size" in params:
+                data.tensors["output"] = invoke_tflite_micro(fpaths["tflite"], input_tensors, params["arena_size"])
             else:
-                input_tensors[shape_name] = Lib.op_utils.generate_tf_tensor(shape, minval, maxval, decimals=0, datatype=dtype)
-                data.tensors[shape_name] = input_tensors[shape_name].numpy()
-
-    if not input_tensors:
-        raise ValueError("Op_type must initialize at least one input shape")
-
-    if params["interpreter"] == "tensorflow":
-        data.tensors["output"] = invoke_tflite(fpaths["tflite"], input_tensors)
-    elif params["interpreter"] == "tflite_runtime":
-        data.tensors["output"] = invoke_tflite_runtime(fpaths["tflite"], input_tensors)
-    elif params["interpreter"] == "tflite_micro":
-        if "arena_size" in params:
-            data.tensors["output"] = invoke_tflite_micro(fpaths["tflite"], input_tensors, params["arena_size"])
+                data.tensors["output"] = invoke_tflite_micro(fpaths["tflite"], input_tensors)
         else:
-            data.tensors["output"] = invoke_tflite_micro(fpaths["tflite"], input_tensors)
-    else:
-        raise ValueError(f"Invalid interpreter in {params['name']}")
+            raise ValueError(f"Invalid interpreter in {params['name']}")
 
-    if "activation_min" in params:
-        data.tensors["output"] = np.maximum(data.tensors["output"], params["activation_min"])
-    if "activation_max" in params:
-        data.tensors["output"] = np.minimum(data.tensors["output"], params["activation_max"])
+        if "activation_min" in params:
+            data.tensors["output"] = np.maximum(data.tensors["output"], params["activation_min"])
+        if "activation_max" in params:
+            data.tensors["output"] = np.minimum(data.tensors["output"], params["activation_max"])
 
     # Write data
-    header = get_header(params["tflite_generator"], params["interpreter"])
+    header = get_header(params["tflite_generator"], params.get("interpreter"))
 
     def include_in_config(key):
         return key not in [
@@ -181,22 +174,31 @@ def generate(params, args, fpaths):
 
 def get_op_type(op_type_string):
     if op_type_string == "lstm":
+        import Lib.op_lstm
         return Lib.op_lstm.Op_lstm
     elif op_type_string == "conv":
+        import Lib.op_conv
         return Lib.op_conv.Op_conv
     elif op_type_string == "batch_matmul":
+        import Lib.op_batch_matmul
         return Lib.op_batch_matmul.Op_batch_matmul
     elif op_type_string == "fully_connected":
+        import Lib.op_fully_connected
         return Lib.op_fully_connected.Op_fully_connected
     elif op_type_string == "avgpool" or op_type_string == "maxpool":
+        import Lib.op_pooling
         return Lib.op_pooling.Op_pooling
     if op_type_string == "pad":
+        import Lib.op_pad
         return Lib.op_pad.Op_pad
     elif op_type_string == "maximum_minimum":
+        import Lib.op_maximum_minimum
         return Lib.op_maximum_minimum.Op_maximum_minimum
     elif op_type_string == "transpose":
+        import Lib.op_transpose
         return Lib.op_transpose.Op_transpose
     elif op_type_string == "reshape":
+        import Lib.op_reshape
         return Lib.op_reshape.Op_reshape
     else:
         raise ValueError(f"Unknown op type '{op_type_string}'")
@@ -205,6 +207,8 @@ def get_op_type(op_type_string):
 def convert_keras_to_tflite(
         output_fpath, keras_model, quantize, dtype, bias_dtype, shape, per_tensor_quant_for_dense=False):
     """ Convert a model generated with keras to tflite-format """
+    import tensorflow as tf
+    import keras
     keras_model.compile(loss=keras.losses.categorical_crossentropy,
                         metrics=['accuracy'])
     n_inputs = len(keras_model.inputs)
@@ -246,6 +250,8 @@ def convert_keras_to_tflite(
 
 
 def invoke_tflite(tflite_path, input_tensor):
+    from tensorflow.lite.python.interpreter import Interpreter
+    from tensorflow.lite.python.interpreter import OpResolverType
     interpreter = Interpreter(str(tflite_path), experimental_op_resolver_type=OpResolverType.BUILTIN_REF)
     interpreter.allocate_tensors()
 
@@ -319,7 +325,9 @@ def write_c_array(data, fname, dtype, prefix, tensor_name, test_data_fpath, head
 
     # Check that the data looks reasonable
     values, counts = np.unique(data, return_counts=True)
-    tf.experimental.numpy.experimental_enable_numpy_behavior()
+    if 'tensorflow' in sys.modules:
+        import tensorflow as tf
+        tf.experimental.numpy.experimental_enable_numpy_behavior()
 
     size = 0 if data is None else data.size
 
@@ -455,6 +463,8 @@ def quantize_scale(scale):
 def get_header(generator, interpreter):
     header = f"// Generated by {os.path.basename(sys.argv[0])}"
     if generator == "keras":
+        import tensorflow as tf
+        import keras
         header += f" using tensorflow version {tf.__version__} (Keras version {keras.__version__}).\n"
     elif generator == "json":
         command = "flatc  --version"
@@ -471,10 +481,13 @@ def get_header(generator, interpreter):
         except Exception as e:
             raise RuntimeError(f"{e} from: {command = }. Did you install flatc?")
         header += f" using {str(flatc_version)[2:-3]}\n"
+    elif generator == "direct":
+        header += ".\n"
     else:
         raise Exception
 
     if interpreter == "tensorflow":
+        import tensorflow as tf
         version = tf.__version__
         revision = tf.__git_version__
         header += f"// Interpreter from tensorflow version {version} and revision {revision}.\n"
@@ -487,6 +500,8 @@ def get_header(generator, interpreter):
     elif interpreter == "tflite_micro":
         version = tflite_micro.__version__
         header += f"// Interpreter from tflite_micro runtime version {version}.\n"
+    elif interpreter is None:
+        pass  # Direct mode - no interpreter needed
     else:
         raise Exception
 
