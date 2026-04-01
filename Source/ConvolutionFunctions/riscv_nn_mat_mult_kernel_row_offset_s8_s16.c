@@ -22,10 +22,10 @@
  * Title:        riscv_nn_mat_mult_kernel_row_offset_s8_s16.c
  * Description:  Matrix-multiplication function for grouped convolution
  *
- * $Date:        04 January 2024
+ * $Date:               31 March 2026
  * $Revision:    V.1.0.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  * -------------------------------------------------------------------- */
 
 #include "riscv_nnfunctions.h"

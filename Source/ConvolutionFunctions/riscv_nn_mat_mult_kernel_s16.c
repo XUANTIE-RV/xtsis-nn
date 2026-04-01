@@ -23,10 +23,10 @@
  * Title:        riscv_nn_mat_mult_kernel_s16.c
  * Description:  Matrix-multiplication function for 16 bits convolution
  *
- * $Date:        12 April 2024
+ * $Date:               31 March 2026
  * $Revision:    V.3.0.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  * -------------------------------------------------------------------- */
 
 #include "riscv_nnfunctions.h"

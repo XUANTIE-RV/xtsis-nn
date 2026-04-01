@@ -22,10 +22,10 @@
  * Title:        riscv_nn_depthwise_conv_s8_core.c
  * Description:  Depthwise convolution on im2col buffers.
  *
- * $Date:        26 October 2022
+ * $Date:               31 March 2026
  * $Revision:    V.1.0.5
  *
- * Target Processor:  Cortex-M cores
+ * Target :  RISC-V Cores
  * -------------------------------------------------------------------- */
 
 #include "riscv_nnsupportfunctions.h"

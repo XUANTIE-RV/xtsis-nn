@@ -23,10 +23,10 @@
  * Description:  Wrapper API to select appropriate depthwise conv s4 API based
  *               on dimensions.
  *
- * $Date:        30 October 2023
+ * $Date:               31 March 2026
  * $Revision:    V.1.0.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

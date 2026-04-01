@@ -22,10 +22,10 @@
  * Title:        riscv_nn_mat_mult_s8.c
  * Description:  General Matrix-multiplication function
  *
- * $Date:        26 October 2022
+ * $Date:               31 March 2026
  * $Revision:    V.2.0.8
  *
- * Target Processor:  Cortex-M cores
+ * Target :  RISC-V Cores
  * -------------------------------------------------------------------- */
 
 #include "riscv_nnsupportfunctions.h"

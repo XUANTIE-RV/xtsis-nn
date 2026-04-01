@@ -23,10 +23,10 @@
  * Description:  Wrapper API to select appropriate transpose conv API based
  *               on dimensions.
  *
- * $Date:        16 October 2024
+ * $Date:               31 March 2026
  * $Revision:    V.1.0.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

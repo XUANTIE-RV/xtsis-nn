@@ -22,10 +22,10 @@
  * Title:        riscv_transpose_conv_get_buffer_sizes_s8.c
  * Description:  Collection of get buffer size functions for the transpose convolution layer functions.
  *
- * $Date:        29 October 2024
+ * $Date:               31 March 2026
  * $Revision:    V.2.0.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

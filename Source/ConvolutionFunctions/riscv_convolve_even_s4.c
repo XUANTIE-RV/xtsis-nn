@@ -22,10 +22,10 @@
  * Title:        riscv_convolve_even_s4.c
  * Description:  s8 version of convolution using symmetric quantization with 4 bit weights.
  *
- * $Date:        05 Jun 2024
+ * $Date:               31 March 2026
  * $Revision:    V.1.0.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

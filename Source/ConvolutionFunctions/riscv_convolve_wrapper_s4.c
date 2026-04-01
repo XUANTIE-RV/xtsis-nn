@@ -23,10 +23,10 @@
  * Description:  s4 convolution layer wrapper function with the main purpose to call the optimal kernel available in
  *               cmsis-nn to perform the convolution. See header files for details.
  *
- * $Date:        27 May 2024
+ * $Date:               31 March 2026
  * $Revision:    V.1.2.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_grouped_convolve_s8.c"
+#include "../test_riscv_grouped_convolve_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,7 +45,7 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_basic_arm_grouped_convolve_1_s8(void) { grouped_conv_arm_grouped_convolve_1_s8(); }
-void test_basic_arm_grouped_convolve_2_s8(void) { grouped_conv_arm_grouped_convolve_2_s8(); }
-void test_basic_arm_grouped_convolve_3_s8(void) { grouped_conv_arm_grouped_convolve_3_s8(); }
-void test_basic_arm_grouped_convolve_4_s8(void) { grouped_conv_arm_grouped_convolve_4_s8(); }
+void test_basic_riscv_grouped_convolve_1_s8(void) { grouped_conv_riscv_grouped_convolve_1_s8(); }
+void test_basic_riscv_grouped_convolve_2_s8(void) { grouped_conv_riscv_grouped_convolve_2_s8(); }
+void test_basic_riscv_grouped_convolve_3_s8(void) { grouped_conv_riscv_grouped_convolve_3_s8(); }
+void test_basic_riscv_grouped_convolve_4_s8(void) { grouped_conv_riscv_grouped_convolve_4_s8(); }

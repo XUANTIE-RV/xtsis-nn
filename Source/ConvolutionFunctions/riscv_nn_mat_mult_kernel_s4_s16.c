@@ -22,10 +22,10 @@
  * Title:        riscv_nn_mat_mult_kernel_s4_s16.c
  * Description:  Matrix-multiplication function for convolution
  *
- * $Date:        28 October 2024
+ * $Date:               31 March 2026
  * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  * -------------------------------------------------------------------- */
 
 #include "riscv_nnsupportfunctions.h"

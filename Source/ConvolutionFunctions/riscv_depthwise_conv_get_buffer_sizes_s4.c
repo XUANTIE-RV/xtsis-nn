@@ -22,10 +22,10 @@
  * Title:        riscv_depthwise_conv_get_buffer_sizes_s4.c
  * Description:  Collection of get buffer size functions for the various s4 depthwise convolution layer functions.
  *
- * $Date:        17 April 2024
+ * $Date:               31 March 2026
  * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
