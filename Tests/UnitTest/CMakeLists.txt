@@ -126,7 +126,7 @@ add_subdirectory(TestCases/test_riscv_softmax_s16)
 add_subdirectory(TestCases/test_riscv_softmax_s8)
 add_subdirectory(TestCases/test_riscv_softmax_s8_s16)
 add_subdirectory(TestCases/test_riscv_svdf_s8)
-add_subdirectory(TestCases/test_arm_svdf_state_s16_s8)
+add_subdirectory(TestCases/test_riscv_svdf_state_s16_s8)
 add_subdirectory(TestCases/test_riscv_transpose_conv_s8)
 add_subdirectory(TestCases/test_riscv_transpose_s8)
 

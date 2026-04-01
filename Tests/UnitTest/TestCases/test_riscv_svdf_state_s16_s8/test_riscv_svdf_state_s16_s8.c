@@ -42,7 +42,7 @@ static bool check_null_bias(const int32_t *bias, int32_t size)
     return null_bias;
 }
 
-void svdf_arm_svdf_state_s16_s8(void)
+void svdf_riscv_svdf_state_s16_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     cmsis_nn_context input_ctx;
@@ -128,7 +128,7 @@ void svdf_arm_svdf_state_s16_s8(void)
     free(output_ctx.buf);
 }
 
-void svdf_1_arm_svdf_state_s16_s8(void)
+void svdf_1_riscv_svdf_state_s16_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     cmsis_nn_context input_ctx;
@@ -213,7 +213,7 @@ void svdf_1_arm_svdf_state_s16_s8(void)
     free(output_ctx.buf);
 }
 
-void svdf_2_arm_svdf_state_s16_s8(void)
+void svdf_2_riscv_svdf_state_s16_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     cmsis_nn_context input_ctx;
@@ -298,7 +298,7 @@ void svdf_2_arm_svdf_state_s16_s8(void)
     free(output_ctx.buf);
 }
 
-void svdf_3_arm_svdf_state_s16_s8(void)
+void svdf_3_riscv_svdf_state_s16_s8(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     cmsis_nn_context input_ctx;

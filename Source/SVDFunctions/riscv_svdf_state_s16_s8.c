@@ -22,10 +22,10 @@
  * Title:        riscv_svdf_state_s16_s8.c
  * Description:  S8 basic SVDF layer function with s16 state tensor
  *
- * $Date:        24 Sep 2024
- * $Revision:    V.3.1.1
+ * $Date:        1 April 2026
+ * $Revision:    V.3.2.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -144,7 +144,7 @@ riscv_cmsis_nn_status riscv_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
             {
                 *ptr_a = 0;
                 int32_t sum = 0;
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
                 // Perform matrix multiplication in blocks of two
                 int j = 0;
                 int32_t block_count = time_batches >> 1;
