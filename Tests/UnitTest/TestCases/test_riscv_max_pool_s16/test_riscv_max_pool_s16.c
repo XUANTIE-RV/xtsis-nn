@@ -27,7 +27,7 @@
 
 #define REPEAT_NUM (2)
 
-void maxpool_int16_arm_max_pool_s16(void)
+void maxpool_int16_riscv_max_pool_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[MAXPOOL_INT16_OUTPUT_W * MAXPOOL_INT16_OUTPUT_H * MAXPOOL_INT16_INPUT_C * MAXPOOL_INT16_BATCH_SIZE] =
@@ -72,7 +72,7 @@ void maxpool_int16_arm_max_pool_s16(void)
     }
 }
 
-void maxpool_int16_1_arm_max_pool_s16(void)
+void maxpool_int16_1_riscv_max_pool_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[MAXPOOL_INT16_1_OUTPUT_W * MAXPOOL_INT16_1_OUTPUT_H * MAXPOOL_INT16_1_INPUT_C *
@@ -117,7 +117,7 @@ void maxpool_int16_1_arm_max_pool_s16(void)
     }
 }
 
-void maxpool_int16_2_arm_max_pool_s16(void)
+void maxpool_int16_2_riscv_max_pool_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[MAXPOOL_INT16_2_OUTPUT_W * MAXPOOL_INT16_2_OUTPUT_H * MAXPOOL_INT16_2_INPUT_C *
@@ -162,7 +162,7 @@ void maxpool_int16_2_arm_max_pool_s16(void)
     }
 }
 
-void maxpool_int16_param_fail_arm_max_pool_s16(void)
+void maxpool_int16_param_fail_riscv_max_pool_s16(void)
 {
     const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_ARG_ERROR;
     int16_t output[MAXPOOL_INT16_2_OUTPUT_W * MAXPOOL_INT16_2_OUTPUT_H * MAXPOOL_INT16_2_INPUT_C *

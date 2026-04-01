@@ -312,6 +312,14 @@ __STATIC_FORCEINLINE uint32_t SMULTT(uint32_t op1, uint32_t op2)
 
 #if defined(__riscv) && (defined(__riscv_dsp) || defined(__riscv_p) || defined(__riscv_zpn))
 
+__STATIC_FORCEINLINE int32_t QADD(int32_t op1, int32_t op2)
+{
+    int32_t result;
+
+    __ASM volatile("kaddw %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
 __STATIC_FORCEINLINE uint32_t SADD16(uint32_t op1, uint32_t op2)
 {
     uint32_t result;

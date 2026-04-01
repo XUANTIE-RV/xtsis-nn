@@ -22,17 +22,17 @@
  * Title:        riscv_avgpool_s16.c
  * Description:  Pooling function implementations
  *
- * $Date:        27 November 2023
- * $Revision:    V.2.5.0
+ * $Date:        01 April 2026
+ * $Revision:    V.2.6.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
 #include "riscv_nnfunctions.h"
 #include "riscv_nnsupportfunctions.h"
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
 
 static void scale_q31_to_q15_and_clamp(const int32_t *buffer,
                                        int16_t *target,
@@ -100,7 +100,7 @@ riscv_cmsis_nn_status riscv_avgpool_s16(const cmsis_nn_context *ctx,
         return RISCV_CMSIS_NN_ARG_ERROR;
     }
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     /* Run the following code for CPU's with DSP extension
      */
     int32_t *buffer = (int32_t *)ctx->buf;

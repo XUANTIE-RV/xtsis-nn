@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_avgpool_s16.c"
+#include "../test_riscv_avgpool_s16.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,12 +45,12 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_avgpooling_int16_arm_avgpool_s16(void) { avgpooling_int16_arm_avgpool_s16(); }
+void test_avgpooling_int16_riscv_avgpool_s16(void) { avgpooling_int16_riscv_avgpool_s16(); }
 
-void test_avgpooling_1_int16_arm_avgpool_s16(void) { avgpooling_int16_1_arm_avgpool_s16(); }
-void test_avgpooling_2_int16_arm_avgpool_s16(void) { avgpooling_int16_2_arm_avgpool_s16(); }
-void test_avgpooling_3_int16_arm_avgpool_s16(void) { avgpooling_int16_3_arm_avgpool_s16(); }
+void test_avgpooling_1_int16_riscv_avgpool_s16(void) { avgpooling_int16_1_riscv_avgpool_s16(); }
+void test_avgpooling_2_int16_riscv_avgpool_s16(void) { avgpooling_int16_2_riscv_avgpool_s16(); }
+void test_avgpooling_3_int16_riscv_avgpool_s16(void) { avgpooling_int16_3_riscv_avgpool_s16(); }
 
-void test_buffer_size_dsp_arm_avgpool_s16(void) { buffer_size_dsp_arm_avgpool_s16(); }
+void test_buffer_size_dsp_riscv_avgpool_s16(void) { buffer_size_dsp_riscv_avgpool_s16(); }
 
-void test_avgpooling_param_fail_int16_arm_avgpool_s16(void) { avgpooling_int16_param_fail_arm_avgpool_s16(); }
+void test_avgpooling_param_fail_int16_riscv_avgpool_s16(void) { avgpooling_int16_param_fail_riscv_avgpool_s16(); }

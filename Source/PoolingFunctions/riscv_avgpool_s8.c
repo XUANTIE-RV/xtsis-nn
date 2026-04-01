@@ -22,17 +22,17 @@
  * Title:        riscv_avgpool_s8.c
  * Description:  Pooling function implementations
  *
- * $Date:        27 November 2023
- * $Revision:    V.3.3.0
+ * $Date:        01 April 2026
+ * $Revision:    V.3.4.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
 #include "riscv_nnfunctions.h"
 #include "riscv_nnsupportfunctions.h"
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
 static void scale_q31_to_q7_and_clamp(const int32_t *buffer,
                                       int8_t *target,
                                       int32_t length,
@@ -103,7 +103,7 @@ riscv_cmsis_nn_status riscv_avgpool_s8(const cmsis_nn_context *ctx,
         return RISCV_CMSIS_NN_ARG_ERROR;
     }
 
-    #if defined(ARM_MATH_DSP)
+    #if defined(RISCV_MATH_DSP)
     /* Run the following code for CPU's with DSP extension
      */
     const int32_t batch_size = input_x * input_y * ch_src;

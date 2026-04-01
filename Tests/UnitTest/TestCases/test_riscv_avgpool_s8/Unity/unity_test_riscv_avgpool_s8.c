@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2022-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2010-2021, 2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-FileCopyrightText: Copyright 2024-2026 C-SKY Microsystems Co., Ltd. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_max_pool_s16.c"
+#include "../test_riscv_avgpool_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,10 +45,18 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_maxpool_int16_arm_max_pool_s16(void) { maxpool_int16_arm_max_pool_s16(); }
+void test_avgpooling_riscv_avgpool_s8(void) { avgpooling_riscv_avgpool_s8(); }
 
-void test_maxpool_int16_1_arm_max_pool_s16(void) { maxpool_int16_1_arm_max_pool_s16(); }
+void test_avgpooling_1_riscv_avgpool_s8(void) { avgpooling_1_riscv_avgpool_s8(); }
 
-void test_maxpool_int16_2_arm_max_pool_s16(void) { maxpool_int16_2_arm_max_pool_s16(); }
+void test_avgpooling_2_riscv_avgpool_s8(void) { avgpooling_2_riscv_avgpool_s8(); }
 
-void test_maxpool_int16_param_fail_arm_max_pool_s16(void) { maxpool_int16_param_fail_arm_max_pool_s16(); }
+void test_avgpooling_3_riscv_avgpool_s8(void) { avgpooling_3_riscv_avgpool_s8(); }
+
+void test_avgpooling_4_riscv_avgpool_s8(void) { avgpooling_4_riscv_avgpool_s8(); }
+
+void test_avgpooling_5_riscv_avgpool_s8(void) { avgpooling_5_riscv_avgpool_s8(); }
+
+void test_buffer_size_dsp_riscv_avgpool_s8(void) { buffer_size_dsp_riscv_avgpool_s8(); }
+
+void test_avgpooling_param_fail_riscv_avgpool_s8(void) { avgpooling_param_fail_riscv_avgpool_s8(); }

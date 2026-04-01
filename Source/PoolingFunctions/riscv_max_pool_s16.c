@@ -22,10 +22,10 @@
  * Title:        riscv_max_pool_s16.c
  * Description:  Pooling function implementations
  *
- * $Date:        27 November 2023
- * $Revision:    V.2.2.0
+ * $Date:        01 April 2026
+ * $Revision:    V.2.3.0
  *
- * Target Processor:  Cortex-M CPUs
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

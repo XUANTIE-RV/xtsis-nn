@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_max_pool_s8.c"
+#include "../test_riscv_max_pool_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,20 +45,20 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_maxpooling_arm_max_pool_s8(void) { maxpooling_arm_max_pool_s8(); }
+void test_maxpooling_riscv_max_pool_s8(void) { maxpooling_riscv_max_pool_s8(); }
 
-void test_maxpooling_1_arm_max_pool_s8(void) { maxpooling_1_arm_max_pool_s8(); }
+void test_maxpooling_1_riscv_max_pool_s8(void) { maxpooling_1_riscv_max_pool_s8(); }
 
-void test_maxpooling_2_arm_max_pool_s8(void) { maxpooling_2_arm_max_pool_s8(); }
+void test_maxpooling_2_riscv_max_pool_s8(void) { maxpooling_2_riscv_max_pool_s8(); }
 
-void test_maxpooling_3_arm_max_pool_s8(void) { maxpooling_3_arm_max_pool_s8(); }
+void test_maxpooling_3_riscv_max_pool_s8(void) { maxpooling_3_riscv_max_pool_s8(); }
 
-void test_maxpooling_4_arm_max_pool_s8(void) { maxpooling_4_arm_max_pool_s8(); }
+void test_maxpooling_4_riscv_max_pool_s8(void) { maxpooling_4_riscv_max_pool_s8(); }
 
-void test_maxpooling_5_arm_max_pool_s8(void) { maxpooling_5_arm_max_pool_s8(); }
+void test_maxpooling_5_riscv_max_pool_s8(void) { maxpooling_5_riscv_max_pool_s8(); }
 
-void test_maxpooling_6_arm_max_pool_s8(void) { maxpooling_6_arm_max_pool_s8(); }
+void test_maxpooling_6_riscv_max_pool_s8(void) { maxpooling_6_riscv_max_pool_s8(); }
 
-void test_maxpooling_7_arm_max_pool_s8(void) { maxpooling_7_arm_max_pool_s8(); }
+void test_maxpooling_7_riscv_max_pool_s8(void) { maxpooling_7_riscv_max_pool_s8(); }
 
-void test_maxpooling_param_fail_arm_max_pool_s8(void) { maxpooling_param_fail_arm_max_pool_s8(); }
+void test_maxpooling_param_fail_riscv_max_pool_s8(void) { maxpooling_param_fail_riscv_max_pool_s8(); }
