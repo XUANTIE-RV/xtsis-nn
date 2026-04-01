@@ -824,7 +824,7 @@
     ]
 },
 {
-    "suite_name" : "test_arm_avgpool_s8",
+    "suite_name" : "test_riscv_avgpool_s8",
     "op_type" : "avgpool",
     "input_data_type": "int8_t",
     "interpreter": "tensorflow",
@@ -917,7 +917,7 @@
     ]
 },
 {
-    "suite_name" : "test_arm_avgpool_s16",
+    "suite_name" : "test_riscv_avgpool_s16",
     "op_type" : "avgpool",
     "input_data_type": "int16_t",
     "interpreter": "tensorflow",
