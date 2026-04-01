@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_pad_s8.c"
+#include "../test_riscv_pad_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,6 +45,6 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_pad_int8_1_arm_pad_s8(void) { pad_int8_1_arm_pad_s8(); }
+void test_pad_int8_1_riscv_pad_s8(void) { pad_int8_1_riscv_pad_s8(); }
 
-void test_pad_int8_2_arm_pad_s8(void) { pad_int8_2_arm_pad_s8(); }
+void test_pad_int8_2_riscv_pad_s8(void) { pad_int8_2_riscv_pad_s8(); }

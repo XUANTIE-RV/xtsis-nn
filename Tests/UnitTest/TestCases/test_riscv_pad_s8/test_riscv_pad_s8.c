@@ -24,7 +24,7 @@
 #include "riscv_nnfunctions.h"
 #include "unity.h"
 
-void pad_int8_1_arm_pad_s8(void)
+void pad_int8_1_riscv_pad_s8(void)
 {
     const int8_t *input_ptr = pad_int8_1_input_tensor;
     int8_t output_ptr[PAD_INT8_1_OUTPUT_SIZE] = {0};
@@ -41,7 +41,7 @@ void pad_int8_1_arm_pad_s8(void)
     TEST_ASSERT_TRUE(validate(output_ptr, pad_int8_1_output, PAD_INT8_1_OUTPUT_SIZE));
 }
 
-void pad_int8_2_arm_pad_s8(void)
+void pad_int8_2_riscv_pad_s8(void)
 {
     const int8_t *input_ptr = pad_int8_2_input_tensor;
     int8_t output_ptr[PAD_INT8_2_OUTPUT_SIZE] = {0};

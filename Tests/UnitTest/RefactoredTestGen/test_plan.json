@@ -342,7 +342,7 @@
     ]
 },
 {
-    "suite_name" : "test_arm_convolve_s16",
+    "suite_name" : "test_riscv_convolve_s16",
     "op_type" : "conv",
     "input_data_type": "int16_t",
     "weights_data_type": "int8_t",
@@ -982,7 +982,7 @@
     ]
 },
 {
-    "suite_name" : "test_arm_maxpool_s8",
+    "suite_name" : "test_riscv_max_pool_s8",
     "op_type" : "maxpool",
     "input_data_type": "int8_t",
     "interpreter": "tensorflow",
@@ -1103,7 +1103,7 @@
     ]
 },
 {
-    "suite_name" : "test_arm_maxpool_s16",
+    "suite_name" : "test_riscv_max_pool_s16",
     "op_type" : "maxpool",
     "input_data_type": "int16_t",
     "interpreter": "tensorflow",
@@ -1154,7 +1154,7 @@
     ]
 },
 {
-    "suite_name" : "test_arm_pad_s8",
+    "suite_name" : "test_riscv_pad_s8",
     "op_type" : "pad",
     "input_data_type": "int8_t",
     "interpreter": "tensorflow",
@@ -1191,7 +1191,7 @@
     ]
 },
 {
-    "suite_name" : "test_arm_transpose_s8",
+    "suite_name" : "test_riscv_transpose_conv_s8",
     "op_type" : "transpose",
     "input_data_type": "int8_t",
     "bias_data_type": "int32_t",
@@ -1241,7 +1241,7 @@
     ]
 },
 {
-    "suite_name" : "test_arm_minimum_s8",
+    "suite_name" : "test_riscv_maximum_minimum_s8",
     "op_type" : "maximum_minimum",
     "layer_type": "minimum",
     "input_data_type": "int8_t",
@@ -1342,7 +1342,7 @@
    ]
 },
 {
-    "suite_name" : "test_arm_maximum_s8",
+    "suite_name" : "test_riscv_maximum_minimum_s8",
     "op_type" : "maximum_minimum",
     "layer_type": "maximum",
     "input_data_type": "int8_t",

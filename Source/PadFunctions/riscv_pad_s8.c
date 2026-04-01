@@ -23,10 +23,10 @@
  * Title:        riscv_pad_s8.c
  * Description:  Pad a s8 vector
  *
- * $Date:        19 Sep 2024
- * $Revision:    V.1.0.0
+ * $Date:        01 April 2026
+ * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
