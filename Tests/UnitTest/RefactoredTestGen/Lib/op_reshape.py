@@ -21,6 +21,7 @@ import numpy as np
 
 class Op_reshape(Lib.op_utils.Op_type):
 
+    @staticmethod
     def get_shapes(params):
         shapes = {}
         shapes["input_tensor"] = (params["input_n"], params["input_h"], params["input_w"], params["input_c"])
