@@ -23,7 +23,7 @@
  * Description:  Minimum and Maximum
  *
  * $Date:        01 April 2026
- * $Revision:    V.1.0.0
+ * $Revision:    V.1.1.0
  *
  * Target :  RISC-V Cores
  *
