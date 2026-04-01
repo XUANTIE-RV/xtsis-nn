@@ -24,6 +24,7 @@ import Lib.op_pooling
 import Lib.op_pad
 import Lib.op_maximum_minimum
 import Lib.op_transpose
+import Lib.op_reshape
 import tensorflow as tf
 import numpy as np
 from tensorflow.lite.python.interpreter import Interpreter
@@ -195,6 +196,8 @@ def get_op_type(op_type_string):
         return Lib.op_maximum_minimum.Op_maximum_minimum
     elif op_type_string == "transpose":
         return Lib.op_transpose.Op_transpose
+    elif op_type_string == "reshape":
+        return Lib.op_reshape.Op_reshape
     else:
         raise ValueError(f"Unknown op type '{op_type_string}'")
 

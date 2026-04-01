@@ -1441,5 +1441,28 @@
     "activation_min": -128
    }
    ]
+},
+{
+    "suite_name" : "test_riscv_reshape_s8",
+    "op_type" : "reshape",
+    "input_data_type" : "int8_t",
+    "tflite_generator" : "json",
+    "tests" : [
+        {
+            "name" : "reshape_int8_1",
+            "input_n" : 1,
+            "input_h" : 2,
+            "input_w" : 4,
+            "input_c" : 3
+        },
+        {
+            "name" : "reshape_int8_2",
+            "input_n" : 1,
+            "input_h" : 3,
+            "input_w" : 2,
+            "input_c" : 2,
+            "seed" : 123
+        }
+    ]
 }
 ]
