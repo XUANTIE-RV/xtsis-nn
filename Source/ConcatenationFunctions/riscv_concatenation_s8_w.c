@@ -22,10 +22,10 @@
  * Title:        riscv_concatenation_s8_w.c
  * Description:  s8 version of concatenation along the W axis
  *
- * $Date:        26 October 2022
- * $Revision:    V.1.0.1
+ * $Date:        01 April 2026
+ * $Revision:    V.1.1.0
  *
- * Target Processor:  Cortex-M cores
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
