@@ -22,10 +22,10 @@
  * Title:        riscv_lstm_unidirectional_s8.c
  * Description:  S8 LSTM function with S16 gate output
  *
- * $Date:        08 February 2024
- * $Revision:    V.1.1.0
+ * $Date:        01 April 2026
+ * $Revision:    V.1.2.0
  *
- * Target Processor:  Cortex-M processors
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

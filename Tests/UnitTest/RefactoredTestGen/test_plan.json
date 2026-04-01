@@ -511,7 +511,7 @@
     ]
 },
 {
-    "suite_name" : "test_arm_lstm_unidirectional_s16",
+    "suite_name" : "test_riscv_lstm_unidirectional_s16",
     "op_type" : "lstm",
     "input_data_type": "int16_t",
     "weights_data_type": "int8_t",
@@ -546,7 +546,7 @@
     ]
 },
 {
-    "suite_name" : "test_arm_lstm_unidirectional_s8",
+    "suite_name" : "test_riscv_lstm_unidirectional_s8",
     "op_type" : "lstm",
     "input_data_type": "int8_t",
     "weights_data_type": "int8_t",

@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2022, 2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
+ * SPDX-FileCopyrightText: Copyright 2024 Arm Limited and/or its affiliates <open-source-office@arm.com>
  * SPDX-FileCopyrightText: Copyright 2024-2026 C-SKY Microsystems Co., Ltd. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_lstm_unidirectional_s8.c"
+#include "../test_riscv_lstm_unidirectional_s16.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -44,7 +44,6 @@ void setUp(void)
  * The name must be exactly like this
  */
 void tearDown(void) {}
-
-void test_lstm_1_riscv_lstm_unidirectional_s8(void) { lstm_1(); }
-void test_lstm_2_riscv_lstm_unidirectional_s8(void) { lstm_2(); }
-void test_lstm_one_time_step_riscv_lstm_unidirectional_s8(void) { lstm_one_time_step(); }
+void test_lstm_1_s16(void) { lstm_1_s16(); }
+void test_lstm_2_s16(void) { lstm_2_s16(); }
+void test_lstm_one_time_step_s16(void) { lstm_one_time_step_s16(); }
