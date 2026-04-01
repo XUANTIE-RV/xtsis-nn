@@ -230,7 +230,7 @@ void avgpooling_int16_3_riscv_avgpool_s16(void)
 
 void buffer_size_dsp_riscv_avgpool_s16(void)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     const int32_t buf_size = riscv_avgpool_s16_get_buffer_size(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
     const int32_t dsp_buf_size =
         riscv_avgpool_s16_get_buffer_size_dsp(AVGPOOLING_INT16_3_OUTPUT_W, AVGPOOLING_INT16_3_INPUT_C);
