@@ -1208,8 +1208,8 @@ __STATIC_FORCEINLINE void read_pad_and_add_s8(const int8_t *source, int32_t *out
     int32_t inAbuf1 = SXTAB16_RORn(add, (uint32_t)inA, 8);
     int32_t inAbuf2 = SXTAB16(add, inA);
 
-    *out1 = (int32_t)(PKHTB(inAbuf1, inAbuf2, 16));
-    *out2 = (int32_t)(PKHBT(inAbuf2, inAbuf1, 16));
+    *out2 = (int32_t)(PKHTB(inAbuf1, inAbuf2, 16));
+    *out1 = (int32_t)(PKHBT(inAbuf2, inAbuf1, 16));
 
 }
 
