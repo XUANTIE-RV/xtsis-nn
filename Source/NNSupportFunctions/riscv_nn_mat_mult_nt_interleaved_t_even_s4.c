@@ -22,10 +22,10 @@
  * Title:        riscv_nn_mat_mult_nt_interleaved_t_even_s4.c
  * Description:  Matrix multiplication support function with the right-hand-side (rhs) matrix transposed, and 4 bit rhs.
  *
- * $Date:        04 Jun 2024
- * $Revision:    V.1.0.0
+ * $Date:        2 April 2026
+ * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -62,7 +62,7 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_interleaved_t_even_s4(const int8_t *l
                                                              const int32_t activation_max,
                                                              const int32_t lhs_cols_offset)
 {
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     const int32_t lhs_cols_off1 = lhs_cols_offset - 4;
     const int16_t i16_lhs_offset = (int16_t)lhs_offset;
     const uint32_t ui32_lhs_offset_i16x2 = PKHBT(i16_lhs_offset, i16_lhs_offset, 16);
