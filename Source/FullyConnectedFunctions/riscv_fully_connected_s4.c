@@ -22,10 +22,10 @@
  * Title:        riscv_fully_connected_s4.c
  * Description:  Fully connected function compatible with TF Lite.
  *
- * $Date:        22 April 2024
- * $Revision:    V.1.1.0
+ * $Date:        2 April 2026
+ * $Revision:    V.1.2.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

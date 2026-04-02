@@ -22,10 +22,10 @@
  * Title:        riscv_nn_vec_mat_mult_t_s4.c
  * Description:  s4 vector by matrix (transposed) multiplication
  *
- * $Date:        26 April 2024
- * $Revision:    V.2.0.0
+ * $Date:        2 April 2026
+ * $Revision:    V.2.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -70,14 +70,14 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
 
     const int rhs_cols_offset = rhs_cols;
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
     const int16_t lhs_offset_s16 = (int16_t)lhs_offset;
     const uint32_t lhs_offset_s16x2 = PKHBT(lhs_offset_s16, lhs_offset_s16, 16);
 #endif
 
     int32_t spillover0, spillover1;
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
 
     for (int32_t i_row_loop_cnt = 0; i_row_loop_cnt < row_loop_cnt; ++i_row_loop_cnt)
     {
@@ -387,7 +387,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
             ++bias;
         }
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
         for (int32_t rhs_cols_idx = 0; rhs_cols_idx < rhs_cols_offset / 4; ++rhs_cols_idx)
         {
             int32_t lhs_high, rhs_high0, rhs_low0, lhs_low;
