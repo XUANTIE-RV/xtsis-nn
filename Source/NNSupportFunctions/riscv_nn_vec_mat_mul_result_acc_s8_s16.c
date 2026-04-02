@@ -22,10 +22,10 @@
  * Title:        riscv_nn_vec_mat_mul_result_acc_s8_s16.c
  * Description:  Multiplies a matrix by a vector and accumulate with output.
  *
- * $Date:        19 January 2024
- * $Revision:    V.2.0.0
+ * $Date:        2 April 2026
+ * $Revision:    V.2.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 #include "riscv_nnsupportfunctions.h"
@@ -58,7 +58,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
         const int8_t *rhs_ptr = &rhs[0];
         const int32_t *effective_bias_ptr = &effective_bias[0];
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
 
         for (int32_t row_loop_cnt = rhs_rows / 2; row_loop_cnt != 0; --row_loop_cnt)
         {
