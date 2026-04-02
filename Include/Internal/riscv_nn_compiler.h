@@ -375,6 +375,16 @@ __STATIC_FORCEINLINE uint32_t SMLAD(uint32_t op1, uint32_t op2, uint32_t op3)
     return op3;
 }
 
+// SMLALD: Dual 16-bit signed multiply with 64-bit accumulate.
+// e907 lacks the 64-bit accumulate instruction (smalda), so we use
+// two 32-bit DSP multiplies (smbb16 + smtt16) and add to the 64-bit accumulator.
+__STATIC_FORCEINLINE int64_t SMLALD(uint32_t op1, uint32_t op2, int64_t acc)
+{
+    acc += (int32_t)SMULBB(op1, op2);
+    acc += (int32_t)SMULTT(op1, op2);
+    return acc;
+}
+
 __STATIC_FORCEINLINE uint32_t ROR(uint32_t op1, uint32_t op2)
 {
     op2 %= 32U;

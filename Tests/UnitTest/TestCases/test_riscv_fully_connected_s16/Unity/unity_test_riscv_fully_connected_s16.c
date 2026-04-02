@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_fully_connected_s16.c"
+#include "../test_riscv_fully_connected_s16.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,9 +45,9 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_fully_connected_int16_arm_fully_connected_s16(void) { fully_connected_int16_arm_fully_connected_s16(); }
-void test_fully_connected_int16_big_arm_fully_connected_s16(void)
+void test_fully_connected_int16_riscv_fully_connected_s16(void) { fully_connected_int16_riscv_fully_connected_s16(); }
+void test_fully_connected_int16_big_riscv_fully_connected_s16(void)
 {
-    fully_connected_int16_big_arm_fully_connected_s16();
+    fully_connected_int16_big_riscv_fully_connected_s16();
 }
-void test_fc_int16_slow_arm_fully_connected_s16(void) { fc_int16_slow_arm_fully_connected_s16(); }
+void test_fc_int16_slow_riscv_fully_connected_s16(void) { fc_int16_slow_riscv_fully_connected_s16(); }
