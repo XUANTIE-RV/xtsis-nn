@@ -47,4 +47,4 @@ void tearDown(void) {}
 void test_reverse_transpose_conv_1_riscv_transpose_conv_s8(void) { reverse_transpose_conv_1_riscv_transpose_conv_s8(); }
 void test_reverse_transpose_conv_2_riscv_transpose_conv_s8(void) { reverse_transpose_conv_2_riscv_transpose_conv_s8(); }
 void test_reverse_transpose_conv_3_riscv_transpose_conv_s8(void) { reverse_transpose_conv_3_riscv_transpose_conv_s8(); }
-void test_reverse_transpose_conv_4_riscv_transpose_conv_s8(void) { reverse_transpose_conv_3_riscv_transpose_conv_s8(); }
+void test_reverse_transpose_conv_4_riscv_transpose_conv_s8(void) { reverse_transpose_conv_4_riscv_transpose_conv_s8(); }
