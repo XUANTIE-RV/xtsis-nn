@@ -74,7 +74,7 @@ endfunction(add_cmsis_nn_unit_test_executable)
 
 add_subdirectory(TestCases/test_riscv_avgpool_s16)
 add_subdirectory(TestCases/test_riscv_avgpool_s8)
-add_subdirectory(TestCases/test_arm_batch_matmul_s8)
+add_subdirectory(TestCases/test_riscv_batch_matmul_s8)
 add_subdirectory(TestCases/test_riscv_batch_matmul_s16)
 add_subdirectory(TestCases/test_riscv_convolve_1x1_s8_fast)
 add_subdirectory(TestCases/test_riscv_convolve_1x1_s4_fast)

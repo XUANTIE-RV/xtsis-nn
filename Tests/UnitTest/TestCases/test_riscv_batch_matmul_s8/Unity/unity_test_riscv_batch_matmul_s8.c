@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_batch_matmul_s8.c"
+#include "../test_riscv_batch_matmul_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300

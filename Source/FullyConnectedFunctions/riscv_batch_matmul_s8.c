@@ -22,10 +22,10 @@
  * Title:        riscv_batch_matmul_s8.c
  * Description:  Batch matrix multiplication. Does not perform transposes, see header file for details.
  *
- * $Date:        5 Sep 2024
- * $Revision:    V.1.0.1
+ * $Date:        2 April 2026
+ * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 #include "riscv_nnfunctions.h"
