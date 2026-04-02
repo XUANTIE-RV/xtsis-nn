@@ -22,10 +22,10 @@
  * Title:        riscv_fully_connected_per_channel_s8.c
  * Description:  Fully connected function compatible with TF Lite.
  *
- * $Date:        15 Aug 2024
- * $Revision:    V.1.0.0
+ * $Date:        2 April 2026
+ * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

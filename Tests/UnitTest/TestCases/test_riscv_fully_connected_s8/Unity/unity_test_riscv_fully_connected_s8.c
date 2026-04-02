@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_fully_connected_s8.c"
+#include "../test_riscv_fully_connected_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,18 +45,18 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_fully_connected_arm_fully_connected_s8(void) { fully_connected_arm_fully_connected_s8(); }
+void test_fully_connected_riscv_fully_connected_s8(void) { fully_connected_riscv_fully_connected_s8(); }
 
-void test_fully_connected_w_zp_arm_fully_connected_s8(void) { fully_connected_w_zp_arm_fully_connected_s8(); }
+void test_fully_connected_w_zp_riscv_fully_connected_s8(void) { fully_connected_w_zp_riscv_fully_connected_s8(); }
 
-void test_fully_connected_null_bias_0_arm_fully_connected_s8(void)
+void test_fully_connected_null_bias_0_riscv_fully_connected_s8(void)
 {
-    fully_connected_null_bias_0_arm_fully_connected_s8();
+    fully_connected_null_bias_0_riscv_fully_connected_s8();
 }
 
-void test_fully_connected_out_activation_arm_fully_connected_s8(void)
+void test_fully_connected_out_activation_riscv_fully_connected_s8(void)
 {
-    fully_connected_out_activation_arm_fully_connected_s8();
+    fully_connected_out_activation_riscv_fully_connected_s8();
 }
 
-void test_fc_per_fc_per_ch_arm_fully_connected_s8(void) { fc_per_ch_arm_fully_connected_s8(); }
+void test_fc_per_fc_per_ch_riscv_fully_connected_s8(void) { fc_per_ch_riscv_fully_connected_s8(); }
