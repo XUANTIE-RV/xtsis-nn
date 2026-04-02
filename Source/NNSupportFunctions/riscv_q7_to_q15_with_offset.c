@@ -78,7 +78,7 @@ void riscv_q7_to_q15_with_offset(const int8_t *src, int16_t *dst, int32_t block_
     block_cnt = block_size % 0x4;
 
 #else
-    /* Run the below code for Cortex-M0 */
+    /* Run the below code for non-DSP path */
     /* Loop over block_size number of values */
     block_cnt = block_size;
 #endif

@@ -22,10 +22,10 @@
  * Title:        riscv_nn_mat_mul_core_1x_s4.c
  * Description:  General Matrix-multiplication function
  *
- * $Date:        10 April 2024
- * $Revision:    V.1.0.0
+ * $Date:        2 April 2026
+ * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  * -------------------------------------------------------------------- */
 
 #include "riscv_nnsupportfunctions.h"
