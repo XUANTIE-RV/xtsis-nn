@@ -22,10 +22,10 @@
  * Title:        riscv_nn_vec_mat_mul_result_acc_s16.c
  * Description:  s16 vector by matrix (transposed) multiplication
  *
- * $Date:        26 March 2023
- * $Revision:    V.1.0.0
+ * $Date:        2 April 2026
+ * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 
@@ -66,7 +66,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
         const int8_t *rhs_ptr = &rhs[0];
         const int64_t *effective_bias_ptr = &effective_bias[0];
 
-#if defined(ARM_MATH_DSP)
+#if defined(RISCV_MATH_DSP)
 
         int32_t rhs_cols_fast = rhs_cols;
 
@@ -183,7 +183,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
             *dst++ = (int16_t)tmp;
         }
 
-#else      // ARM_MATH_DSP
+#else      // RISCV_MATH_DSP
         for (int i_row_loop_cnt = 0; i_row_loop_cnt < rhs_rows; i_row_loop_cnt++)
         {
             const int16_t *lhs_ptr = lhs;
@@ -210,7 +210,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
 
             *dst++ = (int16_t)result;
         }
-#endif     // ARM_MATH_DSP
+#endif     // RISCV_MATH_DSP
 
         lhs += rhs_cols * batch_offset;
     }
