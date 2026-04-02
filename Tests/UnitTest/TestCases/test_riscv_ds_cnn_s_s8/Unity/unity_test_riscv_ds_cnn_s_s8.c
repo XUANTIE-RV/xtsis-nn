@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_ds_cnn_s_s8.c"
+#include "../test_riscv_ds_cnn_s_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -45,4 +45,4 @@ void setUp(void)
  */
 void tearDown(void) {}
 
-void test_arm_ds_cnn_s_s8(void) { ds_cnn_s_s8_inference(); }
+void test_riscv_ds_cnn_s_s8(void) { ds_cnn_s_s8_inference(); }
