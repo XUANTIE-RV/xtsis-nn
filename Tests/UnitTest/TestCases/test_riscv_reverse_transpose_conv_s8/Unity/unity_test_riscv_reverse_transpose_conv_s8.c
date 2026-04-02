@@ -23,7 +23,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../test_arm_reverse_transpose_conv_s8.c"
+#include "../test_riscv_reverse_transpose_conv_s8.c"
 #include "unity.h"
 
 #ifdef USING_FVP_CORSTONE_300
@@ -44,7 +44,7 @@ void setUp(void)
  * The name must be exactly like this
  */
 void tearDown(void) {}
-void test_reverse_transpose_conv_1_arm_transpose_conv_s8(void) { reverse_transpose_conv_1_arm_transpose_conv_s8(); }
-void test_reverse_transpose_conv_2_arm_transpose_conv_s8(void) { reverse_transpose_conv_2_arm_transpose_conv_s8(); }
-void test_reverse_transpose_conv_3_arm_transpose_conv_s8(void) { reverse_transpose_conv_3_arm_transpose_conv_s8(); }
-void test_reverse_transpose_conv_4_arm_transpose_conv_s8(void) { reverse_transpose_conv_3_arm_transpose_conv_s8(); }
+void test_reverse_transpose_conv_1_riscv_transpose_conv_s8(void) { reverse_transpose_conv_1_riscv_transpose_conv_s8(); }
+void test_reverse_transpose_conv_2_riscv_transpose_conv_s8(void) { reverse_transpose_conv_2_riscv_transpose_conv_s8(); }
+void test_reverse_transpose_conv_3_riscv_transpose_conv_s8(void) { reverse_transpose_conv_3_riscv_transpose_conv_s8(); }
+void test_reverse_transpose_conv_4_riscv_transpose_conv_s8(void) { reverse_transpose_conv_3_riscv_transpose_conv_s8(); }
