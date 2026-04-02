@@ -22,10 +22,10 @@
  * Title:        riscv_q7_to_q15_with_offset.c
  * Description:  Converts the elements of the Q7 vector to Q15 vector with an added offset
  *
- * $Date:        22 March 2023
- * $Revision:    V.2.2.0
+ * $Date:        2 April 2026
+ * $Revision:    V.2.3.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

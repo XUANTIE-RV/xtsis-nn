@@ -22,10 +22,10 @@
  * Title:        riscv_vector_sum_s8_s64.c
  * Description:  Generic function for calculating vector sums
  *
- * $Date:        26 March 2024
- * $Revision:    V.1.0.0
+ * $Date:        2 April 2026
+ * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

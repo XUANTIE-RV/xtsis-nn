@@ -22,10 +22,10 @@
  * Title:        riscv_nn_lstm_calculate_gate_s16.c
  * Description:  Update single gate for an incremental step of LSTM function.
  *
- * $Date:        26 March 2024
- * $Revision:    V.1.0.0
+ * $Date:        2 April 2026
+ * $Revision:    V.1.1.0
  *
- * Target Processor:  Cortex-M cores
+ * Target Processor:  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

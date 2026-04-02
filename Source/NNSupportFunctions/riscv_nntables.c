@@ -22,10 +22,10 @@
  * Title:        riscv_nntables.c
  * Description:  Converts the elements of the Q7 vector to Q15 vector without left-shift
  *
- * $Date:        28 October 2022
- * $Revision:    V.2.1.0
+ * $Date:        2 April 2026
+ * $Revision:    V.2.2.0
  *
- * Target Processor:  Cortex-M cores
+ * Target Processor:  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 

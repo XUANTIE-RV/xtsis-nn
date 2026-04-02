@@ -22,10 +22,10 @@
  * Title:        riscv_nn_lstm_step_s8.c
  * Description:  Update LSTM function for a single iteration step.
  *
- * $Date:        19 January 2024
- * $Revision:    V.1.0.0
+ * $Date:        2 April 2026
+ * $Revision:    V.1.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  *
  * -------------------------------------------------------------------- */
 #include "riscv_nnfunctions.h"
