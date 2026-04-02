@@ -17,8 +17,8 @@
 # limitations under the License.
 #
 
-add_cmsis_nn_unit_test_executable(batch_matmul_s16)
+add_cmsis_nn_unit_test_executable(test_riscv_batch_matmul_s16)
 
-target_sources(batch_matmul_s16 PRIVATE
-    Unity/unity_test_arm_batch_matmul_s16.c
-    Unity/TestRunner/unity_test_arm_batch_matmul_s16_runner.c)
+target_sources(test_riscv_batch_matmul_s16 PRIVATE
+    Unity/unity_test_riscv_batch_matmul_s16.c
+    Unity/TestRunner/unity_test_riscv_batch_matmul_s16_runner.c)
