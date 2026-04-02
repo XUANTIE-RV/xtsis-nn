@@ -186,7 +186,7 @@ static void reference_mat_mult_nt_interleaved_t_even_s4(const int8_t *lhs,
 /* Pack two s4 values into one byte: low nibble first */
 static int8_t pack_s4(int8_t low, int8_t high)
 {
-    return (int8_t)((high << 4) | (low & 0x0F));
+    return (int8_t)(((high & 0x0F) << 4) | (low & 0x0F));
 }
 
 void mat_mult_nt_interleaved_t_even_s4_basic_riscv(void)
