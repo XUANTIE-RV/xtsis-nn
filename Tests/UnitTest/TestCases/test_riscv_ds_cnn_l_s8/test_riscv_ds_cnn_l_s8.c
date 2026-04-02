@@ -122,6 +122,10 @@ int ds_cnn_l_s8_get_buffer_size(void)
 
     max_buffer = size > max_buffer ? size : max_buffer;
 
+    // Average Pool
+    size = riscv_avgpool_s8_get_buffer_size(DEPTHWISE_CONV_2D_2_OUTPUT_W, DEPTHWISE_CONV_2D_2_OUT_CH);
+    max_buffer = size > max_buffer ? size : max_buffer;
+
     return max_buffer;
 }
 
