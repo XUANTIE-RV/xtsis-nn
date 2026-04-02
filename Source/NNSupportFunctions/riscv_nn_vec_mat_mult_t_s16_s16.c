@@ -22,7 +22,7 @@
  * Title:        riscv_nn_vec_mat_mult_t_s16_s16.c
  * Description:  s16 vector by s16 matrix (transposed) multiplication
  *
- * $Date:        1 April 2026
+ * $Date:        2 April 2026
  * $Revision:    V.1.1.0
  *
  * Target :  RISC-V Cores
