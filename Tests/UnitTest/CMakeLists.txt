@@ -57,6 +57,9 @@ add_compile_options(${CMSIS_OPTIMIZATION_LEVEL})
 # Target for all unit tests.
 add_custom_target(cmsis_nn_unit_tests)
 
+# Enable CTest for running all tests via 'ctest'
+enable_testing()
+
 # This function should be used instead of add_executable.
 set_property(GLOBAL PROPERTY cmsis_nn_unit_test_executables)
 function(add_cmsis_nn_unit_test_executable)
@@ -68,6 +71,7 @@ function(add_cmsis_nn_unit_test_executable)
             target_link_options(${target} PRIVATE "--specs=nosys.specs")
         endif()
         add_dependencies(cmsis_nn_unit_tests ${target})
+        add_test(NAME ${target} COMMAND ${target})
     endforeach()
     set_property(GLOBAL PROPERTY cmsis_nn_unit_test_executables "${tmp}")
 endfunction(add_cmsis_nn_unit_test_executable)
