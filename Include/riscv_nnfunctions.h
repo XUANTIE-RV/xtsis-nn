@@ -22,10 +22,10 @@
  * Title:        riscv_nnfunctions.h
  * Description:  Public header file for CMSIS NN Library
  *
- * $Date:        04 November 2024
- * $Revision:    V.18.0.0
+ * $Date:        3 April 2026
+ * $Revision:    V.18.1.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  * -------------------------------------------------------------------- */
 
 /**
@@ -970,7 +970,7 @@ int32_t riscv_convolve_1_x_n_s4_get_buffer_size(const cmsis_nn_conv_params *conv
  *    - Supported framework: TensorFlow Lite
  *    - Picks one of the the following functions
  *        -# riscv_depthwise_conv_s8()
- *        -# riscv_depthwise_conv_3x3_s8() - Cortex-M CPUs with DSP extension only
+ *        -# riscv_depthwise_conv_3x3_s8() - CPUs with DSP extension only
  *        -# riscv_depthwise_conv_s8_opt()
  *    - Check details of riscv_depthwise_conv_s8_opt() for potential data that can be accessed outside of the
  * boundary.
@@ -1249,7 +1249,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s16(const cmsis_nn_context *ctx,
  *    - Supported framework: TensorFlow Lite
  *    - Picks one of the the following functions
  *        -# riscv_depthwise_conv_s16()
- *        -# riscv_depthwise_conv_fast_s16()  - Cortex-M CPUs with DSP extension only
+ *        -# riscv_depthwise_conv_fast_s16()  - CPUs with DSP extension only
  */
 riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s16(const cmsis_nn_context *ctx,
                                                    const cmsis_nn_dw_conv_params *dw_conv_params,
