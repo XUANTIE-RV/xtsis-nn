@@ -1140,7 +1140,7 @@ __STATIC_FORCEINLINE void riscv_memset_s8(int8_t *dst, const int8_t val, uint32_
 __STATIC_FORCEINLINE void read_and_pad_s4(const int8_t *source, int32_t *out1, int32_t *out2)
 {
     int16_t in = riscv_nn_read_s8x2(source);
-    int32_t inA = (in & 0x00FF) | ((in & 0xFF00) << 8);
+    int32_t inA = ZUNPKD810((uint32_t)(uint16_t)in);
 
     *out1 = SXTB16_RORn(SXTB16(inA << 4), 4);
     *out2 = SXTB16_RORn(SXTB16(inA), 4);
@@ -1173,7 +1173,7 @@ __STATIC_FORCEINLINE void read_and_pad_s4_uneven(const int8_t *source, int32_t *
 __STATIC_FORCEINLINE void read_and_pad_s4_ordered(const int8_t *source, int32_t *out1, int32_t *out2)
 {
     int16_t in = riscv_nn_read_s8x2(source);
-    int32_t inA = (in & 0x00FF) | ((in & 0xFF00) << 8);
+    int32_t inA = ZUNPKD810((uint32_t)(uint16_t)in);
     int32_t inAbuf1 = SXTB16_RORn(SXTB16(inA), 4);
     int32_t inAbuf2 = SXTB16_RORn(SXTB16(inA << 4), 4);
     *out2 = (int32_t)(PKHTB(inAbuf1, inAbuf2, 16));

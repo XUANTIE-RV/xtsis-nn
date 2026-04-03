@@ -153,6 +153,16 @@ __STATIC_FORCEINLINE uint32_t SXTB16(uint32_t op1)
     return result;
 }
 
+// ZUNPKD810: zero-extend byte0 to half0, byte1 to half1
+// {byte1, byte0} -> {0x00, byte1, 0x00, byte0}
+__STATIC_FORCEINLINE uint32_t ZUNPKD810(uint32_t op1)
+{
+    uint32_t result;
+
+    __ASM volatile("zunpkd810 %0, %1" : "=r"(result) : "r"(op1));
+    return result;
+}
+
 __STATIC_FORCEINLINE uint32_t SXTAB16(uint32_t op1, uint32_t op2)
 {
     return SADD16(op1, SXTB16(op2));
