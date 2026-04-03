@@ -22,10 +22,10 @@
  * Title:        riscv_nn_math_types.h
  * Description:  Compiler include and basic types
  *
- * $Date:        25 March 2026
- * $Revision:    V.1.4.3
+ * $Date:        3 April 2026
+ * $Revision:    V.1.5.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  * -------------------------------------------------------------------- */
 
 #ifndef RISCV_NN_MATH_TYPES_H
@@ -45,13 +45,6 @@ extern "C" {
  * @brief Translate architecture feature flags to CMSIS-NN defines
  *
  */
-
-// CMSIS-NN uses the same macro names as CMSIS-DSP
-#if (defined(__ARM_FEATURE_DSP) && (__ARM_FEATURE_DSP == 1))
-    #ifndef ARM_MATH_DSP
-        #define ARM_MATH_DSP 1
-    #endif
-#endif
 
 #if defined(__riscv) && (defined(__riscv_dsp) || defined(__riscv_p) || defined(__riscv_zpn))
     #ifndef RISCV_MATH_DSP
