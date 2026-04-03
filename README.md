@@ -1,8 +1,8 @@
 # CMSIS-NN for RISC-V
 
 CMSIS-NN for RISC-V is a port of the ARM CMSIS-NN efficient neural network kernel library,
-optimized for RISC-V processors with P extension (zpn) DSP instructions.
-Verified on C-SKY e907 core.
+optimized for RISC-V processors with P extension (zpn v0.9) DSP instructions.
+Verified on Xuantie e907 core.
 
 ## Supported Framework
 
@@ -14,7 +14,7 @@ quantization specification of TensorFlow Lite for Microcontrollers.
 | Implementation Path | Description |
 |---------------------|-------------|
 | Pure C              | Generic implementation for all RISC-V processors |
-| RISC-V P Extension DSP | Optimized for processors with P extension (zpn), auto-enabled via `RISCV_MATH_DSP` macro |
+| RISC-V P Extension DSP | Optimized for processors with P extension (zpn v0.9), auto-enabled via `RISCV_MATH_DSP` macro |
 
 ## Operator Support
 
@@ -44,31 +44,39 @@ quantization specification of TensorFlow Lite for Microcontrollers.
 
 ### Prerequisites
 
-- RISC-V GCC toolchain (with e907 / P extension support)
+- RISC-V GCC toolchain (with Xuantie e907 / P extension support)
 - CMake >= 3.15
-- QEMU (riscv32, with e907fp cpu model)
-- Python 3 (for generating test runners)
-
-> **Note:** The examples below use `riscv64-unknown-linux-gnu-gcc` (Linux ABI toolchain) with
-> QEMU user-mode emulation for **functional verification and debugging only**. For production
-> development, use `riscv64-unknown-elf-gcc` (bare-metal toolchain) to compile for your RTOS
-> environment.
 
 ### Building the Library
+
+Using the bare-metal toolchain (`riscv64-unknown-elf-gcc`) for RTOS integration:
 
 ```sh
 # Configure
 cmake -S . -B build \
-  -DCMAKE_SYSTEM_NAME=Linux \
+  -DCMAKE_SYSTEM_NAME=Generic \
   -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
-  -DCMAKE_C_COMPILER=riscv64-unknown-linux-gnu-gcc \
-  -DCMAKE_C_FLAGS="-mcpu=e907fp -mabi=ilp32 -static"
+  -DCMAKE_C_COMPILER=riscv64-unknown-elf-gcc \
+  -DCMAKE_C_FLAGS="-mcpu=e907fp -mabi=ilp32"
 ```
 
 ```sh
 # Build
 cmake --build build -j
 ```
+
+The output `libcmsis-nn.a` can be linked into your RTOS project.
+
+## Testing
+
+> **Note:** Unit tests use `riscv64-unknown-linux-gnu-gcc` (Linux ABI toolchain) with
+> QEMU user-mode emulation for functional verification. This is **not** the production
+> toolchain, but provides a convenient way to validate correctness without hardware.
+
+### Additional Prerequisites for Testing
+
+- QEMU (riscv32, with e907fp cpu model)
+- Python 3 (for generating test runners)
 
 ### Running All Unit Tests
 
@@ -80,7 +88,7 @@ cd ../..
 ```
 
 ```sh
-# 2. Configure
+# 2. Configure (using linux-gcc + QEMU for testing)
 cmake -S Tests/UnitTest -B build-test \
   -DBUILD_CMSIS_NN_UNIT=ON \
   -DCMSIS_PATH=$(pwd) \
@@ -139,4 +147,4 @@ To add a new test:
 Apache License 2.0
 
 Original CMSIS-NN is developed by Arm Limited. This RISC-V port is developed by
-C-SKY Microsystems Co., Ltd. See [LICENSE](LICENSE) for details.
+Xuantie Team, DAMO Academy, Alibaba Group. See [LICENSE](LICENSE) for details.
