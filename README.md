@@ -69,9 +69,8 @@ The output `libcmsis-nn.a` can be linked into your RTOS project.
 
 ## Testing
 
-> **Note:** Unit tests use `riscv64-unknown-linux-gnu-gcc` (Linux ABI toolchain) with
-> QEMU user-mode emulation for functional verification. This is **not** the production
-> toolchain, but provides a convenient way to validate correctness without hardware.
+> **Note:** Unit tests use QEMU user-mode emulation for functional verification,
+> providing a convenient way to validate correctness without hardware.
 
 ### Additional Prerequisites for Testing
 
@@ -88,14 +87,14 @@ cd ../..
 ```
 
 ```sh
-# 2. Configure (using linux-gcc + QEMU for testing)
+# 2. Configure
 cmake -S Tests/UnitTest -B build-test \
   -DBUILD_CMSIS_NN_UNIT=ON \
   -DCMSIS_PATH=$(pwd) \
-  -DCMAKE_SYSTEM_NAME=Linux \
+  -DCMAKE_SYSTEM_NAME=Generic \
   -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
-  -DCMAKE_C_COMPILER=riscv64-unknown-linux-gnu-gcc \
-  -DCMAKE_CXX_COMPILER=riscv64-unknown-linux-gnu-g++ \
+  -DCMAKE_C_COMPILER=riscv64-unknown-elf-gcc \
+  -DCMAKE_CXX_COMPILER=riscv64-unknown-elf-g++ \
   -DCMAKE_C_FLAGS="-mcpu=e907fp -mabi=ilp32 -static" \
   -DCMAKE_CXX_FLAGS="-mcpu=e907fp -mabi=ilp32 -static" \
   -DCMAKE_CROSSCOMPILING_EMULATOR="qemu-riscv32;-cpu;e907fp"
@@ -141,10 +140,3 @@ To add a new test:
 3. Add `Unity/TestRunner/unity_<test_target>_runner.c` runner
 4. Add `CMakeLists.txt` defining the build target
 5. Add `add_subdirectory(TestCases/<test_target>)` entry in `Tests/UnitTest/CMakeLists.txt`
-
-## License
-
-Apache License 2.0
-
-Original CMSIS-NN is developed by Arm Limited. This RISC-V port is developed by
-Xuantie Team, DAMO Academy, Alibaba Group. See [LICENSE](LICENSE) for details.
