@@ -22,10 +22,10 @@
  * Title:        riscv_nnsupportfunctions.h
  * Description:  Public header file of support functions for CMSIS NN Library
  *
- * $Date:        26 March 2026
- * $Revision:    V.22.8.1
+ * $Date:        3 April 2026
+ * $Revision:    V.22.9.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  * -------------------------------------------------------------------- */
 
 #ifndef RISCV_NNSUPPORTFUNCTIONS_H
@@ -66,11 +66,7 @@ extern "C" {
 
 // Threshold for number of output channels that decide whether to convert a depthwise conv to a
 // regular conv operation when number of input channels is one.
-#if defined(__ARMCC_VERSION) && (__ARMCC_VERSION >= 6010050)
-    #define CONVERT_DW_CONV_WITH_ONE_INPUT_CH_AND_OUTPUT_CH_ABOVE_THRESHOLD (8)
-#else
-    #define CONVERT_DW_CONV_WITH_ONE_INPUT_CH_AND_OUTPUT_CH_ABOVE_THRESHOLD (1)
-#endif
+#define CONVERT_DW_CONV_WITH_ONE_INPUT_CH_AND_OUTPUT_CH_ABOVE_THRESHOLD (1)
 
 // By default this will have no effect. During compilation this may be set to __restrict,
 // which may be beneficial for performance. See README.md for more intformation.
