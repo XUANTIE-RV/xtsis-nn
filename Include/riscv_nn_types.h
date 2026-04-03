@@ -23,10 +23,10 @@
  * Description:  Public header file to contain the CMSIS-NN structs for the
  *               TensorFlowLite micro compliant functions
  *
- * $Date:        26 March 2026
- * $Revision:    V.3.6.0
+ * $Date:        3 April 2026
+ * $Revision:    V.3.7.0
  *
- * Target :  Arm(R) M-Profile Architecture
+ * Target :  RISC-V Cores
  * -------------------------------------------------------------------- */
 
 #ifndef RISCV_NN_TYPES_H
