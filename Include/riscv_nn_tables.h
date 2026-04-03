@@ -22,10 +22,10 @@
  * Title:        riscv_nn_tables.h
  * Description:  Extern declaration for NN tables
  *
- * $Date:        8 December 2022
- * $Revision:    V.2.1.1
+ * $Date:        3 April 2026
+ * $Revision:    V.2.2.0
  *
- * Target Processor:  Cortex-M cores
+ * Target Processor:  RISC-V Cores
  * -------------------------------------------------------------------- */
 
 #ifndef RISCV_NN_TABLES_H
