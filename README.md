@@ -62,7 +62,7 @@ cmake -S . -B build \
 
 ```sh
 # Build
-cmake --build build -j
+cmake --build build
 ```
 
 The output `libcmsis-nn.a` can be linked into your RTOS project.
@@ -71,7 +71,14 @@ The output `libcmsis-nn.a` can be linked into your RTOS project.
 
 > **Note:** Unit tests use QEMU user-mode emulation for functional verification,
 > providing a convenient way to validate correctness without hardware.
-
+> Although the bare-metal toolchain (`riscv64-unknown-elf-gcc`) is used for compilation,
+> test executables are statically linked with newlib's Linux syscall stubs and run
+> directly under `qemu-riscv32` user-mode (not QEMU system-mode). This approach
+> avoids the need for linker scripts, startup code, and UART drivers, making it easy
+> to verify operator correctness in any development environment. The test binaries are
+> not RTOS-style bare-metal ELFs — they behave like Linux executables solely for the
+> purpose of functional verification. The cmsis-nn library itself has no OS dependency
+> and can be linked into any RTOS or bare-metal project.
 ### Additional Prerequisites for Testing
 
 - QEMU (riscv32, with e907fp cpu model)
@@ -79,15 +86,9 @@ The output `libcmsis-nn.a` can be linked into your RTOS project.
 
 ### Running All Unit Tests
 
-```sh
-# 1. Generate test runners
-cd Tests/UnitTest
-python3 unittest_targets.py --download-and-generate-test-runners
-cd ../..
-```
 
 ```sh
-# 2. Configure
+# 1. Configure
 cmake -S Tests/UnitTest -B build-test \
   -DBUILD_CMSIS_NN_UNIT=ON \
   -DCMSIS_PATH=$(pwd) \
@@ -102,12 +103,11 @@ cmake -S Tests/UnitTest -B build-test \
 ```
 
 ```sh
-# 3. Build all tests
-cmake --build build-test --target cmsis_nn_unit_tests -j
-```
+# 2. Build all tests
+cmake --build build-test --target cmsis_nn_unit_tests
 
 ```sh
-# 4. Run all tests
+# 3. Run all tests
 ctest --test-dir build-test --output-on-failure
 ```
 
