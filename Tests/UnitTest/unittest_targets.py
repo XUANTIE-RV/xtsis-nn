@@ -42,19 +42,18 @@ UNITY_SRC = UNITY_BASE + "src/"
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Run CMSIS-NN unit tests.",
-                                     epilog="Runs on all connected HW supported by Mbed.")
+    parser = argparse.ArgumentParser(description="Run CMSIS-NN unit tests.")
     parser.add_argument('--testdir', type=str, default='TESTRUN', help="prefix of output dir name")
     parser.add_argument('-s',
                         '--specific-test',
                         type=str,
                         default=None,
                         help="Run a specific test, e.g."
-                        " -s TestCases/test_arm_avgpool_s8 (also this form will work: -s test_arm_avgpool_s8"
+                        " -s TestCases/test_riscv_avgpool_s8 (also this form will work: -s test_riscv_avgpool_s8"
                         " or -s test_riscv_relu_q7)."
                         " So basically the different options can be listed with:"
                         " ls -d TestCases/test_* -1")
-    parser.add_argument('-c', '--compiler', type=str, default='GCC_ARM', choices=['GCC_ARM', 'ARMC6'])
+    parser.add_argument('-c', '--compiler', type=str, default='GCC_ARM')
     parser.add_argument('--download-and-generate-test-runners',
                         dest='download_and_generate',
                         action='store_true',
@@ -167,14 +166,6 @@ def generate_test_runner_python(test_code, test_runner):
 
 
 def generate_test_runner(test_code, test_runner):
-    ruby = shutil.which('ruby')
-
-    if ruby:
-        process = subprocess.run([ruby, UNITY_PATH + 'auto/generate_test_runner.rb', test_code, test_runner])
-        if process.returncode == 0:
-            return
-        print(f"Warning: ruby runner generation failed for {test_code}, falling back to Python generator.")
-
     generate_test_runner_python(test_code, test_runner)
 
 
@@ -499,14 +490,14 @@ def parse_tests(targets, main_tests, specific_test=None):
         specific_test = specific_test.strip(directory).replace('/', '')
 
     for dir in next(os.walk(directory))[1]:
-        if re.search(r'test_(arm|riscv)', dir):
+        if re.search(r'test_riscv', dir):
             if specific_test and dir != specific_test:
                 continue
             test_found = True
             testpath = directory + '/' + dir + '/Unity/'
             ut_test_file = None
             for content in os.listdir(testpath):
-                if re.search(r'unity_test_(arm|riscv)', content):
+                if re.search(r'unity_test_riscv', content):
                     ut_test_file = content
             if ut_test_file is None:
                 print("Warning: invalid path: ", testpath)
