@@ -96,15 +96,16 @@ cmake -S Tests/UnitTest -B build-test \
   -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
   -DCMAKE_C_COMPILER=riscv64-unknown-elf-gcc \
   -DCMAKE_CXX_COMPILER=riscv64-unknown-elf-g++ \
-  "-DCMAKE_C_FLAGS=-mcpu=e907fp -mabi=ilp32 -static" \
-  "-DCMAKE_CXX_FLAGS=-mcpu=e907fp -mabi=ilp32 -static" \
-  "-DCMAKE_CROSSCOMPILING_EMULATOR=qemu-riscv32;-cpu;e907fp" \
+  -DCMAKE_C_FLAGS="-mcpu=e907fp -mabi=ilp32 -static" \
+  -DCMAKE_CXX_FLAGS="-mcpu=e907fp -mabi=ilp32 -static" \
+  -DCMAKE_CROSSCOMPILING_EMULATOR="qemu-riscv32;-cpu;e907fp" \
   -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 ```
 
 ```sh
 # 2. Build all tests
 cmake --build build-test --target cmsis_nn_unit_tests
+```
 
 ```sh
 # 3. Run all tests
