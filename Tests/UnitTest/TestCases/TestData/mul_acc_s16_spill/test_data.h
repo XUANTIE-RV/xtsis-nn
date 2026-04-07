@@ -1,4 +1,3 @@
-#pragma once
 #include "config_data.h"
 #include "input1_data.h"
 #include "input2_data.h"
