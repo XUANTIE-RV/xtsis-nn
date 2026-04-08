@@ -168,7 +168,7 @@ riscv_cmsis_nn_status riscv_avgpool_s8(const cmsis_nn_context *ctx,
 
     #else
 
-    /* Reference C code adapted from CMSIS-NN arm_avepool_q7_HWC.
+    /* Reference C code adapted from CMSIS-NN riscv_avepool_q7_HWC.
      */
     const int32_t batch_input = input_x * input_y * ch_src;
     const int32_t batch_output = output_x * output_y * ch_src;
