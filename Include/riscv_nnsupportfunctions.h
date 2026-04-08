@@ -192,7 +192,7 @@ void riscv_s8_to_s16_unordered_with_offset(const int8_t *src, int16_t *dst, int3
  *        This is for processors with DSP extension.
  *        Refer to riscv_depthwise_conv_s8_opt_get_buffer_size() for function argument details.
  *
- * @note  Intended for compilation on Host. If compiling for an Arm target, use
+ * @note  Intended for compilation on Host. If compiling for a RISC-V target, use
  *        riscv_depthwise_conv_s8_opt_get_buffer_size(). Note also this is a support function,
  *        so not recommended to call directly even on Host.
  *
