@@ -26,15 +26,9 @@
 #include "../test_riscv_s8_to_s16_unordered_with_offset.c"
 #include "unity.h"
 
-#ifdef USING_FVP_CORSTONE_300
-extern void uart_init(void);
-#endif
 
 void setUp(void)
 {
-#ifdef USING_FVP_CORSTONE_300
-    uart_init();
-#endif
 }
 
 void tearDown(void) {}

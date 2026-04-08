@@ -25,15 +25,9 @@
 #include "../test_riscv_nn_mat_mult_nt_t_s8_s32.c"
 #include "unity.h"
 
-#ifdef USING_FVP_CORSTONE_300
-extern void uart_init(void);
-#endif
 
 void setUp(void)
 {
-#ifdef USING_FVP_CORSTONE_300
-    uart_init();
-#endif
 }
 
 void tearDown(void) {}

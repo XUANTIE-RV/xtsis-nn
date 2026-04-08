@@ -26,15 +26,9 @@
 #include "../test_riscv_concatenation_s8_x.c"
 #include "unity.h"
 
-#ifdef USING_FVP_CORSTONE_300
-extern void uart_init(void);
-#endif
 
 void setUp(void)
 {
-#ifdef USING_FVP_CORSTONE_300
-    uart_init();
-#endif
 }
 
 void tearDown(void) {}
