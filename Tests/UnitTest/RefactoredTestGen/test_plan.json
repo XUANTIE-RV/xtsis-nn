@@ -578,7 +578,7 @@
     ]
 },
 {
-    "suite_name" : "test_arm_batch_matmul_s8",
+    "suite_name" : "test_riscv_batch_matmul_s8",
     "op_type" : "batch_matmul",
     "input_data_type": "int8_t",
     "weights_data_type": "int8_t",
@@ -660,7 +660,7 @@
     ]
 },
 {
-    "suite_name" : "test_arm_batch_matmul_s16",
+    "suite_name" : "test_riscv_batch_matmul_s16",
     "op_type" : "batch_matmul",
     "input_data_type": "int16_t",
     "weights_data_type": "int16_t",
@@ -742,7 +742,7 @@
     ]
 },
 {
-    "suite_name" : "test_arm_fully_connected_s4",
+    "suite_name" : "test_riscv_fully_connected_s4",
     "op_type" : "fully_connected",
     "input_data_type": "int8_t",
     "weights_data_type": "int4_t",
@@ -805,7 +805,7 @@
     ]
 },
 {
-    "suite_name" : "test_arm_fully_connected_s8",
+    "suite_name" : "test_riscv_fully_connected_s8",
     "op_type" : "fully_connected",
     "input_data_type": "int8_t",
     "weights_data_type": "int8_t",
