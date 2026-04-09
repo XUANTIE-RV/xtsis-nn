@@ -109,7 +109,7 @@ def download_unity(force=False):
     unity_src = unity_dir + "src/"
     process = subprocess.run(['mktemp'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
     download_dir = process.stdout.strip()
-    subprocess.run(['rm', '-f', download_dir])
+    subprocess.run(['rm', '-f', download_dir], check=True)
     download_dir += '/'
 
     # Check if already downloaded
@@ -146,7 +146,7 @@ def download_unity(force=False):
         error_handler(174, e)
     if not filename_base:
         error_handler(175)
-    subprocess.run(['tar', 'xzf', downloaded_file, '-C', unity_dir, '--strip-components=1'])
+    subprocess.run(['tar', 'xzf', downloaded_file, '-C', unity_dir, '--strip-components=1'], check=True)
     os.chdir(current_dir)
 
     # Cleanup
@@ -178,6 +178,10 @@ def generate_all_test_runners():
     """Generate test runners for all test cases."""
     directory = 'TestCases'
 
+    if not path.isdir(directory):
+        error_handler(1, f"TestCases directory not found: {directory}")
+
+    generated = 0
     for dir in next(os.walk(directory))[1]:
         if re.search(r'test_riscv', dir):
             testpath = directory + '/' + dir + '/Unity/'
@@ -200,6 +204,12 @@ def generate_all_test_runners():
 
             generate_test_runner(test_code, test_runner)
             parse_generated_test_runner(test_runner)
+            generated += 1
+
+    if generated == 0:
+        error_handler(1, "No test_riscv_* directories found in TestCases/")
+
+    print(f"Generated {generated} test runner(s)")
 
 
 def main():
