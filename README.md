@@ -4,6 +4,11 @@ CMSIS-NN for RISC-V is a port of the ARM CMSIS-NN efficient neural network kerne
 optimized for RISC-V processors with P extension (zpn v0.9.4) DSP instructions.
 Verified on Xuantie e907 core.
 
+## Documentation
+
+- [Architecture](docs/architecture.md) — 架构设计、模块组织、DSP 优化策略、构建系统与测试框架
+- [API Reference](docs/api_reference.md) — 完整的公共类型定义与函数接口说明
+
 ## Supported Framework
 
 The library follows the [int8](https://www.tensorflow.org/lite/performance/quantization_spec) and int16
