@@ -174,6 +174,15 @@ __STATIC_FORCEINLINE uint32_t SMLAD(uint32_t op1, uint32_t op2, uint32_t op3)
     return op3;
 }
 
+// SMAQA: Signed int8x4 multiply-accumulate quad add.
+// acc += Rs1.B[0]*Rs2.B[0] + Rs1.B[1]*Rs2.B[1] + Rs1.B[2]*Rs2.B[2] + Rs1.B[3]*Rs2.B[3]
+// 4 int8 MACs in 1 instruction, no pack/unpack needed.
+__STATIC_FORCEINLINE int32_t SMAQA(int32_t acc, int32_t op1, int32_t op2)
+{
+    __ASM volatile("smaqa %0, %1, %2" : "+r"(acc) : "r"(op1), "r"(op2));
+    return acc;
+}
+
 // SMLALD: Dual 16-bit signed multiply with 64-bit accumulate.
 // e907 lacks the 64-bit accumulate instruction (smalda), so we use
 // two 32-bit DSP multiplies (smbb16 + smtt16) and add to the 64-bit accumulator.
