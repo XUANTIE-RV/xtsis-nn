@@ -212,7 +212,7 @@ cmake -S . -B build \
   -DCMAKE_SYSTEM_NAME=Generic \
   -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
   -DCMAKE_C_COMPILER=riscv64-unknown-elf-gcc \
-  -DCMAKE_C_FLAGS="-mcpu=e907fp -mabi=ilp32"
+  -DCMAKE_C_FLAGS="-mcpu=e907fdp -mabi=ilp32"
 
 cmake --build build
 ```
@@ -251,7 +251,7 @@ void riscv_some_function(...)
 #endif
 ```
 
-当使用支持 P 扩展的工具链（如 `-mcpu=e907fp`）编译时，编译器自动设置对应宏，无需手动配置。
+当使用支持 P 扩展的工具链（如 `-mcpu=e907fdp`）编译时，编译器自动设置对应宏，无需手动配置。
 
 ### 5.3 DSP 指令映射
 
@@ -390,7 +390,7 @@ Tests/UnitTest/
 
 - 使用裸机工具链 (`riscv64-unknown-elf-gcc`) 编译
 - 静态链接 newlib 的 Linux syscall stub
-- 在 `qemu-riscv32 -cpu e907fp` 用户态模式下运行
+- 在 `qemu-riscv32 -cpu e907fdp` 用户态模式下运行
 - 通过 CTest 管理和执行测试套件
 
 这种方式无需硬件、链接脚本或 UART 驱动，即可验证算子正确性。

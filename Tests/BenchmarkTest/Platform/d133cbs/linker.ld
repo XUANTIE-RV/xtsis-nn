@@ -1,9 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2024-2026 C-SKY Microsystems Co., Ltd. All rights reserved.
- *
- * SPDX-License-Identifier: Apache-2.0
- *
- * Linker script for e907fp baremetal benchmarks on D133CBS board.
+ * Linker script for e907fdp baremetal benchmarks on D133CBS board.
  * D133CBS SRAM_S0: 0x30040000 - 0x3013FFFF (1MB total, no SRAM_S1).
  * Split: 256KB code/rodata + 768KB data/bss/heap.
  * UART0: 0x18710000 (console).

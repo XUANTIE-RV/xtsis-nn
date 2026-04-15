@@ -1,9 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2024-2026 C-SKY Microsystems Co., Ltd. All rights reserved.
- *
- * SPDX-License-Identifier: Apache-2.0
- *
- * Minimal startup for e907fp baremetal benchmarks.
+ * Minimal startup for e907fdp baremetal benchmarks.
  * Includes hardware initialization needed for real FPGA (cache, FPU, etc.)
  */
 
