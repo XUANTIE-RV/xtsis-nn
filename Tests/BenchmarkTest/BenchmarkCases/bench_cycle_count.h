@@ -24,7 +24,7 @@
 static inline uint32_t bench_get_cycle(void)
 {
     uint32_t cycles;
-    __asm__ volatile("rdcycle %0" : "=r"(cycles));
+    __asm__ volatile("rdcycle %0" : "=r"(cycles) : : "memory");
     return cycles;
 }
 
