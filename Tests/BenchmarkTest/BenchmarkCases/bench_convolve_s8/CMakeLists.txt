@@ -1,0 +1,2 @@
+add_cmsis_nn_benchmark_executable(bench_convolve_s8)
+target_sources(bench_convolve_s8 PRIVATE bench_convolve_s8.c)
