@@ -56,6 +56,17 @@
 #if defined(RISCV_MATH_DSP)
     #pragma GCC optimize("unroll-loops")
 #endif
+
+/* Direct 4-byte read, avoids memcpy overhead in riscv_nn_read_s8x4_ia.
+ * E907 supports unaligned access, so this is safe. */
+#if defined(RISCV_MATH_DSP)
+__STATIC_FORCEINLINE int32_t nn_read_s8x4_ia(const int8_t **ptr)
+{
+    int32_t val = *(const int32_t *)(*ptr);
+    *ptr += 4;
+    return val;
+}
+#endif
 riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
                                              const int8_t *rhs,
                                              const int32_t *kernel_sum,
@@ -120,9 +131,9 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
             const int32_t col_loop_cnt = rhs_cols / 4;
             for (int32_t j = col_loop_cnt; j != 0; j--)
             {
-                int32_t lhs_4 = riscv_nn_read_s8x4_ia(&lhs_vec);
-                int32_t rhs_0_4 = riscv_nn_read_s8x4_ia(&rhs_0_ptr);
-                int32_t rhs_1_4 = riscv_nn_read_s8x4_ia(&rhs_1_ptr);
+                int32_t lhs_4 = nn_read_s8x4_ia(&lhs_vec);
+                int32_t rhs_0_4 = nn_read_s8x4_ia(&rhs_0_ptr);
+                int32_t rhs_1_4 = nn_read_s8x4_ia(&rhs_1_ptr);
                 acc_0 = SMAQA(acc_0, lhs_4, rhs_0_4);
                 acc_1 = SMAQA(acc_1, lhs_4, rhs_1_4);
             }
@@ -169,8 +180,8 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
             const int32_t col_loop_cnt = rhs_cols / 4;
             for (int32_t j = col_loop_cnt; j != 0; j--)
             {
-                int32_t lhs_4 = riscv_nn_read_s8x4_ia(&lhs_vec);
-                int32_t rhs_4 = riscv_nn_read_s8x4_ia(&rhs_ptr);
+                int32_t lhs_4 = nn_read_s8x4_ia(&lhs_vec);
+                int32_t rhs_4 = nn_read_s8x4_ia(&rhs_ptr);
                 acc_0 = SMAQA(acc_0, lhs_4, rhs_4);
             }
 
@@ -330,9 +341,9 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
             const int32_t col_loop_cnt = rhs_cols / 4;
             for (int32_t j = col_loop_cnt; j != 0; j--)
             {
-                int32_t lhs_4 = riscv_nn_read_s8x4_ia(&lhs_vec);
-                int32_t rhs_0_4 = riscv_nn_read_s8x4_ia(&rhs_0_ptr);
-                int32_t rhs_1_4 = riscv_nn_read_s8x4_ia(&rhs_1_ptr);
+                int32_t lhs_4 = nn_read_s8x4_ia(&lhs_vec);
+                int32_t rhs_0_4 = nn_read_s8x4_ia(&rhs_0_ptr);
+                int32_t rhs_1_4 = nn_read_s8x4_ia(&rhs_1_ptr);
                 acc_0 = SMAQA(acc_0, lhs_4, rhs_0_4);
                 acc_1 = SMAQA(acc_1, lhs_4, rhs_1_4);
             }
@@ -379,8 +390,8 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
             const int32_t col_loop_cnt = rhs_cols / 4;
             for (int32_t j = col_loop_cnt; j != 0; j--)
             {
-                int32_t lhs_4 = riscv_nn_read_s8x4_ia(&lhs_vec);
-                int32_t rhs_4 = riscv_nn_read_s8x4_ia(&rhs_ptr);
+                int32_t lhs_4 = nn_read_s8x4_ia(&lhs_vec);
+                int32_t rhs_4 = nn_read_s8x4_ia(&rhs_ptr);
                 acc_0 = SMAQA(acc_0, lhs_4, rhs_4);
             }
 
