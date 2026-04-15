@@ -56,17 +56,6 @@
 #if defined(RISCV_MATH_DSP)
     #pragma GCC optimize("unroll-loops")
 #endif
-
-/* Direct 4-byte read, avoids memcpy overhead in riscv_nn_read_s8x4_ia.
- * E907 supports unaligned access, so this is safe. */
-#if defined(RISCV_MATH_DSP)
-__STATIC_FORCEINLINE int32_t nn_read_s8x4_ia(const int8_t **ptr)
-{
-    int32_t val = *(const int32_t *)(*ptr);
-    *ptr += 4;
-    return val;
-}
-#endif
 riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
                                              const int8_t *rhs,
                                              const int32_t *kernel_sum,
