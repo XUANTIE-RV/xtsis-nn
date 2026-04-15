@@ -183,6 +183,23 @@ __STATIC_FORCEINLINE int32_t SMAQA(int32_t acc, int32_t op1, int32_t op2)
     return acc;
 }
 
+// SMAQA.SU: Signed×Unsigned int8x4 multiply-accumulate quad add.
+// acc += Rs1.B[i](signed) × Rs2.B[i](unsigned)
+// Use case: acc += rhs(signed) × (lhs+offset)(unsigned) — eliminates rhs_sum loop.
+__STATIC_FORCEINLINE int32_t SMAQA_SU(int32_t acc, int32_t op1_signed, int32_t op2_unsigned)
+{
+    __ASM volatile("smaqa.su %0, %1, %2" : "+r"(acc) : "r"(op1_signed), "r"(op2_unsigned));
+    return acc;
+}
+
+// ADD8: SIMD 4×int8 parallel addition. Each byte is added independently.
+__STATIC_FORCEINLINE int32_t ADD8(int32_t op1, int32_t op2)
+{
+    int32_t result;
+    __ASM volatile("add8 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
 // Direct 4-byte read as int32, avoids memcpy overhead in riscv_nn_read_s8x4_ia.
 // E907 supports unaligned access, so casting int8_t* to int32_t* is safe.
 __STATIC_FORCEINLINE int32_t nn_read_s8x4_ia(const int8_t **ptr)
