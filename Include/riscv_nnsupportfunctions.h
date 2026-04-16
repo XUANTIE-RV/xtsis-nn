@@ -37,6 +37,11 @@
 
 #include <stdbool.h>
 
+/* Alias-safe int32 type for type-punned loads, used when hardware supports misaligned access. */
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+typedef int32_t __attribute__((may_alias)) nn_alias_int32_t;
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -1037,7 +1042,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_read_q15x2_ia(const int16_t **in_q15)
 {
     int32_t val;
 
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    val = *(const nn_alias_int32_t *)(*in_q15);
+#else
     memcpy(&val, *in_q15, 4);
+#endif
     *in_q15 += 2;
 
     return (val);
@@ -1051,7 +1060,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_read_q15x2_ia(const int16_t **in_q15)
 __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x4_ia(const int8_t **in_s8)
 {
     int32_t val;
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    val = *(const nn_alias_int32_t *)(*in_s8);
+#else
     memcpy(&val, *in_s8, 4);
+#endif
     *in_s8 += 4;
 
     return (val);
@@ -1079,7 +1092,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x2_ia(const int8_t **in_s8)
 __STATIC_FORCEINLINE int32_t riscv_nn_read_s16x2(const int16_t *in)
 {
     int32_t val;
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    val = *(const nn_alias_int32_t *)in;
+#else
     memcpy(&val, in, 4);
+#endif
 
     return (val);
 }
@@ -1092,7 +1109,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_read_s16x2(const int16_t *in)
 __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x4(const int8_t *in_s8)
 {
     int32_t val;
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    val = *(const nn_alias_int32_t *)in_s8;
+#else
     memcpy(&val, in_s8, 4);
+#endif
 
     return (val);
 }

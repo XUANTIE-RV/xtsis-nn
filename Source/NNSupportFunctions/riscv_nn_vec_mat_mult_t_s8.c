@@ -89,7 +89,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
             const int8_t *lhs_tmp = lhs;
             for (int32_t j = col_loop_cnt; j != 0; j--)
             {
-                int32_t lhs_4 = nn_read_s8x4_ia(&lhs_tmp);
+                int32_t lhs_4 = riscv_nn_read_s8x4_ia(&lhs_tmp);
                 lhs_sum = SMAQA(lhs_sum, lhs_4, ones);
             }
             for (int32_t k = col_loop_cnt * 4; k < rhs_cols; k++)
@@ -128,10 +128,10 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
              * eliminating the expensive scalar byte-extraction loop. */
             for (int32_t j = col_loop_cnt; j != 0; j--)
             {
-                int32_t lhs_4 = nn_read_s8x4_ia(&lhs_vec);
-                int32_t rhs_0_4 = nn_read_s8x4_ia(&rhs_0_ptr);
-                int32_t rhs_1_4 = nn_read_s8x4_ia(&rhs_1_ptr);
-                int32_t rhs_2_4 = nn_read_s8x4_ia(&rhs_2_ptr);
+                int32_t lhs_4 = riscv_nn_read_s8x4_ia(&lhs_vec);
+                int32_t rhs_0_4 = riscv_nn_read_s8x4_ia(&rhs_0_ptr);
+                int32_t rhs_1_4 = riscv_nn_read_s8x4_ia(&rhs_1_ptr);
+                int32_t rhs_2_4 = riscv_nn_read_s8x4_ia(&rhs_2_ptr);
                 acc_0 = SMAQA(acc_0, lhs_4, rhs_0_4);
                 acc_1 = SMAQA(acc_1, lhs_4, rhs_1_4);
                 acc_2 = SMAQA(acc_2, lhs_4, rhs_2_4);
@@ -195,8 +195,8 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
 
             for (int32_t j = col_loop_cnt; j != 0; j--)
             {
-                int32_t lhs_4 = nn_read_s8x4_ia(&lhs_vec);
-                int32_t rhs_4 = nn_read_s8x4_ia(&rhs_ptr);
+                int32_t lhs_4 = riscv_nn_read_s8x4_ia(&lhs_vec);
+                int32_t rhs_4 = riscv_nn_read_s8x4_ia(&rhs_ptr);
                 acc_0 = SMAQA(acc_0, lhs_4, rhs_4);
                 rhs_sum = SMAQA(rhs_sum, rhs_4, ones);
             }
@@ -360,10 +360,10 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
 
             for (int32_t j = col_loop_cnt; j != 0; j--)
             {
-                int32_t lhs_4 = nn_read_s8x4_ia(&lhs_vec);
+                int32_t lhs_4 = riscv_nn_read_s8x4_ia(&lhs_vec);
                 int32_t lhs_u4 = ADD8(lhs_4, offset_x4);
-                int32_t rhs_0_4 = nn_read_s8x4_ia(&rhs_0_ptr);
-                int32_t rhs_1_4 = nn_read_s8x4_ia(&rhs_1_ptr);
+                int32_t rhs_0_4 = riscv_nn_read_s8x4_ia(&rhs_0_ptr);
+                int32_t rhs_1_4 = riscv_nn_read_s8x4_ia(&rhs_1_ptr);
                 acc_0 = SMAQA_SU(acc_0, rhs_0_4, lhs_u4);
                 acc_1 = SMAQA_SU(acc_1, rhs_1_4, lhs_u4);
             }
@@ -400,9 +400,9 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
 
             for (int32_t j = col_loop_cnt; j != 0; j--)
             {
-                int32_t lhs_4 = nn_read_s8x4_ia(&lhs_vec);
+                int32_t lhs_4 = riscv_nn_read_s8x4_ia(&lhs_vec);
                 int32_t lhs_u4 = ADD8(lhs_4, offset_x4);
-                int32_t rhs_4 = nn_read_s8x4_ia(&rhs_ptr);
+                int32_t rhs_4 = riscv_nn_read_s8x4_ia(&rhs_ptr);
                 acc_0 = SMAQA_SU(acc_0, rhs_4, lhs_u4);
             }
             for (int32_t j = col_loop_cnt * 4; j < rhs_cols; j++)
@@ -448,9 +448,9 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
 
             for (int32_t j = col_loop_cnt; j != 0; j--)
             {
-                int32_t lhs_4 = nn_read_s8x4_ia(&lhs_vec);
-                int32_t rhs_0_4 = nn_read_s8x4_ia(&rhs_0_ptr);
-                int32_t rhs_1_4 = nn_read_s8x4_ia(&rhs_1_ptr);
+                int32_t lhs_4 = riscv_nn_read_s8x4_ia(&lhs_vec);
+                int32_t rhs_0_4 = riscv_nn_read_s8x4_ia(&rhs_0_ptr);
+                int32_t rhs_1_4 = riscv_nn_read_s8x4_ia(&rhs_1_ptr);
                 acc_0 = SMAQA(acc_0, lhs_4, rhs_0_4);
                 acc_1 = SMAQA(acc_1, lhs_4, rhs_1_4);
             }
@@ -491,8 +491,8 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
 
             for (int32_t j = col_loop_cnt; j != 0; j--)
             {
-                int32_t lhs_4 = nn_read_s8x4_ia(&lhs_vec);
-                int32_t rhs_4 = nn_read_s8x4_ia(&rhs_ptr);
+                int32_t lhs_4 = riscv_nn_read_s8x4_ia(&lhs_vec);
+                int32_t rhs_4 = riscv_nn_read_s8x4_ia(&rhs_ptr);
                 acc_0 = SMAQA(acc_0, lhs_4, rhs_4);
             }
             for (int32_t j = col_loop_cnt * 4; j < rhs_cols; j++)

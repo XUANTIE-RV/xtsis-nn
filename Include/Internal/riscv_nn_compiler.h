@@ -200,14 +200,6 @@ __STATIC_FORCEINLINE int32_t ADD8(int32_t op1, int32_t op2)
     return result;
 }
 
-// Direct 4-byte read as int32, avoids memcpy overhead in riscv_nn_read_s8x4_ia.
-// E907 supports unaligned access, so casting int8_t* to int32_t* is safe.
-__STATIC_FORCEINLINE int32_t nn_read_s8x4_ia(const int8_t **ptr)
-{
-    int32_t val = *(const int32_t *)(*ptr);
-    *ptr += 4;
-    return val;
-}
 
 // SMLALD: Dual 16-bit signed multiply with 64-bit accumulate.
 // e907 lacks the 64-bit accumulate instruction (smalda), so we use
