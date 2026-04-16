@@ -163,6 +163,26 @@ __STATIC_FORCEINLINE uint32_t ZUNPKD810(uint32_t op1)
     return result;
 }
 
+// SUNPKD810: sign-extend byte0 to half0, byte1 to half1
+// {byte3, byte2, byte1, byte0} -> {sext(byte1), sext(byte0)}
+__STATIC_FORCEINLINE uint32_t SUNPKD810(uint32_t op1)
+{
+    uint32_t result;
+
+    __ASM volatile("sunpkd810 %0, %1" : "=r"(result) : "r"(op1));
+    return result;
+}
+
+// SUNPKD832: sign-extend byte2 to half0, byte3 to half1
+// {byte3, byte2, byte1, byte0} -> {sext(byte3), sext(byte2)}
+__STATIC_FORCEINLINE uint32_t SUNPKD832(uint32_t op1)
+{
+    uint32_t result;
+
+    __ASM volatile("sunpkd832 %0, %1" : "=r"(result) : "r"(op1));
+    return result;
+}
+
 __STATIC_FORCEINLINE uint32_t SXTAB16(uint32_t op1, uint32_t op2)
 {
     return SADD16(op1, SXTB16(op2));

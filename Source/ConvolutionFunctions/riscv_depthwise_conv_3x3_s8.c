@@ -124,50 +124,51 @@ riscv_cmsis_nn_status riscv_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
                 {
                     int32_t in_val = 0;
                     int32_t ker_val = 0;
-                    int32_t in_val_1 = 0;
-                    int32_t ker_val_1 = 0;
+                    int32_t in_01, in_23, ker_01, ker_23;
 
                     if (ker_w_start == 0)
                     {
                         in_val = riscv_nn_read_s8x4(input_ptr);
                         ker_val = riscv_nn_read_s8x4(kernel_ptr);
 
-                        in_val_1 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)in_val, 8);
-                        ker_val_1 = SXTB16_RORn((uint32_t)ker_val, 8);
+                        ker_01 = SUNPKD810((uint32_t)ker_val);
+                        ker_23 = SUNPKD832((uint32_t)ker_val);
+                        in_01 = SADD16(lhs_offset_s16x2, SUNPKD810((uint32_t)in_val));
+                        in_23 = SADD16(lhs_offset_s16x2, SUNPKD832((uint32_t)in_val));
 
-                        out_buff1 = SMLABB(in_val_1, ker_val_1, out_buff1);
-                        in_val = SXTAB16(lhs_offset_s16x2, (uint32_t)in_val);
-                        out_buff3 = SMLATT(in_val_1, ker_val_1, out_buff3);
-                        ker_val = SXTB16((uint32_t)ker_val);
-                        out_buff0 = SMLABB(in_val, ker_val, out_buff0);
-                        out_buff2 = SMLATT(in_val, ker_val, out_buff2);
+                        out_buff0 = SMLABB(in_01, ker_01, out_buff0);
+                        out_buff1 = SMLATT(in_01, ker_01, out_buff1);
+                        out_buff2 = SMLABB(in_23, ker_23, out_buff2);
+                        out_buff3 = SMLATT(in_23, ker_23, out_buff3);
                     }
 
                     in_val = riscv_nn_read_s8x4(input_ptr + input_ch);
                     ker_val = riscv_nn_read_s8x4(kernel_ptr + input_ch);
-                    in_val_1 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)in_val, 8);
-                    ker_val_1 = SXTB16_RORn((uint32_t)ker_val, 8);
 
-                    out_buff1 = SMLABB(in_val_1, ker_val_1, out_buff1);
-                    in_val = SXTAB16(lhs_offset_s16x2, (uint32_t)in_val);
-                    out_buff3 = SMLATT(in_val_1, ker_val_1, out_buff3);
-                    ker_val = SXTB16((uint32_t)ker_val);
-                    out_buff0 = SMLABB(in_val, ker_val, out_buff0);
-                    out_buff2 = SMLATT(in_val, ker_val, out_buff2);
+                    ker_01 = SUNPKD810((uint32_t)ker_val);
+                    ker_23 = SUNPKD832((uint32_t)ker_val);
+                    in_01 = SADD16(lhs_offset_s16x2, SUNPKD810((uint32_t)in_val));
+                    in_23 = SADD16(lhs_offset_s16x2, SUNPKD832((uint32_t)in_val));
+
+                    out_buff0 = SMLABB(in_01, ker_01, out_buff0);
+                    out_buff1 = SMLATT(in_01, ker_01, out_buff1);
+                    out_buff2 = SMLABB(in_23, ker_23, out_buff2);
+                    out_buff3 = SMLATT(in_23, ker_23, out_buff3);
 
                     if ((input_x - in_w) >= 3)
                     {
                         in_val = riscv_nn_read_s8x4(input_ptr + (input_ch << 1));
                         ker_val = riscv_nn_read_s8x4(kernel_ptr + (input_ch << 1));
-                        in_val_1 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)in_val, 8);
-                        ker_val_1 = SXTB16_RORn((uint32_t)ker_val, 8);
 
-                        out_buff1 = SMLABB(in_val_1, ker_val_1, out_buff1);
-                        in_val = SXTAB16(lhs_offset_s16x2, (uint32_t)in_val);
-                        out_buff3 = SMLATT(in_val_1, ker_val_1, out_buff3);
-                        ker_val = SXTB16((uint32_t)ker_val);
-                        out_buff0 = SMLABB(in_val, ker_val, out_buff0);
-                        out_buff2 = SMLATT(in_val, ker_val, out_buff2);
+                        ker_01 = SUNPKD810((uint32_t)ker_val);
+                        ker_23 = SUNPKD832((uint32_t)ker_val);
+                        in_01 = SADD16(lhs_offset_s16x2, SUNPKD810((uint32_t)in_val));
+                        in_23 = SADD16(lhs_offset_s16x2, SUNPKD832((uint32_t)in_val));
+
+                        out_buff0 = SMLABB(in_01, ker_01, out_buff0);
+                        out_buff1 = SMLATT(in_01, ker_01, out_buff1);
+                        out_buff2 = SMLABB(in_23, ker_23, out_buff2);
+                        out_buff3 = SMLATT(in_23, ker_23, out_buff3);
                     }
 
                     input_ptr += (input_ch * input_x);
