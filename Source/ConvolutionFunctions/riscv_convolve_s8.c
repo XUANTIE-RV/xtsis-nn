@@ -122,10 +122,18 @@ riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
     for (int i_batch = 0; i_batch < input_batches; i_batch++)
     {
 
+#if defined(RISCV_MATH_DSP)
+        /* SMAQA path: im2col stores int8 directly, no s8→s16 conversion needed.
+         * Buffer: [int8 row0 (aligned) | int8 row1 (aligned) | unused] */
+        int8_t *im2col_buf = (int8_t *)buffer_a;
+        int8_t *im2col_buf_start_s8 = (int8_t *)buffer_a;
+        int32_t lhs_rows = 0;
+#else
         /* Use as a ping-pong buffer for unordered elements */
         int8_t *im2col_buf = (int8_t *)buffer_a + aligned_rhs_cols * 2;
         int16_t *im2col_buf_start_s16 = buffer_a;
         int32_t lhs_rows = 0;
+#endif
 
         const int8_t *filter_data_ptr = &filter_data[0];
         const int32_t *bias_data_ptr = &bias_data[0];
@@ -135,6 +143,8 @@ riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
         /* This part implements the im2col function */
         for (int32_t i_group = 0; i_group < groups; i_group++)
         {
+            const int32_t *group_mult_start = output_mult_ptr;
+            const int32_t *group_shift_start = output_shift_ptr;
             int8_t *out = output_data + i_group * output_ch_per_group;
             for (int i_out_y = 0; i_out_y < output_y; i_out_y++)
             {
@@ -204,15 +214,206 @@ riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
                     lhs_rows++;
 
     #if defined(RISCV_MATH_DSP)
-                    /* Copy one column with input offset and no ordering */
-                    riscv_s8_to_s16_unordered_with_offset(
-                        im2col_buf - rhs_cols, im2col_buf_start_s16, rhs_cols, (int16_t)input_offset);
+                    {
+                        /* SMAQA path: zero-pad the tail of im2col row to aligned boundary */
+                        riscv_memset_s8(im2col_buf, 0, aligned_rhs_cols - rhs_cols);
+                        im2col_buf += aligned_rhs_cols - rhs_cols;
+
+                        if (lhs_rows == 2)
+                        {
+                            /* SMAQA inline kernel: 2 output positions × 2 output channels per iteration.
+                             *
+                             * Math: output = sum(weight[k] * (input[k] + offset))
+                             *              = sum(weight[k] * input[k]) + offset * sum(weight[k])
+                             *
+                             * SMAQA computes sum(w*x) on raw int8 data (4 MACs/instruction).
+                             * Weight sum is computed via SMAQA(wsum, weight, 0x01010101). */
+                            int8_t *out_0 = out;
+                            int8_t *out_1 = out + output_ch;
+                            const int32_t *bias = bias_data_ptr;
+                            const int32_t ones = 0x01010101;
+
+                            uint16_t row_count = output_ch_per_group / 2;
+                            const int8_t *ip_a0 = filter_data_ptr;
+
+                            while (row_count)
+                            {
+                                const int8_t *ip_b0 = im2col_buf_start_s8;
+                                const int8_t *ip_b1 = im2col_buf_start_s8 + aligned_rhs_cols;
+                                const int8_t *ip_a1 = ip_a0 + rhs_cols;
+
+                                int32_t ch_0_out_0 = 0;
+                                int32_t ch_0_out_1 = 0;
+                                int32_t ch_1_out_0 = 0;
+                                int32_t ch_1_out_1 = 0;
+                                int32_t wsum_0 = 0;
+                                int32_t wsum_1 = 0;
+
+                                if (bias)
+                                {
+                                    ch_0_out_0 = *bias;
+                                    ch_0_out_1 = *bias++;
+                                    ch_1_out_0 = *bias;
+                                    ch_1_out_1 = *bias++;
+                                }
+
+                                int32_t col_count = rhs_cols / 4;
+                                while (col_count)
+                                {
+                                    int32_t a0 = riscv_nn_read_s8x4_ia(&ip_a0);
+                                    int32_t a1 = riscv_nn_read_s8x4_ia(&ip_a1);
+                                    int32_t b0 = riscv_nn_read_s8x4_ia(&ip_b0);
+                                    int32_t b1 = riscv_nn_read_s8x4_ia(&ip_b1);
+
+                                    ch_0_out_0 = SMAQA(ch_0_out_0, a0, b0);
+                                    ch_0_out_1 = SMAQA(ch_0_out_1, a0, b1);
+                                    ch_1_out_0 = SMAQA(ch_1_out_0, a1, b0);
+                                    ch_1_out_1 = SMAQA(ch_1_out_1, a1, b1);
+                                    wsum_0 = SMAQA(wsum_0, a0, ones);
+                                    wsum_1 = SMAQA(wsum_1, a1, ones);
+
+                                    col_count--;
+                                }
+
+                                /* Scalar remainder */
+                                col_count = rhs_cols & 0x3;
+                                while (col_count)
+                                {
+                                    int8_t a0 = *ip_a0++;
+                                    int8_t a1 = *ip_a1++;
+                                    int8_t b0 = *ip_b0++;
+                                    int8_t b1 = *ip_b1++;
+
+                                    ch_0_out_0 += a0 * b0;
+                                    ch_0_out_1 += a0 * b1;
+                                    ch_1_out_0 += a1 * b0;
+                                    ch_1_out_1 += a1 * b1;
+                                    wsum_0 += a0;
+                                    wsum_1 += a1;
+
+                                    col_count--;
+                                }
+
+                                /* Offset correction: acc += input_offset * wsum */
+                                ch_0_out_0 += input_offset * wsum_0;
+                                ch_0_out_1 += input_offset * wsum_0;
+                                ch_1_out_0 += input_offset * wsum_1;
+                                ch_1_out_1 += input_offset * wsum_1;
+
+                                ch_0_out_0 = riscv_nn_requantize(ch_0_out_0, *output_mult_ptr, *output_shift_ptr);
+                                ch_0_out_0 += out_offset;
+                                ch_0_out_0 = MAX(ch_0_out_0, out_activation_min);
+                                ch_0_out_0 = MIN(ch_0_out_0, out_activation_max);
+                                *out_0++ = (int8_t)ch_0_out_0;
+
+                                ch_0_out_1 = riscv_nn_requantize(ch_0_out_1, *output_mult_ptr, *output_shift_ptr);
+                                ch_0_out_1 += out_offset;
+                                ch_0_out_1 = MAX(ch_0_out_1, out_activation_min);
+                                ch_0_out_1 = MIN(ch_0_out_1, out_activation_max);
+                                *out_1++ = (int8_t)ch_0_out_1;
+                                output_mult_ptr++;
+                                output_shift_ptr++;
+
+                                ch_1_out_0 = riscv_nn_requantize(ch_1_out_0, *output_mult_ptr, *output_shift_ptr);
+                                ch_1_out_0 += out_offset;
+                                ch_1_out_0 = MAX(ch_1_out_0, out_activation_min);
+                                ch_1_out_0 = MIN(ch_1_out_0, out_activation_max);
+                                *out_0++ = (int8_t)ch_1_out_0;
+
+                                ch_1_out_1 = riscv_nn_requantize(ch_1_out_1, *output_mult_ptr, *output_shift_ptr);
+                                ch_1_out_1 += out_offset;
+                                ch_1_out_1 = MAX(ch_1_out_1, out_activation_min);
+                                ch_1_out_1 = MIN(ch_1_out_1, out_activation_max);
+                                *out_1++ = (int8_t)ch_1_out_1;
+                                output_mult_ptr++;
+                                output_shift_ptr++;
+
+                                /* skip row (ip_a1 already points past ip_a0's row) */
+                                ip_a0 += rhs_cols;
+                                row_count--;
+                            }
+
+                            /* Handle last odd output channel */
+                            if (output_ch_per_group & 0x1)
+                            {
+                                const int8_t *ip_b0 = im2col_buf_start_s8;
+                                const int8_t *ip_b1 = im2col_buf_start_s8 + aligned_rhs_cols;
+
+                                int32_t ch_0_out_0 = 0;
+                                int32_t ch_0_out_1 = 0;
+                                int32_t wsum_0 = 0;
+
+                                if (bias)
+                                {
+                                    ch_0_out_0 = *bias;
+                                    ch_0_out_1 = *bias++;
+                                }
+
+                                int32_t col_count = rhs_cols / 4;
+                                while (col_count)
+                                {
+                                    int32_t a0 = riscv_nn_read_s8x4_ia(&ip_a0);
+                                    int32_t b0 = riscv_nn_read_s8x4_ia(&ip_b0);
+                                    int32_t b1 = riscv_nn_read_s8x4_ia(&ip_b1);
+
+                                    ch_0_out_0 = SMAQA(ch_0_out_0, a0, b0);
+                                    ch_0_out_1 = SMAQA(ch_0_out_1, a0, b1);
+                                    wsum_0 = SMAQA(wsum_0, a0, ones);
+
+                                    col_count--;
+                                }
+
+                                col_count = rhs_cols & 0x3;
+                                while (col_count)
+                                {
+                                    int8_t a0 = *ip_a0++;
+                                    int8_t b0 = *ip_b0++;
+                                    int8_t b1 = *ip_b1++;
+
+                                    ch_0_out_0 += a0 * b0;
+                                    ch_0_out_1 += a0 * b1;
+                                    wsum_0 += a0;
+
+                                    col_count--;
+                                }
+
+                                ch_0_out_0 += input_offset * wsum_0;
+                                ch_0_out_1 += input_offset * wsum_0;
+
+                                ch_0_out_0 =
+                                    riscv_nn_requantize(ch_0_out_0, *output_mult_ptr, *output_shift_ptr);
+                                ch_0_out_0 += out_offset;
+                                ch_0_out_0 = MAX(ch_0_out_0, out_activation_min);
+                                ch_0_out_0 = MIN(ch_0_out_0, out_activation_max);
+                                *out_0++ = (int8_t)ch_0_out_0;
+
+                                ch_0_out_1 =
+                                    riscv_nn_requantize(ch_0_out_1, *output_mult_ptr, *output_shift_ptr);
+                                ch_0_out_1 += out_offset;
+                                ch_0_out_1 = MAX(ch_0_out_1, out_activation_min);
+                                ch_0_out_1 = MIN(ch_0_out_1, out_activation_max);
+                                *out_1++ = (int8_t)ch_0_out_1;
+                                output_mult_ptr++;
+                                output_shift_ptr++;
+                            }
+
+                            out = out_0 + output_ch;
+
+                            /* Reset output_mult_ptr and output_shift_ptr for next pair */
+                            output_mult_ptr = group_mult_start;
+                            output_shift_ptr = group_shift_start;
+
+                            /* counter reset */
+                            im2col_buf_start_s8 = (int8_t *)buffer_a;
+                            im2col_buf = (int8_t *)buffer_a;
+                            lhs_rows = 0;
+                        }
+                    }
     #else
 
                     riscv_q7_to_q15_with_offset(
                         im2col_buf - rhs_cols, im2col_buf_start_s16, rhs_cols, (int16_t)input_offset);
 
-    #endif
                     im2col_buf_start_s16 += aligned_rhs_cols;
 
                     if (lhs_rows == 2)
@@ -254,6 +455,7 @@ riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
                         im2col_buf = (int8_t *)buffer_a + aligned_rhs_cols * 2;
                         lhs_rows = 0;
                     }
+    #endif
                 }
             }
 
@@ -269,6 +471,60 @@ riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
                 const int8_t *ker_a = filter_data_ptr;
                 int i;
 
+    #if defined(RISCV_MATH_DSP)
+                {
+                    /* SMAQA leftover: single output position */
+                    const int32_t ones = 0x01010101;
+
+                    for (i = 0; i < output_ch_per_group; i++)
+                    {
+                        int32_t sum = 0;
+                        int32_t wsum = 0;
+                        if (bias_data_ptr)
+                        {
+                            sum = bias_data_ptr[i];
+                        }
+
+                        const int8_t *ip_as_col = im2col_buf_start_s8;
+
+                        int32_t col_count = rhs_cols / 4;
+                        while (col_count)
+                        {
+                            int32_t a0 = riscv_nn_read_s8x4_ia(&ker_a);
+                            int32_t b0 = riscv_nn_read_s8x4_ia(&ip_as_col);
+
+                            sum = SMAQA(sum, a0, b0);
+                            wsum = SMAQA(wsum, a0, ones);
+
+                            col_count--;
+                        }
+
+                        col_count = rhs_cols & 0x3;
+                        while (col_count)
+                        {
+                            int8_t a0 = *ker_a++;
+                            int8_t b0 = *ip_as_col++;
+
+                            sum += a0 * b0;
+                            wsum += a0;
+
+                            col_count--;
+                        }
+
+                        sum += input_offset * wsum;
+
+                        sum = riscv_nn_requantize(sum, output_mult_ptr[i], output_shift_ptr[i]);
+                        sum += out_offset;
+                        sum = MAX(sum, out_activation_min);
+                        sum = MIN(sum, out_activation_max);
+                        *out++ = (int8_t)sum;
+                    }
+
+                    im2col_buf_start_s8 = (int8_t *)buffer_a;
+                    im2col_buf = (int8_t *)buffer_a;
+                    lhs_rows = 0;
+                }
+    #else
                 for (i = 0; i < output_ch_per_group; i++)
                 {
                     /* Load the accumulator with bias first */
@@ -280,29 +536,8 @@ riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
 
                     const int16_t *ip_as_col = buffer_a;
 
-    #if defined(RISCV_MATH_DSP)
-                    /* 4 multiply and accumulates are done in one loop. */
-                    uint16_t col_count = rhs_cols / 4;
-                    while (col_count)
-                    {
-                        int32_t ker_a1, ker_a2;
-                        int32_t ip_b1, ip_b2;
-
-                        ker_a = read_and_pad_reordered(ker_a, &ker_a1, &ker_a2);
-
-                        ip_b1 = riscv_nn_read_q15x2_ia(&ip_as_col);
-                        sum = SMLAD(ker_a1, ip_b1, sum);
-                        ip_b2 = riscv_nn_read_q15x2_ia(&ip_as_col);
-                        sum = SMLAD(ker_a2, ip_b2, sum);
-
-                        col_count--;
-                    }
-                    /* Handle left over mac */
-                    col_count = rhs_cols & 0x3;
-    #else
                     uint16_t col_count = rhs_cols;
 
-    #endif
                     while (col_count)
                     {
                         int8_t ker_a1 = *ker_a++;
@@ -322,6 +557,7 @@ riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
                 im2col_buf_start_s16 = buffer_a;
                 im2col_buf = (int8_t *)buffer_a + aligned_rhs_cols * 2;
                 lhs_rows = 0;
+    #endif
             }
             filter_data_ptr += output_ch_per_group * rhs_cols;
             bias_data_ptr += output_ch_per_group;
