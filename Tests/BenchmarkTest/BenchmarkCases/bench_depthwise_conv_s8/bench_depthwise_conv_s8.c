@@ -26,6 +26,9 @@
 #include "TestData/depthwise_2/test_data.h"
 #include "TestData/depthwise_dilation/test_data.h"
 #include "TestData/depthwise_mult_batches/test_data.h"
+#include "TestData/depthwise_kernel_3x3/test_data.h"
+#include "TestData/depthwise_eq_in_out_ch/test_data.h"
+#include "TestData/depthwise_null_bias_1/test_data.h"
 
 static inline const int32_t *get_bias_address(const int32_t *bias, int32_t size)
 {
@@ -224,6 +227,211 @@ static void bench_depthwise_conv_s8_dilation(void)
               { (void)0; });
 }
 
+/* 3x3 specialized path: ch_mult=1, 3x3 kernel, pad<=1, batch=1, dilation=1
+ * -> riscv_depthwise_conv_3x3_s8 (DSP optimized) */
+static void bench_depthwise_conv_s8_kernel_3x3(void)
+{
+    int8_t output[DEPTHWISE_KERNEL_3X3_DST_SIZE];
+
+    cmsis_nn_context ctx;
+    cmsis_nn_dw_conv_params dw_conv_params;
+    cmsis_nn_per_channel_quant_params quant_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims bias_dims = {};
+    cmsis_nn_dims output_dims;
+
+    const int32_t *bias_data = get_bias_address(depthwise_kernel_3x3_biases, DEPTHWISE_KERNEL_3X3_OUT_CH);
+    const int8_t *kernel_data = depthwise_kernel_3x3_weights;
+    const int8_t *input_data = depthwise_kernel_3x3_input;
+
+    input_dims.n = DEPTHWISE_KERNEL_3X3_INPUT_BATCHES;
+    input_dims.w = DEPTHWISE_KERNEL_3X3_INPUT_W;
+    input_dims.h = DEPTHWISE_KERNEL_3X3_INPUT_H;
+    input_dims.c = DEPTHWISE_KERNEL_3X3_IN_CH;
+    filter_dims.w = DEPTHWISE_KERNEL_3X3_FILTER_X;
+    filter_dims.h = DEPTHWISE_KERNEL_3X3_FILTER_Y;
+    output_dims.w = DEPTHWISE_KERNEL_3X3_OUTPUT_W;
+    output_dims.h = DEPTHWISE_KERNEL_3X3_OUTPUT_H;
+    output_dims.c = DEPTHWISE_KERNEL_3X3_OUT_CH;
+
+    dw_conv_params.padding.w = DEPTHWISE_KERNEL_3X3_PAD_X;
+    dw_conv_params.padding.h = DEPTHWISE_KERNEL_3X3_PAD_Y;
+    dw_conv_params.stride.w = DEPTHWISE_KERNEL_3X3_STRIDE_X;
+    dw_conv_params.stride.h = DEPTHWISE_KERNEL_3X3_STRIDE_Y;
+    dw_conv_params.dilation.w = DEPTHWISE_KERNEL_3X3_DILATION_X;
+    dw_conv_params.dilation.h = DEPTHWISE_KERNEL_3X3_DILATION_Y;
+    dw_conv_params.ch_mult = DEPTHWISE_KERNEL_3X3_CH_MULT;
+    dw_conv_params.input_offset = DEPTHWISE_KERNEL_3X3_INPUT_OFFSET;
+    dw_conv_params.output_offset = DEPTHWISE_KERNEL_3X3_OUTPUT_OFFSET;
+    dw_conv_params.activation.min = DEPTHWISE_KERNEL_3X3_OUT_ACTIVATION_MIN;
+    dw_conv_params.activation.max = DEPTHWISE_KERNEL_3X3_OUT_ACTIVATION_MAX;
+    quant_params.multiplier = (int32_t *)depthwise_kernel_3x3_output_mult;
+    quant_params.shift = (int32_t *)depthwise_kernel_3x3_output_shift;
+
+    int32_t buf_size =
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+    ctx.buf = malloc(buf_size);
+    ctx.size = 0;
+
+    BENCH_RUN("depthwise_conv_s8_kernel_3x3",
+              { (void)0; },
+              {
+                  riscv_depthwise_conv_wrapper_s8(&ctx,
+                                                  &dw_conv_params,
+                                                  &quant_params,
+                                                  &input_dims,
+                                                  input_data,
+                                                  &filter_dims,
+                                                  kernel_data,
+                                                  &bias_dims,
+                                                  bias_data,
+                                                  &output_dims,
+                                                  output);
+              },
+              {
+                  if (ctx.buf)
+                  {
+                      memset(ctx.buf, 0, buf_size);
+                      free(ctx.buf);
+                  }
+              });
+}
+
+/* opt path: ch_mult=1, non-3x3 kernel, batch=1, dilation=1
+ * -> riscv_depthwise_conv_s8_opt (DSP optimized, im2col + SMLAD) */
+static void bench_depthwise_conv_s8_eq_in_out_ch(void)
+{
+    int8_t output[DEPTHWISE_EQ_IN_OUT_CH_DST_SIZE];
+
+    cmsis_nn_context ctx;
+    cmsis_nn_dw_conv_params dw_conv_params;
+    cmsis_nn_per_channel_quant_params quant_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims bias_dims = {};
+    cmsis_nn_dims output_dims;
+
+    const int32_t *bias_data = get_bias_address(depthwise_eq_in_out_ch_biases, DEPTHWISE_EQ_IN_OUT_CH_OUT_CH);
+    const int8_t *kernel_data = depthwise_eq_in_out_ch_weights;
+    const int8_t *input_data = depthwise_eq_in_out_ch_input;
+
+    input_dims.n = DEPTHWISE_EQ_IN_OUT_CH_INPUT_BATCHES;
+    input_dims.w = DEPTHWISE_EQ_IN_OUT_CH_INPUT_W;
+    input_dims.h = DEPTHWISE_EQ_IN_OUT_CH_INPUT_H;
+    input_dims.c = DEPTHWISE_EQ_IN_OUT_CH_IN_CH;
+    filter_dims.w = DEPTHWISE_EQ_IN_OUT_CH_FILTER_X;
+    filter_dims.h = DEPTHWISE_EQ_IN_OUT_CH_FILTER_Y;
+    output_dims.w = DEPTHWISE_EQ_IN_OUT_CH_OUTPUT_W;
+    output_dims.h = DEPTHWISE_EQ_IN_OUT_CH_OUTPUT_H;
+    output_dims.c = DEPTHWISE_EQ_IN_OUT_CH_OUT_CH;
+
+    dw_conv_params.padding.w = DEPTHWISE_EQ_IN_OUT_CH_PAD_X;
+    dw_conv_params.padding.h = DEPTHWISE_EQ_IN_OUT_CH_PAD_Y;
+    dw_conv_params.stride.w = DEPTHWISE_EQ_IN_OUT_CH_STRIDE_X;
+    dw_conv_params.stride.h = DEPTHWISE_EQ_IN_OUT_CH_STRIDE_Y;
+    dw_conv_params.dilation.w = DEPTHWISE_EQ_IN_OUT_CH_DILATION_X;
+    dw_conv_params.dilation.h = DEPTHWISE_EQ_IN_OUT_CH_DILATION_Y;
+    dw_conv_params.ch_mult = DEPTHWISE_EQ_IN_OUT_CH_CH_MULT;
+    dw_conv_params.input_offset = DEPTHWISE_EQ_IN_OUT_CH_INPUT_OFFSET;
+    dw_conv_params.output_offset = DEPTHWISE_EQ_IN_OUT_CH_OUTPUT_OFFSET;
+    dw_conv_params.activation.min = DEPTHWISE_EQ_IN_OUT_CH_OUT_ACTIVATION_MIN;
+    dw_conv_params.activation.max = DEPTHWISE_EQ_IN_OUT_CH_OUT_ACTIVATION_MAX;
+    quant_params.multiplier = (int32_t *)depthwise_eq_in_out_ch_output_mult;
+    quant_params.shift = (int32_t *)depthwise_eq_in_out_ch_output_shift;
+
+    int32_t buf_size =
+        riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
+    ctx.buf = malloc(buf_size);
+    ctx.size = 0;
+
+    BENCH_RUN("depthwise_conv_s8_eq_in_out_ch",
+              { (void)0; },
+              {
+                  riscv_depthwise_conv_wrapper_s8(&ctx,
+                                                  &dw_conv_params,
+                                                  &quant_params,
+                                                  &input_dims,
+                                                  input_data,
+                                                  &filter_dims,
+                                                  kernel_data,
+                                                  &bias_dims,
+                                                  bias_data,
+                                                  &output_dims,
+                                                  output);
+              },
+              {
+                  if (ctx.buf)
+                  {
+                      memset(ctx.buf, 0, buf_size);
+                      free(ctx.buf);
+                  }
+              });
+}
+
+/* ch_mult=8 (multiple of 4), batch=1, dilation=1
+ * -> depthwise_conv_s8_mult_4 (no DSP optimization) */
+static void bench_depthwise_conv_s8_null_bias_1(void)
+{
+    int8_t output[DEPTHWISE_NULL_BIAS_1_DST_SIZE];
+
+    cmsis_nn_context ctx;
+    cmsis_nn_dw_conv_params dw_conv_params;
+    cmsis_nn_per_channel_quant_params quant_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims bias_dims = {};
+    cmsis_nn_dims output_dims;
+
+    const int32_t *bias_data = get_bias_address(depthwise_null_bias_1_biases, DEPTHWISE_NULL_BIAS_1_OUT_CH);
+    const int8_t *kernel_data = depthwise_null_bias_1_weights;
+    const int8_t *input_data = depthwise_null_bias_1_input;
+
+    input_dims.n = DEPTHWISE_NULL_BIAS_1_INPUT_BATCHES;
+    input_dims.w = DEPTHWISE_NULL_BIAS_1_INPUT_W;
+    input_dims.h = DEPTHWISE_NULL_BIAS_1_INPUT_H;
+    input_dims.c = DEPTHWISE_NULL_BIAS_1_IN_CH;
+    filter_dims.w = DEPTHWISE_NULL_BIAS_1_FILTER_X;
+    filter_dims.h = DEPTHWISE_NULL_BIAS_1_FILTER_Y;
+    output_dims.w = DEPTHWISE_NULL_BIAS_1_OUTPUT_W;
+    output_dims.h = DEPTHWISE_NULL_BIAS_1_OUTPUT_H;
+    output_dims.c = DEPTHWISE_NULL_BIAS_1_OUT_CH;
+
+    dw_conv_params.padding.w = DEPTHWISE_NULL_BIAS_1_PAD_X;
+    dw_conv_params.padding.h = DEPTHWISE_NULL_BIAS_1_PAD_Y;
+    dw_conv_params.stride.w = DEPTHWISE_NULL_BIAS_1_STRIDE_X;
+    dw_conv_params.stride.h = DEPTHWISE_NULL_BIAS_1_STRIDE_Y;
+    dw_conv_params.dilation.w = DEPTHWISE_NULL_BIAS_1_DILATION_X;
+    dw_conv_params.dilation.h = DEPTHWISE_NULL_BIAS_1_DILATION_Y;
+    dw_conv_params.ch_mult = DEPTHWISE_NULL_BIAS_1_CH_MULT;
+    dw_conv_params.input_offset = DEPTHWISE_NULL_BIAS_1_INPUT_OFFSET;
+    dw_conv_params.output_offset = DEPTHWISE_NULL_BIAS_1_OUTPUT_OFFSET;
+    dw_conv_params.activation.min = DEPTHWISE_NULL_BIAS_1_OUT_ACTIVATION_MIN;
+    dw_conv_params.activation.max = DEPTHWISE_NULL_BIAS_1_OUT_ACTIVATION_MAX;
+    quant_params.multiplier = (int32_t *)depthwise_null_bias_1_output_mult;
+    quant_params.shift = (int32_t *)depthwise_null_bias_1_output_shift;
+
+    ctx.buf = NULL;
+    ctx.size = 0;
+
+    BENCH_RUN("depthwise_conv_s8_null_bias_1",
+              { (void)0; },
+              {
+                  riscv_depthwise_conv_wrapper_s8(&ctx,
+                                                  &dw_conv_params,
+                                                  &quant_params,
+                                                  &input_dims,
+                                                  input_data,
+                                                  &filter_dims,
+                                                  kernel_data,
+                                                  &bias_dims,
+                                                  bias_data,
+                                                  &output_dims,
+                                                  output);
+              },
+              { (void)0; });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: depthwise_conv_s8\n");
@@ -235,5 +443,8 @@ int main(void)
     bench_depthwise_conv_s8_depthwise_2();
     bench_depthwise_conv_s8_mult_batches();
     bench_depthwise_conv_s8_dilation();
+    bench_depthwise_conv_s8_kernel_3x3();
+    bench_depthwise_conv_s8_eq_in_out_ch();
+    bench_depthwise_conv_s8_null_bias_1();
     return 0;
 }
