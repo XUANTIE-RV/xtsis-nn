@@ -217,7 +217,8 @@ riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
 
     #if defined(RISCV_MATH_DSP)
                     {
-                        /* SMAQA path: zero-pad the tail of im2col row to aligned boundary */
+                        /* Zero-pad the tail to align the next row's start address.
+                         * The inner loops iterate exactly rhs_cols elements (not aligned_rhs_cols) */
                         riscv_memset_s8(im2col_buf, 0, aligned_rhs_cols - rhs_cols);
                         im2col_buf += aligned_rhs_cols - rhs_cols;
 
