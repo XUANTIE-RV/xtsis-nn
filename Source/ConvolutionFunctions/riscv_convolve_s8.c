@@ -143,8 +143,10 @@ riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
         /* This part implements the im2col function */
         for (int32_t i_group = 0; i_group < groups; i_group++)
         {
+#if defined(RISCV_MATH_DSP)
             const int32_t *group_mult_start = output_mult_ptr;
             const int32_t *group_shift_start = output_shift_ptr;
+#endif
             int8_t *out = output_data + i_group * output_ch_per_group;
             for (int i_out_y = 0; i_out_y < output_y; i_out_y++)
             {
@@ -397,7 +399,7 @@ riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
                                 output_shift_ptr++;
                             }
 
-                            out = out_0 + output_ch;
+                            out += 2 * output_ch;
 
                             /* Reset output_mult_ptr and output_shift_ptr for next pair */
                             output_mult_ptr = group_mult_start;
