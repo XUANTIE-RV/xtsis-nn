@@ -27,6 +27,10 @@
 #include "TestData/conv_2/test_data.h"
 #include "TestData/conv_3/test_data.h"
 #include "TestData/stride2pad1/test_data.h"
+#include "TestData/grouped_conv_1/test_data.h"
+#include "TestData/grouped_conv_2/test_data.h"
+#include "TestData/grouped_conv_3/test_data.h"
+#include "TestData/grouped_conv_4/test_data.h"
 
 static void bench_convolve_s8_basic(void)
 {
@@ -304,6 +308,282 @@ static void bench_convolve_s8_conv_3(void)
               });
 }
 
+static void bench_grouped_convolve_s8_1(void)
+{
+    int8_t output[GROUPED_CONV_1_DST_SIZE];
+
+    cmsis_nn_context ctx;
+    cmsis_nn_conv_params conv_params;
+    cmsis_nn_per_channel_quant_params quant_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims bias_dims;
+    cmsis_nn_dims output_dims;
+
+    const int32_t *bias_data = grouped_conv_1_biases;
+    const int8_t *kernel_data = grouped_conv_1_weights;
+    const int8_t *input_data = grouped_conv_1_input;
+
+    input_dims.n = GROUPED_CONV_1_INPUT_BATCHES;
+    input_dims.w = GROUPED_CONV_1_INPUT_W;
+    input_dims.h = GROUPED_CONV_1_INPUT_H;
+    input_dims.c = GROUPED_CONV_1_IN_CH;
+    filter_dims.w = GROUPED_CONV_1_FILTER_X;
+    filter_dims.h = GROUPED_CONV_1_FILTER_Y;
+    filter_dims.c = GROUPED_CONV_1_FILTER_CH;
+    output_dims.w = GROUPED_CONV_1_OUTPUT_W;
+    output_dims.h = GROUPED_CONV_1_OUTPUT_H;
+    output_dims.c = GROUPED_CONV_1_OUT_CH;
+
+    conv_params.padding.w = GROUPED_CONV_1_PAD_X;
+    conv_params.padding.h = GROUPED_CONV_1_PAD_Y;
+    conv_params.stride.w = GROUPED_CONV_1_STRIDE_X;
+    conv_params.stride.h = GROUPED_CONV_1_STRIDE_Y;
+    conv_params.dilation.w = GROUPED_CONV_1_DILATION_X;
+    conv_params.dilation.h = GROUPED_CONV_1_DILATION_Y;
+    conv_params.input_offset = GROUPED_CONV_1_INPUT_OFFSET;
+    conv_params.output_offset = GROUPED_CONV_1_OUTPUT_OFFSET;
+    conv_params.activation.min = GROUPED_CONV_1_OUT_ACTIVATION_MIN;
+    conv_params.activation.max = GROUPED_CONV_1_OUT_ACTIVATION_MAX;
+    quant_params.multiplier = (int32_t *)grouped_conv_1_output_mult;
+    quant_params.shift = (int32_t *)grouped_conv_1_output_shift;
+
+    int32_t buf_size = riscv_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
+    ctx.buf = malloc(buf_size);
+    ctx.size = 0;
+
+    BENCH_RUN("grouped_convolve_s8_1",
+              { (void)0; },
+              {
+                  riscv_convolve_s8(&ctx,
+                                    &conv_params,
+                                    &quant_params,
+                                    &input_dims,
+                                    input_data,
+                                    &filter_dims,
+                                    kernel_data,
+                                    &bias_dims,
+                                    bias_data,
+                                    NULL,
+                                    &output_dims,
+                                    output);
+              },
+              {
+                  if (ctx.buf)
+                  {
+                      memset(ctx.buf, 0, buf_size);
+                      free(ctx.buf);
+                  }
+              });
+}
+
+static void bench_grouped_convolve_s8_2(void)
+{
+    int8_t output[GROUPED_CONV_2_DST_SIZE];
+
+    cmsis_nn_context ctx;
+    cmsis_nn_conv_params conv_params;
+    cmsis_nn_per_channel_quant_params quant_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims bias_dims;
+    cmsis_nn_dims output_dims;
+
+    const int32_t *bias_data = grouped_conv_2_biases;
+    const int8_t *kernel_data = grouped_conv_2_weights;
+    const int8_t *input_data = grouped_conv_2_input;
+
+    input_dims.n = GROUPED_CONV_2_INPUT_BATCHES;
+    input_dims.w = GROUPED_CONV_2_INPUT_W;
+    input_dims.h = GROUPED_CONV_2_INPUT_H;
+    input_dims.c = GROUPED_CONV_2_IN_CH;
+    filter_dims.w = GROUPED_CONV_2_FILTER_X;
+    filter_dims.h = GROUPED_CONV_2_FILTER_Y;
+    filter_dims.c = GROUPED_CONV_2_FILTER_CH;
+    output_dims.w = GROUPED_CONV_2_OUTPUT_W;
+    output_dims.h = GROUPED_CONV_2_OUTPUT_H;
+    output_dims.c = GROUPED_CONV_2_OUT_CH;
+
+    conv_params.padding.w = GROUPED_CONV_2_PAD_X;
+    conv_params.padding.h = GROUPED_CONV_2_PAD_Y;
+    conv_params.stride.w = GROUPED_CONV_2_STRIDE_X;
+    conv_params.stride.h = GROUPED_CONV_2_STRIDE_Y;
+    conv_params.dilation.w = GROUPED_CONV_2_DILATION_X;
+    conv_params.dilation.h = GROUPED_CONV_2_DILATION_Y;
+    conv_params.input_offset = GROUPED_CONV_2_INPUT_OFFSET;
+    conv_params.output_offset = GROUPED_CONV_2_OUTPUT_OFFSET;
+    conv_params.activation.min = GROUPED_CONV_2_OUT_ACTIVATION_MIN;
+    conv_params.activation.max = GROUPED_CONV_2_OUT_ACTIVATION_MAX;
+    quant_params.multiplier = (int32_t *)grouped_conv_2_output_mult;
+    quant_params.shift = (int32_t *)grouped_conv_2_output_shift;
+
+    int32_t buf_size = riscv_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
+    ctx.buf = malloc(buf_size);
+    ctx.size = 0;
+
+    BENCH_RUN("grouped_convolve_s8_2",
+              { (void)0; },
+              {
+                  riscv_convolve_s8(&ctx,
+                                    &conv_params,
+                                    &quant_params,
+                                    &input_dims,
+                                    input_data,
+                                    &filter_dims,
+                                    kernel_data,
+                                    &bias_dims,
+                                    bias_data,
+                                    NULL,
+                                    &output_dims,
+                                    output);
+              },
+              {
+                  if (ctx.buf)
+                  {
+                      memset(ctx.buf, 0, buf_size);
+                      free(ctx.buf);
+                  }
+              });
+}
+
+static void bench_grouped_convolve_s8_3(void)
+{
+    int8_t output[GROUPED_CONV_3_DST_SIZE];
+
+    cmsis_nn_context ctx;
+    cmsis_nn_conv_params conv_params;
+    cmsis_nn_per_channel_quant_params quant_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims bias_dims;
+    cmsis_nn_dims output_dims;
+
+    const int32_t *bias_data = grouped_conv_3_biases;
+    const int8_t *kernel_data = grouped_conv_3_weights;
+    const int8_t *input_data = grouped_conv_3_input;
+
+    input_dims.n = GROUPED_CONV_3_INPUT_BATCHES;
+    input_dims.w = GROUPED_CONV_3_INPUT_W;
+    input_dims.h = GROUPED_CONV_3_INPUT_H;
+    input_dims.c = GROUPED_CONV_3_IN_CH;
+    filter_dims.w = GROUPED_CONV_3_FILTER_X;
+    filter_dims.h = GROUPED_CONV_3_FILTER_Y;
+    filter_dims.c = GROUPED_CONV_3_FILTER_CH;
+    output_dims.w = GROUPED_CONV_3_OUTPUT_W;
+    output_dims.h = GROUPED_CONV_3_OUTPUT_H;
+    output_dims.c = GROUPED_CONV_3_OUT_CH;
+
+    conv_params.padding.w = GROUPED_CONV_3_PAD_X;
+    conv_params.padding.h = GROUPED_CONV_3_PAD_Y;
+    conv_params.stride.w = GROUPED_CONV_3_STRIDE_X;
+    conv_params.stride.h = GROUPED_CONV_3_STRIDE_Y;
+    conv_params.dilation.w = GROUPED_CONV_3_DILATION_X;
+    conv_params.dilation.h = GROUPED_CONV_3_DILATION_Y;
+    conv_params.input_offset = GROUPED_CONV_3_INPUT_OFFSET;
+    conv_params.output_offset = GROUPED_CONV_3_OUTPUT_OFFSET;
+    conv_params.activation.min = GROUPED_CONV_3_OUT_ACTIVATION_MIN;
+    conv_params.activation.max = GROUPED_CONV_3_OUT_ACTIVATION_MAX;
+    quant_params.multiplier = (int32_t *)grouped_conv_3_output_mult;
+    quant_params.shift = (int32_t *)grouped_conv_3_output_shift;
+
+    int32_t buf_size = riscv_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
+    ctx.buf = malloc(buf_size);
+    ctx.size = 0;
+
+    BENCH_RUN("grouped_convolve_s8_3",
+              { (void)0; },
+              {
+                  riscv_convolve_s8(&ctx,
+                                    &conv_params,
+                                    &quant_params,
+                                    &input_dims,
+                                    input_data,
+                                    &filter_dims,
+                                    kernel_data,
+                                    &bias_dims,
+                                    bias_data,
+                                    NULL,
+                                    &output_dims,
+                                    output);
+              },
+              {
+                  if (ctx.buf)
+                  {
+                      memset(ctx.buf, 0, buf_size);
+                      free(ctx.buf);
+                  }
+              });
+}
+
+static void bench_grouped_convolve_s8_4(void)
+{
+    int8_t output[GROUPED_CONV_4_DST_SIZE];
+
+    cmsis_nn_context ctx;
+    cmsis_nn_conv_params conv_params;
+    cmsis_nn_per_channel_quant_params quant_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims bias_dims;
+    cmsis_nn_dims output_dims;
+
+    const int32_t *bias_data = grouped_conv_4_biases;
+    const int8_t *kernel_data = grouped_conv_4_weights;
+    const int8_t *input_data = grouped_conv_4_input;
+
+    input_dims.n = GROUPED_CONV_4_INPUT_BATCHES;
+    input_dims.w = GROUPED_CONV_4_INPUT_W;
+    input_dims.h = GROUPED_CONV_4_INPUT_H;
+    input_dims.c = GROUPED_CONV_4_IN_CH;
+    filter_dims.w = GROUPED_CONV_4_FILTER_X;
+    filter_dims.h = GROUPED_CONV_4_FILTER_Y;
+    filter_dims.c = GROUPED_CONV_4_FILTER_CH;
+    output_dims.w = GROUPED_CONV_4_OUTPUT_W;
+    output_dims.h = GROUPED_CONV_4_OUTPUT_H;
+    output_dims.c = GROUPED_CONV_4_OUT_CH;
+
+    conv_params.padding.w = GROUPED_CONV_4_PAD_X;
+    conv_params.padding.h = GROUPED_CONV_4_PAD_Y;
+    conv_params.stride.w = GROUPED_CONV_4_STRIDE_X;
+    conv_params.stride.h = GROUPED_CONV_4_STRIDE_Y;
+    conv_params.dilation.w = GROUPED_CONV_4_DILATION_X;
+    conv_params.dilation.h = GROUPED_CONV_4_DILATION_Y;
+    conv_params.input_offset = GROUPED_CONV_4_INPUT_OFFSET;
+    conv_params.output_offset = GROUPED_CONV_4_OUTPUT_OFFSET;
+    conv_params.activation.min = GROUPED_CONV_4_OUT_ACTIVATION_MIN;
+    conv_params.activation.max = GROUPED_CONV_4_OUT_ACTIVATION_MAX;
+    quant_params.multiplier = (int32_t *)grouped_conv_4_output_mult;
+    quant_params.shift = (int32_t *)grouped_conv_4_output_shift;
+
+    int32_t buf_size = riscv_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
+    ctx.buf = malloc(buf_size);
+    ctx.size = 0;
+
+    BENCH_RUN("grouped_convolve_s8_4",
+              { (void)0; },
+              {
+                  riscv_convolve_s8(&ctx,
+                                    &conv_params,
+                                    &quant_params,
+                                    &input_dims,
+                                    input_data,
+                                    &filter_dims,
+                                    kernel_data,
+                                    &bias_dims,
+                                    bias_data,
+                                    NULL,
+                                    &output_dims,
+                                    output);
+              },
+              {
+                  if (ctx.buf)
+                  {
+                      memset(ctx.buf, 0, buf_size);
+                      free(ctx.buf);
+                  }
+              });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: convolve_s8\n");
@@ -316,5 +596,9 @@ int main(void)
     bench_convolve_s8_stride2pad1();
     bench_convolve_s8_conv_2();
     bench_convolve_s8_conv_3();
+    bench_grouped_convolve_s8_1();
+    bench_grouped_convolve_s8_2();
+    bench_grouped_convolve_s8_3();
+    bench_grouped_convolve_s8_4();
     return 0;
 }
