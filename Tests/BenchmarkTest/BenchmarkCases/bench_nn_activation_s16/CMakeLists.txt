@@ -1,0 +1,2 @@
+add_cmsis_nn_benchmark_executable(bench_nn_activation_s16)
+target_sources(bench_nn_activation_s16 PRIVATE bench_nn_activation_s16.c)
