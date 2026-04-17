@@ -1,0 +1,2 @@
+add_cmsis_nn_benchmark_executable(bench_batch_matmul_s8)
+target_sources(bench_batch_matmul_s8 PRIVATE bench_batch_matmul_s8.c)
