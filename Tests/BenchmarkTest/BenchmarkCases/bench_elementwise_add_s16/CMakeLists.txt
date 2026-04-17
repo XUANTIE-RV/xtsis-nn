@@ -1,0 +1,2 @@
+add_cmsis_nn_benchmark_executable(bench_elementwise_add_s16)
+target_sources(bench_elementwise_add_s16 PRIVATE bench_elementwise_add_s16.c)
