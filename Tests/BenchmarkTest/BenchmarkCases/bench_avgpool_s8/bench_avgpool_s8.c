@@ -168,6 +168,150 @@ static void bench_avgpool_s8_avgpooling_2(void)
               });
 }
 
+/* 1x1 filter degenerate case */
+static void bench_avgpool_s8_avgpooling_3(void)
+{
+    int8_t output[AVGPOOLING_3_OUTPUT_W * AVGPOOLING_3_OUTPUT_H * AVGPOOLING_3_BATCH_SIZE * AVGPOOLING_3_OUTPUT_C];
+
+    cmsis_nn_context ctx;
+    cmsis_nn_pool_params pool_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims output_dims;
+
+    const int8_t *input_data = avgpooling_3_input_tensor;
+
+    input_dims.n = AVGPOOLING_3_BATCH_SIZE;
+    input_dims.w = AVGPOOLING_3_INPUT_W;
+    input_dims.h = AVGPOOLING_3_INPUT_H;
+    input_dims.c = AVGPOOLING_3_INPUT_C;
+    filter_dims.w = AVGPOOLING_3_FILTER_W;
+    filter_dims.h = AVGPOOLING_3_FILTER_H;
+    output_dims.w = AVGPOOLING_3_OUTPUT_W;
+    output_dims.h = AVGPOOLING_3_OUTPUT_H;
+    output_dims.c = AVGPOOLING_3_OUTPUT_C;
+
+    pool_params.padding.w = AVGPOOLING_3_PADDING_W;
+    pool_params.padding.h = AVGPOOLING_3_PADDING_H;
+    pool_params.stride.w = AVGPOOLING_3_STRIDE_W;
+    pool_params.stride.h = AVGPOOLING_3_STRIDE_H;
+    pool_params.activation.min = AVGPOOLING_3_ACTIVATION_MIN;
+    pool_params.activation.max = AVGPOOLING_3_ACTIVATION_MAX;
+
+    ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_3_OUTPUT_W, AVGPOOLING_3_INPUT_C);
+    ctx.buf = malloc(ctx.size);
+
+    BENCH_RUN("avgpool_s8_avgpooling_3",
+              { (void)0; },
+              {
+                  riscv_avgpool_s8(
+                      &ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+              },
+              {
+                  if (ctx.buf)
+                  {
+                      memset(ctx.buf, 0, ctx.size);
+                      free(ctx.buf);
+                  }
+              });
+}
+
+/* Multi-batch case: exercises the outer batch loop */
+static void bench_avgpool_s8_avgpooling_4(void)
+{
+    int8_t output[AVGPOOLING_4_OUTPUT_W * AVGPOOLING_4_OUTPUT_H * AVGPOOLING_4_BATCH_SIZE * AVGPOOLING_4_OUTPUT_C];
+
+    cmsis_nn_context ctx;
+    cmsis_nn_pool_params pool_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims output_dims;
+
+    const int8_t *input_data = avgpooling_4_input_tensor;
+
+    input_dims.n = AVGPOOLING_4_BATCH_SIZE;
+    input_dims.w = AVGPOOLING_4_INPUT_W;
+    input_dims.h = AVGPOOLING_4_INPUT_H;
+    input_dims.c = AVGPOOLING_4_INPUT_C;
+    filter_dims.w = AVGPOOLING_4_FILTER_W;
+    filter_dims.h = AVGPOOLING_4_FILTER_H;
+    output_dims.w = AVGPOOLING_4_OUTPUT_W;
+    output_dims.h = AVGPOOLING_4_OUTPUT_H;
+    output_dims.c = AVGPOOLING_4_OUTPUT_C;
+
+    pool_params.padding.w = AVGPOOLING_4_PADDING_W;
+    pool_params.padding.h = AVGPOOLING_4_PADDING_H;
+    pool_params.stride.w = AVGPOOLING_4_STRIDE_W;
+    pool_params.stride.h = AVGPOOLING_4_STRIDE_H;
+    pool_params.activation.min = AVGPOOLING_4_ACTIVATION_MIN;
+    pool_params.activation.max = AVGPOOLING_4_ACTIVATION_MAX;
+
+    ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_4_OUTPUT_W, AVGPOOLING_4_INPUT_C);
+    ctx.buf = malloc(ctx.size);
+
+    BENCH_RUN("avgpool_s8_avgpooling_4",
+              { (void)0; },
+              {
+                  riscv_avgpool_s8(
+                      &ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+              },
+              {
+                  if (ctx.buf)
+                  {
+                      memset(ctx.buf, 0, ctx.size);
+                      free(ctx.buf);
+                  }
+              });
+}
+
+/* ReLU6 activation: exercises real MAX/MIN clamping (act=[0,6]) */
+static void bench_avgpool_s8_avgpooling_5(void)
+{
+    int8_t output[AVGPOOLING_5_OUTPUT_W * AVGPOOLING_5_OUTPUT_H * AVGPOOLING_5_BATCH_SIZE * AVGPOOLING_5_OUTPUT_C];
+
+    cmsis_nn_context ctx;
+    cmsis_nn_pool_params pool_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims output_dims;
+
+    const int8_t *input_data = avgpooling_5_input_tensor;
+
+    input_dims.n = AVGPOOLING_5_BATCH_SIZE;
+    input_dims.w = AVGPOOLING_5_INPUT_W;
+    input_dims.h = AVGPOOLING_5_INPUT_H;
+    input_dims.c = AVGPOOLING_5_INPUT_C;
+    filter_dims.w = AVGPOOLING_5_FILTER_W;
+    filter_dims.h = AVGPOOLING_5_FILTER_H;
+    output_dims.w = AVGPOOLING_5_OUTPUT_W;
+    output_dims.h = AVGPOOLING_5_OUTPUT_H;
+    output_dims.c = AVGPOOLING_5_OUTPUT_C;
+
+    pool_params.padding.w = AVGPOOLING_5_PADDING_W;
+    pool_params.padding.h = AVGPOOLING_5_PADDING_H;
+    pool_params.stride.w = AVGPOOLING_5_STRIDE_W;
+    pool_params.stride.h = AVGPOOLING_5_STRIDE_H;
+    pool_params.activation.min = AVGPOOLING_5_ACTIVATION_MIN;
+    pool_params.activation.max = AVGPOOLING_5_ACTIVATION_MAX;
+
+    ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_5_OUTPUT_W, AVGPOOLING_5_INPUT_C);
+    ctx.buf = malloc(ctx.size);
+
+    BENCH_RUN("avgpool_s8_avgpooling_5",
+              { (void)0; },
+              {
+                  riscv_avgpool_s8(
+                      &ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
+              },
+              {
+                  if (ctx.buf)
+                  {
+                      memset(ctx.buf, 0, ctx.size);
+                      free(ctx.buf);
+                  }
+              });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: avgpool_s8\n");
@@ -179,5 +323,8 @@ int main(void)
     bench_avgpool_s8_avgpooling();
     bench_avgpool_s8_avgpooling_1();
     bench_avgpool_s8_avgpooling_2();
+    bench_avgpool_s8_avgpooling_3();
+    bench_avgpool_s8_avgpooling_4();
+    bench_avgpool_s8_avgpooling_5();
     return 0;
 }
