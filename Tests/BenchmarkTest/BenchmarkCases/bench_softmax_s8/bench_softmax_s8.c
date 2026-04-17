@@ -24,6 +24,7 @@
 #include "bench_framework.h"
 
 #include "TestData/softmax/test_data.h"
+#include "TestData/softmax_classifier/test_data.h"
 
 static void bench_softmax_s8_basic(void)
 {
@@ -41,6 +42,24 @@ static void bench_softmax_s8_basic(void)
               { (void)0; });
 }
 
+/* 1000-class classifier softmax: a single row with row_size=1000.
+ * Representative of the final softmax layer in image-classification networks. */
+static void bench_softmax_s8_classifier(void)
+{
+    const int32_t num_rows = SOFTMAX_CLASSIFIER_NUM_ROWS;
+    const int32_t row_size = SOFTMAX_CLASSIFIER_ROW_SIZE;
+    const int32_t mult = SOFTMAX_CLASSIFIER_INPUT_MULT;
+    const int32_t shift = SOFTMAX_CLASSIFIER_INPUT_LEFT_SHIFT;
+    const int32_t diff_min = SOFTMAX_CLASSIFIER_DIFF_MIN;
+    const int8_t *input_data = softmax_classifier_input;
+    int8_t output[SOFTMAX_CLASSIFIER_DST_SIZE];
+
+    BENCH_RUN("softmax_s8_classifier",
+              { (void)0; },
+              { riscv_softmax_s8(input_data, num_rows, row_size, mult, shift, diff_min, output); },
+              { (void)0; });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: softmax_s8\n");
@@ -50,5 +69,6 @@ int main(void)
     printf("DSP: disabled\n");
 #endif
     bench_softmax_s8_basic();
+    bench_softmax_s8_classifier();
     return 0;
 }
