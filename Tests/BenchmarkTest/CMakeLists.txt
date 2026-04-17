@@ -120,6 +120,7 @@ add_subdirectory(BenchmarkCases/bench_convolve_1_x_n_s8)
 add_subdirectory(BenchmarkCases/bench_transpose_conv_s8)
 add_subdirectory(BenchmarkCases/bench_depthwise_conv_s8)
 add_subdirectory(BenchmarkCases/bench_ds_cnn_s_s8)
+add_subdirectory(BenchmarkCases/bench_relu_s8)
 
 # Link common dependencies.
 get_property(executables GLOBAL PROPERTY cmsis_nn_benchmark_executables)
