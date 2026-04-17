@@ -125,6 +125,8 @@ add_subdirectory(BenchmarkCases/bench_pad_s8)
 add_subdirectory(BenchmarkCases/bench_transpose_s8)
 add_subdirectory(BenchmarkCases/bench_concatenation_s8)
 add_subdirectory(BenchmarkCases/bench_maximum_minimum_s8)
+add_subdirectory(BenchmarkCases/bench_reverse_transpose_conv_s8)
+add_subdirectory(BenchmarkCases/bench_svdf_state_s16_s8)
 
 # Link common dependencies.
 get_property(executables GLOBAL PROPERTY cmsis_nn_benchmark_executables)
