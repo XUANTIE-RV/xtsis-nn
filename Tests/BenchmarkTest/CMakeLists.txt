@@ -97,6 +97,7 @@ add_subdirectory(BenchmarkCases/bench_avgpool_s8)
 add_subdirectory(BenchmarkCases/bench_fully_connected_s8)
 add_subdirectory(BenchmarkCases/bench_convolve_s8)
 add_subdirectory(BenchmarkCases/bench_convolve_1x1_s8_fast)
+add_subdirectory(BenchmarkCases/bench_convolve_1_x_n_s8)
 add_subdirectory(BenchmarkCases/bench_depthwise_conv_s8)
 add_subdirectory(BenchmarkCases/bench_ds_cnn_s_s8)
 
