@@ -40,6 +40,7 @@
 /* Alias-safe int32 type for type-punned loads, used when hardware supports misaligned access. */
 #if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
 typedef int32_t __attribute__((may_alias)) nn_alias_int32_t;
+typedef int16_t __attribute__((may_alias)) nn_alias_int16_t;
 #endif
 
 #ifdef __cplusplus
@@ -1125,7 +1126,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x4(const int8_t *in_s8)
 __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x2(const int8_t *in_s8)
 {
     int32_t val;
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    val = (int32_t)*(const nn_alias_int16_t *)in_s8;
+#else
     memcpy(&val, in_s8, 2);
+#endif
 
     return (val);
 }
