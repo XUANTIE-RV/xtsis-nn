@@ -1173,6 +1173,20 @@ __STATIC_FORCEINLINE void read_and_pad_s4(const int8_t *source, int32_t *out1, i
 }
 
 /**
+ * @brief Read 2 packed s4 bytes (4 nibbles) and pack into one int8x4 for SMAQA.
+ *        byte order matches lhs read_s8x4_ia: [b0_low, b0_high, b1_low, b1_high].
+ */
+__STATIC_FORCEINLINE int32_t read_s4x4_to_s8x4_packed(const int8_t *source)
+{
+    uint32_t v = (uint32_t)(uint16_t)(int16_t)riscv_nn_read_s8x2(source);
+    uint32_t spread = ZUNPKD810(v);                        // bytes [0, b1, 0, b0]
+    int32_t high_se = SRAI8_4((int32_t)spread);            // bytes [0, SE(b1_hi), 0, SE(b0_hi)]
+    int32_t low_shifted = (int32_t)((spread & 0x0F0F0F0Fu) << 4); // low nib into high pos
+    int32_t low_se = SRAI8_4(low_shifted);                 // bytes [0, SE(b1_lo), 0, SE(b0_lo)]
+    return (int32_t)((uint32_t)low_se | ((uint32_t)high_se << 8));
+}
+
+/**
  * @brief read and expand one s4 word into two s8 words.
  * @details   The s4 elements are not evenly aligned on the byte boundary, so 3 bytes need to be read instead of 2.
  *            In other words first nibble to read start at the middle of a byte.

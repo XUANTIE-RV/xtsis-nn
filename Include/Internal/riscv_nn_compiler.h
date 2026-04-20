@@ -220,6 +220,16 @@ __STATIC_FORCEINLINE int32_t ADD8(int32_t op1, int32_t op2)
     return result;
 }
 
+// SRAI8(x, 4): SIMD 4×int8 arithmetic shift right by 4. Each byte is
+// signed-shifted independently. Used for nibble sign-extension tricks
+// (byte containing a 4-bit signed nibble in high position → SE byte).
+__STATIC_FORCEINLINE int32_t SRAI8_4(int32_t op1)
+{
+    int32_t result;
+    __ASM volatile("srai8 %0, %1, 4" : "=r"(result) : "r"(op1));
+    return result;
+}
+
 
 // SMLALD: Dual 16-bit signed multiply with 64-bit accumulate.
 // e907 lacks the 64-bit accumulate instruction (smalda), so we use
