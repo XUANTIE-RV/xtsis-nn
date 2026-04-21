@@ -22,8 +22,8 @@
  * Title:        riscv_nn_mat_mult_nt_t_s8.c
  * Description:  Matrix multiplication support function with the right-hand-side (rhs) matrix transposed
  *
- * $Date:        30 March 2026
- * $Revision:    V.3.1.0
+ * $Date:        21 April 2026
+ * $Revision:    V.3.2.0
  *
  * Target :  RISC-V Cores
  *
@@ -64,6 +64,12 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
 {
 
 #if defined(RISCV_MATH_DSP)
+    /* SMAQA path. The outer structure precomputes
+     *   lhs_offset_contributionN = bias[j] + lhs_offset * sum_k(rhs[j][k])
+     * so the inner loop only needs dot(lhs_row, rhs_row) which SMAQA provides in
+     * one instruction per 4 MACs. No SXTB16 pack/unpack needed.
+     * Note: no 16-col unrolling — with SMAQA the 4-col loop is already 3 instr
+     * per 4 MACs; unrolling 4x blows up code size and hits I-cache on e907. */
     (void)row_address_offset;
     const int32_t rhs_off0 = rhs_cols - 4;
     const int32_t lhs_off0 = lhs_cols_offset - 4;
@@ -103,137 +109,17 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
 
             int32_t rhs_cols_idx = 0;
 
-            int32_t val0, val1, val2, val3, val4, val5;
-
-            for (; rhs_cols_idx <= (rhs_cols - 16); rhs_cols_idx += 16)
-            {
-                val1 = riscv_nn_read_s8x4_ia((const int8_t **)&rhs_ptr);
-                val2 = SXTB16(val1);
-                val0 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
-                val3 = SXTB16(val0);
-                val4 = riscv_nn_read_s8x4((const int8_t *)&rhs_ptr[rhs_off0]);
-                val1 = SXTB16_RORn(val1, 8);
-                val0 = SXTB16_RORn(val0, 8);
-
-                // 4 x MAC res00, res01
-                res00 = SMLAD(val3, val2, res00);
-                val5 = SXTB16(val4);
-                res00 = SMLAD(val0, val1, res00);
-                val4 = SXTB16_RORn(val4, 8);
-                res01 = SMLAD(val3, val5, res01);
-                res01 = SMLAD(val0, val4, res01);
-
-                // 4 x MAC res10, res11
-                val0 = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_off0]);
-                val3 = SXTB16(val0);
-                val0 = SXTB16_RORn(val0, 8);
-                res10 = SMLAD(val3, val2, res10);
-                res11 = SMLAD(val3, val5, res11);
-                res10 = SMLAD(val0, val1, res10);
-                val1 = riscv_nn_read_s8x4_ia((const int8_t **)&rhs_ptr);
-                res11 = SMLAD(val0, val4, res11);
-
-                val4 = riscv_nn_read_s8x4((const int8_t *)&rhs_ptr[rhs_off0]);
-                val2 = SXTB16(val1);
-                val0 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
-                val3 = SXTB16(val0);
-                val1 = SXTB16_RORn(val1, 8);
-                val0 = SXTB16_RORn(val0, 8);
-
-                // 4 x MAC res00, res01
-                res00 = SMLAD(val3, val2, res00);
-                val5 = SXTB16(val4);
-                res00 = SMLAD(val0, val1, res00);
-                val4 = SXTB16_RORn(val4, 8);
-                res01 = SMLAD(val3, val5, res01);
-                res01 = SMLAD(val0, val4, res01);
-
-                // 4 x MAC res10, res11
-                val0 = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_off0]);
-                val3 = SXTB16(val0);
-                val0 = SXTB16_RORn(val0, 8);
-                res10 = SMLAD(val3, val2, res10);
-                res11 = SMLAD(val3, val5, res11);
-                res10 = SMLAD(val0, val1, res10);
-                val1 = riscv_nn_read_s8x4_ia((const int8_t **)&rhs_ptr);
-                res11 = SMLAD(val0, val4, res11);
-
-                val4 = riscv_nn_read_s8x4((const int8_t *)&rhs_ptr[rhs_off0]);
-                val2 = SXTB16(val1);
-                val0 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
-                val3 = SXTB16(val0);
-                val1 = SXTB16_RORn(val1, 8);
-                val0 = SXTB16_RORn(val0, 8);
-
-                // 4 x MAC res00, res01
-                res00 = SMLAD(val3, val2, res00);
-                val5 = SXTB16(val4);
-                res00 = SMLAD(val0, val1, res00);
-                val4 = SXTB16_RORn(val4, 8);
-                res01 = SMLAD(val3, val5, res01);
-                res01 = SMLAD(val0, val4, res01);
-
-                // 4 x MAC res10, res11
-                val0 = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_off0]);
-                val3 = SXTB16(val0);
-                val0 = SXTB16_RORn(val0, 8);
-                res10 = SMLAD(val3, val2, res10);
-                res11 = SMLAD(val3, val5, res11);
-                res10 = SMLAD(val0, val1, res10);
-                val1 = riscv_nn_read_s8x4_ia((const int8_t **)&rhs_ptr);
-                res11 = SMLAD(val0, val4, res11);
-
-                val4 = riscv_nn_read_s8x4((const int8_t *)&rhs_ptr[rhs_off0]);
-                val2 = SXTB16(val1);
-                val0 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
-                val3 = SXTB16(val0);
-                val1 = SXTB16_RORn(val1, 8);
-                val0 = SXTB16_RORn(val0, 8);
-
-                // 4 x MAC res00, res01
-                res00 = SMLAD(val3, val2, res00);
-                val5 = SXTB16(val4);
-                res00 = SMLAD(val0, val1, res00);
-                val4 = SXTB16_RORn(val4, 8);
-                res01 = SMLAD(val3, val5, res01);
-                res01 = SMLAD(val0, val4, res01);
-
-                // 4 x MAC res10, res11
-                val0 = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_off0]);
-                val3 = SXTB16(val0);
-                val0 = SXTB16_RORn(val0, 8);
-                res10 = SMLAD(val3, val2, res10);
-                res11 = SMLAD(val3, val5, res11);
-                res10 = SMLAD(val0, val1, res10);
-                res11 = SMLAD(val0, val4, res11);
-            }
-
             for (; rhs_cols_idx <= (rhs_cols - 4); rhs_cols_idx += 4)
             {
-                val1 = riscv_nn_read_s8x4_ia((const int8_t **)&rhs_ptr);
-                val2 = SXTB16(val1);
-                val0 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
-                val3 = SXTB16(val0);
-                val4 = riscv_nn_read_s8x4((const int8_t *)&rhs_ptr[rhs_off0]);
-                val1 = SXTB16_RORn(val1, 8);
-                val0 = SXTB16_RORn(val0, 8);
+                int32_t rhs_0_4 = riscv_nn_read_s8x4_ia((const int8_t **)&rhs_ptr);
+                int32_t rhs_1_4 = riscv_nn_read_s8x4((const int8_t *)&rhs_ptr[rhs_off0]);
+                int32_t lhs_0_4 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+                int32_t lhs_1_4 = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_off0]);
 
-                // 4 x MAC res00, res01
-                res00 = SMLAD(val3, val2, res00);
-                val5 = SXTB16(val4);
-                res00 = SMLAD(val0, val1, res00);
-                val4 = SXTB16_RORn(val4, 8);
-                res01 = SMLAD(val3, val5, res01);
-                res01 = SMLAD(val0, val4, res01);
-
-                // 4 x MAC res10, res11
-                val0 = riscv_nn_read_s8x4((const int8_t *)&lhs_ptr[lhs_off0]);
-                val3 = SXTB16(val0);
-                val0 = SXTB16_RORn(val0, 8);
-                res10 = SMLAD(val3, val2, res10);
-                res11 = SMLAD(val3, val5, res11);
-                res10 = SMLAD(val0, val1, res10);
-                res11 = SMLAD(val0, val4, res11);
+                res00 = SMAQA(res00, lhs_0_4, rhs_0_4);
+                res01 = SMAQA(res01, lhs_0_4, rhs_1_4);
+                res10 = SMAQA(res10, lhs_1_4, rhs_0_4);
+                res11 = SMAQA(res11, lhs_1_4, rhs_1_4);
             }
 
             for (; rhs_cols_idx < rhs_cols; ++rhs_cols_idx)
@@ -297,92 +183,14 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
             int32_t res01 = lhs_offset_contribution1;
 
             int32_t rhs_cols_idx = 0;
-
-            int32_t val0, val1, val2, val3, val4, val5;
-            for (; rhs_cols_idx <= (rhs_cols - 16); rhs_cols_idx += 16)
-            {
-                val0 = riscv_nn_read_s8x4_ia((const int8_t **)&rhs_ptr);
-                val1 = riscv_nn_read_s8x4((const int8_t *)&rhs_ptr[rhs_off0]);
-                val2 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
-                val3 = SXTB16(val0);
-                val5 = SXTB16(val2);
-                val4 = SXTB16(val1);
-                val0 = SXTB16_RORn(val0, 8);
-                val2 = SXTB16_RORn(val2, 8);
-                val1 = SXTB16_RORn(val1, 8);
-
-                // 4 x MAC res00, res01
-                res00 = SMLAD(val5, val3, res00);
-                res00 = SMLAD(val2, val0, res00);
-                res01 = SMLAD(val5, val4, res01);
-                res01 = SMLAD(val2, val1, res01);
-
-                val0 = riscv_nn_read_s8x4_ia((const int8_t **)&rhs_ptr);
-                val1 = riscv_nn_read_s8x4((const int8_t *)&rhs_ptr[rhs_off0]);
-                val2 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
-                val3 = SXTB16(val0);
-                val5 = SXTB16(val2);
-                val4 = SXTB16(val1);
-                val0 = SXTB16_RORn(val0, 8);
-                val2 = SXTB16_RORn(val2, 8);
-                val1 = SXTB16_RORn(val1, 8);
-
-                // 4 x MAC res00, res01
-                res00 = SMLAD(val5, val3, res00);
-                res00 = SMLAD(val2, val0, res00);
-                res01 = SMLAD(val5, val4, res01);
-                res01 = SMLAD(val2, val1, res01);
-
-                val0 = riscv_nn_read_s8x4_ia((const int8_t **)&rhs_ptr);
-                val1 = riscv_nn_read_s8x4((const int8_t *)&rhs_ptr[rhs_off0]);
-                val2 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
-                val3 = SXTB16(val0);
-                val5 = SXTB16(val2);
-                val4 = SXTB16(val1);
-                val0 = SXTB16_RORn(val0, 8);
-                val2 = SXTB16_RORn(val2, 8);
-                val1 = SXTB16_RORn(val1, 8);
-
-                // 4 x MAC res00, res01
-                res00 = SMLAD(val5, val3, res00);
-                res00 = SMLAD(val2, val0, res00);
-                res01 = SMLAD(val5, val4, res01);
-                res01 = SMLAD(val2, val1, res01);
-
-                val0 = riscv_nn_read_s8x4_ia((const int8_t **)&rhs_ptr);
-                val1 = riscv_nn_read_s8x4((const int8_t *)&rhs_ptr[rhs_off0]);
-                val2 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
-                val3 = SXTB16(val0);
-                val5 = SXTB16(val2);
-                val4 = SXTB16(val1);
-                val0 = SXTB16_RORn(val0, 8);
-                val2 = SXTB16_RORn(val2, 8);
-                val1 = SXTB16_RORn(val1, 8);
-
-                // 4 x MAC res00, res01
-                res00 = SMLAD(val5, val3, res00);
-                res00 = SMLAD(val2, val0, res00);
-                res01 = SMLAD(val5, val4, res01);
-                res01 = SMLAD(val2, val1, res01);
-            }
-
             for (; rhs_cols_idx <= (rhs_cols - 4); rhs_cols_idx += 4)
             {
-                val0 = riscv_nn_read_s8x4_ia((const int8_t **)&rhs_ptr);
-                val1 = riscv_nn_read_s8x4((const int8_t *)&rhs_ptr[rhs_off0]);
-                val2 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
-                val3 = SXTB16(val0);
-                val5 = SXTB16(val2);
-                val4 = SXTB16(val1);
-                val0 = SXTB16_RORn(val0, 8);
-                val2 = SXTB16_RORn(val2, 8);
-                val1 = SXTB16_RORn(val1, 8);
+                int32_t rhs_0_4 = riscv_nn_read_s8x4_ia((const int8_t **)&rhs_ptr);
+                int32_t rhs_1_4 = riscv_nn_read_s8x4((const int8_t *)&rhs_ptr[rhs_off0]);
+                int32_t lhs_4 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
 
-                // 4 x MAC res00, res01
-                res00 = SMLAD(val5, val3, res00);
-                res00 = SMLAD(val2, val0, res00);
-                res01 = SMLAD(val5, val4, res01);
-                res01 = SMLAD(val2, val1, res01);
+                res00 = SMAQA(res00, lhs_4, rhs_0_4);
+                res01 = SMAQA(res01, lhs_4, rhs_1_4);
             }
 
             // Left-over accumulations
@@ -426,19 +234,36 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
         const int8_t *lhs_ptr = &lhs[0];
         int8_t *dst_ptr = &dst[0];
 
+        /* Precompute rhs_sum once for this (single) rhs row. */
+        int32_t rhs_sum = 0;
+        for (int32_t x = 0; x < rhs_cols; ++x)
+        {
+            rhs_sum += rhs[x];
+        }
+        int32_t lhs_offset_contribution = lhs_offset * rhs_sum;
+        if (bias)
+        {
+            lhs_offset_contribution += bias[rhs_rows - 1];
+        }
+
         for (int32_t lhs_rows_idx = 0; lhs_rows_idx < lhs_rows; ++lhs_rows_idx)
         {
             const int8_t *rhs_ptr = &rhs[0];
-            int32_t res00 = 0;
-            if (bias)
+            int32_t res00 = lhs_offset_contribution;
+
+            int32_t rhs_cols_idx = 0;
+            for (; rhs_cols_idx <= (rhs_cols - 4); rhs_cols_idx += 4)
             {
-                res00 = bias[rhs_rows - 1];
+                int32_t rhs_4 = riscv_nn_read_s8x4_ia((const int8_t **)&rhs_ptr);
+                int32_t lhs_4 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
+
+                res00 = SMAQA(res00, lhs_4, rhs_4);
             }
 
-            for (int32_t rhs_cols_idx = 0; rhs_cols_idx < rhs_cols; ++rhs_cols_idx)
+            for (; rhs_cols_idx < rhs_cols; ++rhs_cols_idx)
             {
                 int32_t rhs_value = rhs_ptr[0];
-                int32_t lhs_value = lhs_ptr[0] + lhs_offset;
+                int32_t lhs_value = lhs_ptr[0];
 
                 res00 += lhs_value * rhs_value;
 
