@@ -1187,6 +1187,41 @@ __STATIC_FORCEINLINE int32_t read_s4x4_to_s8x4_packed(const int8_t *source)
 }
 
 /**
+ * @brief Read 4 s4 weights starting at HIGH nibble of source[0] (nibble-shifted by 1).
+ *        Output matches read_s4x4_to_s8x4_packed's int8x4 layout:
+ *            byte 0 = SE(source[0].hi)    (weight 0)
+ *            byte 1 = SE(source[1].lo)    (weight 1)
+ *            byte 2 = SE(source[1].hi)    (weight 2)
+ *            byte 3 = SE(source[2].lo)    (weight 3)
+ *        Used when reading odd-indexed rhs rows for odd rhs_cols (nibbles straddle
+ *        the boundary byte of the previous row).
+ *        Reads 3 bytes from source. After consuming 4 weights advance source by 2
+ *        bytes (the next call reads source[2], source[3], source[4]).
+ */
+__STATIC_FORCEINLINE int32_t read_s4x4_to_s8x4_packed_hi_start(const int8_t *source)
+{
+    uint32_t b01 = (uint32_t)(uint16_t)(int16_t)riscv_nn_read_s8x2(source);
+    uint32_t b0 = b01 & 0xFFu;
+    uint32_t b1 = (b01 >> 8) & 0xFFu;
+    uint32_t b2 = (uint32_t)(uint8_t)source[2];
+
+    /* Virtual byte 0 = [weight0 in low nib | weight1 in high nib]
+     *                = (b0 >> 4)            | ((b1 & 0xF) << 4)
+     * Virtual byte 1 = [weight2 in low nib | weight3 in high nib]
+     *                = ((b1 >> 4) & 0xF)    | ((b2 & 0xF) << 4)
+     * Then apply the same unpack chain as read_s4x4_to_s8x4_packed. */
+    uint32_t vbyte0 = ((b0 >> 4) & 0x0Fu) | ((b1 & 0x0Fu) << 4);
+    uint32_t vbyte1 = ((b1 >> 4) & 0x0Fu) | ((b2 & 0x0Fu) << 4);
+    uint32_t v = vbyte0 | (vbyte1 << 8);
+
+    uint32_t spread = ZUNPKD810(v);
+    int32_t high_se = SRAI8_4((int32_t)spread);
+    int32_t low_shifted = (int32_t)((spread & 0x0F0F0F0Fu) << 4);
+    int32_t low_se = SRAI8_4(low_shifted);
+    return (int32_t)((uint32_t)low_se | ((uint32_t)high_se << 8));
+}
+
+/**
  * @brief read and expand one s4 word into two s8 words.
  * @details   The s4 elements are not evenly aligned on the byte boundary, so 3 bytes need to be read instead of 2.
  *            In other words first nibble to read start at the middle of a byte.
