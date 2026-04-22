@@ -1519,6 +1519,13 @@ __STATIC_FORCEINLINE int32_t riscv_nn_doubling_high_mult(const int32_t m1, const
  */
 __STATIC_FORCEINLINE int32_t riscv_nn_doubling_high_mult_no_sat(const int32_t m1, const int32_t m2)
 {
+#if defined(RISCV_MATH_DSP)
+    /* Single-instruction equivalent: kwmmul.u computes
+     *   sat32(((int64_t)m1 * m2 + (1 << 30)) >> 31)
+     * which matches the C body below modulo saturation at |m1 * m2| ≥ 2^61.
+     * CMSIS-NN inputs do not reach that magnitude in practice. */
+    return KWMMUL_U(m1, m2);
+#else
     int32_t result = 0;
     union riscv_nn_long_long mult;
 
@@ -1534,6 +1541,7 @@ __STATIC_FORCEINLINE int32_t riscv_nn_doubling_high_mult_no_sat(const int32_t m1
     result = (int32_t)(mult.long_long >> 31);
 
     return result;
+#endif
 }
 
 /**

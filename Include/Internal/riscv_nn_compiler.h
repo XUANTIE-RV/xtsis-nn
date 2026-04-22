@@ -230,6 +230,19 @@ __STATIC_FORCEINLINE int32_t SRAI8_4(int32_t op1)
     return result;
 }
 
+// KWMMUL_U: signed 32×32 doubled, rounded, take high word, saturating.
+// Rd = sat32(((int64_t)op1 * op2 + (1 << 30)) >> 31)
+// Single-instruction replacement for the rounded "doubling high mult" used
+// in requantization. Saturates only when |op1 * op2| ≥ 2^61, which CMSIS-NN
+// inputs do not reach in practice (multipliers ≤ INT32_MAX, accumulators
+// bounded by network size).
+__STATIC_FORCEINLINE int32_t KWMMUL_U(int32_t op1, int32_t op2)
+{
+    int32_t result;
+    __ASM volatile("kwmmul.u %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
 
 // SMLALD: Dual 16-bit signed multiply with 64-bit accumulate.
 // e907 lacks the 64-bit accumulate instruction (smalda), so we use
