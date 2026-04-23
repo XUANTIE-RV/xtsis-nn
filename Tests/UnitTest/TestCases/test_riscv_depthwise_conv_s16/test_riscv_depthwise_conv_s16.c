@@ -97,7 +97,12 @@ void dw_int16xint8_riscv_depthwise_conv_s16(void)
     int buf_size =
         riscv_depthwise_conv_wrapper_s16_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
+    /* Non-fast wrapper buffer: 0 in non-DSP build, im2col size in DSP build. */
+#if defined(RISCV_MATH_DSP)
+    TEST_ASSERT_GREATER_THAN_INT(0, buf_size);
+#else
     TEST_ASSERT_EQUAL(buf_size, 0);
+#endif
 
     ctx.buf = malloc(buf_size);
 
@@ -194,7 +199,12 @@ void dw_int16xint8_dilation_riscv_depthwise_conv_s16(void)
     int buf_size =
         riscv_depthwise_conv_wrapper_s16_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
+    /* Non-fast wrapper buffer: 0 in non-DSP build, im2col size in DSP build. */
+#if defined(RISCV_MATH_DSP)
+    TEST_ASSERT_GREATER_THAN_INT(0, buf_size);
+#else
     TEST_ASSERT_EQUAL(buf_size, 0);
+#endif
 
     ctx.buf = malloc(buf_size);
 
@@ -291,7 +301,12 @@ void dw_int16xint8_mult4_riscv_depthwise_conv_s16(void)
     int buf_size =
         riscv_depthwise_conv_wrapper_s16_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
+    /* Non-fast wrapper buffer: 0 in non-DSP build, im2col size in DSP build. */
+#if defined(RISCV_MATH_DSP)
+    TEST_ASSERT_GREATER_THAN_INT(0, buf_size);
+#else
     TEST_ASSERT_EQUAL(buf_size, 0);
+#endif
 
     ctx.buf = malloc(buf_size);
 

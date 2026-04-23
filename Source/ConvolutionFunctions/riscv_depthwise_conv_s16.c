@@ -22,8 +22,8 @@
  * Title:        riscv_depthwise_conv_s16.c
  * Description:  s16 version of depthwise convolution.
  *
- * $Date:        31 March 2026
- * $Revision:    V.2.1.0
+ * $Date:        23 April 2026
+ * $Revision:    V.2.2.0
  *
  * Target :  RISC-V Cores
  *
@@ -255,7 +255,273 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s16(const cmsis_nn_context *ctx,
     const uint16_t dilation_y = dw_conv_params->dilation.h;
 
     (void)bias_dims;
+
+#if defined(RISCV_MATH_DSP)
+    /* DSP path: only engaged when caller provides the scratch buffer (via the
+     * wrapper or an explicit size query). Falls back to the generic scalar path
+     * below when ctx->buf is NULL, so direct callers that pre-date the DSP
+     * path keep working unchanged. */
+    if (ctx != NULL && ctx->buf != NULL)
+    {
+        const int32_t input_x = input_dims->w;
+        const int32_t input_y = input_dims->h;
+        const int32_t input_ch = input_dims->c;
+        const int32_t input_batches = input_dims->n;
+        const int32_t kernel_x = filter_dims->w;
+        const int32_t kernel_y = filter_dims->h;
+        const int32_t pad_x = dw_conv_params->padding.w;
+        const int32_t pad_y = dw_conv_params->padding.h;
+        const int32_t stride_x = dw_conv_params->stride.w;
+        const int32_t stride_y = dw_conv_params->stride.h;
+        const int32_t ch_mult = dw_conv_params->ch_mult;
+        const int32_t output_ch = output_dims->c; /* == input_ch * ch_mult */
+        const int32_t output_x = output_dims->w;
+        const int32_t output_y = output_dims->h;
+        const int32_t output_activation_min = dw_conv_params->activation.min;
+        const int32_t output_activation_max = dw_conv_params->activation.max;
+        const int32_t *output_shift = quant_params->shift;
+        const int32_t *output_mult = quant_params->multiplier;
+
+        int16_t *const col_buffer_start = (int16_t *)ctx->buf;
+        const int64_t *const bias_start_pos = bias;
+        const int32_t *const out_mult_start_pos = output_mult;
+        const int32_t *const out_shift_start_pos = output_shift;
+        const int32_t num_cols = kernel_x * kernel_y;
+
+        for (int i_batch = 0; i_batch < input_batches; i_batch++)
+        {
+            for (int i_out_y = 0; i_out_y < output_y; i_out_y++)
+            {
+                const int32_t base_idx_y = (i_out_y * stride_y) - pad_y;
+                for (int i_out_x = 0; i_out_x < output_x; i_out_x++)
+                {
+                    const int32_t base_idx_x = (i_out_x * stride_x) - pad_x;
+
+                    int ker_y_start;
+                    int ker_y_end;
+                    int ker_x_start;
+                    int ker_x_end;
+                    if (dilation_x > 1)
+                    {
+                        const int32_t start_x = (-base_idx_x + dilation_x - 1) / (int32_t)dilation_x;
+                        ker_x_start = MAX(0, start_x);
+                        const int32_t end_x = (input_x - base_idx_x + dilation_x - 1) / (int32_t)dilation_x;
+                        ker_x_end = MIN(kernel_x, end_x);
+                    }
+                    else
+                    {
+                        ker_x_start = MAX(0, -base_idx_x);
+                        ker_x_end = MIN(kernel_x, input_x - base_idx_x);
+                    }
+                    if (dilation_y > 1)
+                    {
+                        const int32_t start_y = (-base_idx_y + dilation_y - 1) / (int32_t)dilation_y;
+                        ker_y_start = MAX(0, start_y);
+                        const int32_t end_y = (input_y - base_idx_y + dilation_y - 1) / (int32_t)dilation_y;
+                        ker_y_end = MIN(kernel_y, end_y);
+                    }
+                    else
+                    {
+                        ker_y_start = MAX(0, -base_idx_y);
+                        ker_y_end = MIN(kernel_y, input_y - base_idx_y);
+                    }
+
+                    /* Phase 1: build col_buffer in output-channel-major layout.
+                     *   col_buffer[kernel_pos * output_ch + oc] =
+                     *       (valid) input[spatial_idx * input_ch + oc / ch_mult]
+                     *       (OOB)   0
+                     * The ch_mult expansion lets the SMLAD inner loop below use
+                     * the same 4-output-channel tile as depthwise_conv_fast_s16
+                     * without any ch_mult-specific indexing. */
+                    int16_t *col_buffer = col_buffer_start;
+                    for (int i_ker_y = 0; i_ker_y < kernel_y; i_ker_y++)
+                    {
+                        if (i_ker_y < ker_y_start || i_ker_y >= ker_y_end)
+                        {
+                            (void)memset(col_buffer, 0, (size_t)(kernel_x * output_ch) * sizeof(int16_t));
+                            col_buffer += kernel_x * output_ch;
+                            continue;
+                        }
+                        const int32_t idx_y = base_idx_y + (int32_t)dilation_y * i_ker_y;
+                        for (int i_ker_x = 0; i_ker_x < kernel_x; i_ker_x++)
+                        {
+                            const int32_t idx_x = base_idx_x + (int32_t)dilation_x * i_ker_x;
+                            if (idx_x < 0 || idx_x >= input_x)
+                            {
+                                (void)memset(col_buffer, 0, (size_t)output_ch * sizeof(int16_t));
+                            }
+                            else
+                            {
+                                const int16_t *src = input + (idx_y * input_x + idx_x) * input_ch;
+                                if (ch_mult == 1)
+                                {
+                                    (void)memcpy(col_buffer, src, (size_t)input_ch * sizeof(int16_t));
+                                }
+                                else
+                                {
+                                    /* Expand input to output-channel-major with duplication. */
+                                    int16_t *dst = col_buffer;
+                                    for (int c = 0; c < input_ch; c++)
+                                    {
+                                        const int16_t v = src[c];
+                                        for (int m = 0; m < ch_mult; m++)
+                                        {
+                                            *dst++ = v;
+                                        }
+                                    }
+                                }
+                            }
+                            col_buffer += output_ch;
+                        }
+                    }
+
+                    /* Phase 2: SMLAD inner loop — 4 output channels × 2 kernel positions per iter.
+                     * Pattern adapted from riscv_depthwise_conv_fast_s16 (ch_mult=1) — identical
+                     * SMLAD template works because the expanded col_buffer stride is output_ch. */
+                    int32_t row_count = output_ch >> 2;
+                    int32_t row_shift = 0;
+                    bias = bias_start_pos;
+                    output_mult = out_mult_start_pos;
+                    output_shift = out_shift_start_pos;
+
+                    while (row_count)
+                    {
+                        int32_t sum_1 = 0;
+                        int32_t sum_2 = 0;
+                        int32_t sum_3 = 0;
+                        int32_t sum_4 = 0;
+
+                        const int32_t output_mult_1 = REDUCE_MULTIPLIER(output_mult[0]);
+                        const int32_t output_mult_2 = REDUCE_MULTIPLIER(output_mult[1]);
+                        const int32_t output_mult_3 = REDUCE_MULTIPLIER(output_mult[2]);
+                        const int32_t output_mult_4 = REDUCE_MULTIPLIER(output_mult[3]);
+                        output_mult += 4;
+
+                        int32_t col_count = num_cols >> 1;
+                        int16_t *col_pos = col_buffer_start + row_shift;
+                        const int8_t *row_pos = kernel + row_shift;
+                        row_shift += 4;
+
+                        while (col_count)
+                        {
+                            int32_t row_a1, row_a2, row_b1, row_b2, col_a, row_c, col_b, col_c;
+
+                            row_b1 = riscv_nn_read_s8x4(row_pos);
+                            row_a1 = riscv_nn_read_s8x4(row_pos + output_ch);
+                            col_a = riscv_nn_read_s16x2(col_pos);
+                            col_b = riscv_nn_read_s16x2(col_pos + output_ch);
+
+                            row_a2 = SXTB16(row_b1);
+                            row_b1 = SXTB16(ROR(row_b1, 8));
+                            row_b2 = SXTB16(row_a1);
+                            row_a1 = SXTB16(ROR(row_a1, 8));
+
+                            col_c = PKHBT(col_b, col_a, 16);
+                            col_a = PKHTB(col_b, col_a, 16);
+                            row_c = PKHBT(row_b2, row_a2, 16);
+                            sum_1 = SMLAD(col_c, row_c, sum_1);
+
+                            row_c = PKHBT(row_b1, row_a1, 16);
+                            sum_2 = SMLAD(col_a, row_c, sum_2);
+
+                            col_a = riscv_nn_read_s16x2(col_pos + 2);
+                            col_b = riscv_nn_read_s16x2(col_pos + output_ch + 2);
+
+                            col_c = PKHBT(col_b, col_a, 16);
+                            col_a = PKHTB(col_b, col_a, 16);
+                            row_c = PKHTB(row_a2, row_b2, 16);
+                            sum_3 = SMLAD(col_c, row_c, sum_3);
+
+                            row_c = PKHTB(row_a1, row_b1, 16);
+                            sum_4 = SMLAD(col_a, row_c, sum_4);
+
+                            row_pos += output_ch << 1;
+                            col_pos += output_ch << 1;
+                            col_count--;
+                        }
+
+                        col_count = num_cols & 0x1;
+                        while (col_count)
+                        {
+                            sum_1 += row_pos[0] * col_pos[0];
+                            sum_2 += row_pos[1] * col_pos[1];
+                            sum_3 += row_pos[2] * col_pos[2];
+                            sum_4 += row_pos[3] * col_pos[3];
+                            row_pos += output_ch;
+                            col_pos += output_ch;
+                            col_count--;
+                        }
+
+                        int64_t acc_1 = sum_1;
+                        int64_t acc_2 = sum_2;
+                        int64_t acc_3 = sum_3;
+                        int64_t acc_4 = sum_4;
+                        if (bias)
+                        {
+                            acc_1 += *bias++;
+                            acc_2 += *bias++;
+                            acc_3 += *bias++;
+                            acc_4 += *bias++;
+                        }
+
+                        int32_t result;
+                        result = riscv_nn_requantize_s64(acc_1, output_mult_1, *output_shift++);
+                        result = MAX(result, output_activation_min);
+                        result = MIN(result, output_activation_max);
+                        *output++ = (int16_t)result;
+
+                        result = riscv_nn_requantize_s64(acc_2, output_mult_2, *output_shift++);
+                        result = MAX(result, output_activation_min);
+                        result = MIN(result, output_activation_max);
+                        *output++ = (int16_t)result;
+
+                        result = riscv_nn_requantize_s64(acc_3, output_mult_3, *output_shift++);
+                        result = MAX(result, output_activation_min);
+                        result = MIN(result, output_activation_max);
+                        *output++ = (int16_t)result;
+
+                        result = riscv_nn_requantize_s64(acc_4, output_mult_4, *output_shift++);
+                        result = MAX(result, output_activation_min);
+                        result = MIN(result, output_activation_max);
+                        *output++ = (int16_t)result;
+
+                        row_count--;
+                    }
+
+                    /* output_ch % 4 leftover: per-channel scalar (up to 3 iterations) */
+                    row_count = output_ch & 0x3;
+                    while (row_count)
+                    {
+                        int16_t *col_pos = col_buffer_start + row_shift;
+                        const int8_t *row_pos = kernel + row_shift;
+                        int32_t sum = 0;
+                        for (int i = 0; i < num_cols; i++)
+                        {
+                            sum += row_pos[i * output_ch] * col_pos[i * output_ch];
+                        }
+                        int64_t acc = sum;
+                        if (bias)
+                        {
+                            acc += *bias++;
+                        }
+                        int32_t result = riscv_nn_requantize_s64(acc, REDUCE_MULTIPLIER(*output_mult), *output_shift++);
+                        output_mult++;
+                        result = MAX(result, output_activation_min);
+                        result = MIN(result, output_activation_max);
+                        *output++ = (int16_t)result;
+                        row_shift += 1;
+                        row_count--;
+                    }
+                }
+            }
+            input += input_x * input_y * input_ch;
+        }
+
+        return RISCV_CMSIS_NN_SUCCESS;
+    }
+#else
     (void)ctx;
+#endif
 
     depthwise_conv_s16_generic_s16(input,
                                    input_dims->n,

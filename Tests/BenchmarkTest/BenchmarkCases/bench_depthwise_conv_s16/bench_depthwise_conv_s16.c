@@ -82,8 +82,10 @@ static inline const int64_t *get_bias_s64_address(const int64_t *bias, int32_t s
         quant_params.multiplier = (int32_t *)suffix##_output_mult;                                                     \
         quant_params.shift = (int32_t *)suffix##_output_shift;                                                         \
                                                                                                                        \
-        ctx.buf = NULL;                                                                                                \
-        ctx.size = 0;                                                                                                  \
+        int buf_size = riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp(                                           \
+            &dw_conv_params, &input_dims, &filter_dims, &output_dims);                                                 \
+        ctx.buf = buf_size > 0 ? malloc(buf_size) : NULL;                                                              \
+        ctx.size = buf_size;                                                                                           \
                                                                                                                        \
         BENCH_RUN("depthwise_conv_s16_" #suffix,                                                                       \
                   { (void)0; },                                                                                        \
@@ -100,7 +102,13 @@ static inline const int64_t *get_bias_s64_address(const int64_t *bias, int32_t s
                                                &output_dims,                                                           \
                                                output);                                                                \
                   },                                                                                                   \
-                  { (void)0; });                                                                                       \
+                  {                                                                                                    \
+                      if (ctx.buf)                                                                                     \
+                      {                                                                                                \
+                          memset(ctx.buf, 0, buf_size);                                                                \
+                          free(ctx.buf);                                                                               \
+                      }                                                                                                \
+                  });                                                                                                  \
     }
 
 /* riscv_depthwise_conv_fast_s16: optimized int16 depthwise. Requires

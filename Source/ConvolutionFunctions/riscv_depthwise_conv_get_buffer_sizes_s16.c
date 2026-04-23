@@ -22,8 +22,8 @@
  * Title:        riscv_depthwise_conv_get_buffer_sizes_s16.c
  * Description:  Collection of get buffer size functions for the various s16 convolution layer functions.
  *
- * $Date:        31 March 2026
- * $Revision:    V.1.1.0
+ * $Date:        23 April 2026
+ * $Revision:    V.1.2.0
  *
  * Target :  RISC-V Cores
  *
@@ -46,6 +46,16 @@ __STATIC_INLINE int32_t riscv_depthwise_conv_fast_s16_get_buffer_size_dsp(const 
     return input_dims->c * filter_dims->w * filter_dims->h * sizeof(int16_t);
 }
 
+__STATIC_INLINE int32_t
+riscv_depthwise_conv_s16_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
+                                             const cmsis_nn_dims *input_dims,
+                                             const cmsis_nn_dims *filter_dims)
+{
+    /* Expanded output-channel-major im2col:
+     *   kernel_y * kernel_x * (input_ch * ch_mult) * sizeof(int16_t) */
+    return input_dims->c * dw_conv_params->ch_mult * filter_dims->w * filter_dims->h * (int32_t)sizeof(int16_t);
+}
+
 int32_t riscv_depthwise_conv_fast_s16_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
 {
 #if defined(RISCV_MATH_DSP)
@@ -64,14 +74,18 @@ int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size(const cmsis_nn_dw_conv_
 {
     (void)output_dims;
 
-    int32_t size = 0;
-
+#if defined(RISCV_MATH_DSP)
     if (USE_FAST_DW_CONV_S16_FUNCTION(dw_conv_params, filter_dims, input_dims))
     {
-        size = riscv_depthwise_conv_fast_s16_get_buffer_size(input_dims, filter_dims);
+        return riscv_depthwise_conv_fast_s16_get_buffer_size_dsp(input_dims, filter_dims);
     }
-
-    return size;
+    return riscv_depthwise_conv_s16_get_buffer_size_dsp(dw_conv_params, input_dims, filter_dims);
+#else
+    (void)dw_conv_params;
+    (void)input_dims;
+    (void)filter_dims;
+    return 0;
+#endif
 }
 
 int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
@@ -81,14 +95,14 @@ int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_dw_c
 {
     (void)output_dims;
 
-    int32_t size = 0;
-
     if (USE_FAST_DW_CONV_S16_FUNCTION(dw_conv_params, filter_dims, input_dims))
     {
-        size = riscv_depthwise_conv_fast_s16_get_buffer_size_dsp(input_dims, filter_dims);
+        return riscv_depthwise_conv_fast_s16_get_buffer_size_dsp(input_dims, filter_dims);
     }
 
-    return size;
+    /* Non-fast path: when DSP is available the depthwise_conv_s16 function uses
+     * an output-channel-major im2col buffer. */
+    return riscv_depthwise_conv_s16_get_buffer_size_dsp(dw_conv_params, input_dims, filter_dims);
 }
 
 /**
