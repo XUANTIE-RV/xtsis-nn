@@ -151,36 +151,12 @@ riscv_cmsis_nn_status riscv_svdf_s8(const cmsis_nn_context *ctx,
             {
                 *ptr_a = 0;
                 int32_t sum = 0;
-#if defined(RISCV_MATH_DSP)
-                // Perform matrix multiplication in blocks of four
-                int j = 0;
-                int32_t block_count = time_batches >> 2;
-                for (int i = 0; i < block_count; i++)
-                {
-                    j += 4;
-
-                    int32_t r1_1, r1_2, r2_1, r2_2;
-                    v1 = read_and_pad_reordered(v1, &r1_1, &r1_2);
-                    v2 = read_and_pad_reordered(v2, &r2_1, &r2_2);
-                    sum = SMLAD(r1_1, r2_1, sum);
-                    sum = SMLAD(r1_2, r2_2, sum);
-                }
-
-                // Process the remaining data
-                for (; j < time_batches; j++)
-                {
-                    sum += *v1 * *v2;
-                    v1++;
-                    v2++;
-                }
-#else
                 for (int j = 0; j < time_batches; j++)
                 {
                     sum += *v1 * *v2;
                     v1++;
                     v2++;
                 }
-#endif
 
                 *ptr_a = sum;
                 ptr_a++;
