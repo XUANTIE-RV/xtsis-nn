@@ -22,8 +22,8 @@
  * Title:        riscv_svdf_state_s16_s8.c
  * Description:  S8 basic SVDF layer function with s16 state tensor
  *
- * $Date:        1 April 2026
- * $Revision:    V.3.2.0
+ * $Date:        24 April 2026
+ * $Revision:    V.3.3.0
  *
  * Target :  RISC-V Cores
  *
@@ -144,34 +144,21 @@ riscv_cmsis_nn_status riscv_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
             {
                 *ptr_a = 0;
                 int32_t sum = 0;
-#if defined(RISCV_MATH_DSP)
-                // Perform matrix multiplication in blocks of two
-                int j = 0;
-                int32_t block_count = time_batches >> 1;
-                for (int i = 0; i < block_count; i++)
-                {
-                    j += 2;
-                    int32_t r1 = riscv_nn_read_q15x2_ia(&v1);
-                    int32_t r2 = riscv_nn_read_q15x2_ia(&v2);
 
-                    sum = SMLAD(r1, r2, sum);
-                }
-
-                // Process the remaining data
-                for (; j < time_batches; j++)
-                {
-                    sum += *v1 * *v2;
-                    v1++;
-                    v2++;
-                }
-#else
+                /*
+                 * Note: a SMLAD-based DSP block was removed here.
+                 * For typical SVDF workloads time_batches is very small
+                 * (2..8), so a single SMLAD per pair brings no measurable
+                 * gain while adding loop / tail overhead. The plain scalar
+                 * loop below is fully unrolled by the compiler at -Ofast
+                 * and is equal-or-faster on the E907 P-extension target.
+                 */
                 for (int j = 0; j < time_batches; j++)
                 {
                     sum += *v1 * *v2;
                     v1++;
                     v2++;
                 }
-#endif
 
                 *ptr_a = sum;
                 ptr_a++;
