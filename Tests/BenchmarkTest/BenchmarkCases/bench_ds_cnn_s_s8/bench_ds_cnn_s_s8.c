@@ -19,12 +19,58 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 #include <riscv_nnfunctions.h>
 
 #include "bench_framework.h"
+#include "bench_cycle_count.h"
 
 #include "TestData/ds_cnn_s/test_data.h"
+
+/* ----------------------------------------------------------------------
+ *  Convert avg cycles to wall-clock latency and print it.
+ *  CPU frequency comes from BENCH_CPU_FREQ_HZ defined in bench_framework.h.
+ *
+ *  Note: The platform's lightweight printf in retarget.c only supports
+ *  %s %d %u %x %lu %ld %lx %% — width / padding modifiers like %03u are
+ *  not implemented and would corrupt the output. So we manually split
+ *  the 0..999 fractional milliseconds into three decimal digits and feed
+ *  them as separate %u arguments.
+ * ---------------------------------------------------------------------- */
+static void ds_cnn_print_latency(uint32_t avg_cycles)
+{
+    const uint32_t freq_hz  = (uint32_t)BENCH_CPU_FREQ_HZ;
+    const uint32_t freq_khz = freq_hz / 1000U;
+    const uint32_t freq_mhz = freq_hz / 1000000U;
+
+    /* Use 64-bit math to keep the intermediates safe. */
+    const uint64_t cycles64 = (uint64_t)avg_cycles;
+
+    /* Microseconds (rounded). */
+    const uint64_t us       = (cycles64 + (freq_mhz / 2U)) / freq_mhz;
+    const uint32_t ms_int   = (uint32_t)(us / 1000ULL);
+    const uint32_t ms_frac  = (uint32_t)(us % 1000ULL); /* 0..999 */
+
+    /* Split the 3-digit fractional part by hand so we never need %03u. */
+    const uint32_t frac_d0 = (ms_frac / 100U) % 10U;
+    const uint32_t frac_d1 = (ms_frac / 10U)  % 10U;
+    const uint32_t frac_d2 =  ms_frac         % 10U;
+
+    printf("BENCH_LATENCY,ds_cnn_s_s8_inference,cycles=%u,freq_hz=%u,"
+           "us=%u,ms_int=%u,ms_frac=%u%u%u\n",
+           avg_cycles,
+           (unsigned)freq_hz,
+           (unsigned)us,
+           ms_int,
+           frac_d0, frac_d1, frac_d2);
+
+    printf("ds_cnn_s_s8 latency: %u.%u%u%u ms  (%u cycles @ %u kHz)\n",
+           ms_int,
+           frac_d0, frac_d1, frac_d2,
+           avg_cycles,
+           (unsigned)freq_khz);
+}
 
 /* Network buffers: word-aligned ping-pong region for layer outputs.
  * Mirrors the layout used by test_riscv_ds_cnn_s_s8. */
@@ -413,16 +459,52 @@ static void bench_ds_cnn_s_s8_inference(void)
     ctx.size = ds_cnn_s_s8_get_buffer_size();
     ctx.buf = malloc(ctx.size);
 
-    BENCH_RUN("ds_cnn_s_s8_inference",
-              { (void)0; },
-              { ds_cnn_s_inference(&ctx, in_out_buf_0, in_out_buf_1); },
-              {
-                  if (ctx.buf)
-                  {
-                      memset(ctx.buf, 0, ctx.size);
-                      free(ctx.buf);
-                  }
-              });
+    /* Inline the BENCH_RUN logic so we can both:
+     *   1. Emit the standard "BENCH_RESULT,..." line consumed by the log
+     *      parser / markdown report (identical format to BENCH_RUN macro).
+     *   2. Feed the avg cycle count to ds_cnn_print_latency() for ms output.
+     * Iteration counts (1 warmup + 5 measured) match BENCH_RUN exactly so
+     * cycle numbers stay comparable to historical logs.
+     */
+    bench_result_t result;
+    result.name = "ds_cnn_s_s8_inference";
+    result.iterations = BENCH_MEASURED_ITERATIONS;
+    result.min_cycles = UINT32_MAX;
+    result.max_cycles = 0;
+    uint64_t total_cycles = 0;
+
+    /* Warmup */
+    for (int w = 0; w < BENCH_WARMUP_ITERATIONS; w++)
+    {
+        ds_cnn_s_inference(&ctx, in_out_buf_0, in_out_buf_1);
+    }
+
+    /* Measured iterations */
+    for (uint32_t i = 0; i < BENCH_MEASURED_ITERATIONS; i++)
+    {
+        uint32_t start = bench_get_cycle();
+        ds_cnn_s_inference(&ctx, in_out_buf_0, in_out_buf_1);
+        uint32_t end = bench_get_cycle();
+        uint32_t elapsed = end - start;
+        total_cycles += elapsed;
+        if (elapsed < result.min_cycles)
+            result.min_cycles = elapsed;
+        if (elapsed > result.max_cycles)
+            result.max_cycles = elapsed;
+    }
+    result.avg_cycles = (uint32_t)(total_cycles / BENCH_MEASURED_ITERATIONS);
+
+    if (ctx.buf)
+    {
+        memset(ctx.buf, 0, ctx.size);
+        free(ctx.buf);
+    }
+
+    /* Standard BENCH_RESULT line (kept identical to BENCH_RUN output). */
+    bench_print_result(&result);
+
+    /* Additional wall-clock latency report for ds_cnn_s_s8 only. */
+    ds_cnn_print_latency(result.avg_cycles);
 }
 
 int main(void)

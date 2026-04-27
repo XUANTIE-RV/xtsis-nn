@@ -26,6 +26,11 @@
 #define BENCH_WARMUP_ITERATIONS 1
 #define BENCH_MEASURED_ITERATIONS 5
 
+/* CPU frequency used by case-specific code (e.g. bench_ds_cnn_s_s8) to
+ * convert cycle counts to wall-clock time. Default 480 MHz (D133CBS E907).
+ * Adjust this single line if the silicon runs at a different frequency. */
+#define BENCH_CPU_FREQ_HZ 480000000UL
+
 typedef struct
 {
     const char *name;
