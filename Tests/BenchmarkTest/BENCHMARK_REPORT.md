@@ -7,7 +7,7 @@
 
 ---
 
-## 测试环境
+## 一、测试环境
 
 | 项目 | 值 |
 |------|-----|
@@ -21,15 +21,27 @@
 
 ---
 
-## 整网/模型推理（端到端推理基准）
+## 二、整网/模型推理（端到端推理基准）
 
 此类用例为完整神经网络的端到端推理（包含多个算子级联），cycle 数代表跑完一次整网所需的总周期数，与单算子用例**不可直接横向比较**。
 
 > 时间换算：cycles ÷ 480 MHz（`BENCH_CPU_FREQ_HZ` 宏）
 
-| 测试用例 | 网络 | 网络说明 | 内含算子 | DSP Cycles | DSP 延迟 | No-DSP Cycles | No-DSP 延迟 | 加速比 |
-|---|---|---|---|---|---|---|---|---|
-| `ds_cnn_s_s8_inference` | DS-CNN-S | Google KWS（关键词唤醒）典型小模型，13 层级联（conv2d + 多层 depthwise_conv + avgpool + fc + softmax） | `riscv_convolve_wrapper_s8` × 多次<br>`riscv_depthwise_conv_wrapper_s8` × 多次<br>`riscv_avgpool_s8`<br>`riscv_fully_connected_s8`<br>`riscv_softmax_s8` | 4,864,917 | **10.135 ms** | 10,226,560 | 21.305 ms | **2.10x** |
+| 测试用例 | 网络 | 网络说明 | DSP Cycles | DSP 延迟 | No-DSP Cycles | No-DSP 延迟 | 加速比 |
+|---|---|---|---|---|---|---|---|
+| `ds_cnn_s_s8_inference` | DS-CNN-S | Google KWS（关键词唤醒）典型小模型，13 层级联（conv2d + 多层 depthwise_conv + avgpool + fc + softmax） | 4,864,917 | **10.135 ms** | 10,226,560 | 21.305 ms | **2.10x** |
+
+### 内含算子调用次数与单算子加速情况
+
+| 算子 | ds_cnn_s_s8 中调用次数 | 对应单算子测试 | 加速比范围 | 平均加速比 | 说明 |
+|---|---:|---|---|---|---|
+| `riscv_convolve_wrapper_s8` | 5 | `convolve_s8_*`、`convolve_1x1_s8_*`、`convolve_1_x_n_s8_*` | 1.11x ~ 2.76x | 1.49x | 二维卷积（含 1×1 快速路径、1×N 行向量优化）|
+| `riscv_depthwise_conv_wrapper_s8` | 4 | `depthwise_conv_s8_*`、`depthwise_conv_fast_s8_*` | 1.02x ~ 2.53x | 1.34x | 深度可分离卷积（含 _opt 快速路径、_fast 变体）|
+| `riscv_avgpool_s8` | 1 | `avgpool_s8_*` | 0.99x ~ 1.08x | 1.02x | int8 量化平均池化 |
+| `riscv_fully_connected_s8` | 1 | `fully_connected_s8_*`、`fc_s8_*` | 1.64x ~ 2.34x | 1.87x | int8 全连接层 |
+| `riscv_softmax_s8` | 1 | `softmax_s8_*` | 1.11x ~ 1.14x | 1.13x | int8 softmax（含 classifier 大尺寸、s16 输出变体）|
+
+> 注：单算子加速比统计来自本报告第三节、第四节，仅列出与 ds_cnn_s_s8 直接相关的算子族。加速比范围 = 该族所有 case 的 min ~ max（仅加速档）。
 
 ### 与竞品延迟对比（KWS 端到端）
 
@@ -45,7 +57,7 @@
 
 ---
 
-## 一、加速档（DSP 更快，> 1.0x，共 **149** 项）
+## 三、加速档（DSP 更快，> 1.0x，共 **149** 项）
 
 按加速比降序排列。
 
@@ -178,7 +190,7 @@
 
 ---
 
-## 二、未加速档（DSP 持平或更慢，≤ 1.0x，共 **39** 项）
+## 四、未加速档（DSP 持平或更慢，≤ 1.0x，共 **39** 项）
 
 多为纯内存搬运、激活函数、规模极小或编译器自动优化已饱和的 case。
 
@@ -226,7 +238,7 @@
 
 ---
 
-## 三、整体统计
+## 五、整体统计
 
 > 以下统计**不含**整网推理（`ds_cnn_s_s8_inference`），仅针对单算子用例。
 
