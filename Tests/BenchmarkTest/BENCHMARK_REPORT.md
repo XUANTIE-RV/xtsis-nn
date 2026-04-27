@@ -25,9 +25,23 @@
 
 此类用例为完整神经网络的端到端推理（包含多个算子级联），cycle 数代表跑完一次整网所需的总周期数，与单算子用例**不可直接横向比较**。
 
-| 测试用例 | 网络 | 网络说明 | 内含算子 | DSP Cycles | No-DSP Cycles | 加速比 |
-|---|---|---|---|---|---|---|
-| `ds_cnn_s_s8_inference` | DS-CNN-S | Google KWS（关键词唤醒）典型小模型，13 层级联（conv2d + 多层 depthwise_conv + avgpool + fc + softmax） | `riscv_convolve_wrapper_s8` × 多次<br>`riscv_depthwise_conv_wrapper_s8` × 多次<br>`riscv_avgpool_s8`<br>`riscv_fully_connected_s8`<br>`riscv_softmax_s8` | 4,859,317 | 10,226,560 | **2.10x** |
+> 时间换算：cycles ÷ 480 MHz（`BENCH_CPU_FREQ_HZ` 宏）
+
+| 测试用例 | 网络 | 网络说明 | 内含算子 | DSP Cycles | DSP 延迟 | No-DSP Cycles | No-DSP 延迟 | 加速比 |
+|---|---|---|---|---|---|---|---|---|
+| `ds_cnn_s_s8_inference` | DS-CNN-S | Google KWS（关键词唤醒）典型小模型，13 层级联（conv2d + 多层 depthwise_conv + avgpool + fc + softmax） | `riscv_convolve_wrapper_s8` × 多次<br>`riscv_depthwise_conv_wrapper_s8` × 多次<br>`riscv_avgpool_s8`<br>`riscv_fully_connected_s8`<br>`riscv_softmax_s8` | 4,864,917 | **10.135 ms** | 10,226,560 | 21.305 ms | **2.10x** |
+
+### 与竞品延迟对比（KWS 端到端）
+
+| 平台 | 频率 | 实测延迟 | 归一化到 480 MHz | 备注 |
+|---|---|---|---|---|
+| 某来 SoC | 160 MHz | 40 ms | 13.33 ms | **底线**：E907 不应慢于此 |
+| ARM Cortex-M7 (H7) | 600 MHz | 7 ms | 8.75 ms | 先进基线 |
+| **E907 (D133CBS) DSP** | **480 MHz** | **10.135 ms** | — | 当前实测，已达成底线，距 10ms 激进目标差 0.135 ms |
+| E907 (D133CBS) No-DSP | 480 MHz | 21.305 ms | — | 关闭 P 扩展时的回退路径 |
+
+- ✅ **底线（≤ 13.33 ms）已达成**：富余 3.20 ms（约 24% margin）
+- ⚠️ **激进目标（≤ 10 ms）未达成**：差 0.135 ms（约 65K cycles）
 
 ---
 
