@@ -71,7 +71,7 @@ int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size(const cmsis_nn_dw_conv_p
         if (filter_dims->w == 3 && filter_dims->h == 3 && dw_conv_params->padding.h <= 1 &&
             dw_conv_params->padding.w <= 1)
         {
-            return size;
+            return (int32_t)(input_dims->c * sizeof(int32_t));
         }
         size = riscv_depthwise_conv_s8_opt_get_buffer_size(input_dims, filter_dims);
     }
@@ -92,7 +92,7 @@ int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_dw_co
         if (filter_dims->w == 3 && filter_dims->h == 3 && dw_conv_params->padding.h <= 1 &&
             dw_conv_params->padding.w <= 1)
         {
-            return size;
+            return (int32_t)(input_dims->c * sizeof(int32_t));
         }
         size = riscv_depthwise_conv_s8_opt_get_buffer_size_dsp(input_dims, filter_dims);
     }

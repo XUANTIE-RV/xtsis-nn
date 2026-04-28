@@ -62,7 +62,6 @@ riscv_cmsis_nn_status riscv_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
                                               const cmsis_nn_dims *output_dims,
                                               int8_t *output)
 {
-    (void)ctx;
     (void)bias_dims;
 
     const int32_t input_x = input_dims->w;
@@ -92,73 +91,221 @@ riscv_cmsis_nn_status riscv_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
     {
         return RISCV_CMSIS_NN_ARG_ERROR;
     }
-    const int32_t *bias_base = bias;
+
+    /*
+     * Pre-compute adjusted bias for interior positions (all 9 kernel weights active).
+     * adjusted_bias[c] = bias[c] + input_offset * sum(kernel weights for channel c)
+     *
+     * This allows the interior MAC loop to skip the per-element input offset addition
+     * (SADD16), since the offset contribution is folded into the bias term.
+     * Falls back to the original code path when ctx->buf is NULL.
+     */
+    int32_t *adjusted_bias = (ctx->buf != NULL) ? (int32_t *)ctx->buf : NULL;
+    if (adjusted_bias)
+    {
+        for (int32_t c = 0; c < input_ch; c++)
+        {
+            int32_t ksum = 0;
+            const int8_t *kp = kernel + c;
+            for (int32_t kh = 0; kh < 3; kh++)
+            {
+                ksum += kp[0] + kp[input_ch] + kp[input_ch << 1];
+                kp += input_ch * 3;
+            }
+            adjusted_bias[c] = (bias ? bias[c] : 0) + input_offset * ksum;
+        }
+    }
+
     for (int32_t in_h = -pad_y, out_h = 0, out_idx = 0; out_h < output_y; in_h += stride_y, ++out_h)
     {
-        for (int32_t in_w = -pad_x, out_w = 0, ker_h_start = MAX(0, -in_h); out_w < output_x; in_w += stride_x, ++out_w)
+        const int32_t ker_h_start = MAX(0, -in_h);
+        const int32_t ker_h_end = MIN(3, input_y - in_h);
+        const int32_t is_interior_h = (ker_h_start == 0) && (ker_h_end == 3);
+
+        for (int32_t in_w = -pad_x, out_w = 0; out_w < output_x; in_w += stride_x, ++out_w)
         {
+            const int32_t ker_w_start = MAX(0, -in_w);
+            const int32_t is_interior = is_interior_h && (ker_w_start == 0) && (in_w + 3 <= input_x);
+
             int32_t in_ch = 0;
-            int32_t ker_w_start = MAX(0, -in_w);
 
-            bias = bias_base;
-            for (; in_ch <= (input_ch - 4); in_ch += 4)
+            if (adjusted_bias && is_interior)
             {
-                int32_t out_buff0 = 0;
-                int32_t out_buff1 = 0;
-                int32_t out_buff2 = 0;
-                int32_t out_buff3 = 0;
-                if (bias)
+                /* ---- INTERIOR PATH: no SADD16, no bounds checks ---- */
+                for (; in_ch <= (input_ch - 4); in_ch += 4)
                 {
-                    out_buff0 = *bias++;
-                    out_buff1 = *bias++;
-                    out_buff2 = *bias++;
-                    out_buff3 = *bias++;
-                }
+                    int32_t out_buff0 = adjusted_bias[in_ch + 0];
+                    int32_t out_buff1 = adjusted_bias[in_ch + 1];
+                    int32_t out_buff2 = adjusted_bias[in_ch + 2];
+                    int32_t out_buff3 = adjusted_bias[in_ch + 3];
 
-                const int8_t *input_ptr = input + (in_h + ker_h_start) * (input_ch * input_x) + in_w * input_ch + in_ch;
-                const int8_t *kernel_ptr = kernel + ker_h_start * (input_ch * 3) + in_ch;
+                    const int8_t *input_ptr = input + in_h * (input_ch * input_x) + in_w * input_ch + in_ch;
+                    const int8_t *kernel_ptr = kernel + in_ch;
+
 #if defined(RISCV_MATH_DSP)
-                const uint32_t lhs_offset_s16x2 = PKHBT(input_offset, input_offset, 16);
-
-                for (int32_t ker_h = ker_h_start; ker_h < MIN(3, input_y - in_h); ++ker_h)
-                {
-                    int32_t in_val = 0;
-                    int32_t ker_val = 0;
-                    int32_t in_01, in_23, ker_01, ker_23;
-
-                    if (ker_w_start == 0)
+                    for (int32_t ker_h = 0; ker_h < 3; ++ker_h)
                     {
+                        int32_t in_val, ker_val, in_01, in_23, ker_01, ker_23;
+
                         in_val = riscv_nn_read_s8x4(input_ptr);
                         ker_val = riscv_nn_read_s8x4(kernel_ptr);
-
                         ker_01 = SUNPKD810((uint32_t)ker_val);
                         ker_23 = SUNPKD832((uint32_t)ker_val);
-                        in_01 = SADD16(lhs_offset_s16x2, SUNPKD810((uint32_t)in_val));
-                        in_23 = SADD16(lhs_offset_s16x2, SUNPKD832((uint32_t)in_val));
-
+                        in_01 = SUNPKD810((uint32_t)in_val);
+                        in_23 = SUNPKD832((uint32_t)in_val);
                         out_buff0 = SMLABB(in_01, ker_01, out_buff0);
                         out_buff1 = SMLATT(in_01, ker_01, out_buff1);
                         out_buff2 = SMLABB(in_23, ker_23, out_buff2);
                         out_buff3 = SMLATT(in_23, ker_23, out_buff3);
-                    }
 
-                    in_val = riscv_nn_read_s8x4(input_ptr + input_ch);
-                    ker_val = riscv_nn_read_s8x4(kernel_ptr + input_ch);
+                        in_val = riscv_nn_read_s8x4(input_ptr + input_ch);
+                        ker_val = riscv_nn_read_s8x4(kernel_ptr + input_ch);
+                        ker_01 = SUNPKD810((uint32_t)ker_val);
+                        ker_23 = SUNPKD832((uint32_t)ker_val);
+                        in_01 = SUNPKD810((uint32_t)in_val);
+                        in_23 = SUNPKD832((uint32_t)in_val);
+                        out_buff0 = SMLABB(in_01, ker_01, out_buff0);
+                        out_buff1 = SMLATT(in_01, ker_01, out_buff1);
+                        out_buff2 = SMLABB(in_23, ker_23, out_buff2);
+                        out_buff3 = SMLATT(in_23, ker_23, out_buff3);
 
-                    ker_01 = SUNPKD810((uint32_t)ker_val);
-                    ker_23 = SUNPKD832((uint32_t)ker_val);
-                    in_01 = SADD16(lhs_offset_s16x2, SUNPKD810((uint32_t)in_val));
-                    in_23 = SADD16(lhs_offset_s16x2, SUNPKD832((uint32_t)in_val));
-
-                    out_buff0 = SMLABB(in_01, ker_01, out_buff0);
-                    out_buff1 = SMLATT(in_01, ker_01, out_buff1);
-                    out_buff2 = SMLABB(in_23, ker_23, out_buff2);
-                    out_buff3 = SMLATT(in_23, ker_23, out_buff3);
-
-                    if ((input_x - in_w) >= 3)
-                    {
                         in_val = riscv_nn_read_s8x4(input_ptr + (input_ch << 1));
                         ker_val = riscv_nn_read_s8x4(kernel_ptr + (input_ch << 1));
+                        ker_01 = SUNPKD810((uint32_t)ker_val);
+                        ker_23 = SUNPKD832((uint32_t)ker_val);
+                        in_01 = SUNPKD810((uint32_t)in_val);
+                        in_23 = SUNPKD832((uint32_t)in_val);
+                        out_buff0 = SMLABB(in_01, ker_01, out_buff0);
+                        out_buff1 = SMLATT(in_01, ker_01, out_buff1);
+                        out_buff2 = SMLABB(in_23, ker_23, out_buff2);
+                        out_buff3 = SMLATT(in_23, ker_23, out_buff3);
+
+                        input_ptr += (input_ch * input_x);
+                        kernel_ptr += (input_ch * 3);
+                    }
+#else
+                    for (int32_t ker_h = 0; ker_h < 3; ++ker_h)
+                    {
+                        int32_t in_val = riscv_nn_read_s8x4(input_ptr);
+                        int32_t ker_val = riscv_nn_read_s8x4(kernel_ptr);
+                        out_buff0 += (int8_t)in_val * (int8_t)ker_val;
+                        out_buff1 += (int8_t)(in_val >> 8) * (int8_t)(ker_val >> 8);
+                        out_buff2 += (int8_t)(in_val >> 16) * (int8_t)(ker_val >> 16);
+                        out_buff3 += (int8_t)(in_val >> 24) * (int8_t)(ker_val >> 24);
+
+                        in_val = riscv_nn_read_s8x4(input_ptr + input_ch);
+                        ker_val = riscv_nn_read_s8x4(kernel_ptr + input_ch);
+                        out_buff0 += (int8_t)in_val * (int8_t)ker_val;
+                        out_buff1 += (int8_t)(in_val >> 8) * (int8_t)(ker_val >> 8);
+                        out_buff2 += (int8_t)(in_val >> 16) * (int8_t)(ker_val >> 16);
+                        out_buff3 += (int8_t)(in_val >> 24) * (int8_t)(ker_val >> 24);
+
+                        in_val = riscv_nn_read_s8x4(input_ptr + (input_ch << 1));
+                        ker_val = riscv_nn_read_s8x4(kernel_ptr + (input_ch << 1));
+                        out_buff0 += (int8_t)in_val * (int8_t)ker_val;
+                        out_buff1 += (int8_t)(in_val >> 8) * (int8_t)(ker_val >> 8);
+                        out_buff2 += (int8_t)(in_val >> 16) * (int8_t)(ker_val >> 16);
+                        out_buff3 += (int8_t)(in_val >> 24) * (int8_t)(ker_val >> 24);
+
+                        input_ptr += (input_ch * input_x);
+                        kernel_ptr += (input_ch * 3);
+                    }
+#endif
+
+                    out_buff0 = riscv_nn_requantize(out_buff0, output_mult[in_ch + 0], output_shift[in_ch + 0]);
+                    out_buff1 = riscv_nn_requantize(out_buff1, output_mult[in_ch + 1], output_shift[in_ch + 1]);
+                    out_buff2 = riscv_nn_requantize(out_buff2, output_mult[in_ch + 2], output_shift[in_ch + 2]);
+                    out_buff3 = riscv_nn_requantize(out_buff3, output_mult[in_ch + 3], output_shift[in_ch + 3]);
+
+                    out_buff0 += output_offset;
+                    out_buff1 += output_offset;
+                    out_buff2 += output_offset;
+                    out_buff3 += output_offset;
+
+                    out_buff0 = MIN(MAX(out_buff0, output_activation_min), output_activation_max);
+                    out_buff1 = MIN(MAX(out_buff1, output_activation_min), output_activation_max);
+                    out_buff2 = MIN(MAX(out_buff2, output_activation_min), output_activation_max);
+                    out_buff3 = MIN(MAX(out_buff3, output_activation_min), output_activation_max);
+
+                    output[out_idx++] = (int8_t)out_buff0;
+                    output[out_idx++] = (int8_t)out_buff1;
+                    output[out_idx++] = (int8_t)out_buff2;
+                    output[out_idx++] = (int8_t)out_buff3;
+                }
+
+                // Leftover channels (interior)
+                for (; in_ch < input_ch; ++in_ch)
+                {
+                    int32_t out_buff = adjusted_bias[in_ch];
+
+                    const int8_t *input_ptr = input + in_h * (input_ch * input_x) + in_w * input_ch + in_ch;
+                    const int8_t *kernel_ptr = kernel + in_ch;
+
+                    for (int32_t ker_h = 0; ker_h < 3; ++ker_h)
+                    {
+                        out_buff += *(input_ptr) * *(kernel_ptr);
+                        out_buff += *(input_ptr + input_ch) * *(kernel_ptr + input_ch);
+                        out_buff += *(input_ptr + (input_ch << 1)) * *(kernel_ptr + (input_ch << 1));
+
+                        input_ptr += (input_ch * input_x);
+                        kernel_ptr += (input_ch * 3);
+                    }
+
+                    out_buff = riscv_nn_requantize(out_buff, output_mult[in_ch], output_shift[in_ch]);
+                    out_buff += output_offset;
+                    out_buff = MIN(MAX(out_buff, output_activation_min), output_activation_max);
+                    output[out_idx++] = (int8_t)out_buff;
+                }
+            }
+            else
+            {
+                /* ---- EDGE PATH: original code with bounds checks and SADD16 ---- */
+                const int32_t *bias_ptr = bias;
+
+                for (; in_ch <= (input_ch - 4); in_ch += 4)
+                {
+                    int32_t out_buff0 = 0;
+                    int32_t out_buff1 = 0;
+                    int32_t out_buff2 = 0;
+                    int32_t out_buff3 = 0;
+                    if (bias_ptr)
+                    {
+                        out_buff0 = bias_ptr[in_ch + 0];
+                        out_buff1 = bias_ptr[in_ch + 1];
+                        out_buff2 = bias_ptr[in_ch + 2];
+                        out_buff3 = bias_ptr[in_ch + 3];
+                    }
+
+                    const int8_t *input_ptr =
+                        input + (in_h + ker_h_start) * (input_ch * input_x) + in_w * input_ch + in_ch;
+                    const int8_t *kernel_ptr = kernel + ker_h_start * (input_ch * 3) + in_ch;
+#if defined(RISCV_MATH_DSP)
+                    const uint32_t lhs_offset_s16x2 = PKHBT(input_offset, input_offset, 16);
+
+                    for (int32_t ker_h = ker_h_start; ker_h < ker_h_end; ++ker_h)
+                    {
+                        int32_t in_val = 0;
+                        int32_t ker_val = 0;
+                        int32_t in_01, in_23, ker_01, ker_23;
+
+                        if (ker_w_start == 0)
+                        {
+                            in_val = riscv_nn_read_s8x4(input_ptr);
+                            ker_val = riscv_nn_read_s8x4(kernel_ptr);
+
+                            ker_01 = SUNPKD810((uint32_t)ker_val);
+                            ker_23 = SUNPKD832((uint32_t)ker_val);
+                            in_01 = SADD16(lhs_offset_s16x2, SUNPKD810((uint32_t)in_val));
+                            in_23 = SADD16(lhs_offset_s16x2, SUNPKD832((uint32_t)in_val));
+
+                            out_buff0 = SMLABB(in_01, ker_01, out_buff0);
+                            out_buff1 = SMLATT(in_01, ker_01, out_buff1);
+                            out_buff2 = SMLABB(in_23, ker_23, out_buff2);
+                            out_buff3 = SMLATT(in_23, ker_23, out_buff3);
+                        }
+
+                        in_val = riscv_nn_read_s8x4(input_ptr + input_ch);
+                        ker_val = riscv_nn_read_s8x4(kernel_ptr + input_ch);
 
                         ker_01 = SUNPKD810((uint32_t)ker_val);
                         ker_23 = SUNPKD832((uint32_t)ker_val);
@@ -169,108 +316,126 @@ riscv_cmsis_nn_status riscv_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
                         out_buff1 = SMLATT(in_01, ker_01, out_buff1);
                         out_buff2 = SMLABB(in_23, ker_23, out_buff2);
                         out_buff3 = SMLATT(in_23, ker_23, out_buff3);
-                    }
 
-                    input_ptr += (input_ch * input_x);
-                    kernel_ptr += (input_ch * 3);
-                }
+                        if ((input_x - in_w) >= 3)
+                        {
+                            in_val = riscv_nn_read_s8x4(input_ptr + (input_ch << 1));
+                            ker_val = riscv_nn_read_s8x4(kernel_ptr + (input_ch << 1));
+
+                            ker_01 = SUNPKD810((uint32_t)ker_val);
+                            ker_23 = SUNPKD832((uint32_t)ker_val);
+                            in_01 = SADD16(lhs_offset_s16x2, SUNPKD810((uint32_t)in_val));
+                            in_23 = SADD16(lhs_offset_s16x2, SUNPKD832((uint32_t)in_val));
+
+                            out_buff0 = SMLABB(in_01, ker_01, out_buff0);
+                            out_buff1 = SMLATT(in_01, ker_01, out_buff1);
+                            out_buff2 = SMLABB(in_23, ker_23, out_buff2);
+                            out_buff3 = SMLATT(in_23, ker_23, out_buff3);
+                        }
+
+                        input_ptr += (input_ch * input_x);
+                        kernel_ptr += (input_ch * 3);
+                    }
 
 #else
 
-                for (int32_t ker_h = ker_h_start; ker_h < MIN(3, input_y - in_h); ++ker_h)
-                {
-                    int32_t in_val = 0;
-                    int32_t ker_val = 0;
-
-                    if (ker_w_start == 0)
+                    for (int32_t ker_h = ker_h_start; ker_h < ker_h_end; ++ker_h)
                     {
-                        in_val = riscv_nn_read_s8x4(input_ptr);
-                        ker_val = riscv_nn_read_s8x4(kernel_ptr);
-                        out_buff0 += ((int8_t)in_val + input_offset) * (int8_t)ker_val;
-                        out_buff1 += ((int8_t)(in_val >> 8) + input_offset) * (int8_t)(ker_val >> 8);
-                        out_buff2 += ((int8_t)(in_val >> 16) + input_offset) * (int8_t)(ker_val >> 16);
-                        out_buff3 += ((int8_t)(in_val >> 24) + input_offset) * (int8_t)(ker_val >> 24);
-                    }
+                        int32_t in_val = 0;
+                        int32_t ker_val = 0;
 
-                    in_val = riscv_nn_read_s8x4(input_ptr + input_ch);
-                    ker_val = riscv_nn_read_s8x4(kernel_ptr + input_ch);
+                        if (ker_w_start == 0)
+                        {
+                            in_val = riscv_nn_read_s8x4(input_ptr);
+                            ker_val = riscv_nn_read_s8x4(kernel_ptr);
+                            out_buff0 += ((int8_t)in_val + input_offset) * (int8_t)ker_val;
+                            out_buff1 += ((int8_t)(in_val >> 8) + input_offset) * (int8_t)(ker_val >> 8);
+                            out_buff2 += ((int8_t)(in_val >> 16) + input_offset) * (int8_t)(ker_val >> 16);
+                            out_buff3 += ((int8_t)(in_val >> 24) + input_offset) * (int8_t)(ker_val >> 24);
+                        }
 
-                    out_buff0 += ((int8_t)in_val + input_offset) * (int8_t)ker_val;
-                    out_buff1 += ((int8_t)(in_val >> 8) + input_offset) * (int8_t)(ker_val >> 8);
-                    out_buff2 += ((int8_t)(in_val >> 16) + input_offset) * (int8_t)(ker_val >> 16);
-                    out_buff3 += ((int8_t)(in_val >> 24) + input_offset) * (int8_t)(ker_val >> 24);
-
-                    if ((input_x - in_w) >= 3)
-                    {
-                        in_val = riscv_nn_read_s8x4(input_ptr + (input_ch << 1));
-                        ker_val = riscv_nn_read_s8x4(kernel_ptr + (input_ch << 1));
+                        in_val = riscv_nn_read_s8x4(input_ptr + input_ch);
+                        ker_val = riscv_nn_read_s8x4(kernel_ptr + input_ch);
 
                         out_buff0 += ((int8_t)in_val + input_offset) * (int8_t)ker_val;
                         out_buff1 += ((int8_t)(in_val >> 8) + input_offset) * (int8_t)(ker_val >> 8);
                         out_buff2 += ((int8_t)(in_val >> 16) + input_offset) * (int8_t)(ker_val >> 16);
                         out_buff3 += ((int8_t)(in_val >> 24) + input_offset) * (int8_t)(ker_val >> 24);
-                    }
 
-                    input_ptr += (input_ch * input_x);
-                    kernel_ptr += (input_ch * 3);
-                }
+                        if ((input_x - in_w) >= 3)
+                        {
+                            in_val = riscv_nn_read_s8x4(input_ptr + (input_ch << 1));
+                            ker_val = riscv_nn_read_s8x4(kernel_ptr + (input_ch << 1));
+
+                            out_buff0 += ((int8_t)in_val + input_offset) * (int8_t)ker_val;
+                            out_buff1 += ((int8_t)(in_val >> 8) + input_offset) * (int8_t)(ker_val >> 8);
+                            out_buff2 += ((int8_t)(in_val >> 16) + input_offset) * (int8_t)(ker_val >> 16);
+                            out_buff3 += ((int8_t)(in_val >> 24) + input_offset) * (int8_t)(ker_val >> 24);
+                        }
+
+                        input_ptr += (input_ch * input_x);
+                        kernel_ptr += (input_ch * 3);
+                    }
 #endif
 
-                out_buff0 = riscv_nn_requantize(out_buff0, output_mult[in_ch + 0], output_shift[in_ch + 0]);
-                out_buff1 = riscv_nn_requantize(out_buff1, output_mult[in_ch + 1], output_shift[in_ch + 1]);
-                out_buff2 = riscv_nn_requantize(out_buff2, output_mult[in_ch + 2], output_shift[in_ch + 2]);
-                out_buff3 = riscv_nn_requantize(out_buff3, output_mult[in_ch + 3], output_shift[in_ch + 3]);
+                    out_buff0 = riscv_nn_requantize(out_buff0, output_mult[in_ch + 0], output_shift[in_ch + 0]);
+                    out_buff1 = riscv_nn_requantize(out_buff1, output_mult[in_ch + 1], output_shift[in_ch + 1]);
+                    out_buff2 = riscv_nn_requantize(out_buff2, output_mult[in_ch + 2], output_shift[in_ch + 2]);
+                    out_buff3 = riscv_nn_requantize(out_buff3, output_mult[in_ch + 3], output_shift[in_ch + 3]);
 
-                out_buff0 += output_offset;
-                out_buff1 += output_offset;
-                out_buff2 += output_offset;
-                out_buff3 += output_offset;
+                    out_buff0 += output_offset;
+                    out_buff1 += output_offset;
+                    out_buff2 += output_offset;
+                    out_buff3 += output_offset;
 
-                out_buff0 = MIN(MAX(out_buff0, output_activation_min), output_activation_max);
-                out_buff1 = MIN(MAX(out_buff1, output_activation_min), output_activation_max);
-                out_buff2 = MIN(MAX(out_buff2, output_activation_min), output_activation_max);
-                out_buff3 = MIN(MAX(out_buff3, output_activation_min), output_activation_max);
+                    out_buff0 = MIN(MAX(out_buff0, output_activation_min), output_activation_max);
+                    out_buff1 = MIN(MAX(out_buff1, output_activation_min), output_activation_max);
+                    out_buff2 = MIN(MAX(out_buff2, output_activation_min), output_activation_max);
+                    out_buff3 = MIN(MAX(out_buff3, output_activation_min), output_activation_max);
 
-                output[out_idx++] = (int8_t)out_buff0;
-                output[out_idx++] = (int8_t)out_buff1;
-                output[out_idx++] = (int8_t)out_buff2;
-                output[out_idx++] = (int8_t)out_buff3;
-            }
-
-            // Leftover
-            for (; in_ch < input_ch; ++in_ch)
-            {
-                int32_t out_buff = 0;
-                if (bias)
-                {
-                    out_buff = *bias++;
+                    output[out_idx++] = (int8_t)out_buff0;
+                    output[out_idx++] = (int8_t)out_buff1;
+                    output[out_idx++] = (int8_t)out_buff2;
+                    output[out_idx++] = (int8_t)out_buff3;
                 }
 
-                const int8_t *input_ptr = input + (in_h + ker_h_start) * (input_ch * input_x) + in_w * input_ch + in_ch;
-                const int8_t *kernel_ptr = kernel + ker_h_start * (input_ch * 3) + in_ch;
-
-                for (int32_t ker_h = ker_h_start; ker_h < MIN(3, input_y - in_h); ++ker_h)
+                // Leftover (edge)
+                for (; in_ch < input_ch; ++in_ch)
                 {
-                    if (ker_w_start == 0)
+                    int32_t out_buff = 0;
+                    if (bias)
                     {
-                        out_buff += (*(input_ptr) + input_offset) * *(kernel_ptr);
+                        out_buff = bias[in_ch];
                     }
 
-                    out_buff += (*(input_ptr + input_ch) + input_offset) * *(kernel_ptr + input_ch);
+                    const int8_t *input_ptr =
+                        input + (in_h + ker_h_start) * (input_ch * input_x) + in_w * input_ch + in_ch;
+                    const int8_t *kernel_ptr = kernel + ker_h_start * (input_ch * 3) + in_ch;
 
-                    if ((input_x - in_w) >= 3)
+                    for (int32_t ker_h = ker_h_start; ker_h < ker_h_end; ++ker_h)
                     {
-                        out_buff += (*(input_ptr + (input_ch << 1)) + input_offset) * *(kernel_ptr + (input_ch << 1));
+                        if (ker_w_start == 0)
+                        {
+                            out_buff += (*(input_ptr) + input_offset) * *(kernel_ptr);
+                        }
+
+                        out_buff += (*(input_ptr + input_ch) + input_offset) * *(kernel_ptr + input_ch);
+
+                        if ((input_x - in_w) >= 3)
+                        {
+                            out_buff +=
+                                (*(input_ptr + (input_ch << 1)) + input_offset) * *(kernel_ptr + (input_ch << 1));
+                        }
+
+                        input_ptr += (input_ch * input_x);
+                        kernel_ptr += (input_ch * 3);
                     }
 
-                    input_ptr += (input_ch * input_x);
-                    kernel_ptr += (input_ch * 3);
+                    out_buff = riscv_nn_requantize(out_buff, output_mult[in_ch], output_shift[in_ch]);
+                    out_buff += output_offset;
+                    out_buff = MIN(MAX(out_buff, output_activation_min), output_activation_max);
+                    output[out_idx++] = (int8_t)out_buff;
                 }
-
-                out_buff = riscv_nn_requantize(out_buff, output_mult[in_ch], output_shift[in_ch]);
-                out_buff += output_offset;
-                out_buff = MIN(MAX(out_buff, output_activation_min), output_activation_max);
-                output[out_idx++] = (int8_t)out_buff;
             }
         }
     }
