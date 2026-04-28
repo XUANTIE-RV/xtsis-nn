@@ -234,11 +234,22 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
         const int8_t *lhs_ptr = &lhs[0];
         int8_t *dst_ptr = &dst[0];
 
-        /* Precompute rhs_sum once for this (single) rhs row. */
+        /* Precompute rhs_sum once for this (single) rhs row.
+         * SMAQA against ones_x4 collapses 4 scalar lb+add into one instr;
+         * see comment in the rhs_rows>=2 path above for the rationale. */
         int32_t rhs_sum = 0;
-        for (int32_t x = 0; x < rhs_cols; ++x)
         {
-            rhs_sum += rhs[x];
+            const int32_t ones_x4 = 0x01010101;
+            int32_t x = 0;
+            for (; x <= (rhs_cols - 4); x += 4)
+            {
+                int32_t r_4 = riscv_nn_read_s8x4((const int8_t *)&rhs[x]);
+                rhs_sum = SMAQA(rhs_sum, r_4, ones_x4);
+            }
+            for (; x < rhs_cols; ++x)
+            {
+                rhs_sum += rhs[x];
+            }
         }
         int32_t lhs_offset_contribution = lhs_offset * rhs_sum;
         if (bias)
