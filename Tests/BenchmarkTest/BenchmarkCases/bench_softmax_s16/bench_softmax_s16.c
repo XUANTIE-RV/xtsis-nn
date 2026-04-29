@@ -71,6 +71,56 @@ static void bench_softmax_s8_s16_softmax_s8_s16(void)
               { (void)0; });
 }
 
+/* Typical softmax s16: 1 row x 1000 classes (classifier output) */
+#define TYPICAL_SOFTMAX_S16_ROWS 1
+#define TYPICAL_SOFTMAX_S16_COLS 1000
+
+static int16_t typical_softmax_s16_input[TYPICAL_SOFTMAX_S16_ROWS * TYPICAL_SOFTMAX_S16_COLS];
+static int16_t typical_softmax_s16_output[TYPICAL_SOFTMAX_S16_ROWS * TYPICAL_SOFTMAX_S16_COLS];
+
+static void bench_softmax_s16_typical(void)
+{
+    for (int i = 0; i < TYPICAL_SOFTMAX_S16_ROWS * TYPICAL_SOFTMAX_S16_COLS; i++)
+        typical_softmax_s16_input[i] = (int16_t)(i % 65536 - 32768);
+
+    const cmsis_nn_softmax_lut_s16 lut = {.exp_lut = softmax_s16_exp_lut,
+                                          .one_by_one_lut = softmax_s16_one_by_one_lut};
+
+    BENCH_RUN_SHAPE("softmax_s16_typical",
+                    "rows=" STR(TYPICAL_SOFTMAX_S16_ROWS) " cols=" STR(TYPICAL_SOFTMAX_S16_COLS),
+                    { (void)0; },
+                    {
+                        riscv_softmax_s16(typical_softmax_s16_input,
+                                          TYPICAL_SOFTMAX_S16_ROWS,
+                                          TYPICAL_SOFTMAX_S16_COLS,
+                                          1718013132, -2,
+                                          &lut,
+                                          typical_softmax_s16_output);
+                    },
+                    { (void)0; });
+}
+
+/* Typical softmax s8->s16: 1 row x 1000 classes */
+static int8_t typical_softmax_s8_s16_input[TYPICAL_SOFTMAX_S16_ROWS * TYPICAL_SOFTMAX_S16_COLS];
+
+static void bench_softmax_s8_s16_typical(void)
+{
+    for (int i = 0; i < TYPICAL_SOFTMAX_S16_ROWS * TYPICAL_SOFTMAX_S16_COLS; i++)
+        typical_softmax_s8_s16_input[i] = (int8_t)(i % 9 - 4);
+
+    BENCH_RUN_SHAPE("softmax_s8_s16_typical",
+                    "rows=" STR(TYPICAL_SOFTMAX_S16_ROWS) " cols=" STR(TYPICAL_SOFTMAX_S16_COLS),
+                    { (void)0; },
+                    {
+                        riscv_softmax_s8_s16(typical_softmax_s8_s16_input,
+                                              TYPICAL_SOFTMAX_S16_ROWS,
+                                              TYPICAL_SOFTMAX_S16_COLS,
+                                              1078071151, 19, -3968,
+                                              typical_softmax_s16_output);
+                    },
+                    { (void)0; });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: softmax_s16\n");
@@ -81,5 +131,7 @@ int main(void)
 #endif
     bench_softmax_s16_softmax_s16();
     bench_softmax_s8_s16_softmax_s8_s16();
+    bench_softmax_s16_typical();
+    bench_softmax_s8_s16_typical();
     return 0;
 }
