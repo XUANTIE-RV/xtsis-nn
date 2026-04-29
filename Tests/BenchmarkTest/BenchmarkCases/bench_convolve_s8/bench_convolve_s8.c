@@ -76,7 +76,11 @@ static void bench_convolve_s8_basic(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("convolve_s8_basic",
+    BENCH_RUN_SHAPE("convolve_s8_basic",
+                    "in=" STR(BASIC_INPUT_W) "x" STR(BASIC_INPUT_H) "x" STR(BASIC_IN_CH)
+                    " filt=" STR(BASIC_FILTER_X) "x" STR(BASIC_FILTER_Y)
+                    " stride=" STR(BASIC_STRIDE_X) "x" STR(BASIC_STRIDE_Y)
+                    " out=" STR(BASIC_OUTPUT_W) "x" STR(BASIC_OUTPUT_H) "x" STR(BASIC_OUT_CH),
               { (void)0; },
               {
                   riscv_convolve_s8(&ctx,
@@ -145,29 +149,33 @@ static void bench_convolve_s8_stride2pad1(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("convolve_s8_stride2pad1",
-              { (void)0; },
-              {
-                  riscv_convolve_s8(&ctx,
-                                    &conv_params,
-                                    &quant_params,
-                                    &input_dims,
-                                    input_data,
-                                    &filter_dims,
-                                    kernel_data,
-                                    &bias_dims,
-                                    bias_data,
-                                    NULL,
-                                    &output_dims,
-                                    output);
-              },
-              {
-                  if (ctx.buf)
-                  {
-                      memset(ctx.buf, 0, buf_size);
-                      free(ctx.buf);
-                  }
-              });
+    BENCH_RUN_SHAPE("convolve_s8_stride2pad1",
+                    "in=" STR(STRIDE2PAD1_INPUT_W) "x" STR(STRIDE2PAD1_INPUT_H) "x" STR(STRIDE2PAD1_IN_CH)
+                    " filt=" STR(STRIDE2PAD1_FILTER_X) "x" STR(STRIDE2PAD1_FILTER_Y)
+                    " stride=" STR(STRIDE2PAD1_STRIDE_X) "x" STR(STRIDE2PAD1_STRIDE_Y)
+                    " out=" STR(STRIDE2PAD1_OUTPUT_W) "x" STR(STRIDE2PAD1_OUTPUT_H) "x" STR(STRIDE2PAD1_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_convolve_s8(&ctx,
+                                          &conv_params,
+                                          &quant_params,
+                                          &input_dims,
+                                          input_data,
+                                          &filter_dims,
+                                          kernel_data,
+                                          &bias_dims,
+                                          bias_data,
+                                          NULL,
+                                          &output_dims,
+                                          output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            memset(ctx.buf, 0, buf_size);
+                            free(ctx.buf);
+                        }
+                    });
 }
 
 static void bench_convolve_s8_conv_2(void)
@@ -214,29 +222,33 @@ static void bench_convolve_s8_conv_2(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("convolve_s8_conv_2",
-              { (void)0; },
-              {
-                  riscv_convolve_s8(&ctx,
-                                    &conv_params,
-                                    &quant_params,
-                                    &input_dims,
-                                    input_data,
-                                    &filter_dims,
-                                    kernel_data,
-                                    &bias_dims,
-                                    bias_data,
-                                    NULL,
-                                    &output_dims,
-                                    output);
-              },
-              {
-                  if (ctx.buf)
-                  {
-                      memset(ctx.buf, 0, buf_size);
-                      free(ctx.buf);
-                  }
-              });
+    BENCH_RUN_SHAPE("convolve_s8_conv_2",
+                    "in=" STR(CONV_2_INPUT_W) "x" STR(CONV_2_INPUT_H) "x" STR(CONV_2_IN_CH)
+                    " filt=" STR(CONV_2_FILTER_X) "x" STR(CONV_2_FILTER_Y)
+                    " stride=" STR(CONV_2_STRIDE_X) "x" STR(CONV_2_STRIDE_Y)
+                    " out=" STR(CONV_2_OUTPUT_W) "x" STR(CONV_2_OUTPUT_H) "x" STR(CONV_2_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_convolve_s8(&ctx,
+                                          &conv_params,
+                                          &quant_params,
+                                          &input_dims,
+                                          input_data,
+                                          &filter_dims,
+                                          kernel_data,
+                                          &bias_dims,
+                                          bias_data,
+                                          NULL,
+                                          &output_dims,
+                                          output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            memset(ctx.buf, 0, buf_size);
+                            free(ctx.buf);
+                        }
+                    });
 }
 
 static void bench_convolve_s8_conv_3(void)
@@ -283,29 +295,33 @@ static void bench_convolve_s8_conv_3(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("convolve_s8_conv_3",
-              { (void)0; },
-              {
-                  riscv_convolve_s8(&ctx,
-                                    &conv_params,
-                                    &quant_params,
-                                    &input_dims,
-                                    input_data,
-                                    &filter_dims,
-                                    kernel_data,
-                                    &bias_dims,
-                                    bias_data,
-                                    NULL,
-                                    &output_dims,
-                                    output);
-              },
-              {
-                  if (ctx.buf)
-                  {
-                      memset(ctx.buf, 0, buf_size);
-                      free(ctx.buf);
-                  }
-              });
+    BENCH_RUN_SHAPE("convolve_s8_conv_3",
+                    "in=" STR(CONV_3_INPUT_W) "x" STR(CONV_3_INPUT_H) "x" STR(CONV_3_IN_CH)
+                    " filt=" STR(CONV_3_FILTER_X) "x" STR(CONV_3_FILTER_Y)
+                    " stride=" STR(CONV_3_STRIDE_X) "x" STR(CONV_3_STRIDE_Y)
+                    " out=" STR(CONV_3_OUTPUT_W) "x" STR(CONV_3_OUTPUT_H) "x" STR(CONV_3_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_convolve_s8(&ctx,
+                                          &conv_params,
+                                          &quant_params,
+                                          &input_dims,
+                                          input_data,
+                                          &filter_dims,
+                                          kernel_data,
+                                          &bias_dims,
+                                          bias_data,
+                                          NULL,
+                                          &output_dims,
+                                          output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            memset(ctx.buf, 0, buf_size);
+                            free(ctx.buf);
+                        }
+                    });
 }
 
 static void bench_grouped_convolve_s8_1(void)
@@ -352,29 +368,33 @@ static void bench_grouped_convolve_s8_1(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("grouped_convolve_s8_1",
-              { (void)0; },
-              {
-                  riscv_convolve_s8(&ctx,
-                                    &conv_params,
-                                    &quant_params,
-                                    &input_dims,
-                                    input_data,
-                                    &filter_dims,
-                                    kernel_data,
-                                    &bias_dims,
-                                    bias_data,
-                                    NULL,
-                                    &output_dims,
-                                    output);
-              },
-              {
-                  if (ctx.buf)
-                  {
-                      memset(ctx.buf, 0, buf_size);
-                      free(ctx.buf);
-                  }
-              });
+    BENCH_RUN_SHAPE("grouped_convolve_s8_1",
+                    "in=" STR(GROUPED_CONV_1_INPUT_W) "x" STR(GROUPED_CONV_1_INPUT_H) "x" STR(GROUPED_CONV_1_IN_CH)
+                    " filt=" STR(GROUPED_CONV_1_FILTER_X) "x" STR(GROUPED_CONV_1_FILTER_Y)
+                    " stride=" STR(GROUPED_CONV_1_STRIDE_X) "x" STR(GROUPED_CONV_1_STRIDE_Y)
+                    " out=" STR(GROUPED_CONV_1_OUTPUT_W) "x" STR(GROUPED_CONV_1_OUTPUT_H) "x" STR(GROUPED_CONV_1_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_convolve_s8(&ctx,
+                                          &conv_params,
+                                          &quant_params,
+                                          &input_dims,
+                                          input_data,
+                                          &filter_dims,
+                                          kernel_data,
+                                          &bias_dims,
+                                          bias_data,
+                                          NULL,
+                                          &output_dims,
+                                          output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            memset(ctx.buf, 0, buf_size);
+                            free(ctx.buf);
+                        }
+                    });
 }
 
 static void bench_grouped_convolve_s8_2(void)
@@ -421,29 +441,33 @@ static void bench_grouped_convolve_s8_2(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("grouped_convolve_s8_2",
-              { (void)0; },
-              {
-                  riscv_convolve_s8(&ctx,
-                                    &conv_params,
-                                    &quant_params,
-                                    &input_dims,
-                                    input_data,
-                                    &filter_dims,
-                                    kernel_data,
-                                    &bias_dims,
-                                    bias_data,
-                                    NULL,
-                                    &output_dims,
-                                    output);
-              },
-              {
-                  if (ctx.buf)
-                  {
-                      memset(ctx.buf, 0, buf_size);
-                      free(ctx.buf);
-                  }
-              });
+    BENCH_RUN_SHAPE("grouped_convolve_s8_2",
+                    "in=" STR(GROUPED_CONV_2_INPUT_W) "x" STR(GROUPED_CONV_2_INPUT_H) "x" STR(GROUPED_CONV_2_IN_CH)
+                    " filt=" STR(GROUPED_CONV_2_FILTER_X) "x" STR(GROUPED_CONV_2_FILTER_Y)
+                    " stride=" STR(GROUPED_CONV_2_STRIDE_X) "x" STR(GROUPED_CONV_2_STRIDE_Y)
+                    " out=" STR(GROUPED_CONV_2_OUTPUT_W) "x" STR(GROUPED_CONV_2_OUTPUT_H) "x" STR(GROUPED_CONV_2_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_convolve_s8(&ctx,
+                                          &conv_params,
+                                          &quant_params,
+                                          &input_dims,
+                                          input_data,
+                                          &filter_dims,
+                                          kernel_data,
+                                          &bias_dims,
+                                          bias_data,
+                                          NULL,
+                                          &output_dims,
+                                          output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            memset(ctx.buf, 0, buf_size);
+                            free(ctx.buf);
+                        }
+                    });
 }
 
 static void bench_grouped_convolve_s8_3(void)
@@ -490,29 +514,33 @@ static void bench_grouped_convolve_s8_3(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("grouped_convolve_s8_3",
-              { (void)0; },
-              {
-                  riscv_convolve_s8(&ctx,
-                                    &conv_params,
-                                    &quant_params,
-                                    &input_dims,
-                                    input_data,
-                                    &filter_dims,
-                                    kernel_data,
-                                    &bias_dims,
-                                    bias_data,
-                                    NULL,
-                                    &output_dims,
-                                    output);
-              },
-              {
-                  if (ctx.buf)
-                  {
-                      memset(ctx.buf, 0, buf_size);
-                      free(ctx.buf);
-                  }
-              });
+    BENCH_RUN_SHAPE("grouped_convolve_s8_3",
+                    "in=" STR(GROUPED_CONV_3_INPUT_W) "x" STR(GROUPED_CONV_3_INPUT_H) "x" STR(GROUPED_CONV_3_IN_CH)
+                    " filt=" STR(GROUPED_CONV_3_FILTER_X) "x" STR(GROUPED_CONV_3_FILTER_Y)
+                    " stride=" STR(GROUPED_CONV_3_STRIDE_X) "x" STR(GROUPED_CONV_3_STRIDE_Y)
+                    " out=" STR(GROUPED_CONV_3_OUTPUT_W) "x" STR(GROUPED_CONV_3_OUTPUT_H) "x" STR(GROUPED_CONV_3_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_convolve_s8(&ctx,
+                                          &conv_params,
+                                          &quant_params,
+                                          &input_dims,
+                                          input_data,
+                                          &filter_dims,
+                                          kernel_data,
+                                          &bias_dims,
+                                          bias_data,
+                                          NULL,
+                                          &output_dims,
+                                          output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            memset(ctx.buf, 0, buf_size);
+                            free(ctx.buf);
+                        }
+                    });
 }
 
 static void bench_grouped_convolve_s8_4(void)
@@ -559,29 +587,33 @@ static void bench_grouped_convolve_s8_4(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("grouped_convolve_s8_4",
-              { (void)0; },
-              {
-                  riscv_convolve_s8(&ctx,
-                                    &conv_params,
-                                    &quant_params,
-                                    &input_dims,
-                                    input_data,
-                                    &filter_dims,
-                                    kernel_data,
-                                    &bias_dims,
-                                    bias_data,
-                                    NULL,
-                                    &output_dims,
-                                    output);
-              },
-              {
-                  if (ctx.buf)
-                  {
-                      memset(ctx.buf, 0, buf_size);
-                      free(ctx.buf);
-                  }
-              });
+    BENCH_RUN_SHAPE("grouped_convolve_s8_4",
+                    "in=" STR(GROUPED_CONV_4_INPUT_W) "x" STR(GROUPED_CONV_4_INPUT_H) "x" STR(GROUPED_CONV_4_IN_CH)
+                    " filt=" STR(GROUPED_CONV_4_FILTER_X) "x" STR(GROUPED_CONV_4_FILTER_Y)
+                    " stride=" STR(GROUPED_CONV_4_STRIDE_X) "x" STR(GROUPED_CONV_4_STRIDE_Y)
+                    " out=" STR(GROUPED_CONV_4_OUTPUT_W) "x" STR(GROUPED_CONV_4_OUTPUT_H) "x" STR(GROUPED_CONV_4_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_convolve_s8(&ctx,
+                                          &conv_params,
+                                          &quant_params,
+                                          &input_dims,
+                                          input_data,
+                                          &filter_dims,
+                                          kernel_data,
+                                          &bias_dims,
+                                          bias_data,
+                                          NULL,
+                                          &output_dims,
+                                          output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            memset(ctx.buf, 0, buf_size);
+                            free(ctx.buf);
+                        }
+                    });
 }
 
 int main(void)

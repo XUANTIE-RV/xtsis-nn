@@ -65,28 +65,29 @@ static void bench_fully_connected_s8_basic(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    BENCH_RUN("fully_connected_s8",
-              { (void)0; },
-              {
-                  riscv_fully_connected_s8(&ctx,
-                                           &fc_params,
-                                           &quant_params,
-                                           &input_dims,
-                                           input_data,
-                                           &filter_dims,
-                                           kernel_data,
-                                           &bias_dims,
-                                           bias_data,
-                                           &output_dims,
-                                           output);
-              },
-              {
-                  if (ctx.buf)
-                  {
-                      memset(ctx.buf, 0, buf_size);
-                      free(ctx.buf);
-                  }
-              });
+    BENCH_RUN_SHAPE("fully_connected_s8",
+                    "in=" STR(FULLY_CONNECTED_ACCUMULATION_DEPTH) " out=" STR(FULLY_CONNECTED_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_fully_connected_s8(&ctx,
+                                                  &fc_params,
+                                                  &quant_params,
+                                                  &input_dims,
+                                                  input_data,
+                                                  &filter_dims,
+                                                  kernel_data,
+                                                  &bias_dims,
+                                                  bias_data,
+                                                  &output_dims,
+                                                  output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            memset(ctx.buf, 0, buf_size);
+                            free(ctx.buf);
+                        }
+                    });
 }
 
 static void bench_fully_connected_s8_w_zp(void)
@@ -127,28 +128,29 @@ static void bench_fully_connected_s8_w_zp(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    BENCH_RUN("fully_connected_s8_w_zp",
-              { (void)0; },
-              {
-                  riscv_fully_connected_s8(&ctx,
-                                           &fc_params,
-                                           &quant_params,
-                                           &input_dims,
-                                           input_data,
-                                           &filter_dims,
-                                           kernel_data,
-                                           &bias_dims,
-                                           bias_data,
-                                           &output_dims,
-                                           output);
-              },
-              {
-                  if (ctx.buf)
-                  {
-                      memset(ctx.buf, 0, buf_size);
-                      free(ctx.buf);
-                  }
-              });
+    BENCH_RUN_SHAPE("fully_connected_s8_w_zp",
+                    "in=" STR(FULLY_CONNECTED_W_ZP_ACCUMULATION_DEPTH) " out=" STR(FULLY_CONNECTED_W_ZP_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_fully_connected_s8(&ctx,
+                                                  &fc_params,
+                                                  &quant_params,
+                                                  &input_dims,
+                                                  input_data,
+                                                  &filter_dims,
+                                                  kernel_data,
+                                                  &bias_dims,
+                                                  bias_data,
+                                                  &output_dims,
+                                                  output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            memset(ctx.buf, 0, buf_size);
+                            free(ctx.buf);
+                        }
+                    });
 }
 
 static void bench_fully_connected_s8_out_activation(void)
@@ -189,28 +191,29 @@ static void bench_fully_connected_s8_out_activation(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    BENCH_RUN("fully_connected_s8_out_activation",
-              { (void)0; },
-              {
-                  riscv_fully_connected_s8(&ctx,
-                                           &fc_params,
-                                           &quant_params,
-                                           &input_dims,
-                                           input_data,
-                                           &filter_dims,
-                                           kernel_data,
-                                           &bias_dims,
-                                           bias_data,
-                                           &output_dims,
-                                           output);
-              },
-              {
-                  if (ctx.buf)
-                  {
-                      memset(ctx.buf, 0, buf_size);
-                      free(ctx.buf);
-                  }
-              });
+    BENCH_RUN_SHAPE("fully_connected_s8_out_activation",
+                    "in=" STR(FULLY_CONNECTED_OUT_ACTIVATION_ACCUMULATION_DEPTH) " out=" STR(FULLY_CONNECTED_OUT_ACTIVATION_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_fully_connected_s8(&ctx,
+                                                  &fc_params,
+                                                  &quant_params,
+                                                  &input_dims,
+                                                  input_data,
+                                                  &filter_dims,
+                                                  kernel_data,
+                                                  &bias_dims,
+                                                  bias_data,
+                                                  &output_dims,
+                                                  output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            memset(ctx.buf, 0, buf_size);
+                            free(ctx.buf);
+                        }
+                    });
 }
 
 /* Large synthetic FC: 256 inputs -> 64 outputs, for testing DSP scaling */
@@ -262,27 +265,28 @@ static void bench_fully_connected_s8_large(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    BENCH_RUN("fc_s8_256x64",
-              { (void)0; },
-              {
-                  riscv_fully_connected_s8(&ctx,
-                                           &fc_params,
-                                           &quant_params,
-                                           &input_dims,
-                                           large_fc_input,
-                                           &filter_dims,
-                                           large_fc_weights,
-                                           &bias_dims,
-                                           large_fc_bias,
-                                           &output_dims,
-                                           large_fc_output);
-              },
-              {
-                  if (ctx.buf)
-                  {
-                      free(ctx.buf);
-                  }
-              });
+    BENCH_RUN_SHAPE("fc_s8_256x64",
+                    "in=" STR(LARGE_FC_IN) " out=" STR(LARGE_FC_OUT),
+                    { (void)0; },
+                    {
+                        riscv_fully_connected_s8(&ctx,
+                                                  &fc_params,
+                                                  &quant_params,
+                                                  &input_dims,
+                                                  large_fc_input,
+                                                  &filter_dims,
+                                                  large_fc_weights,
+                                                  &bias_dims,
+                                                  large_fc_bias,
+                                                  &output_dims,
+                                                  large_fc_output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            free(ctx.buf);
+                        }
+                    });
 }
 
 int main(void)
