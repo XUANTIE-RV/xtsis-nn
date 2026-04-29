@@ -121,6 +121,92 @@ DEFINE_TRANSPOSE_CONV_BENCH(transpose_conv_2, TRANSPOSE_CONV_2)
 DEFINE_TRANSPOSE_CONV_BENCH(transpose_conv_3, TRANSPOSE_CONV_3)
 DEFINE_TRANSPOSE_CONV_BENCH(transpose_conv_4, TRANSPOSE_CONV_4)
 
+/* Typical transpose conv: reuse transpose_conv_2 (12x12x15 -> 36x14x4, 2016 elements) */
+static void bench_transpose_conv_s8_typical(void)
+{
+    int8_t output[TRANSPOSE_CONV_2_DST_SIZE];
+
+    cmsis_nn_context ctx;
+    cmsis_nn_context reverse_conv_ctx;
+    cmsis_nn_transpose_conv_params transpose_conv_params;
+    cmsis_nn_per_channel_quant_params quant_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims bias_dims = {0};
+    cmsis_nn_dims output_dims;
+
+    input_dims.n = TRANSPOSE_CONV_2_INPUT_BATCHES;
+    input_dims.w = TRANSPOSE_CONV_2_INPUT_W;
+    input_dims.h = TRANSPOSE_CONV_2_INPUT_H;
+    input_dims.c = TRANSPOSE_CONV_2_IN_CH;
+    filter_dims.w = TRANSPOSE_CONV_2_FILTER_X;
+    filter_dims.h = TRANSPOSE_CONV_2_FILTER_Y;
+    filter_dims.n = TRANSPOSE_CONV_2_OUT_CH;
+    filter_dims.c = TRANSPOSE_CONV_2_IN_CH;
+    output_dims.n = TRANSPOSE_CONV_2_INPUT_BATCHES;
+    output_dims.w = TRANSPOSE_CONV_2_OUTPUT_W;
+    output_dims.h = TRANSPOSE_CONV_2_OUTPUT_H;
+    output_dims.c = TRANSPOSE_CONV_2_OUT_CH;
+
+    transpose_conv_params.padding.w = TRANSPOSE_CONV_2_PAD_X;
+    transpose_conv_params.padding.h = TRANSPOSE_CONV_2_PAD_Y;
+    transpose_conv_params.padding_offsets.w = TRANSPOSE_CONV_2_PAD_X_WITH_OFFSET;
+    transpose_conv_params.padding_offsets.h = TRANSPOSE_CONV_2_PAD_Y_WITH_OFFSET;
+    transpose_conv_params.stride.w = TRANSPOSE_CONV_2_STRIDE_X;
+    transpose_conv_params.stride.h = TRANSPOSE_CONV_2_STRIDE_Y;
+    transpose_conv_params.dilation.w = TRANSPOSE_CONV_2_DILATION_X;
+    transpose_conv_params.dilation.h = TRANSPOSE_CONV_2_DILATION_Y;
+    transpose_conv_params.input_offset = TRANSPOSE_CONV_2_INPUT_OFFSET;
+    transpose_conv_params.output_offset = TRANSPOSE_CONV_2_OUTPUT_OFFSET;
+    transpose_conv_params.activation.min = TRANSPOSE_CONV_2_OUT_ACTIVATION_MIN;
+    transpose_conv_params.activation.max = TRANSPOSE_CONV_2_OUT_ACTIVATION_MAX;
+    quant_params.multiplier = (int32_t *)transpose_conv_2_output_mult;
+    quant_params.shift = (int32_t *)transpose_conv_2_output_shift;
+
+    const int32_t buf_size =
+        riscv_transpose_conv_s8_get_buffer_size(&transpose_conv_params, &input_dims, &filter_dims, &output_dims);
+    ctx.buf = malloc(buf_size);
+    ctx.size = buf_size;
+
+    const int32_t reverse_conv_buf_size =
+        riscv_transpose_conv_s8_get_reverse_conv_buffer_size(&transpose_conv_params, &input_dims, &filter_dims);
+    reverse_conv_ctx.buf = malloc(reverse_conv_buf_size);
+    reverse_conv_ctx.size = reverse_conv_buf_size;
+
+    BENCH_RUN_SHAPE("transpose_conv_s8_typical",
+              "in=" STR(TRANSPOSE_CONV_2_INPUT_W) "x" STR(TRANSPOSE_CONV_2_INPUT_H) "x" STR(TRANSPOSE_CONV_2_IN_CH)
+              " filt=" STR(TRANSPOSE_CONV_2_FILTER_X) "x" STR(TRANSPOSE_CONV_2_FILTER_Y)
+              " stride=" STR(TRANSPOSE_CONV_2_STRIDE_X) "x" STR(TRANSPOSE_CONV_2_STRIDE_Y)
+              " out=" STR(TRANSPOSE_CONV_2_OUTPUT_W) "x" STR(TRANSPOSE_CONV_2_OUTPUT_H) "x" STR(TRANSPOSE_CONV_2_OUT_CH),
+              { (void)0; },
+              {
+                  riscv_transpose_conv_wrapper_s8(&ctx,
+                                                  &reverse_conv_ctx,
+                                                  &transpose_conv_params,
+                                                  &quant_params,
+                                                  &input_dims,
+                                                  transpose_conv_2_input,
+                                                  &filter_dims,
+                                                  transpose_conv_2_weights,
+                                                  &bias_dims,
+                                                  transpose_conv_2_biases,
+                                                  &output_dims,
+                                                  output);
+              },
+              {
+                  if (reverse_conv_ctx.buf)
+                  {
+                      memset(reverse_conv_ctx.buf, 0, reverse_conv_ctx.size);
+                      free(reverse_conv_ctx.buf);
+                  }
+                  if (ctx.buf)
+                  {
+                      memset(ctx.buf, 0, buf_size);
+                      free(ctx.buf);
+                  }
+              });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: transpose_conv_s8\n");
@@ -133,5 +219,6 @@ int main(void)
     bench_transpose_conv_s8_transpose_conv_2();
     bench_transpose_conv_s8_transpose_conv_3();
     bench_transpose_conv_s8_transpose_conv_4();
+    bench_transpose_conv_s8_typical();
     return 0;
 }

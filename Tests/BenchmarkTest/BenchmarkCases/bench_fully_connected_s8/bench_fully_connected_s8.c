@@ -216,24 +216,24 @@ static void bench_fully_connected_s8_out_activation(void)
                     });
 }
 
-/* Large synthetic FC: 256 inputs -> 64 outputs, for testing DSP scaling */
-#define LARGE_FC_IN  256
-#define LARGE_FC_OUT 64
+/* Typical FC: 256 inputs -> 64 outputs */
+#define TYPICAL_FC_IN  256
+#define TYPICAL_FC_OUT 64
 
-static int8_t large_fc_input[LARGE_FC_IN];
-static int8_t large_fc_weights[LARGE_FC_OUT * LARGE_FC_IN];
-static int32_t large_fc_bias[LARGE_FC_OUT];
-static int8_t large_fc_output[LARGE_FC_OUT];
+static int8_t typical_fc_input[TYPICAL_FC_IN];
+static int8_t typical_fc_weights[TYPICAL_FC_OUT * TYPICAL_FC_IN];
+static int32_t typical_fc_bias[TYPICAL_FC_OUT];
+static int8_t typical_fc_output[TYPICAL_FC_OUT];
 
-static void bench_fully_connected_s8_large(void)
+static void bench_fully_connected_s8_typical(void)
 {
     /* Fill with simple pattern */
-    for (int i = 0; i < LARGE_FC_IN; i++)
-        large_fc_input[i] = (int8_t)(i & 0x7f);
-    for (int i = 0; i < LARGE_FC_OUT * LARGE_FC_IN; i++)
-        large_fc_weights[i] = (int8_t)((i * 7 + 3) & 0x7f);
-    for (int i = 0; i < LARGE_FC_OUT; i++)
-        large_fc_bias[i] = i * 100;
+    for (int i = 0; i < TYPICAL_FC_IN; i++)
+        typical_fc_input[i] = (int8_t)(i & 0x7f);
+    for (int i = 0; i < TYPICAL_FC_OUT * TYPICAL_FC_IN; i++)
+        typical_fc_weights[i] = (int8_t)((i * 7 + 3) & 0x7f);
+    for (int i = 0; i < TYPICAL_FC_OUT; i++)
+        typical_fc_bias[i] = i * 100;
 
     cmsis_nn_context ctx;
     cmsis_nn_fc_params fc_params;
@@ -246,11 +246,11 @@ static void bench_fully_connected_s8_large(void)
     input_dims.n = 1;
     input_dims.w = 1;
     input_dims.h = 1;
-    input_dims.c = LARGE_FC_IN;
-    filter_dims.n = LARGE_FC_IN;
-    filter_dims.c = LARGE_FC_OUT;
+    input_dims.c = TYPICAL_FC_IN;
+    filter_dims.n = TYPICAL_FC_IN;
+    filter_dims.c = TYPICAL_FC_OUT;
     output_dims.n = 1;
-    output_dims.c = LARGE_FC_OUT;
+    output_dims.c = TYPICAL_FC_OUT;
 
     fc_params.input_offset = 128;
     fc_params.filter_offset = 0;
@@ -265,21 +265,21 @@ static void bench_fully_connected_s8_large(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    BENCH_RUN_SHAPE("fc_s8_256x64",
-                    "in=" STR(LARGE_FC_IN) " out=" STR(LARGE_FC_OUT),
+    BENCH_RUN_SHAPE("fully_connected_s8_typical",
+                    "in=" STR(TYPICAL_FC_IN) " out=" STR(TYPICAL_FC_OUT),
                     { (void)0; },
                     {
                         riscv_fully_connected_s8(&ctx,
                                                   &fc_params,
                                                   &quant_params,
                                                   &input_dims,
-                                                  large_fc_input,
+                                                  typical_fc_input,
                                                   &filter_dims,
-                                                  large_fc_weights,
+                                                  typical_fc_weights,
                                                   &bias_dims,
-                                                  large_fc_bias,
+                                                  typical_fc_bias,
                                                   &output_dims,
-                                                  large_fc_output);
+                                                  typical_fc_output);
                     },
                     {
                         if (ctx.buf)
@@ -300,6 +300,6 @@ int main(void)
     bench_fully_connected_s8_basic();
     bench_fully_connected_s8_w_zp();
     bench_fully_connected_s8_out_activation();
-    bench_fully_connected_s8_large();
+    bench_fully_connected_s8_typical();
     return 0;
 }

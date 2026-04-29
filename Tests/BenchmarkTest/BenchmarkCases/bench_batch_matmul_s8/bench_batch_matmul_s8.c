@@ -30,8 +30,8 @@
 #include "TestData/batch_matmul_1_s16/test_data.h"
 #include "TestData/batch_matmul_2_s16/test_data.h"
 
-/* riscv_batch_matmul_s8: adj_x=0, adj_y=0 */
-static void bench_batch_matmul_s8_1(void)
+/* Typical batch matmul s8: adj_x=0, adj_y=0 */
+static void bench_batch_matmul_s8_typical(void)
 {
     int8_t output[BATCH_MATMUL_1_S8_DST_SIZE];
 
@@ -54,7 +54,7 @@ static void bench_batch_matmul_s8_1(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN_SHAPE("batch_matmul_s8_1_adj00",
+    BENCH_RUN_SHAPE("batch_matmul_s8_typical",
               "lhs=" STR(BATCH_MATMUL_1_S8_LHS_ROWS) "x" STR(BATCH_MATMUL_1_S8_LHS_COLS)
               " rhs=" STR(BATCH_MATMUL_1_S8_RHS_ROWS) "x" STR(BATCH_MATMUL_1_S8_RHS_COLS)
               " out=" STR(BATCH_MATMUL_1_S8_OUTPUT_ROWS) "x" STR(BATCH_MATMUL_1_S8_OUTPUT_COLS),
@@ -266,7 +266,7 @@ int main(void)
 #else
     printf("DSP: disabled\n");
 #endif
-    bench_batch_matmul_s8_1();
+    bench_batch_matmul_s8_typical();
     bench_batch_matmul_s8_2();
     bench_batch_matmul_s8_3();
     bench_batch_matmul_s8_4();

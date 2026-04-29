@@ -43,9 +43,8 @@ static void bench_softmax_s8_basic(void)
               { (void)0; });
 }
 
-/* 1000-class classifier softmax: a single row with row_size=1000.
- * Representative of the final softmax layer in image-classification networks. */
-static void bench_softmax_s8_classifier(void)
+/* Typical softmax s8: 1 row x 1000 classes (classifier output) */
+static void bench_softmax_s8_typical(void)
 {
     const int32_t num_rows = SOFTMAX_CLASSIFIER_NUM_ROWS;
     const int32_t row_size = SOFTMAX_CLASSIFIER_ROW_SIZE;
@@ -55,7 +54,7 @@ static void bench_softmax_s8_classifier(void)
     const int8_t *input_data = softmax_classifier_input;
     int8_t output[SOFTMAX_CLASSIFIER_DST_SIZE];
 
-    BENCH_RUN_SHAPE("softmax_s8_classifier",
+    BENCH_RUN_SHAPE("softmax_s8_typical",
               "rows=" STR(SOFTMAX_CLASSIFIER_NUM_ROWS) " cols=" STR(SOFTMAX_CLASSIFIER_ROW_SIZE),
               { (void)0; },
               { riscv_softmax_s8(input_data, num_rows, row_size, mult, shift, diff_min, output); },
@@ -71,6 +70,6 @@ int main(void)
     printf("DSP: disabled\n");
 #endif
     bench_softmax_s8_basic();
-    bench_softmax_s8_classifier();
+    bench_softmax_s8_typical();
     return 0;
 }
