@@ -62,6 +62,30 @@ BENCH_TRANSPOSE(nwhc,     TRANSPOSE_NWHC,     transpose_nwhc)
 BENCH_TRANSPOSE(3dim,     TRANSPOSE_3DIM,     transpose_3dim)
 BENCH_TRANSPOSE(3dim2,    TRANSPOSE_3DIM2,    transpose_3dim2)
 
+/* Typical: NHWC -> NCHW on 1x5x25x64 feature map (8000 elements) */
+#define TYPICAL_TRANSPOSE_SIZE 8000
+
+static int8_t typical_transpose_input[TYPICAL_TRANSPOSE_SIZE];
+static int8_t typical_transpose_output[TYPICAL_TRANSPOSE_SIZE];
+
+static void bench_transpose_s8_typical(void)
+{
+    for (int i = 0; i < TYPICAL_TRANSPOSE_SIZE; i++)
+        typical_transpose_input[i] = (int8_t)(i % 9 - 4);
+
+    const cmsis_nn_dims input_dims  = {1, 5, 25, 64};
+    const cmsis_nn_dims output_dims = {1, 64, 5, 25};
+    const uint32_t perm[4] = {0, 3, 1, 2};
+    const cmsis_nn_transpose_params tp = {4, perm};
+
+    BENCH_RUN_SHAPE("transpose_s8_typical",
+                    "size=" STR(TYPICAL_TRANSPOSE_SIZE) " NHWC->NCHW 1x5x25x64",
+                    { (void)0; },
+                    { riscv_transpose_s8(typical_transpose_input, typical_transpose_output,
+                                         &input_dims, &output_dims, &tp); },
+                    { (void)0; });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: transpose_s8\n");
@@ -79,5 +103,6 @@ int main(void)
     bench_transpose_s8_nwhc();
     bench_transpose_s8_3dim();
     bench_transpose_s8_3dim2();
+    bench_transpose_s8_typical();
     return 0;
 }
