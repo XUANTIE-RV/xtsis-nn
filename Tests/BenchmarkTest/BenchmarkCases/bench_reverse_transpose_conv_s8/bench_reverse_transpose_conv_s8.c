@@ -80,7 +80,11 @@
         reverse_conv_ctx.buf = malloc(reverse_conv_buf_size);                                                          \
         reverse_conv_ctx.size = reverse_conv_buf_size;                                                                 \
                                                                                                                        \
-        BENCH_RUN("reverse_transpose_conv_s8_" #suffix,                                                                \
+        BENCH_RUN_SHAPE("reverse_transpose_conv_s8_" #suffix,                                                            \
+                  "in=" STR(prefix##_INPUT_W) "x" STR(prefix##_INPUT_H) "x" STR(prefix##_IN_CH)                        \
+                  " filt=" STR(prefix##_FILTER_X) "x" STR(prefix##_FILTER_Y)                                           \
+                  " stride=" STR(prefix##_STRIDE_X) "x" STR(prefix##_STRIDE_Y)                                         \
+                  " out=" STR(prefix##_OUTPUT_W) "x" STR(prefix##_OUTPUT_H) "x" STR(prefix##_OUT_CH),                  \
                   { (void)0; },                                                                                        \
                   {                                                                                                    \
                       riscv_transpose_conv_wrapper_s8(&ctx,                                                            \
