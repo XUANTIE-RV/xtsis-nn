@@ -616,6 +616,107 @@ static void bench_grouped_convolve_s8_4(void)
                     });
 }
 
+/* DS-CNN-S layer 1: in=49x10x1, filt=10x4, stride=2x2, pad=5x1, out=25x5x64 */
+#define TYPICAL_CONV_INPUT_W  10
+#define TYPICAL_CONV_INPUT_H  49
+#define TYPICAL_CONV_IN_CH     1
+#define TYPICAL_CONV_FILTER_X  4
+#define TYPICAL_CONV_FILTER_Y 10
+#define TYPICAL_CONV_STRIDE_X  2
+#define TYPICAL_CONV_STRIDE_Y  2
+#define TYPICAL_CONV_PAD_X     1
+#define TYPICAL_CONV_PAD_Y     5
+#define TYPICAL_CONV_OUTPUT_W  5
+#define TYPICAL_CONV_OUTPUT_H 25
+#define TYPICAL_CONV_OUT_CH   64
+
+static int8_t  typical_conv_input[TYPICAL_CONV_INPUT_W * TYPICAL_CONV_INPUT_H * TYPICAL_CONV_IN_CH];
+static int8_t  typical_conv_weights[TYPICAL_CONV_FILTER_X * TYPICAL_CONV_FILTER_Y * TYPICAL_CONV_IN_CH * TYPICAL_CONV_OUT_CH];
+static int32_t typical_conv_bias[TYPICAL_CONV_OUT_CH];
+static int32_t typical_conv_mult[TYPICAL_CONV_OUT_CH];
+static int32_t typical_conv_shift[TYPICAL_CONV_OUT_CH];
+static int8_t  typical_conv_output[TYPICAL_CONV_OUTPUT_W * TYPICAL_CONV_OUTPUT_H * TYPICAL_CONV_OUT_CH];
+
+static void bench_convolve_s8_typical(void)
+{
+    const int in_size  = TYPICAL_CONV_INPUT_W * TYPICAL_CONV_INPUT_H * TYPICAL_CONV_IN_CH;
+    const int ker_size = TYPICAL_CONV_FILTER_X * TYPICAL_CONV_FILTER_Y * TYPICAL_CONV_IN_CH * TYPICAL_CONV_OUT_CH;
+
+    for (int i = 0; i < in_size; i++)
+        typical_conv_input[i] = (int8_t)(i % 9 - 4);
+    for (int i = 0; i < ker_size; i++)
+        typical_conv_weights[i] = (int8_t)(i % 3 - 1);
+    for (int i = 0; i < TYPICAL_CONV_OUT_CH; i++)
+    {
+        typical_conv_bias[i]  = 0;
+        typical_conv_mult[i]  = 1073741824;
+        typical_conv_shift[i] = -8;
+    }
+
+    cmsis_nn_context ctx;
+    cmsis_nn_conv_params conv_params;
+    cmsis_nn_per_channel_quant_params quant_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims bias_dims;
+    cmsis_nn_dims output_dims;
+
+    input_dims.n  = 1;
+    input_dims.w  = TYPICAL_CONV_INPUT_W;
+    input_dims.h  = TYPICAL_CONV_INPUT_H;
+    input_dims.c  = TYPICAL_CONV_IN_CH;
+    filter_dims.w = TYPICAL_CONV_FILTER_X;
+    filter_dims.h = TYPICAL_CONV_FILTER_Y;
+    filter_dims.c = TYPICAL_CONV_IN_CH;
+    output_dims.w = TYPICAL_CONV_OUTPUT_W;
+    output_dims.h = TYPICAL_CONV_OUTPUT_H;
+    output_dims.c = TYPICAL_CONV_OUT_CH;
+
+    conv_params.padding.w    = TYPICAL_CONV_PAD_X;
+    conv_params.padding.h    = TYPICAL_CONV_PAD_Y;
+    conv_params.stride.w     = TYPICAL_CONV_STRIDE_X;
+    conv_params.stride.h     = TYPICAL_CONV_STRIDE_Y;
+    conv_params.dilation.w   = 1;
+    conv_params.dilation.h   = 1;
+    conv_params.input_offset  = 128;
+    conv_params.output_offset = -128;
+    conv_params.activation.min = -128;
+    conv_params.activation.max =  127;
+    quant_params.multiplier = typical_conv_mult;
+    quant_params.shift      = typical_conv_shift;
+
+    int32_t buf_size = riscv_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
+    ctx.buf  = malloc(buf_size);
+    ctx.size = 0;
+
+    BENCH_RUN_SHAPE("convolve_s8_typical",
+                    "in=" STR(TYPICAL_CONV_INPUT_W) "x" STR(TYPICAL_CONV_INPUT_H) "x" STR(TYPICAL_CONV_IN_CH)
+                    " filt=" STR(TYPICAL_CONV_FILTER_X) "x" STR(TYPICAL_CONV_FILTER_Y)
+                    " stride=" STR(TYPICAL_CONV_STRIDE_X) "x" STR(TYPICAL_CONV_STRIDE_Y)
+                    " out=" STR(TYPICAL_CONV_OUTPUT_W) "x" STR(TYPICAL_CONV_OUTPUT_H) "x" STR(TYPICAL_CONV_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_convolve_s8(&ctx,
+                                          &conv_params,
+                                          &quant_params,
+                                          &input_dims,
+                                          typical_conv_input,
+                                          &filter_dims,
+                                          typical_conv_weights,
+                                          &bias_dims,
+                                          typical_conv_bias,
+                                          NULL,
+                                          &output_dims,
+                                          typical_conv_output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            free(ctx.buf);
+                        }
+                    });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: convolve_s8\n");
@@ -632,5 +733,6 @@ int main(void)
     bench_grouped_convolve_s8_2();
     bench_grouped_convolve_s8_3();
     bench_grouped_convolve_s8_4();
+    bench_convolve_s8_typical();
     return 0;
 }
