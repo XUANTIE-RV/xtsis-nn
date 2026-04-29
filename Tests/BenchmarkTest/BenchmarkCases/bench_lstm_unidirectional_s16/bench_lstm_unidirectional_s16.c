@@ -168,7 +168,9 @@ static int16_t buffer3[LARGEST_BUFFER_SIZE];
         buffers.temp2 = buffer2;                                                                                       \
         buffers.cell_state = buffer3;                                                                                  \
                                                                                                                        \
-        BENCH_RUN("lstm_unidirectional_s16_" #suffix,                                                                  \
+        BENCH_RUN_SHAPE("lstm_unidirectional_s16_" #suffix,                                                              \
+                  "in=" STR(prefix##_INPUT_SIZE) " hidden=" STR(prefix##_HIDDEN_SIZE)                                  \
+                  " steps=" STR(prefix##_TIME_STEPS) " batch=" STR(prefix##_BATCH_SIZE),                               \
                   { (void)0; },                                                                                        \
                   { riscv_lstm_unidirectional_s16(suffix##_input_tensor, output, &params, &buffers); },                \
                   { (void)0; });                                                                                       \

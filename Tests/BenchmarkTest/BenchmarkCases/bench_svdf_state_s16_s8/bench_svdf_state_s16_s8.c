@@ -76,7 +76,9 @@
         output_ctx.buf = malloc(scratch_size_out);                                                                     \
         int16_t *state_data = malloc(state_data_size);                                                                 \
                                                                                                                        \
-        BENCH_RUN("svdf_state_s16_s8_" #suffix,                                                                        \
+        BENCH_RUN_SHAPE("svdf_state_s16_s8_" #suffix,                                                                    \
+                  "in=" STR(prefix##_INPUT_SIZE) " feat=" STR(prefix##_FEATURE_BATCHES)                                \
+                  " time=" STR(prefix##_TIME_BATCHES) " rank=" STR(prefix##_RANK),                                     \
                   { (void)0; },                                                                                        \
                   {                                                                                                    \
                       memcpy(state_data, suffix##_state, state_data_size);                                             \

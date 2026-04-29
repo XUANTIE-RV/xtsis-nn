@@ -48,7 +48,8 @@
         const cmsis_nn_dims in2 = {UP##_BATCH_2, UP##_HEIGHT_2, UP##_WIDTH_2, UP##_CHANNEL_2};      \
         const cmsis_nn_dims out = {UP##_OUTPUT_BATCH, UP##_OUTPUT_HEIGHT,                            \
                                    UP##_OUTPUT_WIDTH,  UP##_OUTPUT_CHANNEL};                         \
-        BENCH_RUN(#label,                                                                            \
+        BENCH_RUN_SHAPE(#label,                                                                          \
+                  "out=" STR(UP##_DST_SIZE),                                                             \
                   { (void)0; },                                                                      \
                   { FN(&ctx, LO##_input_tensor_1, &in1, LO##_input_tensor_2, &in2,                  \
                        output, &out); },                                                             \

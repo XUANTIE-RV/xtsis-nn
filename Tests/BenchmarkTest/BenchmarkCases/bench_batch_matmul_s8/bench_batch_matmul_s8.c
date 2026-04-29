@@ -54,7 +54,10 @@ static void bench_batch_matmul_s8_1(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("batch_matmul_s8_1_adj00",
+    BENCH_RUN_SHAPE("batch_matmul_s8_1_adj00",
+              "lhs=" STR(BATCH_MATMUL_1_S8_LHS_ROWS) "x" STR(BATCH_MATMUL_1_S8_LHS_COLS)
+              " rhs=" STR(BATCH_MATMUL_1_S8_RHS_ROWS) "x" STR(BATCH_MATMUL_1_S8_RHS_COLS)
+              " out=" STR(BATCH_MATMUL_1_S8_OUTPUT_ROWS) "x" STR(BATCH_MATMUL_1_S8_OUTPUT_COLS),
               { (void)0; },
               {
                   riscv_batch_matmul_s8(&ctx, &bmm_params, &quant_params,
@@ -91,7 +94,10 @@ static void bench_batch_matmul_s8_2(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("batch_matmul_s8_2_adj01",
+    BENCH_RUN_SHAPE("batch_matmul_s8_2_adj01",
+              "lhs=" STR(BATCH_MATMUL_2_S8_LHS_ROWS) "x" STR(BATCH_MATMUL_2_S8_LHS_COLS)
+              " rhs=" STR(BATCH_MATMUL_2_S8_RHS_ROWS) "x" STR(BATCH_MATMUL_2_S8_RHS_COLS)
+              " out=" STR(BATCH_MATMUL_2_S8_OUTPUT_ROWS) "x" STR(BATCH_MATMUL_2_S8_OUTPUT_COLS),
               { (void)0; },
               {
                   riscv_batch_matmul_s8(&ctx, &bmm_params, &quant_params,
@@ -128,7 +134,10 @@ static void bench_batch_matmul_s8_3(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("batch_matmul_s8_3_adj10",
+    BENCH_RUN_SHAPE("batch_matmul_s8_3_adj10",
+              "lhs=" STR(BATCH_MATMUL_3_S8_LHS_ROWS) "x" STR(BATCH_MATMUL_3_S8_LHS_COLS)
+              " rhs=" STR(BATCH_MATMUL_3_S8_RHS_ROWS) "x" STR(BATCH_MATMUL_3_S8_RHS_COLS)
+              " out=" STR(BATCH_MATMUL_3_S8_OUTPUT_ROWS) "x" STR(BATCH_MATMUL_3_S8_OUTPUT_COLS),
               { (void)0; },
               {
                   riscv_batch_matmul_s8(&ctx, &bmm_params, &quant_params,
@@ -165,7 +174,10 @@ static void bench_batch_matmul_s8_4(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("batch_matmul_s8_4_adj11",
+    BENCH_RUN_SHAPE("batch_matmul_s8_4_adj11",
+              "lhs=" STR(BATCH_MATMUL_4_S8_LHS_ROWS) "x" STR(BATCH_MATMUL_4_S8_LHS_COLS)
+              " rhs=" STR(BATCH_MATMUL_4_S8_RHS_ROWS) "x" STR(BATCH_MATMUL_4_S8_RHS_COLS)
+              " out=" STR(BATCH_MATMUL_4_S8_OUTPUT_ROWS) "x" STR(BATCH_MATMUL_4_S8_OUTPUT_COLS),
               { (void)0; },
               {
                   riscv_batch_matmul_s8(&ctx, &bmm_params, &quant_params,
@@ -198,7 +210,10 @@ static void bench_batch_matmul_s16_1(void)
     cmsis_nn_dims output_shape = {BATCH_MATMUL_1_S16_OUTPUT_BATCH, BATCH_MATMUL_1_S16_OUTPUT_HEIGHT,
                                    BATCH_MATMUL_1_S16_OUTPUT_ROWS,  BATCH_MATMUL_1_S16_OUTPUT_COLS};
 
-    BENCH_RUN("batch_matmul_s16_1_adj00",
+    BENCH_RUN_SHAPE("batch_matmul_s16_1_adj00",
+              "lhs=" STR(BATCH_MATMUL_1_S16_LHS_ROWS) "x" STR(BATCH_MATMUL_1_S16_LHS_COLS)
+              " rhs=" STR(BATCH_MATMUL_1_S16_RHS_ROWS) "x" STR(BATCH_MATMUL_1_S16_RHS_COLS)
+              " out=" STR(BATCH_MATMUL_1_S16_OUTPUT_ROWS) "x" STR(BATCH_MATMUL_1_S16_OUTPUT_COLS),
               { (void)0; },
               {
                   riscv_batch_matmul_s16(&ctx, &bmm_params, &quant_params,
@@ -229,7 +244,10 @@ static void bench_batch_matmul_s16_2(void)
     cmsis_nn_dims output_shape = {BATCH_MATMUL_2_S16_OUTPUT_BATCH, BATCH_MATMUL_2_S16_OUTPUT_HEIGHT,
                                    BATCH_MATMUL_2_S16_OUTPUT_ROWS,  BATCH_MATMUL_2_S16_OUTPUT_COLS};
 
-    BENCH_RUN("batch_matmul_s16_2_adj01",
+    BENCH_RUN_SHAPE("batch_matmul_s16_2_adj01",
+              "lhs=" STR(BATCH_MATMUL_2_S16_LHS_ROWS) "x" STR(BATCH_MATMUL_2_S16_LHS_COLS)
+              " rhs=" STR(BATCH_MATMUL_2_S16_RHS_ROWS) "x" STR(BATCH_MATMUL_2_S16_RHS_COLS)
+              " out=" STR(BATCH_MATMUL_2_S16_OUTPUT_ROWS) "x" STR(BATCH_MATMUL_2_S16_OUTPUT_COLS),
               { (void)0; },
               {
                   riscv_batch_matmul_s16(&ctx, &bmm_params, &quant_params,

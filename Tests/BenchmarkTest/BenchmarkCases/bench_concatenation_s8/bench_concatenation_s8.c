@@ -28,7 +28,8 @@ static void bench_concatenation_s8_w_basic(void)
     const int8_t input[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
     int8_t output[24];
 
-    BENCH_RUN("concatenation_s8_w_basic",
+    BENCH_RUN_SHAPE("concatenation_s8_w_basic",
+              "in=3x2x1x2",
               { (void)0; },
               { riscv_concatenation_s8_w(input, 3, 2, 1, 2, output, 1); },
               { (void)0; });
@@ -39,7 +40,8 @@ static void bench_concatenation_s8_w_tail(void)
     const int8_t input[] = {7, -3, 1, 5, -8};
     int8_t output[10];
 
-    BENCH_RUN("concatenation_s8_w_tail",
+    BENCH_RUN_SHAPE("concatenation_s8_w_tail",
+              "in=5x1x1x1",
               { (void)0; },
               { riscv_concatenation_s8_w(input, 5, 1, 1, 1, output, 1); },
               { (void)0; });
@@ -50,7 +52,8 @@ static void bench_concatenation_s8_x_basic(void)
     const int8_t input[] = {1, 2, 3, 4, 5, 6, 7, 8};
     int8_t output[20];
 
-    BENCH_RUN("concatenation_s8_x_basic",
+    BENCH_RUN_SHAPE("concatenation_s8_x_basic",
+              "in=2x2x1x2",
               { (void)0; },
               { riscv_concatenation_s8_x(input, 2, 2, 1, 2, output, 5, 1); },
               { (void)0; });
@@ -61,7 +64,8 @@ static void bench_concatenation_s8_y_basic(void)
     const int8_t input[] = {1, 2, 3, 4, 5, 6, 7, 8};
     int8_t output[16];
 
-    BENCH_RUN("concatenation_s8_y_basic",
+    BENCH_RUN_SHAPE("concatenation_s8_y_basic",
+              "in=2x2x2x1",
               { (void)0; },
               { riscv_concatenation_s8_y(input, 2, 2, 2, 1, output, 4, 1); },
               { (void)0; });
@@ -72,7 +76,8 @@ static void bench_concatenation_s8_z_basic(void)
     const int8_t input[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16};
     int8_t output[32];
 
-    BENCH_RUN("concatenation_s8_z_basic",
+    BENCH_RUN_SHAPE("concatenation_s8_z_basic",
+              "in=2x2x2x2",
               { (void)0; },
               { riscv_concatenation_s8_z(input, 2, 2, 2, 2, output, 4, 1); },
               { (void)0; });

@@ -44,7 +44,8 @@
         const cmsis_nn_dims output_dims = UP##_OUT_DIM;                                       \
         const uint32_t perm[UP##_PERM_SIZE] = UP##_PERM;                                      \
         const cmsis_nn_transpose_params tp = {UP##_PERM_SIZE, perm};                          \
-        BENCH_RUN(#label,                                                                      \
+        BENCH_RUN_SHAPE(#label,                                                                    \
+                  "size=" STR(UP##_SIZE) " ndim=" STR(UP##_PERM_SIZE),                             \
                   { (void)0; },                                                                \
                   { riscv_transpose_s8(LO##_input_tensor, output, &input_dims,                \
                                        &output_dims, &tp); },                                  \
