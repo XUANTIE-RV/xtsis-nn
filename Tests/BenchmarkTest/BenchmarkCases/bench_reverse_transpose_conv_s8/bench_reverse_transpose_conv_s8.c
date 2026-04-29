@@ -119,6 +119,110 @@ DEFINE_REVERSE_TRANSPOSE_CONV_BENCH(reverse_transpose_conv_2, REVERSE_TRANSPOSE_
 DEFINE_REVERSE_TRANSPOSE_CONV_BENCH(reverse_transpose_conv_3, REVERSE_TRANSPOSE_CONV_3)
 DEFINE_REVERSE_TRANSPOSE_CONV_BENCH(reverse_transpose_conv_4, REVERSE_TRANSPOSE_CONV_4)
 
+/* Typical: input 5x5x32, filter 4x4, stride 2, out_ch=16 -> output 10x10x16 */
+#define TYP_RTC_IN_W      5
+#define TYP_RTC_IN_H      5
+#define TYP_RTC_IN_CH     32
+#define TYP_RTC_OUT_CH    16
+#define TYP_RTC_FILTER_X  4
+#define TYP_RTC_FILTER_Y  4
+#define TYP_RTC_STRIDE_X  2
+#define TYP_RTC_STRIDE_Y  2
+#define TYP_RTC_PAD_X     1
+#define TYP_RTC_PAD_Y     1
+#define TYP_RTC_OUT_W     10
+#define TYP_RTC_OUT_H     10
+#define TYP_RTC_DST_SIZE  (1 * TYP_RTC_OUT_W * TYP_RTC_OUT_H * TYP_RTC_OUT_CH)
+
+static int8_t  typ_rtc_input[1 * TYP_RTC_IN_H * TYP_RTC_IN_W * TYP_RTC_IN_CH];
+static int8_t  typ_rtc_weights[TYP_RTC_OUT_CH * TYP_RTC_FILTER_Y * TYP_RTC_FILTER_X * TYP_RTC_IN_CH];
+static int32_t typ_rtc_biases[TYP_RTC_OUT_CH];
+static int32_t typ_rtc_output_mult[TYP_RTC_OUT_CH];
+static int32_t typ_rtc_output_shift[TYP_RTC_OUT_CH];
+
+static void bench_reverse_transpose_conv_s8_typical(void)
+{
+    int i;
+    for (i = 0; i < (int)sizeof(typ_rtc_input); i++)
+        typ_rtc_input[i] = (int8_t)(i % 9 - 4);
+    for (i = 0; i < (int)sizeof(typ_rtc_weights); i++)
+        typ_rtc_weights[i] = (int8_t)(i % 7 - 3);
+    for (i = 0; i < TYP_RTC_OUT_CH; i++) {
+        typ_rtc_biases[i] = 0;
+        typ_rtc_output_mult[i] = 1073741824;
+        typ_rtc_output_shift[i] = -8;
+    }
+
+    int8_t output[TYP_RTC_DST_SIZE];
+
+    cmsis_nn_context ctx;
+    cmsis_nn_context reverse_conv_ctx;
+    cmsis_nn_transpose_conv_params transpose_conv_params;
+    cmsis_nn_per_channel_quant_params quant_params;
+    cmsis_nn_dims input_dims = {1, TYP_RTC_IN_H, TYP_RTC_IN_W, TYP_RTC_IN_CH};
+    cmsis_nn_dims filter_dims = {TYP_RTC_OUT_CH, TYP_RTC_FILTER_Y, TYP_RTC_FILTER_X, TYP_RTC_IN_CH};
+    cmsis_nn_dims bias_dims = {0};
+    cmsis_nn_dims output_dims = {1, TYP_RTC_OUT_H, TYP_RTC_OUT_W, TYP_RTC_OUT_CH};
+
+    transpose_conv_params.padding.w = TYP_RTC_PAD_X;
+    transpose_conv_params.padding.h = TYP_RTC_PAD_Y;
+    transpose_conv_params.padding_offsets.w = TYP_RTC_PAD_X;
+    transpose_conv_params.padding_offsets.h = TYP_RTC_PAD_Y;
+    transpose_conv_params.stride.w = TYP_RTC_STRIDE_X;
+    transpose_conv_params.stride.h = TYP_RTC_STRIDE_Y;
+    transpose_conv_params.dilation.w = 1;
+    transpose_conv_params.dilation.h = 1;
+    transpose_conv_params.input_offset = 128;
+    transpose_conv_params.output_offset = -128;
+    transpose_conv_params.activation.min = -128;
+    transpose_conv_params.activation.max = 127;
+    quant_params.multiplier = typ_rtc_output_mult;
+    quant_params.shift = typ_rtc_output_shift;
+
+    const int32_t buf_size =
+        riscv_transpose_conv_s8_get_buffer_size(&transpose_conv_params, &input_dims, &filter_dims, &output_dims);
+    ctx.buf = malloc(buf_size);
+    ctx.size = buf_size;
+
+    const int32_t reverse_conv_buf_size =
+        riscv_transpose_conv_s8_get_reverse_conv_buffer_size(&transpose_conv_params, &input_dims, &filter_dims);
+    reverse_conv_ctx.buf = malloc(reverse_conv_buf_size);
+    reverse_conv_ctx.size = reverse_conv_buf_size;
+
+    BENCH_RUN_SHAPE("reverse_transpose_conv_s8_typical",
+                    "in=" STR(TYP_RTC_IN_W) "x" STR(TYP_RTC_IN_H) "x" STR(TYP_RTC_IN_CH)
+                    " filt=" STR(TYP_RTC_FILTER_X) "x" STR(TYP_RTC_FILTER_Y)
+                    " stride=" STR(TYP_RTC_STRIDE_X) "x" STR(TYP_RTC_STRIDE_Y)
+                    " out=" STR(TYP_RTC_OUT_W) "x" STR(TYP_RTC_OUT_H) "x" STR(TYP_RTC_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_transpose_conv_wrapper_s8(&ctx,
+                                                        &reverse_conv_ctx,
+                                                        &transpose_conv_params,
+                                                        &quant_params,
+                                                        &input_dims,
+                                                        typ_rtc_input,
+                                                        &filter_dims,
+                                                        typ_rtc_weights,
+                                                        &bias_dims,
+                                                        typ_rtc_biases,
+                                                        &output_dims,
+                                                        output);
+                    },
+                    {
+                        if (reverse_conv_ctx.buf)
+                        {
+                            memset(reverse_conv_ctx.buf, 0, reverse_conv_ctx.size);
+                            free(reverse_conv_ctx.buf);
+                        }
+                        if (ctx.buf)
+                        {
+                            memset(ctx.buf, 0, buf_size);
+                            free(ctx.buf);
+                        }
+                    });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: reverse_transpose_conv_s8\n");
@@ -131,5 +235,6 @@ int main(void)
     bench_reverse_transpose_conv_s8_reverse_transpose_conv_2();
     bench_reverse_transpose_conv_s8_reverse_transpose_conv_3();
     bench_reverse_transpose_conv_s8_reverse_transpose_conv_4();
+    bench_reverse_transpose_conv_s8_typical();
     return 0;
 }
