@@ -23,6 +23,10 @@
 #include <stdint.h>
 #include <stdio.h>
 
+/* Stringify a macro value, e.g. STR(64) -> "64" */
+#define _STR(x) #x
+#define STR(x)  _STR(x)
+
 #define BENCH_WARMUP_ITERATIONS 1
 #define BENCH_MEASURED_ITERATIONS 5
 
@@ -48,6 +52,11 @@ static inline void bench_print_result(const bench_result_t *result)
            result->avg_cycles,
            result->max_cycles,
            result->iterations);
+}
+
+static inline void bench_print_shape(const char *name, const char *shape)
+{
+    printf("BENCH_SHAPE,%s,%s\n", name, shape);
 }
 
 #define BENCH_RUN(bench_name, setup_code, bench_code, cleanup_code)                                                    \
@@ -86,6 +95,12 @@ static inline void bench_print_result(const bench_result_t *result)
         cleanup_code;                                                                                                  \
                                                                                                                        \
         bench_print_result(&_result);                                                                                  \
+    } while (0)
+
+#define BENCH_RUN_SHAPE(bench_name, bench_shape, setup_code, bench_code, cleanup_code) \
+    do {                                                                                \
+        bench_print_shape(bench_name, bench_shape);                                     \
+        BENCH_RUN(bench_name, setup_code, bench_code, cleanup_code);                    \
     } while (0)
 
 #endif /* BENCH_FRAMEWORK_H */
