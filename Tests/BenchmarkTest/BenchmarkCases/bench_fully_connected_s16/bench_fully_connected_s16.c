@@ -64,7 +64,8 @@
         ctx.buf = malloc(buf_size);                                                                                    \
         ctx.size = buf_size;                                                                                           \
                                                                                                                        \
-        BENCH_RUN("fully_connected_s16_" #suffix,                                                                      \
+        BENCH_RUN_SHAPE("fully_connected_s16_" #suffix,                                                                  \
+                  "in=" STR(prefix##_ACCUMULATION_DEPTH) " out=" STR(prefix##_OUT_CH),                                 \
                   { (void)0; },                                                                                        \
                   {                                                                                                    \
                       riscv_fully_connected_s16(&ctx,                                                                  \
@@ -92,6 +93,77 @@ DEFINE_FC_S16_BENCH(fully_connected_int16, FULLY_CONNECTED_INT16)
 DEFINE_FC_S16_BENCH(fully_connected_int16_big, FULLY_CONNECTED_INT16_BIG)
 DEFINE_FC_S16_BENCH(fc_int16_slow, FC_INT16_SLOW)
 
+/* Typical FC s16: in=64, out=64 (intermediate classifier layer) */
+#define TYPICAL_FC_S16_ACCUM_DEPTH  64
+#define TYPICAL_FC_S16_OUT_CH       64
+
+static int16_t typical_fc_s16_input[TYPICAL_FC_S16_ACCUM_DEPTH];
+static int8_t  typical_fc_s16_weights[TYPICAL_FC_S16_ACCUM_DEPTH * TYPICAL_FC_S16_OUT_CH];
+static int64_t typical_fc_s16_bias[TYPICAL_FC_S16_OUT_CH];
+static int16_t typical_fc_s16_output[TYPICAL_FC_S16_OUT_CH];
+
+static void bench_fully_connected_s16_typical(void)
+{
+    for (int i = 0; i < TYPICAL_FC_S16_ACCUM_DEPTH; i++)
+        typical_fc_s16_input[i] = (int16_t)(i % 9 - 4);
+    for (int i = 0; i < TYPICAL_FC_S16_ACCUM_DEPTH * TYPICAL_FC_S16_OUT_CH; i++)
+        typical_fc_s16_weights[i] = (int8_t)(i % 3 - 1);
+    for (int i = 0; i < TYPICAL_FC_S16_OUT_CH; i++)
+        typical_fc_s16_bias[i] = 0;
+
+    cmsis_nn_context ctx;
+    cmsis_nn_fc_params fc_params;
+    cmsis_nn_per_tensor_quant_params quant_params;
+    cmsis_nn_dims input_dims, filter_dims, bias_dims = {0}, output_dims;
+
+    input_dims.n = 1;
+    input_dims.w = 1;
+    input_dims.h = 1;
+    input_dims.c = TYPICAL_FC_S16_ACCUM_DEPTH;
+    filter_dims.n = TYPICAL_FC_S16_ACCUM_DEPTH;
+    filter_dims.c = TYPICAL_FC_S16_OUT_CH;
+    filter_dims.h = 1;
+    filter_dims.w = 1;
+    output_dims.n = 1;
+    output_dims.c = TYPICAL_FC_S16_OUT_CH;
+
+    fc_params.input_offset  = 0;
+    fc_params.filter_offset = 0;
+    fc_params.output_offset = 0;
+    fc_params.activation.min = -32768;
+    fc_params.activation.max =  32767;
+
+    quant_params.multiplier = 1073741824;
+    quant_params.shift      = -8;
+
+    int32_t buf_size = riscv_fully_connected_s16_get_buffer_size(&filter_dims);
+    ctx.buf  = malloc(buf_size);
+    ctx.size = buf_size;
+
+    BENCH_RUN_SHAPE("fully_connected_s16_typical",
+                    "in=" STR(TYPICAL_FC_S16_ACCUM_DEPTH) " out=" STR(TYPICAL_FC_S16_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_fully_connected_s16(&ctx,
+                                                  &fc_params,
+                                                  &quant_params,
+                                                  &input_dims,
+                                                  typical_fc_s16_input,
+                                                  &filter_dims,
+                                                  typical_fc_s16_weights,
+                                                  &bias_dims,
+                                                  typical_fc_s16_bias,
+                                                  &output_dims,
+                                                  typical_fc_s16_output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            free(ctx.buf);
+                        }
+                    });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: fully_connected_s16\n");
@@ -103,5 +175,6 @@ int main(void)
     bench_fully_connected_s16_fully_connected_int16();
     bench_fully_connected_s16_fully_connected_int16_big();
     bench_fully_connected_s16_fc_int16_slow();
+    bench_fully_connected_s16_typical();
     return 0;
 }
