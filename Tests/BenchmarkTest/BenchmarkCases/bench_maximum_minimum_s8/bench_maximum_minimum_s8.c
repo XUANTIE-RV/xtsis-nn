@@ -71,6 +71,51 @@ BENCH_MAXMIN(minimum_broadcast_height, MINIMUM_BROADCAST_HEIGHT_INT8, minimum_br
 BENCH_MAXMIN(minimum_broadcast_width,  MINIMUM_BROADCAST_WIDTH_INT8,  minimum_broadcast_width_int8,  riscv_minimum_s8)
 BENCH_MAXMIN(minimum_broadcast_ch,     MINIMUM_BROADCAST_CH_INT8,     minimum_broadcast_ch_int8,     riscv_minimum_s8)
 
+/* Typical: element-wise max/min on 1x5x25x64 feature map (8000 elements), no broadcast */
+#define TYPICAL_MAXMIN_SIZE 8000
+
+static int8_t typical_maxmin_input1[TYPICAL_MAXMIN_SIZE];
+static int8_t typical_maxmin_input2[TYPICAL_MAXMIN_SIZE];
+static int8_t typical_maxmin_output[TYPICAL_MAXMIN_SIZE];
+
+static void bench_maximum_typical(void)
+{
+    for (int i = 0; i < TYPICAL_MAXMIN_SIZE; i++) {
+        typical_maxmin_input1[i] = (int8_t)(i % 9 - 4);
+        typical_maxmin_input2[i] = (int8_t)((i + 3) % 9 - 4);
+    }
+
+    cmsis_nn_context ctx = {.buf = NULL, .size = 0};
+    const cmsis_nn_dims dims = {1, 5, 25, 64};
+
+    BENCH_RUN_SHAPE("maximum_typical",
+                    "out=" STR(TYPICAL_MAXMIN_SIZE),
+                    { (void)0; },
+                    { riscv_maximum_s8(&ctx, typical_maxmin_input1, &dims,
+                                       typical_maxmin_input2, &dims,
+                                       typical_maxmin_output, &dims); },
+                    { (void)0; });
+}
+
+static void bench_minimum_typical(void)
+{
+    for (int i = 0; i < TYPICAL_MAXMIN_SIZE; i++) {
+        typical_maxmin_input1[i] = (int8_t)(i % 9 - 4);
+        typical_maxmin_input2[i] = (int8_t)((i + 3) % 9 - 4);
+    }
+
+    cmsis_nn_context ctx = {.buf = NULL, .size = 0};
+    const cmsis_nn_dims dims = {1, 5, 25, 64};
+
+    BENCH_RUN_SHAPE("minimum_typical",
+                    "out=" STR(TYPICAL_MAXMIN_SIZE),
+                    { (void)0; },
+                    { riscv_minimum_s8(&ctx, typical_maxmin_input1, &dims,
+                                       typical_maxmin_input2, &dims,
+                                       typical_maxmin_output, &dims); },
+                    { (void)0; });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: maximum_s8 and minimum_s8\n");
@@ -93,5 +138,7 @@ int main(void)
     bench_minimum_broadcast_height();
     bench_minimum_broadcast_width();
     bench_minimum_broadcast_ch();
+    bench_maximum_typical();
+    bench_minimum_typical();
     return 0;
 }
