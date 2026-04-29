@@ -658,7 +658,7 @@ static void bench_convolve_s8_typical(void)
     cmsis_nn_per_channel_quant_params quant_params;
     cmsis_nn_dims input_dims;
     cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
+    cmsis_nn_dims bias_dims = {0};
     cmsis_nn_dims output_dims;
 
     input_dims.n  = 1;
