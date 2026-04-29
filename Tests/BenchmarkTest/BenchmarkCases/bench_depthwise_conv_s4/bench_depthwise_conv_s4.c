@@ -71,7 +71,11 @@ static void bench_depthwise_conv_s4_generic(void)
     ctx.size = riscv_depthwise_conv_wrapper_s4_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = ctx.size > 0 ? malloc(ctx.size) : NULL;
 
-    BENCH_RUN("depthwise_conv_s4_generic",
+    BENCH_RUN_SHAPE("depthwise_conv_s4_generic",
+              "in=" STR(DEPTHWISE_INT4_GENERIC_INPUT_W) "x" STR(DEPTHWISE_INT4_GENERIC_INPUT_H) "x" STR(DEPTHWISE_INT4_GENERIC_IN_CH)
+              " filt=" STR(DEPTHWISE_INT4_GENERIC_FILTER_X) "x" STR(DEPTHWISE_INT4_GENERIC_FILTER_Y)
+              " stride=" STR(DEPTHWISE_INT4_GENERIC_STRIDE_X) "x" STR(DEPTHWISE_INT4_GENERIC_STRIDE_Y)
+              " out=" STR(DEPTHWISE_INT4_GENERIC_OUTPUT_W) "x" STR(DEPTHWISE_INT4_GENERIC_OUTPUT_H) "x" STR(DEPTHWISE_INT4_GENERIC_OUT_CH),
               { (void)0; },
               {
                   riscv_depthwise_conv_s4(&ctx,
@@ -138,7 +142,11 @@ static void bench_depthwise_conv_s4_generic_2(void)
     ctx.size = riscv_depthwise_conv_wrapper_s4_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
     ctx.buf = ctx.size > 0 ? malloc(ctx.size) : NULL;
 
-    BENCH_RUN("depthwise_conv_s4_generic_2",
+    BENCH_RUN_SHAPE("depthwise_conv_s4_generic_2",
+              "in=" STR(DEPTHWISE_INT4_GENERIC_2_INPUT_W) "x" STR(DEPTHWISE_INT4_GENERIC_2_INPUT_H) "x" STR(DEPTHWISE_INT4_GENERIC_2_IN_CH)
+              " filt=" STR(DEPTHWISE_INT4_GENERIC_2_FILTER_X) "x" STR(DEPTHWISE_INT4_GENERIC_2_FILTER_Y)
+              " stride=" STR(DEPTHWISE_INT4_GENERIC_2_STRIDE_X) "x" STR(DEPTHWISE_INT4_GENERIC_2_STRIDE_Y)
+              " out=" STR(DEPTHWISE_INT4_GENERIC_2_OUTPUT_W) "x" STR(DEPTHWISE_INT4_GENERIC_2_OUTPUT_H) "x" STR(DEPTHWISE_INT4_GENERIC_2_OUT_CH),
               { (void)0; },
               {
                   riscv_depthwise_conv_s4(&ctx,
@@ -205,7 +213,11 @@ static void bench_depthwise_conv_s4_opt_1(void)
     ctx.size = riscv_depthwise_conv_s4_opt_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = ctx.size > 0 ? malloc(ctx.size) : NULL;
 
-    BENCH_RUN("depthwise_conv_s4_opt_1",
+    BENCH_RUN_SHAPE("depthwise_conv_s4_opt_1",
+              "in=" STR(DEPTHWISE_INT4_1_INPUT_W) "x" STR(DEPTHWISE_INT4_1_INPUT_H) "x" STR(DEPTHWISE_INT4_1_IN_CH)
+              " filt=" STR(DEPTHWISE_INT4_1_FILTER_X) "x" STR(DEPTHWISE_INT4_1_FILTER_Y)
+              " stride=" STR(DEPTHWISE_INT4_1_STRIDE_X) "x" STR(DEPTHWISE_INT4_1_STRIDE_Y)
+              " out=" STR(DEPTHWISE_INT4_1_OUTPUT_W) "x" STR(DEPTHWISE_INT4_1_OUTPUT_H) "x" STR(DEPTHWISE_INT4_1_OUT_CH),
               { (void)0; },
               {
                   riscv_depthwise_conv_s4_opt(&ctx,
@@ -272,7 +284,11 @@ static void bench_depthwise_conv_s4_opt_2(void)
     ctx.size = riscv_depthwise_conv_s4_opt_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = ctx.size > 0 ? malloc(ctx.size) : NULL;
 
-    BENCH_RUN("depthwise_conv_s4_opt_2",
+    BENCH_RUN_SHAPE("depthwise_conv_s4_opt_2",
+              "in=" STR(DEPTHWISE_INT4_2_INPUT_W) "x" STR(DEPTHWISE_INT4_2_INPUT_H) "x" STR(DEPTHWISE_INT4_2_IN_CH)
+              " filt=" STR(DEPTHWISE_INT4_2_FILTER_X) "x" STR(DEPTHWISE_INT4_2_FILTER_Y)
+              " stride=" STR(DEPTHWISE_INT4_2_STRIDE_X) "x" STR(DEPTHWISE_INT4_2_STRIDE_Y)
+              " out=" STR(DEPTHWISE_INT4_2_OUTPUT_W) "x" STR(DEPTHWISE_INT4_2_OUTPUT_H) "x" STR(DEPTHWISE_INT4_2_OUT_CH),
               { (void)0; },
               {
                   riscv_depthwise_conv_s4_opt(&ctx,
@@ -296,6 +312,104 @@ static void bench_depthwise_conv_s4_opt_2(void)
               });
 }
 
+/* Typical s4 depthwise opt: in=25x5x64, filt=3x3, stride=1x1, pad=1x1, ch_mult=1, out=25x5x64 */
+#define TYPICAL_DWS4_INPUT_W  25
+#define TYPICAL_DWS4_INPUT_H   5
+#define TYPICAL_DWS4_IN_CH    64
+#define TYPICAL_DWS4_FILTER_X  3
+#define TYPICAL_DWS4_FILTER_Y  3
+#define TYPICAL_DWS4_STRIDE_X  1
+#define TYPICAL_DWS4_STRIDE_Y  1
+#define TYPICAL_DWS4_PAD_X     1
+#define TYPICAL_DWS4_PAD_Y     1
+#define TYPICAL_DWS4_OUTPUT_W 25
+#define TYPICAL_DWS4_OUTPUT_H  5
+#define TYPICAL_DWS4_OUT_CH   64
+
+static int8_t  typical_dws4_input[TYPICAL_DWS4_INPUT_W * TYPICAL_DWS4_INPUT_H * TYPICAL_DWS4_IN_CH];
+static int8_t  typical_dws4_weights[(TYPICAL_DWS4_FILTER_X * TYPICAL_DWS4_FILTER_Y * TYPICAL_DWS4_IN_CH + 1) / 2];
+static int32_t typical_dws4_bias[TYPICAL_DWS4_OUT_CH];
+static int32_t typical_dws4_mult[TYPICAL_DWS4_OUT_CH];
+static int32_t typical_dws4_shift[TYPICAL_DWS4_OUT_CH];
+static int8_t  typical_dws4_output[TYPICAL_DWS4_OUTPUT_W * TYPICAL_DWS4_OUTPUT_H * TYPICAL_DWS4_OUT_CH];
+
+static void bench_depthwise_conv_s4_opt_typical(void)
+{
+    const int in_size  = TYPICAL_DWS4_INPUT_W * TYPICAL_DWS4_INPUT_H * TYPICAL_DWS4_IN_CH;
+    const int ker_size = (TYPICAL_DWS4_FILTER_X * TYPICAL_DWS4_FILTER_Y * TYPICAL_DWS4_IN_CH + 1) / 2;
+    for (int i = 0; i < in_size; i++)
+        typical_dws4_input[i] = (int8_t)(i % 9 - 4);
+    for (int i = 0; i < ker_size; i++)
+        typical_dws4_weights[i] = (int8_t)(i % 3 - 1);
+    for (int i = 0; i < TYPICAL_DWS4_OUT_CH; i++)
+    {
+        typical_dws4_bias[i]  = 0;
+        typical_dws4_mult[i]  = 1073741824;
+        typical_dws4_shift[i] = -8;
+    }
+
+    cmsis_nn_context ctx;
+    cmsis_nn_dw_conv_params dw_conv_params;
+    cmsis_nn_per_channel_quant_params quant_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims bias_dims = {0};
+    cmsis_nn_dims output_dims;
+
+    input_dims.n  = 1;
+    input_dims.w  = TYPICAL_DWS4_INPUT_W;
+    input_dims.h  = TYPICAL_DWS4_INPUT_H;
+    input_dims.c  = TYPICAL_DWS4_IN_CH;
+    filter_dims.w = TYPICAL_DWS4_FILTER_X;
+    filter_dims.h = TYPICAL_DWS4_FILTER_Y;
+    output_dims.w = TYPICAL_DWS4_OUTPUT_W;
+    output_dims.h = TYPICAL_DWS4_OUTPUT_H;
+    output_dims.c = TYPICAL_DWS4_OUT_CH;
+
+    dw_conv_params.padding.w     = TYPICAL_DWS4_PAD_X;
+    dw_conv_params.padding.h     = TYPICAL_DWS4_PAD_Y;
+    dw_conv_params.stride.w      = TYPICAL_DWS4_STRIDE_X;
+    dw_conv_params.stride.h      = TYPICAL_DWS4_STRIDE_Y;
+    dw_conv_params.dilation.w    = 1;
+    dw_conv_params.dilation.h    = 1;
+    dw_conv_params.ch_mult       = 1;
+    dw_conv_params.input_offset  = 128;
+    dw_conv_params.output_offset = -128;
+    dw_conv_params.activation.min = -128;
+    dw_conv_params.activation.max =  127;
+    quant_params.multiplier = typical_dws4_mult;
+    quant_params.shift      = typical_dws4_shift;
+
+    ctx.size = riscv_depthwise_conv_s4_opt_get_buffer_size(&input_dims, &filter_dims);
+    ctx.buf = ctx.size > 0 ? malloc(ctx.size) : NULL;
+
+    BENCH_RUN_SHAPE("depthwise_conv_s4_opt_typical",
+                    "in=" STR(TYPICAL_DWS4_INPUT_W) "x" STR(TYPICAL_DWS4_INPUT_H) "x" STR(TYPICAL_DWS4_IN_CH)
+                    " filt=" STR(TYPICAL_DWS4_FILTER_X) "x" STR(TYPICAL_DWS4_FILTER_Y)
+                    " stride=" STR(TYPICAL_DWS4_STRIDE_X) "x" STR(TYPICAL_DWS4_STRIDE_Y)
+                    " out=" STR(TYPICAL_DWS4_OUTPUT_W) "x" STR(TYPICAL_DWS4_OUTPUT_H) "x" STR(TYPICAL_DWS4_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_depthwise_conv_s4_opt(&ctx,
+                                                    &dw_conv_params,
+                                                    &quant_params,
+                                                    &input_dims,
+                                                    typical_dws4_input,
+                                                    &filter_dims,
+                                                    typical_dws4_weights,
+                                                    &bias_dims,
+                                                    typical_dws4_bias,
+                                                    &output_dims,
+                                                    typical_dws4_output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            free(ctx.buf);
+                        }
+                    });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: depthwise_conv_s4 (and _opt)\n");
@@ -308,5 +422,6 @@ int main(void)
     bench_depthwise_conv_s4_generic_2();
     bench_depthwise_conv_s4_opt_1();
     bench_depthwise_conv_s4_opt_2();
+    bench_depthwise_conv_s4_opt_typical();
     return 0;
 }

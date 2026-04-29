@@ -57,7 +57,8 @@ static void bench_fully_connected_s4_int4_1(void)
     quant_params.multiplier = FULLY_CONNECTED_INT4_OUTPUT_MULTIPLIER;
     quant_params.shift = FULLY_CONNECTED_INT4_OUTPUT_SHIFT;
 
-    BENCH_RUN("fully_connected_s4_int4_1",
+    BENCH_RUN_SHAPE("fully_connected_s4_int4_1",
+              "in=" STR(FULLY_CONNECTED_INT4_ACCUMULATION_DEPTH) " out=" STR(FULLY_CONNECTED_INT4_OUT_CH),
               { (void)0; },
               {
                   riscv_fully_connected_s4(&ctx,
@@ -104,7 +105,8 @@ static void bench_fully_connected_s4_int4_2(void)
     quant_params.multiplier = FULLY_CONNECTED_INT4_2_OUTPUT_MULTIPLIER;
     quant_params.shift = FULLY_CONNECTED_INT4_2_OUTPUT_SHIFT;
 
-    BENCH_RUN("fully_connected_s4_int4_2",
+    BENCH_RUN_SHAPE("fully_connected_s4_int4_2",
+              "in=" STR(FULLY_CONNECTED_INT4_2_ACCUMULATION_DEPTH) " out=" STR(FULLY_CONNECTED_INT4_2_OUT_CH),
               { (void)0; },
               {
                   riscv_fully_connected_s4(&ctx,
@@ -151,7 +153,8 @@ static void bench_fully_connected_s4_int4_3(void)
     quant_params.multiplier = FULLY_CONNECTED_INT4_3_OUTPUT_MULTIPLIER;
     quant_params.shift = FULLY_CONNECTED_INT4_3_OUTPUT_SHIFT;
 
-    BENCH_RUN("fully_connected_s4_int4_3",
+    BENCH_RUN_SHAPE("fully_connected_s4_int4_3",
+              "in=" STR(FULLY_CONNECTED_INT4_3_ACCUMULATION_DEPTH) " out=" STR(FULLY_CONNECTED_INT4_3_OUT_CH),
               { (void)0; },
               {
                   riscv_fully_connected_s4(&ctx,
@@ -198,7 +201,8 @@ static void bench_fully_connected_s4_int4_4(void)
     quant_params.multiplier = FULLY_CONNECTED_INT4_4_OUTPUT_MULTIPLIER;
     quant_params.shift = FULLY_CONNECTED_INT4_4_OUTPUT_SHIFT;
 
-    BENCH_RUN("fully_connected_s4_int4_4",
+    BENCH_RUN_SHAPE("fully_connected_s4_int4_4",
+              "in=" STR(FULLY_CONNECTED_INT4_4_ACCUMULATION_DEPTH) " out=" STR(FULLY_CONNECTED_INT4_4_OUT_CH),
               { (void)0; },
               {
                   riscv_fully_connected_s4(&ctx,
@@ -216,6 +220,66 @@ static void bench_fully_connected_s4_int4_4(void)
               { (void)0; });
 }
 
+/* Typical FC s4: in=256, out=64 */
+#define TYPICAL_FC_S4_ACCUM_DEPTH 256
+#define TYPICAL_FC_S4_OUT_CH       64
+
+static int8_t  typical_fc_s4_input[TYPICAL_FC_S4_ACCUM_DEPTH];
+static int8_t  typical_fc_s4_weights[(TYPICAL_FC_S4_ACCUM_DEPTH * TYPICAL_FC_S4_OUT_CH + 1) / 2];
+static int32_t typical_fc_s4_bias[TYPICAL_FC_S4_OUT_CH];
+static int8_t  typical_fc_s4_output[TYPICAL_FC_S4_OUT_CH];
+
+static void bench_fully_connected_s4_typical(void)
+{
+    for (int i = 0; i < TYPICAL_FC_S4_ACCUM_DEPTH; i++)
+        typical_fc_s4_input[i] = (int8_t)(i % 9 - 4);
+    const int ker_size = (TYPICAL_FC_S4_ACCUM_DEPTH * TYPICAL_FC_S4_OUT_CH + 1) / 2;
+    for (int i = 0; i < ker_size; i++)
+        typical_fc_s4_weights[i] = (int8_t)(i % 3 - 1);
+    for (int i = 0; i < TYPICAL_FC_S4_OUT_CH; i++)
+        typical_fc_s4_bias[i] = 0;
+
+    cmsis_nn_context ctx = {.buf = NULL, .size = 0};
+    cmsis_nn_fc_params fc_params;
+    cmsis_nn_per_tensor_quant_params quant_params;
+    cmsis_nn_dims input_dims, filter_dims, bias_dims = {0}, output_dims;
+
+    input_dims.n = 1;
+    input_dims.w = 1;
+    input_dims.h = 1;
+    input_dims.c = TYPICAL_FC_S4_ACCUM_DEPTH;
+    filter_dims.n = TYPICAL_FC_S4_ACCUM_DEPTH;
+    filter_dims.c = TYPICAL_FC_S4_OUT_CH;
+    output_dims.n = 1;
+    output_dims.c = TYPICAL_FC_S4_OUT_CH;
+
+    fc_params.input_offset  = 128;
+    fc_params.filter_offset = 0;
+    fc_params.output_offset = -128;
+    fc_params.activation.min = -128;
+    fc_params.activation.max =  127;
+    quant_params.multiplier = 1073741824;
+    quant_params.shift      = -8;
+
+    BENCH_RUN_SHAPE("fully_connected_s4_typical",
+                    "in=" STR(TYPICAL_FC_S4_ACCUM_DEPTH) " out=" STR(TYPICAL_FC_S4_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_fully_connected_s4(&ctx,
+                                                 &fc_params,
+                                                 &quant_params,
+                                                 &input_dims,
+                                                 typical_fc_s4_input,
+                                                 &filter_dims,
+                                                 typical_fc_s4_weights,
+                                                 &bias_dims,
+                                                 typical_fc_s4_bias,
+                                                 &output_dims,
+                                                 typical_fc_s4_output);
+                    },
+                    { (void)0; });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: fully_connected_s4\n");
@@ -228,5 +292,6 @@ int main(void)
     bench_fully_connected_s4_int4_2();
     bench_fully_connected_s4_int4_3();
     bench_fully_connected_s4_int4_4();
+    bench_fully_connected_s4_typical();
     return 0;
 }

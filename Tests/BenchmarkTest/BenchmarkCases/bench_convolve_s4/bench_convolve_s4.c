@@ -73,7 +73,11 @@ static void bench_convolve_s4_basic(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("convolve_s4_basic",
+    BENCH_RUN_SHAPE("convolve_s4_basic",
+              "in=" STR(BASIC_INT4_INPUT_W) "x" STR(BASIC_INT4_INPUT_H) "x" STR(BASIC_INT4_IN_CH)
+              " filt=" STR(BASIC_INT4_FILTER_X) "x" STR(BASIC_INT4_FILTER_Y)
+              " stride=" STR(BASIC_INT4_STRIDE_X) "x" STR(BASIC_INT4_STRIDE_Y)
+              " out=" STR(BASIC_INT4_OUTPUT_W) "x" STR(BASIC_INT4_OUTPUT_H) "x" STR(BASIC_INT4_OUT_CH),
               { (void)0; },
               {
                   riscv_convolve_s4(&ctx,
@@ -141,7 +145,11 @@ static void bench_convolve_s4_stride2pad1(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("convolve_s4_stride2pad1",
+    BENCH_RUN_SHAPE("convolve_s4_stride2pad1",
+              "in=" STR(STRIDE2PAD1_INT4_INPUT_W) "x" STR(STRIDE2PAD1_INT4_INPUT_H) "x" STR(STRIDE2PAD1_INT4_IN_CH)
+              " filt=" STR(STRIDE2PAD1_INT4_FILTER_X) "x" STR(STRIDE2PAD1_INT4_FILTER_Y)
+              " stride=" STR(STRIDE2PAD1_INT4_STRIDE_X) "x" STR(STRIDE2PAD1_INT4_STRIDE_Y)
+              " out=" STR(STRIDE2PAD1_INT4_OUTPUT_W) "x" STR(STRIDE2PAD1_INT4_OUTPUT_H) "x" STR(STRIDE2PAD1_INT4_OUT_CH),
               { (void)0; },
               {
                   riscv_convolve_s4(&ctx,
@@ -209,7 +217,11 @@ static void bench_convolve_s4_conv_2(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("convolve_s4_conv_2",
+    BENCH_RUN_SHAPE("convolve_s4_conv_2",
+              "in=" STR(CONV_2_INT4_INPUT_W) "x" STR(CONV_2_INT4_INPUT_H) "x" STR(CONV_2_INT4_IN_CH)
+              " filt=" STR(CONV_2_INT4_FILTER_X) "x" STR(CONV_2_INT4_FILTER_Y)
+              " stride=" STR(CONV_2_INT4_STRIDE_X) "x" STR(CONV_2_INT4_STRIDE_Y)
+              " out=" STR(CONV_2_INT4_OUTPUT_W) "x" STR(CONV_2_INT4_OUTPUT_H) "x" STR(CONV_2_INT4_OUT_CH),
               { (void)0; },
               {
                   riscv_convolve_s4(&ctx,
@@ -277,7 +289,11 @@ static void bench_convolve_s4_conv_3(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("convolve_s4_conv_3",
+    BENCH_RUN_SHAPE("convolve_s4_conv_3",
+              "in=" STR(CONV_3_INT4_INPUT_W) "x" STR(CONV_3_INT4_INPUT_H) "x" STR(CONV_3_INT4_IN_CH)
+              " filt=" STR(CONV_3_INT4_FILTER_X) "x" STR(CONV_3_INT4_FILTER_Y)
+              " stride=" STR(CONV_3_INT4_STRIDE_X) "x" STR(CONV_3_INT4_STRIDE_Y)
+              " out=" STR(CONV_3_INT4_OUTPUT_W) "x" STR(CONV_3_INT4_OUTPUT_H) "x" STR(CONV_3_INT4_OUT_CH),
               { (void)0; },
               {
                   riscv_convolve_s4(&ctx,
@@ -353,7 +369,11 @@ static void bench_convolve_1x1_s4_fast_kernel1x1(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    BENCH_RUN("convolve_1x1_s4_fast_kernel1x1",
+    BENCH_RUN_SHAPE("convolve_1x1_s4_fast_kernel1x1",
+              "in=" STR(KERNEL1X1_INT4_INPUT_W) "x" STR(KERNEL1X1_INT4_INPUT_H) "x" STR(KERNEL1X1_INT4_IN_CH)
+              " filt=1x1"
+              " stride=" STR(KERNEL1X1_INT4_STRIDE_X) "x" STR(KERNEL1X1_INT4_STRIDE_Y)
+              " out=" STR(KERNEL1X1_INT4_OUTPUT_W) "x" STR(KERNEL1X1_INT4_OUTPUT_H) "x" STR(KERNEL1X1_INT4_OUT_CH),
               { (void)0; },
               {
                   riscv_convolve_1x1_s4_fast(&ctx,
@@ -377,6 +397,105 @@ static void bench_convolve_1x1_s4_fast_kernel1x1(void)
               });
 }
 
+/* Typical s4 conv: in=10x49x1, filt=4x10, stride=2x2, out=5x25x64 (DS-CNN-S layer 1 shape, int4 weights) */
+#define TYPICAL_S4_INPUT_W  10
+#define TYPICAL_S4_INPUT_H  49
+#define TYPICAL_S4_IN_CH     1
+#define TYPICAL_S4_FILTER_X  4
+#define TYPICAL_S4_FILTER_Y 10
+#define TYPICAL_S4_STRIDE_X  2
+#define TYPICAL_S4_STRIDE_Y  2
+#define TYPICAL_S4_PAD_X     1
+#define TYPICAL_S4_PAD_Y     5
+#define TYPICAL_S4_OUTPUT_W  5
+#define TYPICAL_S4_OUTPUT_H 25
+#define TYPICAL_S4_OUT_CH   64
+
+static int8_t  typical_s4_input[TYPICAL_S4_INPUT_W * TYPICAL_S4_INPUT_H * TYPICAL_S4_IN_CH];
+static int8_t  typical_s4_weights[(TYPICAL_S4_FILTER_X * TYPICAL_S4_FILTER_Y * TYPICAL_S4_IN_CH * TYPICAL_S4_OUT_CH + 1) / 2];
+static int32_t typical_s4_bias[TYPICAL_S4_OUT_CH];
+static int32_t typical_s4_mult[TYPICAL_S4_OUT_CH];
+static int32_t typical_s4_shift[TYPICAL_S4_OUT_CH];
+static int8_t  typical_s4_output[TYPICAL_S4_OUTPUT_W * TYPICAL_S4_OUTPUT_H * TYPICAL_S4_OUT_CH];
+
+static void bench_convolve_s4_typical(void)
+{
+    const int in_size  = TYPICAL_S4_INPUT_W * TYPICAL_S4_INPUT_H * TYPICAL_S4_IN_CH;
+    const int ker_size = (TYPICAL_S4_FILTER_X * TYPICAL_S4_FILTER_Y * TYPICAL_S4_IN_CH * TYPICAL_S4_OUT_CH + 1) / 2;
+    for (int i = 0; i < in_size; i++)
+        typical_s4_input[i] = (int8_t)(i % 9 - 4);
+    for (int i = 0; i < ker_size; i++)
+        typical_s4_weights[i] = (int8_t)(i % 3 - 1);
+    for (int i = 0; i < TYPICAL_S4_OUT_CH; i++)
+    {
+        typical_s4_bias[i]  = 0;
+        typical_s4_mult[i]  = 1073741824;
+        typical_s4_shift[i] = -8;
+    }
+
+    cmsis_nn_context ctx;
+    cmsis_nn_conv_params conv_params;
+    cmsis_nn_per_channel_quant_params quant_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims bias_dims = {0};
+    cmsis_nn_dims output_dims;
+
+    input_dims.n  = 1;
+    input_dims.w  = TYPICAL_S4_INPUT_W;
+    input_dims.h  = TYPICAL_S4_INPUT_H;
+    input_dims.c  = TYPICAL_S4_IN_CH;
+    filter_dims.w = TYPICAL_S4_FILTER_X;
+    filter_dims.h = TYPICAL_S4_FILTER_Y;
+    filter_dims.c = TYPICAL_S4_IN_CH;
+    output_dims.w = TYPICAL_S4_OUTPUT_W;
+    output_dims.h = TYPICAL_S4_OUTPUT_H;
+    output_dims.c = TYPICAL_S4_OUT_CH;
+
+    conv_params.padding.w     = TYPICAL_S4_PAD_X;
+    conv_params.padding.h     = TYPICAL_S4_PAD_Y;
+    conv_params.stride.w      = TYPICAL_S4_STRIDE_X;
+    conv_params.stride.h      = TYPICAL_S4_STRIDE_Y;
+    conv_params.dilation.w    = 1;
+    conv_params.dilation.h    = 1;
+    conv_params.input_offset  = 128;
+    conv_params.output_offset = -128;
+    conv_params.activation.min = -128;
+    conv_params.activation.max =  127;
+    quant_params.multiplier = typical_s4_mult;
+    quant_params.shift      = typical_s4_shift;
+
+    int32_t buf_size = riscv_convolve_s4_get_buffer_size(&input_dims, &filter_dims);
+    ctx.buf  = malloc(buf_size);
+    ctx.size = 0;
+
+    BENCH_RUN_SHAPE("convolve_s4_typical",
+                    "in=" STR(TYPICAL_S4_INPUT_W) "x" STR(TYPICAL_S4_INPUT_H) "x" STR(TYPICAL_S4_IN_CH)
+                    " filt=" STR(TYPICAL_S4_FILTER_X) "x" STR(TYPICAL_S4_FILTER_Y)
+                    " stride=" STR(TYPICAL_S4_STRIDE_X) "x" STR(TYPICAL_S4_STRIDE_Y)
+                    " out=" STR(TYPICAL_S4_OUTPUT_W) "x" STR(TYPICAL_S4_OUTPUT_H) "x" STR(TYPICAL_S4_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_convolve_s4(&ctx,
+                                          &conv_params,
+                                          &quant_params,
+                                          &input_dims,
+                                          typical_s4_input,
+                                          &filter_dims,
+                                          typical_s4_weights,
+                                          &bias_dims,
+                                          typical_s4_bias,
+                                          &output_dims,
+                                          typical_s4_output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            free(ctx.buf);
+                        }
+                    });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: convolve_s4 (and 1x1_s4_fast)\n");
@@ -390,5 +509,6 @@ int main(void)
     bench_convolve_s4_conv_2();
     bench_convolve_s4_conv_3();
     bench_convolve_1x1_s4_fast_kernel1x1();
+    bench_convolve_s4_typical();
     return 0;
 }
