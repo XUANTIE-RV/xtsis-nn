@@ -36,7 +36,8 @@ static void bench_softmax_s8_basic(void)
     const int8_t *input_data = softmax_input;
     int8_t output[SOFTMAX_DST_SIZE];
 
-    BENCH_RUN("softmax_s8",
+    BENCH_RUN_SHAPE("softmax_s8",
+              "rows=" STR(SOFTMAX_NUM_ROWS) " cols=" STR(SOFTMAX_ROW_SIZE),
               { (void)0; },
               { riscv_softmax_s8(input_data, num_rows, row_size, mult, shift, diff_min, output); },
               { (void)0; });
@@ -54,7 +55,8 @@ static void bench_softmax_s8_classifier(void)
     const int8_t *input_data = softmax_classifier_input;
     int8_t output[SOFTMAX_CLASSIFIER_DST_SIZE];
 
-    BENCH_RUN("softmax_s8_classifier",
+    BENCH_RUN_SHAPE("softmax_s8_classifier",
+              "rows=" STR(SOFTMAX_CLASSIFIER_NUM_ROWS) " cols=" STR(SOFTMAX_CLASSIFIER_ROW_SIZE),
               { (void)0; },
               { riscv_softmax_s8(input_data, num_rows, row_size, mult, shift, diff_min, output); },
               { (void)0; });

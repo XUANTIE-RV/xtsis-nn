@@ -36,7 +36,8 @@ static void bench_nn_activation_s16_sigmoid_l0(void)
 {
     int16_t output[NELEMS(sigmoid_l0_input)];
 
-    BENCH_RUN("nn_activation_s16_sigmoid_l0",
+    BENCH_RUN_SHAPE("nn_activation_s16_sigmoid_l0",
+              "size=9",
               { (void)0; },
               {
                   riscv_nn_activation_s16(sigmoid_l0_input, output, NELEMS(sigmoid_l0_input), 0, RISCV_SIGMOID);
@@ -48,7 +49,8 @@ static void bench_nn_activation_s16_sigmoid_l1(void)
 {
     int16_t output[NELEMS(sigmoid_l1_input)];
 
-    BENCH_RUN("nn_activation_s16_sigmoid_l1",
+    BENCH_RUN_SHAPE("nn_activation_s16_sigmoid_l1",
+              "size=7",
               { (void)0; },
               {
                   riscv_nn_activation_s16(sigmoid_l1_input, output, NELEMS(sigmoid_l1_input), 1, RISCV_SIGMOID);
@@ -60,7 +62,8 @@ static void bench_nn_activation_s16_tanh_l0(void)
 {
     int16_t output[NELEMS(tanh_l0_input)];
 
-    BENCH_RUN("nn_activation_s16_tanh_l0",
+    BENCH_RUN_SHAPE("nn_activation_s16_tanh_l0",
+              "size=9",
               { (void)0; },
               {
                   riscv_nn_activation_s16(tanh_l0_input, output, NELEMS(tanh_l0_input), 0, RISCV_TANH);
@@ -72,12 +75,48 @@ static void bench_nn_activation_s16_tanh_lm1(void)
 {
     int16_t output[NELEMS(tanh_lm1_input)];
 
-    BENCH_RUN("nn_activation_s16_tanh_lm1",
+    BENCH_RUN_SHAPE("nn_activation_s16_tanh_lm1",
+              "size=7",
               { (void)0; },
               {
                   riscv_nn_activation_s16(tanh_lm1_input, output, NELEMS(tanh_lm1_input), -1, RISCV_TANH);
               },
               { (void)0; });
+}
+
+#define TYPICAL_ACT_S16_SIZE 8000
+
+static int16_t typical_act_s16_input[TYPICAL_ACT_S16_SIZE];
+static int16_t typical_act_s16_output[TYPICAL_ACT_S16_SIZE];
+
+static void bench_nn_activation_s16_sigmoid_typical(void)
+{
+    for (int i = 0; i < TYPICAL_ACT_S16_SIZE; i++)
+        typical_act_s16_input[i] = (int16_t)(i % 65536 - 32768);
+
+    BENCH_RUN_SHAPE("nn_activation_s16_sigmoid_typical",
+                    "size=" STR(TYPICAL_ACT_S16_SIZE),
+                    { (void)0; },
+                    {
+                        riscv_nn_activation_s16(typical_act_s16_input, typical_act_s16_output,
+                                                TYPICAL_ACT_S16_SIZE, 0, RISCV_SIGMOID);
+                    },
+                    { (void)0; });
+}
+
+static void bench_nn_activation_s16_tanh_typical(void)
+{
+    for (int i = 0; i < TYPICAL_ACT_S16_SIZE; i++)
+        typical_act_s16_input[i] = (int16_t)(i % 65536 - 32768);
+
+    BENCH_RUN_SHAPE("nn_activation_s16_tanh_typical",
+                    "size=" STR(TYPICAL_ACT_S16_SIZE),
+                    { (void)0; },
+                    {
+                        riscv_nn_activation_s16(typical_act_s16_input, typical_act_s16_output,
+                                                TYPICAL_ACT_S16_SIZE, 0, RISCV_TANH);
+                    },
+                    { (void)0; });
 }
 
 int main(void)
@@ -92,5 +131,7 @@ int main(void)
     bench_nn_activation_s16_sigmoid_l1();
     bench_nn_activation_s16_tanh_l0();
     bench_nn_activation_s16_tanh_lm1();
+    bench_nn_activation_s16_sigmoid_typical();
+    bench_nn_activation_s16_tanh_typical();
     return 0;
 }
