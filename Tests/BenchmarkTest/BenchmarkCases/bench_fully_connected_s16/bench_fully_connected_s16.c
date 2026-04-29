@@ -93,8 +93,8 @@ DEFINE_FC_S16_BENCH(fully_connected_int16, FULLY_CONNECTED_INT16)
 DEFINE_FC_S16_BENCH(fully_connected_int16_big, FULLY_CONNECTED_INT16_BIG)
 DEFINE_FC_S16_BENCH(fc_int16_slow, FC_INT16_SLOW)
 
-/* Typical FC s16: in=64, out=64 (intermediate classifier layer) */
-#define TYPICAL_FC_S16_ACCUM_DEPTH  64
+/* Typical FC s16: in=256, out=64 */
+#define TYPICAL_FC_S16_ACCUM_DEPTH 256
 #define TYPICAL_FC_S16_OUT_CH       64
 
 static int16_t typical_fc_s16_input[TYPICAL_FC_S16_ACCUM_DEPTH];
