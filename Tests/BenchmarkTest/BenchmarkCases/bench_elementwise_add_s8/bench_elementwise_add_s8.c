@@ -32,7 +32,8 @@ static void bench_elementwise_add_s8_add(void)
 {
     int8_t output[ADD_DST_SIZE];
 
-    BENCH_RUN("elementwise_add_s8_add",
+    BENCH_RUN_SHAPE("elementwise_add_s8_add",
+              "size=" STR(ADD_DST_SIZE),
               { (void)0; },
               {
                   riscv_elementwise_add_s8(add_input1,
@@ -55,6 +56,37 @@ static void bench_elementwise_add_s8_add(void)
               { (void)0; });
 }
 
+#define TYPICAL_ADD_S8_SIZE 8000
+
+static int8_t typical_add_s8_in1[TYPICAL_ADD_S8_SIZE];
+static int8_t typical_add_s8_in2[TYPICAL_ADD_S8_SIZE];
+static int8_t typical_add_s8_out[TYPICAL_ADD_S8_SIZE];
+
+static void bench_elementwise_add_s8_typical(void)
+{
+    for (int i = 0; i < TYPICAL_ADD_S8_SIZE; i++)
+    {
+        typical_add_s8_in1[i] = (int8_t)(i % 9 - 4);
+        typical_add_s8_in2[i] = (int8_t)(i % 7 - 3);
+    }
+
+    BENCH_RUN_SHAPE("elementwise_add_s8_typical",
+                    "size=" STR(TYPICAL_ADD_S8_SIZE),
+                    { (void)0; },
+                    {
+                        riscv_elementwise_add_s8(typical_add_s8_in1,
+                                                 typical_add_s8_in2,
+                                                 128, 1073741824, -8,
+                                                 128, 1073741824, -8,
+                                                 15,
+                                                 typical_add_s8_out,
+                                                 -128, 1073741824, -8,
+                                                 -128, 127,
+                                                 TYPICAL_ADD_S8_SIZE);
+                    },
+                    { (void)0; });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: elementwise_add_s8\n");
@@ -64,5 +96,6 @@ int main(void)
     printf("DSP: disabled\n");
 #endif
     bench_elementwise_add_s8_add();
+    bench_elementwise_add_s8_typical();
     return 0;
 }

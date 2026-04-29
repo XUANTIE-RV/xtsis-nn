@@ -43,7 +43,8 @@ static const int16_t mul_s16_batch_input2[] = {2, -1, -2, -1, 3, 2, -2, 3};
     {                                                                                                                  \
         int16_t output[prefix##_DST_SIZE];                                                                             \
                                                                                                                        \
-        BENCH_RUN("elementwise_mul_s16_" #suffix,                                                                      \
+        BENCH_RUN_SHAPE("elementwise_mul_s16_" #suffix,                                                                  \
+                  "size=" STR(prefix##_DST_SIZE),                                                                      \
                   { (void)0; },                                                                                        \
                   {                                                                                                    \
                       riscv_elementwise_mul_s16(suffix##_input1,                                                       \
@@ -72,7 +73,8 @@ DEFINE_MUL_S16_BENCH(mul_s16_spill, MUL_S16_SPILL)
         for (int i = 0; i < prefix##_DST_SIZE; i++)                                                                    \
             output[i] = suffix##_output_init[i];                                                                       \
                                                                                                                        \
-        BENCH_RUN("elementwise_mul_acc_s16_" #suffix,                                                                  \
+        BENCH_RUN_SHAPE("elementwise_mul_acc_s16_" #suffix,                                                              \
+                  "size=" STR(prefix##_DST_SIZE),                                                                      \
                   { (void)0; },                                                                                        \
                   {                                                                                                    \
                       riscv_elementwise_mul_acc_s16(suffix##_input1,                                                   \
@@ -98,7 +100,8 @@ static void bench_elementwise_mul_s16_s8_basic(void)
 {
     int8_t output[5];
 
-    BENCH_RUN("elementwise_mul_s16_s8_basic",
+    BENCH_RUN_SHAPE("elementwise_mul_s16_s8_basic",
+              "size=5",
               { (void)0; },
               {
                   riscv_elementwise_mul_s16_s8(mul_s16_s8_input1,
@@ -120,7 +123,8 @@ static void bench_elementwise_mul_s16_batch_offset_strided(void)
 {
     int16_t output[16];
 
-    BENCH_RUN("elementwise_mul_s16_batch_offset_strided",
+    BENCH_RUN_SHAPE("elementwise_mul_s16_batch_offset_strided",
+              "size=4 batches=2",
               { (void)0; },
               {
                   riscv_elementwise_mul_s16_batch_offset(mul_s16_batch_input1,
@@ -134,6 +138,35 @@ static void bench_elementwise_mul_s16_batch_offset_strided(void)
                                                          2);
               },
               { (void)0; });
+}
+
+#define TYPICAL_MUL_S16_SIZE 8000
+
+static int16_t typical_mul_s16_in1[TYPICAL_MUL_S16_SIZE];
+static int16_t typical_mul_s16_in2[TYPICAL_MUL_S16_SIZE];
+static int16_t typical_mul_s16_out[TYPICAL_MUL_S16_SIZE];
+
+static void bench_elementwise_mul_s16_typical(void)
+{
+    for (int i = 0; i < TYPICAL_MUL_S16_SIZE; i++)
+    {
+        typical_mul_s16_in1[i] = (int16_t)(i % 9 - 4);
+        typical_mul_s16_in2[i] = (int16_t)(i % 7 - 3);
+    }
+
+    BENCH_RUN_SHAPE("elementwise_mul_s16_typical",
+                    "size=" STR(TYPICAL_MUL_S16_SIZE),
+                    { (void)0; },
+                    {
+                        riscv_elementwise_mul_s16(typical_mul_s16_in1,
+                                                  typical_mul_s16_in2,
+                                                  0, 0,
+                                                  typical_mul_s16_out,
+                                                  0, 1073741824, -8,
+                                                  -32768, 32767,
+                                                  TYPICAL_MUL_S16_SIZE);
+                    },
+                    { (void)0; });
 }
 
 int main(void)
@@ -150,5 +183,6 @@ int main(void)
     bench_elementwise_mul_acc_s16_mul_acc_s16_spill();
     bench_elementwise_mul_s16_s8_basic();
     bench_elementwise_mul_s16_batch_offset_strided();
+    bench_elementwise_mul_s16_typical();
     return 0;
 }
