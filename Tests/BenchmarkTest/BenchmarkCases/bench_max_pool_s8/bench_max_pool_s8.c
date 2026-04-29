@@ -68,18 +68,22 @@
         ctx.buf = NULL;                                                                                                \
         ctx.size = 0;                                                                                                  \
                                                                                                                        \
-        BENCH_RUN("max_pool_s8_" #suffix,                                                                              \
-                  { (void)0; },                                                                                        \
-                  {                                                                                                    \
-                      riscv_max_pool_s8(&ctx,                                                                          \
-                                        &pool_params,                                                                  \
-                                        &input_dims,                                                                   \
-                                        input_data,                                                                    \
-                                        &filter_dims,                                                                  \
-                                        &output_dims,                                                                  \
-                                        output);                                                                       \
-                  },                                                                                                   \
-                  { (void)0; });                                                                                       \
+        BENCH_RUN_SHAPE("max_pool_s8_" #suffix,                                                                          \
+                  "in=" STR(prefix##_INPUT_W) "x" STR(prefix##_INPUT_H) "x" STR(prefix##_INPUT_C)                       \
+                  " filt=" STR(prefix##_FILTER_W) "x" STR(prefix##_FILTER_H)                                            \
+                  " stride=" STR(prefix##_STRIDE_W) "x" STR(prefix##_STRIDE_H)                                          \
+                  " out=" STR(prefix##_OUTPUT_W) "x" STR(prefix##_OUTPUT_H) "x" STR(prefix##_INPUT_C),                  \
+                  { (void)0; },                                                                                          \
+                  {                                                                                                      \
+                      riscv_max_pool_s8(&ctx,                                                                            \
+                                        &pool_params,                                                                    \
+                                        &input_dims,                                                                     \
+                                        input_data,                                                                      \
+                                        &filter_dims,                                                                    \
+                                        &output_dims,                                                                    \
+                                        output);                                                                         \
+                  },                                                                                                     \
+                  { (void)0; });                                                                                         \
     }
 
 DEFINE_MAXPOOL_BENCH(maxpooling, MAXPOOLING)
@@ -90,6 +94,65 @@ DEFINE_MAXPOOL_BENCH(maxpooling_4, MAXPOOLING_4)
 DEFINE_MAXPOOL_BENCH(maxpooling_5, MAXPOOLING_5)
 DEFINE_MAXPOOL_BENCH(maxpooling_6, MAXPOOLING_6)
 DEFINE_MAXPOOL_BENCH(maxpooling_7, MAXPOOLING_7)
+
+/* Typical 2x2/stride-2 maxpool: in=28x28x32, filt=2x2, stride=2x2, out=14x14x32 */
+#define TYPICAL_MAXPOOL_INPUT_W  28
+#define TYPICAL_MAXPOOL_INPUT_H  28
+#define TYPICAL_MAXPOOL_INPUT_C  32
+#define TYPICAL_MAXPOOL_FILTER_W  2
+#define TYPICAL_MAXPOOL_FILTER_H  2
+#define TYPICAL_MAXPOOL_STRIDE_W  2
+#define TYPICAL_MAXPOOL_STRIDE_H  2
+#define TYPICAL_MAXPOOL_OUTPUT_W 14
+#define TYPICAL_MAXPOOL_OUTPUT_H 14
+
+static int8_t typical_maxpool_input[TYPICAL_MAXPOOL_INPUT_W * TYPICAL_MAXPOOL_INPUT_H * TYPICAL_MAXPOOL_INPUT_C];
+static int8_t typical_maxpool_output[TYPICAL_MAXPOOL_OUTPUT_W * TYPICAL_MAXPOOL_OUTPUT_H * TYPICAL_MAXPOOL_INPUT_C];
+
+static void bench_max_pool_s8_typical(void)
+{
+    const int in_size = TYPICAL_MAXPOOL_INPUT_W * TYPICAL_MAXPOOL_INPUT_H * TYPICAL_MAXPOOL_INPUT_C;
+    for (int i = 0; i < in_size; i++)
+        typical_maxpool_input[i] = (int8_t)(i % 9 - 4);
+
+    cmsis_nn_context ctx;
+    cmsis_nn_pool_params pool_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims output_dims;
+
+    input_dims.n  = 1;
+    input_dims.w  = TYPICAL_MAXPOOL_INPUT_W;
+    input_dims.h  = TYPICAL_MAXPOOL_INPUT_H;
+    input_dims.c  = TYPICAL_MAXPOOL_INPUT_C;
+    filter_dims.w = TYPICAL_MAXPOOL_FILTER_W;
+    filter_dims.h = TYPICAL_MAXPOOL_FILTER_H;
+    output_dims.w = TYPICAL_MAXPOOL_OUTPUT_W;
+    output_dims.h = TYPICAL_MAXPOOL_OUTPUT_H;
+    output_dims.c = TYPICAL_MAXPOOL_INPUT_C;
+
+    pool_params.padding.w    = 0;
+    pool_params.padding.h    = 0;
+    pool_params.stride.w     = TYPICAL_MAXPOOL_STRIDE_W;
+    pool_params.stride.h     = TYPICAL_MAXPOOL_STRIDE_H;
+    pool_params.activation.min = -128;
+    pool_params.activation.max =  127;
+
+    ctx.buf  = NULL;
+    ctx.size = 0;
+
+    BENCH_RUN_SHAPE("max_pool_s8_typical",
+                    "in=" STR(TYPICAL_MAXPOOL_INPUT_W) "x" STR(TYPICAL_MAXPOOL_INPUT_H) "x" STR(TYPICAL_MAXPOOL_INPUT_C)
+                    " filt=" STR(TYPICAL_MAXPOOL_FILTER_W) "x" STR(TYPICAL_MAXPOOL_FILTER_H)
+                    " stride=" STR(TYPICAL_MAXPOOL_STRIDE_W) "x" STR(TYPICAL_MAXPOOL_STRIDE_H)
+                    " out=" STR(TYPICAL_MAXPOOL_OUTPUT_W) "x" STR(TYPICAL_MAXPOOL_OUTPUT_H) "x" STR(TYPICAL_MAXPOOL_INPUT_C),
+                    { (void)0; },
+                    {
+                        riscv_max_pool_s8(&ctx, &pool_params, &input_dims, typical_maxpool_input,
+                                          &filter_dims, &output_dims, typical_maxpool_output);
+                    },
+                    { (void)0; });
+}
 
 int main(void)
 {
@@ -107,5 +170,6 @@ int main(void)
     bench_max_pool_s8_maxpooling_5();
     bench_max_pool_s8_maxpooling_6();
     bench_max_pool_s8_maxpooling_7();
+    bench_max_pool_s8_typical();
     return 0;
 }
