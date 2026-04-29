@@ -83,6 +83,40 @@ static void bench_concatenation_s8_z_basic(void)
               { (void)0; });
 }
 
+/* Typical: concat two 25x5x32 feature maps along Z (channel) -> 25x5x64 */
+#define TYPICAL_CONCAT_X  25
+#define TYPICAL_CONCAT_Y   5
+#define TYPICAL_CONCAT_Z  32
+#define TYPICAL_CONCAT_IN_SIZE  (TYPICAL_CONCAT_X * TYPICAL_CONCAT_Y * TYPICAL_CONCAT_Z)
+#define TYPICAL_CONCAT_OUT_SIZE (TYPICAL_CONCAT_X * TYPICAL_CONCAT_Y * TYPICAL_CONCAT_Z * 2)
+
+static int8_t typical_concat_input[TYPICAL_CONCAT_IN_SIZE];
+static int8_t typical_concat_output[TYPICAL_CONCAT_OUT_SIZE];
+
+static void bench_concatenation_s8_z_typical(void)
+{
+    for (int i = 0; i < TYPICAL_CONCAT_IN_SIZE; i++)
+        typical_concat_input[i] = (int8_t)(i % 9 - 4);
+
+    BENCH_RUN_SHAPE("concatenation_s8_z_typical",
+                    "in=" STR(TYPICAL_CONCAT_X) "x" STR(TYPICAL_CONCAT_Y) "x" STR(TYPICAL_CONCAT_Z)
+                    " out_z=" STR(TYPICAL_CONCAT_Z) "*2",
+                    { (void)0; },
+                    {
+                        riscv_concatenation_s8_z(typical_concat_input,
+                                                 TYPICAL_CONCAT_X, TYPICAL_CONCAT_Y,
+                                                 TYPICAL_CONCAT_Z, 1,
+                                                 typical_concat_output,
+                                                 TYPICAL_CONCAT_Z * 2, 0);
+                        riscv_concatenation_s8_z(typical_concat_input,
+                                                 TYPICAL_CONCAT_X, TYPICAL_CONCAT_Y,
+                                                 TYPICAL_CONCAT_Z, 1,
+                                                 typical_concat_output,
+                                                 TYPICAL_CONCAT_Z * 2, TYPICAL_CONCAT_Z);
+                    },
+                    { (void)0; });
+}
+
 int main(void)
 {
     printf("CMSIS-NN Benchmark: concatenation_s8 (w/x/y/z)\n");
@@ -96,5 +130,6 @@ int main(void)
     bench_concatenation_s8_x_basic();
     bench_concatenation_s8_y_basic();
     bench_concatenation_s8_z_basic();
+    bench_concatenation_s8_z_typical();
     return 0;
 }
