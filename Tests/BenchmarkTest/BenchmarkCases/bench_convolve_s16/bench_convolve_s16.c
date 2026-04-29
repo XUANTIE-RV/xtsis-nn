@@ -79,28 +79,32 @@
         int buf_size = riscv_convolve_s16_get_buffer_size(&input_dims, &filter_dims);                                  \
         ctx.buf = malloc(buf_size);                                                                                    \
                                                                                                                        \
-        BENCH_RUN("convolve_s16_" #suffix,                                                                             \
-                  { (void)0; },                                                                                        \
-                  {                                                                                                    \
-                      riscv_convolve_s16(&ctx,                                                                         \
-                                         &conv_params,                                                                 \
-                                         &quant_params,                                                                \
-                                         &input_dims,                                                                  \
-                                         suffix##_input,                                                               \
-                                         &filter_dims,                                                                 \
-                                         suffix##_weights,                                                             \
-                                         &bias_dims,                                                                   \
-                                         &bias_data,                                                                   \
-                                         &output_dims,                                                                 \
-                                         output);                                                                      \
-                  },                                                                                                   \
-                  {                                                                                                    \
-                      if (ctx.buf)                                                                                     \
-                      {                                                                                                \
-                          memset(ctx.buf, 0, buf_size);                                                                \
-                          free(ctx.buf);                                                                               \
-                      }                                                                                                \
-                  });                                                                                                  \
+        BENCH_RUN_SHAPE("convolve_s16_" #suffix,                                                                        \
+                  "in=" STR(prefix##_INPUT_W) "x" STR(prefix##_INPUT_H) "x" STR(prefix##_IN_CH)                         \
+                  " filt=" STR(prefix##_FILTER_X) "x" STR(prefix##_FILTER_Y)                                            \
+                  " stride=" STR(prefix##_STRIDE_X) "x" STR(prefix##_STRIDE_Y)                                          \
+                  " out=" STR(prefix##_OUTPUT_W) "x" STR(prefix##_OUTPUT_H) "x" STR(prefix##_OUT_CH),                   \
+                  { (void)0; },                                                                                          \
+                  {                                                                                                      \
+                      riscv_convolve_s16(&ctx,                                                                           \
+                                         &conv_params,                                                                   \
+                                         &quant_params,                                                                  \
+                                         &input_dims,                                                                    \
+                                         suffix##_input,                                                                 \
+                                         &filter_dims,                                                                   \
+                                         suffix##_weights,                                                               \
+                                         &bias_dims,                                                                     \
+                                         &bias_data,                                                                     \
+                                         &output_dims,                                                                   \
+                                         output);                                                                        \
+                  },                                                                                                     \
+                  {                                                                                                      \
+                      if (ctx.buf)                                                                                       \
+                      {                                                                                                  \
+                          memset(ctx.buf, 0, buf_size);                                                                  \
+                          free(ctx.buf);                                                                                 \
+                      }                                                                                                  \
+                  });                                                                                                    \
     }
 
 DEFINE_CONV_S16_BENCH(int16xint8_dilation_2, INT16XINT8_DILATION_2, int64_t, false)
@@ -109,6 +113,105 @@ DEFINE_CONV_S16_BENCH(requantize_s64, REQUANTIZE_S64, int64_t, false)
 DEFINE_CONV_S16_BENCH(int16xint8xint32_3, INT16XINT8XINT32_3, int32_t, true)
 DEFINE_CONV_S16_BENCH(int16xint8xint32_5, INT16XINT8XINT32_5, int32_t, true)
 DEFINE_CONV_S16_BENCH(int16xint8xint32_6, INT16XINT8XINT32_6, int32_t, true)
+
+/* Typical s16 conv: in=25x5x32, filt=3x3, stride=1x1, pad=1x1, out=25x5x32, int32 bias */
+#define TYPICAL_S16_INPUT_W  25
+#define TYPICAL_S16_INPUT_H   5
+#define TYPICAL_S16_IN_CH    32
+#define TYPICAL_S16_FILTER_X  3
+#define TYPICAL_S16_FILTER_Y  3
+#define TYPICAL_S16_STRIDE_X  1
+#define TYPICAL_S16_STRIDE_Y  1
+#define TYPICAL_S16_PAD_X     1
+#define TYPICAL_S16_PAD_Y     1
+#define TYPICAL_S16_OUTPUT_W 25
+#define TYPICAL_S16_OUTPUT_H  5
+#define TYPICAL_S16_OUT_CH   32
+
+static int16_t typical_s16_input[TYPICAL_S16_INPUT_W * TYPICAL_S16_INPUT_H * TYPICAL_S16_IN_CH];
+static int8_t  typical_s16_weights[TYPICAL_S16_FILTER_X * TYPICAL_S16_FILTER_Y * TYPICAL_S16_IN_CH * TYPICAL_S16_OUT_CH];
+static int32_t typical_s16_bias[TYPICAL_S16_OUT_CH];
+static int32_t typical_s16_mult[TYPICAL_S16_OUT_CH];
+static int32_t typical_s16_shift[TYPICAL_S16_OUT_CH];
+static int16_t typical_s16_output[TYPICAL_S16_OUTPUT_W * TYPICAL_S16_OUTPUT_H * TYPICAL_S16_OUT_CH];
+
+static void bench_convolve_s16_typical(void)
+{
+    const int in_size  = TYPICAL_S16_INPUT_W * TYPICAL_S16_INPUT_H * TYPICAL_S16_IN_CH;
+    const int ker_size = TYPICAL_S16_FILTER_X * TYPICAL_S16_FILTER_Y * TYPICAL_S16_IN_CH * TYPICAL_S16_OUT_CH;
+    for (int i = 0; i < in_size; i++)
+        typical_s16_input[i] = (int16_t)(i % 9 - 4);
+    for (int i = 0; i < ker_size; i++)
+        typical_s16_weights[i] = (int8_t)(i % 3 - 1);
+    for (int i = 0; i < TYPICAL_S16_OUT_CH; i++)
+    {
+        typical_s16_bias[i]  = 0;
+        typical_s16_mult[i]  = 1073741824;
+        typical_s16_shift[i] = -8;
+    }
+
+    cmsis_nn_context ctx;
+    cmsis_nn_conv_params conv_params;
+    cmsis_nn_per_channel_quant_params quant_params;
+    cmsis_nn_dims input_dims;
+    cmsis_nn_dims filter_dims;
+    cmsis_nn_dims bias_dims = {0};
+    cmsis_nn_dims output_dims;
+
+    const cmsis_nn_bias_data bias_data = {typical_s16_bias, true};
+
+    input_dims.n  = 1;
+    input_dims.w  = TYPICAL_S16_INPUT_W;
+    input_dims.h  = TYPICAL_S16_INPUT_H;
+    input_dims.c  = TYPICAL_S16_IN_CH;
+    filter_dims.w = TYPICAL_S16_FILTER_X;
+    filter_dims.h = TYPICAL_S16_FILTER_Y;
+    output_dims.w = TYPICAL_S16_OUTPUT_W;
+    output_dims.h = TYPICAL_S16_OUTPUT_H;
+    output_dims.c = TYPICAL_S16_OUT_CH;
+
+    conv_params.padding.w     = TYPICAL_S16_PAD_X;
+    conv_params.padding.h     = TYPICAL_S16_PAD_Y;
+    conv_params.stride.w      = TYPICAL_S16_STRIDE_X;
+    conv_params.stride.h      = TYPICAL_S16_STRIDE_Y;
+    conv_params.dilation.w    = 1;
+    conv_params.dilation.h    = 1;
+    conv_params.input_offset  = 0;
+    conv_params.output_offset = 0;
+    conv_params.activation.min = -32768;
+    conv_params.activation.max =  32767;
+    quant_params.multiplier = typical_s16_mult;
+    quant_params.shift      = typical_s16_shift;
+
+    int buf_size = riscv_convolve_s16_get_buffer_size(&input_dims, &filter_dims);
+    ctx.buf = malloc(buf_size);
+
+    BENCH_RUN_SHAPE("convolve_s16_typical",
+                    "in=" STR(TYPICAL_S16_INPUT_W) "x" STR(TYPICAL_S16_INPUT_H) "x" STR(TYPICAL_S16_IN_CH)
+                    " filt=" STR(TYPICAL_S16_FILTER_X) "x" STR(TYPICAL_S16_FILTER_Y)
+                    " stride=" STR(TYPICAL_S16_STRIDE_X) "x" STR(TYPICAL_S16_STRIDE_Y)
+                    " out=" STR(TYPICAL_S16_OUTPUT_W) "x" STR(TYPICAL_S16_OUTPUT_H) "x" STR(TYPICAL_S16_OUT_CH),
+                    { (void)0; },
+                    {
+                        riscv_convolve_s16(&ctx,
+                                           &conv_params,
+                                           &quant_params,
+                                           &input_dims,
+                                           typical_s16_input,
+                                           &filter_dims,
+                                           typical_s16_weights,
+                                           &bias_dims,
+                                           &bias_data,
+                                           &output_dims,
+                                           typical_s16_output);
+                    },
+                    {
+                        if (ctx.buf)
+                        {
+                            free(ctx.buf);
+                        }
+                    });
+}
 
 int main(void)
 {
@@ -124,5 +227,6 @@ int main(void)
     bench_convolve_s16_int16xint8xint32_3();
     bench_convolve_s16_int16xint8xint32_5();
     bench_convolve_s16_int16xint8xint32_6();
+    bench_convolve_s16_typical();
     return 0;
 }
