@@ -57,7 +57,7 @@
 
 ---
 
-## 三、加速档（DSP 更快，> 1.0x，共 **170** 项）
+## 三、加速档（DSP 更快，> 1.0x，共 **172** 项）
 
 按加速比降序排列。
 
@@ -79,18 +79,22 @@
 | `transpose_conv_s8_transpose_conv_4` | `transpose_conv_s8` | int8 转置卷积（反卷积） | transpose_conv_4 | `in=1x7x32 filt=3x3 stride=3x1 out=3x9x5` | 101,254 | 224,748 | **2.22x** |
 | `reverse_transpose_conv_s8_reverse_transpose_conv_1` | `reverse_transpose_conv_s8` | int8 反向转置卷积 | reverse_transpose_conv_1 | `in=3x5x32 filt=2x2 stride=1x1 out=3x5x2` | 18,676 | 37,507 | **2.01x** |
 | `convolve_s8_typical` | `convolve_s8` | int8 量化二维卷积 | ds_cnn_s Layer 1 实际形态：49×10×1 → 25×5×64 | `in=10x49x1 filt=4x10 stride=2x2 out=5x25x64` | 645,131 | 1,278,224 | **1.98x** |
+| `avgpool_s16_typical` | `avgpool_s16` | int16 量化平均池化 | 同 s8 形态的 int16 版本 | `in=25x5x64 filt=25x5 stride=1x1 out=1x1x64` | 23,810 | 46,245 | **1.94x** |
 | `batch_matmul_s8_2_adj01` | `batch_matmul_s8` | int8 批量矩阵乘 | 2_adj01 | `lhs=32x16 rhs=24x16 out=32x24` | 378,289 | 733,703 | **1.94x** |
 | `batch_matmul_s8_typical` | `batch_matmul_s8` | int8 批量矩阵乘 | 32×16 × 16×24 → 32×24 | `lhs=32x16 rhs=16x24 out=32x24` | 378,296 | 733,709 | **1.94x** |
 | `batch_matmul_s8_3_adj10` | `batch_matmul_s8` | int8 批量矩阵乘 | 3_adj10 | `lhs=16x32 rhs=16x24 out=32x24` | 378,292 | 733,698 | **1.94x** |
 | `batch_matmul_s8_4_adj11` | `batch_matmul_s8` | int8 批量矩阵乘 | 4_adj11 | `lhs=16x32 rhs=24x16 out=32x24` | 378,292 | 733,698 | **1.94x** |
 | `convolve_1_x_n_s8_conv_1_x_n_2` | `convolve_1_x_n_s8` | int8 1×N 卷积（行向量卷积优化） | conv_1_x_n_2 | `in=296x1x4 filt=48x1 stride=2x1 out=125x1x3` | 305,838 | 590,523 | **1.93x** |
+| `avgpool_s16_avgpooling_int16_3` | `avgpool_s16` | int16 量化平均池化 | avgpooling_int16_3 | `in=22x12x8 filt=6x5 stride=9x5 out=3x3x8` | 13,659 | 25,672 | **1.88x** |
 | `convolve_1x1_s8_fast_kernel1x1` | `convolve_1x1_s8_fast` | int8 1×1 卷积快速路径（跳过 im2col） | 1x1 fast path 标准形态 | `in=7x5x19 filt=1x1 stride=1x1 out=7x5x7` | 25,150 | 46,095 | **1.83x** |
 | `reverse_transpose_conv_s8_reverse_transpose_conv_3` | `reverse_transpose_conv_s8` | int8 反向转置卷积 | reverse_transpose_conv_3 | `in=2x2x17 filt=2x2 stride=1x2 out=2x4x17` | 24,591 | 45,038 | **1.83x** |
 | `lstm_unidirectional_s8_typical` | `lstm_unidirectional_s8` | int8 单向 LSTM | in=32 hidden=32 steps=10 | `in=32 hidden=32 steps=10 batch=1` | 232,557 | 418,767 | **1.80x** |
 | `convolve_1_x_n_s8_conv_1_x_n_3` | `convolve_1_x_n_s8` | int8 1×N 卷积（行向量卷积优化） | conv_1_x_n_3 | `in=296x1x4 filt=48x1 stride=2x1 out=148x1x1` | 305,969 | 542,798 | **1.77x** |
+| `avgpool_s16_avgpooling_int16` | `avgpool_s16` | int16 量化平均池化 | avgpooling_int16 | `in=6x4x17 filt=2x3 stride=2x1 out=3x4x17` | 9,052 | 15,990 | **1.77x** |
 | `depthwise_conv_fast_s16_dw_int16xint8_fast_null_bias` | `depthwise_conv_fast_s16` | int16 深度可分离卷积快速路径 | dw_int16xint8_fast_null_bias | `in=4x4x8 filt=2x2 stride=1x1 out=3x3x8` | 9,869 | 17,030 | **1.73x** |
 | `relu_q7_typical` | `relu_q7` | q7 / int8 ReLU | 8000 元素 ReLU | `size=8000` | 28,038 | 48,018 | **1.71x** |
 | `depthwise_conv_fast_s16_typical` | `depthwise_conv_fast_s16` | int16 深度可分离卷积快速路径 | ds_cnn_s 等价 DW 3x3 形态（s16） | `in=25x5x64 filt=3x3 stride=1x1 out=25x5x64` | 1,477,172 | 2,479,189 | **1.68x** |
+| `avgpool_s16_avgpooling_int16_2` | `avgpool_s16` | int16 量化平均池化 | avgpooling_int16_2 | `in=9x1x20 filt=1x1 stride=2x1 out=5x1x20` | 2,797 | 4,704 | **1.68x** |
 | `depthwise_conv_s16_dw_int16xint8_mult4` | `depthwise_conv_s16` | int16 深度可分离卷积 | dw_int16xint8_mult4 | `in=4x5x2 filt=3x4 stride=3x2 out=1x1x8` | 2,050 | 3,426 | **1.67x** |
 | `fully_connected_s8_w_zp` | `fully_connected_s8` | int8 全连接层 | 带权重 zero-point 的 FC | `in=20 out=6` | 1,541 | 2,539 | **1.65x** |
 | `depthwise_conv_fast_s16_dw_int16xint8_fast_test_bias` | `depthwise_conv_fast_s16` | int16 深度可分离卷积快速路径 | dw_int16xint8_fast_test_bias | `in=4x4x8 filt=2x2 stride=1x1 out=3x3x8` | 10,423 | 17,162 | **1.65x** |
@@ -103,7 +107,6 @@
 | `convolve_s8_conv_3` | `convolve_s8` | int8 量化二维卷积 | 大尺寸卷积 | `in=10x49x3 filt=4x10 stride=1x2 out=10x25x1` | 434,525 | 683,997 | **1.57x** |
 | `svdf_state_s16_s8_typical` | `svdf_state_s16_s8` | SVDF（状态 int16，输入 int8） | in=64 feat=32 time=4 | `in=64 feat=32 time=4 rank=1` | 75,358 | 117,703 | **1.56x** |
 | `depthwise_conv_s8_kernel_3x3_typical` | `depthwise_conv_s8` | int8 深度可分离卷积 | ds_cnn_s 中 DW 3x3 形态：25×5×64 | `in=25x5x64 filt=3x3 pad=1 stride=1 out=25x5x64` | 445,980 | 695,216 | **1.56x** |
-| `avgpool_s16_avgpooling_int16_2` | `avgpool_s16` | int16 量化平均池化 | avgpooling_int16_2 | `in=9x1x20 filt=1x1 stride=2x1 out=5x1x20` | 3,020 | 4,704 | **1.56x** |
 | `avgpool_s8_typical` | `avgpool_s8` | int8 量化平均池化 | ds_cnn_s 全局平均池化形态：25×5×64 → 1×1×64 | `in=25x5x64 filt=25x5 stride=1x1 out=1x1x64` | 28,564 | 44,461 | **1.56x** |
 | `transpose_conv_s8_transpose_conv_1` | `transpose_conv_s8` | int8 转置卷积（反卷积） | transpose_conv_1 | `in=9x9x9 filt=6x6 stride=2x2 out=18x18x3` | 557,729 | 856,153 | **1.54x** |
 | `svdf_s8_svdf_int8_2` | `svdf_s8` | int8 SVDF | svdf_int8_2 | `in=40 feat=26 time=3 rank=2` | 25,010 | 38,386 | **1.53x** |
@@ -132,7 +135,6 @@
 | `elementwise_mul_acc_s16_mul_acc_s16` | `elementwise_mul_acc_s16` | int16 逐元素乘累加 | mul_acc_s16 | `size=8` | 270 | 355 | **1.31x** |
 | `convolve_1x1_s8_kernel1x1_stride_x` | `convolve_1x1_s8` | int8 1×1 卷积通用路径 | kernel1x1_stride_x | `in=7x4x9 filt=1x1 stride=3x1 out=3x4x5` | 8,362 | 10,975 | **1.31x** |
 | `convolve_1_x_n_s8_conv_1_x_n_1` | `convolve_1_x_n_s8` | int8 1×N 卷积（行向量卷积优化） | conv_1_x_n_1 | `in=2x1x4 filt=3x1 stride=1x1 out=2x1x3` | 1,992 | 2,609 | **1.31x** |
-| `avgpool_s16_avgpooling_int16_1` | `avgpool_s16` | int16 量化平均池化 | avgpooling_int16_1 | `in=9x1x2 filt=1x1 stride=2x1 out=5x1x2` | 1,583 | 2,072 | **1.31x** |
 | `elementwise_mul_acc_s16_mul_acc_s16_spill` | `elementwise_mul_acc_s16` | int16 逐元素乘累加 | mul_acc_s16_spill | `size=9` | 295 | 385 | **1.31x** |
 | `elementwise_add_s16_add_s16_spill` | `elementwise_add_s16` | int16 逐元素饱和加法 | add_s16_spill | `size=105` | 5,628 | 7,308 | **1.30x** |
 | `elementwise_add_s16_add_s16` | `elementwise_add_s16` | int16 逐元素饱和加法 | add_s16 | `size=128` | 6,831 | 8,850 | **1.30x** |
@@ -155,7 +157,6 @@
 | `depthwise_conv_fast_s16_dw_int16xint8_fast_spill` | `depthwise_conv_fast_s16` | int16 深度可分离卷积快速路径 | dw_int16xint8_fast_spill | `in=4x4x5 filt=3x3 stride=2x1 out=2x4x5` | 29,064 | 35,440 | **1.22x** |
 | `fully_connected_s8_out_activation` | `fully_connected_s8` | int8 全连接层 | out_activation | `in=10 out=4` | 395 | 481 | **1.22x** |
 | `elementwise_add_s8_add` | `elementwise_add_s8` | int8 逐元素饱和加法 | add | `size=128` | 7,379 | 8,947 | **1.21x** |
-| `avgpool_s16_avgpooling_int16` | `avgpool_s16` | int16 量化平均池化 | avgpooling_int16 | `in=6x4x17 filt=2x3 stride=2x1 out=3x4x17` | 13,230 | 15,990 | **1.21x** |
 | `fully_connected_s4_int4_4` | `fully_connected_s4` | int4 全连接层 | int4_4 | `in=85 out=19` | 6,466 | 7,810 | **1.21x** |
 | `fully_connected_s4_int4_3` | `fully_connected_s4` | int4 全连接层 | int4_3 | `in=86 out=25` | 8,278 | 9,948 | **1.20x** |
 | `fully_connected_s4_int4_1` | `fully_connected_s4` | int4 全连接层 | int4_1 | `in=82 out=21` | 6,734 | 8,089 | **1.20x** |
@@ -190,6 +191,7 @@
 | `convolve_s16_int16xint8xint32_5` | `convolve_s16` | int16 二维卷积 | 形态 5（int32 bias） | `in=7x8x3 filt=2x4 stride=1x1 out=7x8x4` | 47,817 | 52,378 | **1.10x** |
 | `convolve_s16_int16xint8xint32_6` | `convolve_s16` | int16 二维卷积 | 形态 6（int32 bias） | `in=7x8x3 filt=2x4 stride=1x1 out=7x8x4` | 48,454 | 53,043 | **1.09x** |
 | `max_pool_s8_maxpooling_4` | `max_pool_s8` | int8 最大池化 | maxpooling_4 | `in=1x20x2 filt=1x3 stride=1x3 out=1x7x2` | 1,378 | 1,488 | **1.08x** |
+| `avgpool_s16_avgpooling_int16_1` | `avgpool_s16` | int16 量化平均池化 | avgpooling_int16_1 | `in=9x1x2 filt=1x1 stride=2x1 out=5x1x2` | 1,921 | 2,072 | **1.08x** |
 | `avgpool_s8_avgpooling_2` | `avgpool_s8` | int8 量化平均池化 | avgpooling_2 | `in=12x1x5 filt=3x1 stride=1x2 out=12x1x5` | 2,826 | 3,051 | **1.08x** |
 | `relu_q7_tail` | `relu_q7` | q7 / int8 ReLU | tail | `size=5` | 43 | 46 | **1.07x** |
 | `depthwise_conv_s4_generic_2` | `depthwise_conv_s4` | int4 深度可分离卷积（含 _opt 路径） | 通用路径形态 2 | `in=9x9x3 filt=6x5 stride=2x1 out=5x9x9` | 188,263 | 199,420 | **1.06x** |
@@ -236,7 +238,7 @@
 
 ---
 
-## 四、未加速档（DSP 持平或更慢，≤ 1.0x，共 **28** 项）
+## 四、未加速档（DSP 持平或更慢，≤ 1.0x，共 **26** 项）
 
 多为纯内存搬运、激活函数、规模极小或编译器自动优化已饱和的 case。
 
@@ -267,8 +269,6 @@
 | `svdf_state_s16_s8_svdf_3` | `svdf_state_s16_s8` | SVDF（状态 int16，输入 int8） | svdf_3 | `in=20 feat=12 time=2 rank=1` | 4,998 | 4,795 | 0.96x |
 | `svdf_state_s16_s8_svdf_1` | `svdf_state_s16_s8` | SVDF（状态 int16，输入 int8） | svdf_1 | `in=7 feat=5 time=2 rank=1` | 5,652 | 5,260 | **0.93x** |
 | `concatenation_s8_w_tail` | `concatenation_s8` | int8 张量按维度拼接 | w_tail | `in=5x1x1x1` | 66 | 57 | **0.86x** |
-| `avgpool_s16_avgpooling_int16_3` | `avgpool_s16` | int16 量化平均池化 | avgpooling_int16_3 | `in=22x12x8 filt=6x5 stride=9x5 out=3x3x8` | 30,808 | 25,672 | **0.83x** |
-| `avgpool_s16_typical` | `avgpool_s16` | int16 量化平均池化 | 同 s8 形态的 int16 版本 | `in=25x5x64 filt=25x5 stride=1x1 out=1x1x64` | 58,889 | 46,245 | **0.79x** |
 | `relu_q15_basic` | `relu_q15` | q15 / int16 ReLU | basic | `size=8` | 88 | 66 | **0.75x** |
 
 ---
@@ -279,11 +279,11 @@
 
 | 分档 | 数量 | 占比 |
 |------|------|------|
-| 加速（>1.0x）| 170 | 85.9% |
-| 未加速（≤1.0x）| 28 | 14.1% |
+| 加速（>1.0x）| 172 | 86.9% |
+| 未加速（≤1.0x）| 26 | 13.1% |
 | **合计（单算子）** | 198 | 100% |
 
-- **平均加速比（仅加速档）**：约 **1.39x**
+- **平均加速比（仅加速档）**：约 **1.40x**
 - **最大加速**：`fully_connected_s16_typical` **3.24x**（DSP 56,556 → no-DSP 183,385 cycles）
 - **未加速用例中表现最差**：`relu_q15_basic` **0.75x**（DSP 88 vs no-DSP 66 cycles）
 - **整网推理**（`ds_cnn_s_s8_inference`）：**2.20x**（DSP 4,745,756 → no-DSP 10,461,584 cycles），详见第二节

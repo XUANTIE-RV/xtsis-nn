@@ -33,11 +33,11 @@
 
 | Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `avgpool_s16_avgpooling_int16` | `in=6x4x17 filt=2x3 stride=2x1 out=3x4x17` | 13,213 | 13,261 | **13,230** | 15,956 | 16,047 | 15,990 | 5 | **1.21x** |
-| `avgpool_s16_avgpooling_int16_1` | `in=9x1x2 filt=1x1 stride=2x1 out=5x1x2` | 1,560 | 1,625 | **1,583** | 2,050 | 2,139 | 2,072 | 5 | **1.31x** |
-| `avgpool_s16_avgpooling_int16_2` | `in=9x1x20 filt=1x1 stride=2x1 out=5x1x20` | 3,009 | 3,053 | **3,020** | 4,688 | 4,738 | 4,704 | 5 | **1.56x** |
-| `avgpool_s16_avgpooling_int16_3` | `in=22x12x8 filt=6x5 stride=9x5 out=3x3x8` | 30,793 | 30,859 | **30,808** | 25,521 | 25,914 | 25,672 | 5 | **0.83x** |
-| `avgpool_s16_typical` | `in=25x5x64 filt=25x5 stride=1x1 out=1x1x64` | 58,880 | 58,916 | **58,889** | 46,238 | 46,256 | 46,245 | 5 | **0.79x** |
+| `avgpool_s16_avgpooling_int16` | `in=6x4x17 filt=2x3 stride=2x1 out=3x4x17` | 9,011 | 9,187 | **9,052** | 15,956 | 16,047 | 15,990 | 5 | **1.77x** |
+| `avgpool_s16_avgpooling_int16_1` | `in=9x1x2 filt=1x1 stride=2x1 out=5x1x2` | 1,889 | 2,001 | **1,921** | 2,050 | 2,139 | 2,072 | 5 | **1.08x** |
+| `avgpool_s16_avgpooling_int16_2` | `in=9x1x20 filt=1x1 stride=2x1 out=5x1x20` | 2,739 | 2,978 | **2,797** | 4,688 | 4,738 | 4,704 | 5 | **1.68x** |
+| `avgpool_s16_avgpooling_int16_3` | `in=22x12x8 filt=6x5 stride=9x5 out=3x3x8` | 13,467 | 14,058 | **13,659** | 25,521 | 25,914 | 25,672 | 5 | **1.88x** |
+| `avgpool_s16_typical` | `in=25x5x64 filt=25x5 stride=1x1 out=1x1x64` | 23,773 | 23,918 | **23,810** | 46,238 | 46,258 | 46,245 | 5 | **1.94x** |
 
 ### avgpool_s8
 
@@ -402,9 +402,9 @@
 ## 四、统计
 
 - 单算子 case 总数：**198**
-- 加速档（>1.0x）：**170**
-- 未加速档（≤1.0x）：**28**
-- 加速档平均加速比：**1.39x**
+- 加速档（>1.0x）：**172**
+- 未加速档（≤1.0x）：**26**
+- 加速档平均加速比：**1.40x**
 - 最大加速：`fully_connected_s16_typical` **3.24x**
 - 倒退最严重：`relu_q15_basic` **0.75x**
 - 整网（`ds_cnn_s_s8_inference`）：**2.20x**
