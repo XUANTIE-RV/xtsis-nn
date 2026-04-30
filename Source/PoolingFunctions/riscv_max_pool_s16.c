@@ -22,8 +22,8 @@
  * Title:        riscv_max_pool_s16.c
  * Description:  Pooling function implementations
  *
- * $Date:        01 April 2026
- * $Revision:    V.2.3.0
+ * $Date:        30 April 2026
+ * $Revision:    V.2.4.0
  *
  * Target :  RISC-V Cores
  *
@@ -36,14 +36,20 @@ static void compare_and_replace_if_larger(int16_t *base, const int16_t *target, 
 {
     int16_t *dst = base;
     const int16_t *src = target;
-    union riscv_nnword ref_max;
-    union riscv_nnword comp_max;
     int32_t cnt = length >> 1;
 
     while (cnt > 0l)
     {
-        ref_max.word = riscv_nn_read_s16x2(dst);
-        comp_max.word = riscv_nn_read_q15x2_ia(&src);
+        uint32_t ref = riscv_nn_read_s16x2(dst);
+        uint32_t comp = riscv_nn_read_q15x2_ia(&src);
+
+#if defined(RISCV_MATH_DSP)
+        riscv_nn_write_q15x2_ia(&dst, SMAX16(ref, comp));
+#else
+        union riscv_nnword ref_max;
+        union riscv_nnword comp_max;
+        ref_max.word = ref;
+        comp_max.word = comp;
 
         if (comp_max.half_words[0] > ref_max.half_words[0])
         {
@@ -55,6 +61,7 @@ static void compare_and_replace_if_larger(int16_t *base, const int16_t *target, 
         }
 
         riscv_nn_write_q15x2_ia(&dst, ref_max.word);
+#endif
 
         cnt--;
     }
@@ -70,8 +77,22 @@ static void compare_and_replace_if_larger(int16_t *base, const int16_t *target, 
 
 static void clamp_output(int16_t *source, int32_t length, const int16_t act_min, const int16_t act_max)
 {
-    union riscv_nnword in;
     int32_t cnt = length >> 1;
+
+#if defined(RISCV_MATH_DSP)
+    uint32_t act_min_packed = (uint16_t)act_min | ((uint32_t)(uint16_t)act_min << 16);
+    uint32_t act_max_packed = (uint16_t)act_max | ((uint32_t)(uint16_t)act_max << 16);
+
+    while (cnt > 0l)
+    {
+        uint32_t in = riscv_nn_read_s16x2(source);
+        in = SMAX16(in, act_min_packed);
+        in = SMIN16(in, act_max_packed);
+        riscv_nn_write_q15x2_ia(&source, in);
+        cnt--;
+    }
+#else
+    union riscv_nnword in;
 
     while (cnt > 0l)
     {
@@ -85,6 +106,7 @@ static void clamp_output(int16_t *source, int32_t length, const int16_t act_min,
         riscv_nn_write_q15x2_ia(&source, in.word);
         cnt--;
     }
+#endif
 
     if (length & 0x1)
     {

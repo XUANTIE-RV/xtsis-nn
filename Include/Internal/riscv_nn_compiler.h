@@ -22,8 +22,8 @@
  * Title:        riscv_nn_compiler.h
  * Description:  Generic compiler header
  *
- * $Date:        3 April 2026
- * $Revision:    V.1.8.0
+ * $Date:        30 April 2026
+ * $Revision:    V.1.9.0
  *
  * Target :  RISC-V Cores
  * -------------------------------------------------------------------- */
@@ -324,6 +324,14 @@ __STATIC_FORCEINLINE uint32_t SMAX8(uint32_t op1, uint32_t op2)
     uint32_t result;
 
     __ASM volatile("smax8 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
+__STATIC_FORCEINLINE uint32_t SMIN8(uint32_t op1, uint32_t op2)
+{
+    uint32_t result;
+
+    __ASM volatile("smin8 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
     return result;
 }
 

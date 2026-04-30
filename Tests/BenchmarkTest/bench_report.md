@@ -57,7 +57,7 @@
 
 ---
 
-## 三、加速档（DSP 更快，> 1.0x，共 **172** 项）
+## 三、加速档（DSP 更快，> 1.0x，共 **178** 项）
 
 按加速比降序排列。
 
@@ -73,10 +73,20 @@
 | `fully_connected_s16_fully_connected_int16` | `fully_connected_s16` | int16 全连接层 | fully_connected_int16 | `in=63 out=11` | 6,418 | 16,533 | **2.58x** |
 | `fully_connected_s16_fully_connected_int16_big` | `fully_connected_s16` | int16 全连接层 | fully_connected_int16_big | `in=700 out=11` | 99,581 | 255,975 | **2.57x** |
 | `depthwise_conv_s8_eq_in_out_ch` | `depthwise_conv_s8` | int8 深度可分离卷积 | opt path: ch_mult=1, non-3×3 → riscv_depthwise_conv_s8_opt (im2col + SMLAD) | `in=7x5x250 filt=2x2 out=7x5x250` | 694,937 | 1,726,573 | **2.48x** |
+| `minimum_scalar_2` | `minimum_s8` | int8 逐元素 min（支持广播） | minimum_scalar_2 | `out=152` | 617 | 1,468 | **2.38x** |
+| `maximum_scalar_2` | `maximum_s8` | int8 逐元素 max（支持广播） | maximum_scalar_2 | `out=152` | 634 | 1,482 | **2.34x** |
 | `fully_connected_s8_typical` | `fully_connected_s8` | int8 全连接层 | 典型 FC：256 → 64 | `in=256 out=64` | 24,506 | 57,401 | **2.34x** |
 | `lstm_unidirectional_s16_typical` | `lstm_unidirectional_s16` | int16 单向 LSTM | in=32 hidden=32 steps=10 (s16) | `in=32 hidden=32 steps=10 batch=1` | 465,437 | 1,063,422 | **2.28x** |
 | `relu6_s8_typical` | `relu6_s8` | int8 ReLU6 | 8000 元素 ReLU6 | `size=8000` | 28,028 | 64,019 | **2.28x** |
+| `maximum_typical` | `maximum_s8` | int8 逐元素 max（支持广播） | 8000 元素逐元素 max | `out=8000` | 32,082 | 72,286 | **2.25x** |
+| `minimum_typical` | `minimum_s8` | int8 逐元素 min（支持广播） | 8000 元素逐元素 min | `out=8000` | 32,076 | 72,286 | **2.25x** |
+| `minimum_scalar_1` | `minimum_s8` | int8 逐元素 min（支持广播） | minimum_scalar_1 | `out=152` | 641 | 1,428 | **2.23x** |
 | `transpose_conv_s8_transpose_conv_4` | `transpose_conv_s8` | int8 转置卷积（反卷积） | transpose_conv_4 | `in=1x7x32 filt=3x3 stride=3x1 out=3x9x5` | 101,254 | 224,748 | **2.22x** |
+| `maximum_no_broadcast` | `maximum_s8` | int8 逐元素 max（支持广播） | maximum_no_broadcast | `out=216` | 948 | 2,038 | **2.15x** |
+| `minimum_no_broadcast` | `minimum_s8` | int8 逐元素 min（支持广播） | minimum_no_broadcast | `out=216` | 942 | 2,014 | **2.14x** |
+| `minimum_broadcast_ch` | `minimum_s8` | int8 逐元素 min（支持广播） | minimum_broadcast_ch | `out=384` | 2,017 | 4,296 | **2.13x** |
+| `maximum_scalar_1` | `maximum_s8` | int8 逐元素 max（支持广播） | maximum_scalar_1 | `out=152` | 638 | 1,323 | **2.07x** |
+| `maximum_broadcast_ch` | `maximum_s8` | int8 逐元素 max（支持广播） | maximum_broadcast_ch | `out=384` | 2,030 | 4,162 | **2.05x** |
 | `reverse_transpose_conv_s8_reverse_transpose_conv_1` | `reverse_transpose_conv_s8` | int8 反向转置卷积 | reverse_transpose_conv_1 | `in=3x5x32 filt=2x2 stride=1x1 out=3x5x2` | 18,676 | 37,507 | **2.01x** |
 | `convolve_s8_typical` | `convolve_s8` | int8 量化二维卷积 | ds_cnn_s Layer 1 实际形态：49×10×1 → 25×5×64 | `in=10x49x1 filt=4x10 stride=2x2 out=5x25x64` | 645,131 | 1,278,224 | **1.98x** |
 | `avgpool_s16_typical` | `avgpool_s16` | int16 量化平均池化 | 同 s8 形态的 int16 版本 | `in=25x5x64 filt=25x5 stride=1x1 out=1x1x64` | 23,810 | 46,245 | **1.94x** |
@@ -85,12 +95,16 @@
 | `batch_matmul_s8_3_adj10` | `batch_matmul_s8` | int8 批量矩阵乘 | 3_adj10 | `lhs=16x32 rhs=16x24 out=32x24` | 378,292 | 733,698 | **1.94x** |
 | `batch_matmul_s8_4_adj11` | `batch_matmul_s8` | int8 批量矩阵乘 | 4_adj11 | `lhs=16x32 rhs=24x16 out=32x24` | 378,292 | 733,698 | **1.94x** |
 | `convolve_1_x_n_s8_conv_1_x_n_2` | `convolve_1_x_n_s8` | int8 1×N 卷积（行向量卷积优化） | conv_1_x_n_2 | `in=296x1x4 filt=48x1 stride=2x1 out=125x1x3` | 305,838 | 590,523 | **1.93x** |
+| `minimum_broadcast_batch` | `minimum_s8` | int8 逐元素 min（支持广播） | minimum_broadcast_batch | `out=252` | 1,271 | 2,444 | **1.92x** |
+| `maximum_broadcast_batch` | `maximum_s8` | int8 逐元素 max（支持广播） | maximum_broadcast_batch | `out=252` | 1,287 | 2,463 | **1.91x** |
 | `avgpool_s16_avgpooling_int16_3` | `avgpool_s16` | int16 量化平均池化 | avgpooling_int16_3 | `in=22x12x8 filt=6x5 stride=9x5 out=3x3x8` | 13,659 | 25,672 | **1.88x** |
 | `convolve_1x1_s8_fast_kernel1x1` | `convolve_1x1_s8_fast` | int8 1×1 卷积快速路径（跳过 im2col） | 1x1 fast path 标准形态 | `in=7x5x19 filt=1x1 stride=1x1 out=7x5x7` | 25,150 | 46,095 | **1.83x** |
 | `reverse_transpose_conv_s8_reverse_transpose_conv_3` | `reverse_transpose_conv_s8` | int8 反向转置卷积 | reverse_transpose_conv_3 | `in=2x2x17 filt=2x2 stride=1x2 out=2x4x17` | 24,591 | 45,038 | **1.83x** |
 | `lstm_unidirectional_s8_typical` | `lstm_unidirectional_s8` | int8 单向 LSTM | in=32 hidden=32 steps=10 | `in=32 hidden=32 steps=10 batch=1` | 232,557 | 418,767 | **1.80x** |
 | `convolve_1_x_n_s8_conv_1_x_n_3` | `convolve_1_x_n_s8` | int8 1×N 卷积（行向量卷积优化） | conv_1_x_n_3 | `in=296x1x4 filt=48x1 stride=2x1 out=148x1x1` | 305,969 | 542,798 | **1.77x** |
 | `avgpool_s16_avgpooling_int16` | `avgpool_s16` | int16 量化平均池化 | avgpooling_int16 | `in=6x4x17 filt=2x3 stride=2x1 out=3x4x17` | 9,052 | 15,990 | **1.77x** |
+| `minimum_broadcast_height` | `minimum_s8` | int8 逐元素 min（支持广播） | minimum_broadcast_height | `out=272` | 1,611 | 2,844 | **1.77x** |
+| `maximum_broadcast_height` | `maximum_s8` | int8 逐元素 max（支持广播） | maximum_broadcast_height | `out=272` | 1,623 | 2,843 | **1.75x** |
 | `depthwise_conv_fast_s16_dw_int16xint8_fast_null_bias` | `depthwise_conv_fast_s16` | int16 深度可分离卷积快速路径 | dw_int16xint8_fast_null_bias | `in=4x4x8 filt=2x2 stride=1x1 out=3x3x8` | 9,869 | 17,030 | **1.73x** |
 | `relu_q7_typical` | `relu_q7` | q7 / int8 ReLU | 8000 元素 ReLU | `size=8000` | 28,038 | 48,018 | **1.71x** |
 | `depthwise_conv_fast_s16_typical` | `depthwise_conv_fast_s16` | int16 深度可分离卷积快速路径 | ds_cnn_s 等价 DW 3x3 形态（s16） | `in=25x5x64 filt=3x3 stride=1x1 out=25x5x64` | 1,477,172 | 2,479,189 | **1.68x** |
@@ -113,6 +127,9 @@
 | `depthwise_conv_fast_s16_dw_int16xint8_fast_multiple_batches_uneven_buffers` | `depthwise_conv_fast_s16` | int16 深度可分离卷积快速路径 | dw_int16xint8_fast_multiple_batches_uneven_buffers | `in=5x5x8 filt=3x3 stride=1x1 out=3x3x8` | 49,281 | 75,580 | **1.53x** |
 | `avgpool_s8_avgpooling` | `avgpool_s8` | int8 量化平均池化 | avgpooling | `in=22x12x20 filt=6x5 stride=9x5 out=3x3x20` | 18,429 | 28,101 | **1.52x** |
 | `fully_connected_s8` | `fully_connected_s8` | int8 全连接层 | (基础形态) | `in=20 out=6` | 1,444 | 2,171 | **1.50x** |
+| `max_pool_s16_typical` | `max_pool_s16` | int16 最大池化 | 同 s8 形态的 int16 版本 | `in=28x28x32 filt=2x2 stride=2x2 out=14x14x32` | 354,916 | 533,055 | **1.50x** |
+| `minimum_broadcast_width` | `minimum_s8` | int8 逐元素 min（支持广播） | minimum_broadcast_width | `out=152` | 1,154 | 1,709 | **1.48x** |
+| `maximum_broadcast_width` | `maximum_s8` | int8 逐元素 max（支持广播） | maximum_broadcast_width | `out=152` | 1,165 | 1,717 | **1.47x** |
 | `depthwise_conv_s4_opt_typical` | `depthwise_conv_s4` | int4 深度可分离卷积（含 _opt 路径） | ds_cnn_s 等价形态（int4 DW 3x3） | `in=25x5x64 filt=3x3 stride=1x1 out=25x5x64` | 759,764 | 1,116,624 | **1.47x** |
 | `elementwise_mul_s16_mul_s16_spill` | `elementwise_mul_s16` | int16 逐元素乘法 | mul_s16_spill | `size=245` | 5,228 | 7,560 | **1.45x** |
 | `elementwise_mul_s16_mul_s16` | `elementwise_mul_s16` | int16 逐元素乘法 | mul_s16 | `size=160` | 3,440 | 4,965 | **1.44x** |
@@ -121,6 +138,7 @@
 | `reverse_transpose_conv_s8_reverse_transpose_conv_2` | `reverse_transpose_conv_s8` | int8 反向转置卷积 | reverse_transpose_conv_2 | `in=2x1x17 filt=1x1 stride=2x2 out=4x2x5` | 5,065 | 7,299 | **1.44x** |
 | `convolve_1_x_n_s8_conv_1_x_n_4` | `convolve_1_x_n_s8` | int8 1×N 卷积（行向量卷积优化） | conv_1_x_n_4 | `in=16x1x4 filt=3x1 stride=2x1 out=8x1x4` | 3,470 | 4,951 | **1.43x** |
 | `depthwise_conv_s16_dw_int16xint8` | `depthwise_conv_s16` | int16 深度可分离卷积 | dw_int16xint8 | `in=9x5x4 filt=3x4 stride=3x2 out=3x3x8` | 17,424 | 24,600 | **1.41x** |
+| `max_pool_s16_maxpool_int16_2` | `max_pool_s16` | int16 最大池化 | maxpool_int16_2 | `in=7x7x3 filt=3x3 stride=1x1 out=5x5x3` | 10,323 | 14,536 | **1.41x** |
 | `convolve_s4_typical` | `convolve_s4` | int4 量化二维卷积 | ds_cnn_s Layer 1 形态（int4 权重） | `in=10x49x1 filt=4x10 stride=2x2 out=5x25x64` | 946,311 | 1,320,200 | **1.40x** |
 | `batch_matmul_s16_1_adj00` | `batch_matmul_s16` | int16 批量矩阵乘 | 1_adj00 | `lhs=32x16 rhs=16x24 out=32x24` | 1,211,881 | 1,689,031 | **1.39x** |
 | `convolve_s8_conv_2` | `convolve_s8` | int8 量化二维卷积 | 常规卷积形态 2 | `in=6x3x2 filt=3x3 stride=1x1 out=6x3x4` | 11,163 | 15,485 | **1.39x** |
@@ -129,6 +147,7 @@
 | `relu6_s8_basic` | `relu6_s8` | int8 ReLU6 | basic | `size=10` | 70 | 95 | **1.36x** |
 | `lstm_unidirectional_s8_lstm_1` | `lstm_unidirectional_s8` | int8 单向 LSTM | lstm_1 | `in=22 hidden=11 steps=10 batch=1` | 89,493 | 121,309 | **1.36x** |
 | `elementwise_mul_s16_typical` | `elementwise_mul_s16` | int16 逐元素乘法 | 8000 元素逐元素乘 | `size=8000` | 216,061 | 292,009 | **1.35x** |
+| `max_pool_s16_maxpool_int16` | `max_pool_s16` | int16 最大池化 | maxpool_int16 | `in=4x3x2 filt=2x2 stride=2x2 out=2x1x2` | 1,375 | 1,852 | **1.35x** |
 | `convolve_1x1_s4_fast_kernel1x1` | `convolve_1x1_s4_fast` | int4 1×1 卷积快速路径 | int4 1x1 fast | `in=7x5x19 filt=1x1 stride=1x1 out=7x5x7` | 19,785 | 26,557 | **1.34x** |
 | `convolve_1_x_n_s8_conv_1_x_n_5` | `convolve_1_x_n_s8` | int8 1×N 卷积（行向量卷积优化） | conv_1_x_n_5 | `in=17x1x4 filt=3x1 stride=3x1 out=6x1x1` | 1,942 | 2,592 | **1.33x** |
 | `elementwise_add_s16_typical` | `elementwise_add_s16` | int16 逐元素饱和加法 | 8000 元素逐元素加 | `size=8000` | 457,129 | 601,513 | **1.32x** |
@@ -138,6 +157,7 @@
 | `elementwise_mul_acc_s16_mul_acc_s16_spill` | `elementwise_mul_acc_s16` | int16 逐元素乘累加 | mul_acc_s16_spill | `size=9` | 295 | 385 | **1.31x** |
 | `elementwise_add_s16_add_s16_spill` | `elementwise_add_s16` | int16 逐元素饱和加法 | add_s16_spill | `size=105` | 5,628 | 7,308 | **1.30x** |
 | `elementwise_add_s16_add_s16` | `elementwise_add_s16` | int16 逐元素饱和加法 | add_s16 | `size=128` | 6,831 | 8,850 | **1.30x** |
+| `max_pool_s16_maxpool_int16_1` | `max_pool_s16` | int16 最大池化 | maxpool_int16_1 | `in=5x1x2 filt=3x3 stride=2x1 out=3x1x2` | 1,023 | 1,334 | **1.30x** |
 | `relu6_s8_tail` | `relu6_s8` | int8 ReLU6 | tail | `size=5` | 46 | 59 | **1.28x** |
 | `max_pool_s8_maxpooling_5` | `max_pool_s8` | int8 最大池化 | 1×1 filter degenerate（仅复制） | `in=3x3x20 filt=1x1 stride=1x1 out=3x3x20` | 3,255 | 4,155 | **1.28x** |
 | `lstm_unidirectional_s8_lstm_one_time_step` | `lstm_unidirectional_s8` | int8 单向 LSTM | lstm_one_time_step | `in=22 hidden=3 steps=1 batch=3` | 5,666 | 7,220 | **1.27x** |
@@ -197,13 +217,10 @@
 | `depthwise_conv_s4_generic_2` | `depthwise_conv_s4` | int4 深度可分离卷积（含 _opt 路径） | 通用路径形态 2 | `in=9x9x3 filt=6x5 stride=2x1 out=5x9x9` | 188,263 | 199,420 | **1.06x** |
 | `max_pool_s8_maxpooling_7` | `max_pool_s8` | int8 最大池化 | maxpooling_7 | `in=4x2x1 filt=2x2 stride=2x2 out=2x1x1` | 438 | 463 | **1.06x** |
 | `depthwise_conv_s16_dw_int16xint8_dilation` | `depthwise_conv_s16` | int16 深度可分离卷积 | dw_int16xint8_dilation | `in=9x5x4 filt=4x4 stride=1x1 out=9x5x8` | 100,880 | 106,633 | **1.06x** |
-| `max_pool_s16_maxpool_int16_1` | `max_pool_s16` | int16 最大池化 | maxpool_int16_1 | `in=5x1x2 filt=3x3 stride=2x1 out=3x1x2` | 1,265 | 1,336 | **1.06x** |
-| `max_pool_s16_typical` | `max_pool_s16` | int16 最大池化 | 同 s8 形态的 int16 版本 | `in=28x28x32 filt=2x2 stride=2x2 out=14x14x32` | 515,535 | 538,962 | 1.05x |
 | `depthwise_conv_s8_dilation` | `depthwise_conv_s8` | int8 深度可分离卷积 | 带 dilation 的深度卷积 | `in=7x7x1 filt=3x3 dilation=2x2 out=7x7x1` | 14,974 | 15,628 | 1.04x |
 | `avgpool_s8_avgpooling_4` | `avgpool_s8` | int8 量化平均池化 | avgpooling_4 | `in=1x20x2 filt=1x3 stride=1x3 out=1x7x2` | 2,849 | 2,972 | 1.04x |
 | `convolve_s16_requantize_s64` | `convolve_s16` | int16 二维卷积 | requantize_s64 | `in=4x4x8 filt=2x2 stride=2x1 out=2x3x8` | 9,323 | 9,687 | 1.04x |
 | `avgpool_s8_avgpooling_3` | `avgpool_s8` | int8 量化平均池化 | avgpooling_3 | `in=9x1x2 filt=1x1 stride=2x1 out=5x1x2` | 516 | 535 | 1.04x |
-| `max_pool_s16_maxpool_int16` | `max_pool_s16` | int16 最大池化 | maxpool_int16 | `in=4x3x2 filt=2x2 stride=2x2 out=2x1x2` | 1,806 | 1,865 | 1.03x |
 | `depthwise_conv_s8_depthwise_2` | `depthwise_conv_s8` | int8 深度可分离卷积 | 常规深度卷积形态 | `in=6x5x3 filt=3x4 stride=2x2 ch_mult=3 out=3x3x9` | 23,299 | 24,043 | 1.03x |
 | `relu_q15_tail` | `relu_q15` | q15 / int16 ReLU | tail | `size=3` | 36 | 37 | 1.03x |
 | `svdf_state_s16_s8_svdf` | `svdf_state_s16_s8` | SVDF（状态 int16，输入 int8） | svdf | `in=3 feat=24 time=8 rank=8` | 17,660 | 18,088 | 1.02x |
@@ -212,54 +229,37 @@
 | `max_pool_s8_maxpooling_1` | `max_pool_s8` | int8 最大池化 | maxpooling_1 | `in=9x5x3 filt=9x5 stride=1x2 out=1x1x3` | 1,261 | 1,284 | 1.02x |
 | `nn_activation_s16_tanh_l0` | `nn_activation_s16` | int16 sigmoid / tanh 激活 | tanh_l0 | `size=9` | 289 | 294 | 1.02x |
 | `avgpool_s8_avgpooling_5` | `avgpool_s8` | int8 量化平均池化 | avgpooling_5 | `in=3x3x1 filt=1x3 stride=1x1 out=3x3x1` | 843 | 857 | 1.02x |
-| `maximum_scalar_1` | `maximum_s8` | int8 逐元素 max（支持广播） | maximum_scalar_1 | `out=152` | 1,309 | 1,323 | 1.01x |
 | `convolve_s16_int16xint8_dilation_2` | `convolve_s16` | int16 二维卷积 | 带 dilation 形态 2 | `in=7x8x3 filt=2x4 stride=1x1 out=7x8x4` | 105,730 | 106,683 | 1.01x |
 | `concatenation_s8_y_basic` | `concatenation_s8` | int8 张量按维度拼接 | y_basic | `in=2x2x2x1` | 119 | 120 | 1.01x |
 | `convolve_s16_int16xint8_dilation_3` | `convolve_s16` | int16 二维卷积 | 带 dilation 形态 3 | `in=7x8x3 filt=2x4 stride=1x1 out=7x8x4` | 53,616 | 54,013 | 1.01x |
 | `depthwise_conv_s4_generic` | `depthwise_conv_s4` | int4 深度可分离卷积（含 _opt 路径） | 通用路径形态 1 | `in=16x16x2 filt=8x8 stride=2x2 out=5x5x8` | 117,162 | 117,907 | 1.01x |
 | `avgpool_s8_avgpooling_1` | `avgpool_s8` | int8 量化平均池化 | avgpooling_1 | `in=9x5x3 filt=9x5 stride=1x2 out=1x1x3` | 626 | 629 | 1.00x |
 | `elementwise_mul_s16_s8_basic` | `elementwise_mul_s16_s8` | int16 输入 → int8 输出乘法 | basic | `size=5` | 222 | 223 | 1.00x |
-| `minimum_broadcast_width` | `minimum_s8` | int8 逐元素 min（支持广播） | minimum_broadcast_width | `out=152` | 1,702 | 1,709 | 1.00x |
-| `maximum_no_broadcast` | `maximum_s8` | int8 逐元素 max（支持广播） | maximum_no_broadcast | `out=216` | 2,032 | 2,038 | 1.00x |
-| `maximum_broadcast_width` | `maximum_s8` | int8 逐元素 max（支持广播） | maximum_broadcast_width | `out=152` | 1,712 | 1,717 | 1.00x |
-| `minimum_broadcast_height` | `minimum_s8` | int8 逐元素 min（支持广播） | minimum_broadcast_height | `out=272` | 2,837 | 2,844 | 1.00x |
-| `minimum_broadcast_batch` | `minimum_s8` | int8 逐元素 min（支持广播） | minimum_broadcast_batch | `out=252` | 2,438 | 2,444 | 1.00x |
-| `max_pool_s16_maxpool_int16_2` | `max_pool_s16` | int16 最大池化 | maxpool_int16_2 | `in=7x7x3 filt=3x3 stride=1x1 out=5x5x3` | 14,278 | 14,313 | 1.00x |
 | `pad_s8_1` | `pad_s8` | int8 张量 padding | 1 | `in=2x2x2` | 573 | 574 | 1.00x |
 | `ncwh` | `transpose_s8` | int8 张量转置（按 perm 重排） | ncwh | `size=540 ndim=4` | 3,138 | 3,142 | 1.00x |
-| `minimum_broadcast_ch` | `minimum_s8` | int8 逐元素 min（支持广播） | minimum_broadcast_ch | `out=384` | 4,295 | 4,298 | 1.00x |
 | `nchw` | `transpose_s8` | int8 张量转置（按 perm 重排） | nchw | `size=2052 ndim=4` | 9,790 | 9,796 | 1.00x |
-| `maximum_broadcast_batch` | `maximum_s8` | int8 逐元素 max（支持广播） | maximum_broadcast_batch | `out=252` | 2,462 | 2,463 | 1.00x |
-| `maximum_broadcast_ch` | `maximum_s8` | int8 逐元素 max（支持广播） | maximum_broadcast_ch | `out=384` | 4,160 | 4,161 | 1.00x |
-| `minimum_typical` | `minimum_s8` | int8 逐元素 min（支持广播） | 8000 元素逐元素 min | `out=8000` | 72,284 | 72,288 | 1.00x |
 | `chwn` | `transpose_s8` | int8 张量转置（按 perm 重排） | chwn | `size=4080 ndim=4` | 19,078 | 19,079 | 1.00x |
 | `concatenation_s8_z_typical` | `concatenation_s8` | int8 张量按维度拼接 | 沿 Z（通道）拼接：25×5×32×2 | `in=25x5x32 out_z=32*2` | 40,615 | 40,617 | 1.00x |
 | `nn_activation_s16_sigmoid_typical` | `nn_activation_s16` | int16 sigmoid / tanh 激活 | 8000 元素 sigmoid | `size=8000` | 216,082 | 216,083 | 1.00x |
 
 ---
 
-## 四、未加速档（DSP 持平或更慢，≤ 1.0x，共 **26** 项）
+## 四、未加速档（DSP 持平或更慢，≤ 1.0x，共 **20** 项）
 
 多为纯内存搬运、激活函数、规模极小或编译器自动优化已饱和的 case。
 
 | 测试用例 | 算子 | 算子说明 | 子用例说明 | Shape | DSP Avg | No-DSP Avg | 加速比 |
 |---|---|---|---|---|---|---|---|
-| `maximum_broadcast_height` | `maximum_s8` | int8 逐元素 max（支持广播） | maximum_broadcast_height | `out=272` | 2,843 | 2,843 | 1.00x |
-| `minimum_scalar_1` | `minimum_s8` | int8 逐元素 min（支持广播） | minimum_scalar_1 | `out=152` | 1,428 | 1,428 | 1.00x |
-| `minimum_no_broadcast` | `minimum_s8` | int8 逐元素 min（支持广播） | minimum_no_broadcast | `out=216` | 2,014 | 2,014 | 1.00x |
 | `nn_activation_s16_tanh_lm1` | `nn_activation_s16` | int16 sigmoid / tanh 激活 | tanh_lm1 | `size=7` | 235 | 235 | 1.00x |
 | `nn_activation_s16_tanh_typical` | `nn_activation_s16` | int16 sigmoid / tanh 激活 | 8000 元素 tanh | `size=8000` | 152,113 | 152,113 | 1.00x |
 | `3dim2` | `transpose_s8` | int8 张量转置（按 perm 重排） | 3dim2 | `size=400 ndim=3` | 1,965 | 1,965 | 1.00x |
 | `transpose_s8_typical` | `transpose_s8` | int8 张量转置（按 perm 重排） | NHWC→NCHW 1×5×25×64 | `size=8000 NHWC->NCHW 1x5x25x64` | 33,422 | 33,422 | 1.00x |
 | `pad_s8_typical` | `pad_s8` | int8 张量 padding | 25×5×64 → 27×7×64 | `in=25x5x64 out=27x7x64` | 53,026 | 53,025 | 1.00x |
-| `maximum_typical` | `maximum_s8` | int8 逐元素 max（支持广播） | 8000 元素逐元素 max | `out=8000` | 72,295 | 72,286 | 1.00x |
 | `nwhc` | `transpose_s8` | int8 张量转置（按 perm 重排） | nwhc | `size=3648 ndim=4` | 19,172 | 19,166 | 1.00x |
 | `3dim` | `transpose_s8` | int8 张量转置（按 perm 重排） | 3dim | `size=400 ndim=3` | 1,975 | 1,974 | 1.00x |
 | `default` | `transpose_s8` | int8 张量转置（按 perm 重排） | default | `size=792 ndim=4` | 3,809 | 3,807 | 1.00x |
-| `minimum_scalar_2` | `minimum_s8` | int8 逐元素 min（支持广播） | minimum_scalar_2 | `out=152` | 1,469 | 1,467 | 1.00x |
 | `wchn` | `transpose_s8` | int8 张量转置（按 perm 重排） | wchn | `size=756 ndim=4` | 3,659 | 3,648 | 1.00x |
 | `nn_activation_s16_sigmoid_l0` | `nn_activation_s16` | int16 sigmoid / tanh 激活 | sigmoid_l0 | `size=9` | 306 | 305 | 1.00x |
-| `maximum_scalar_2` | `maximum_s8` | int8 逐元素 max（支持广播） | maximum_scalar_2 | `out=152` | 1,489 | 1,482 | 1.00x |
 | `matrix` | `transpose_s8` | int8 张量转置（按 perm 重排） | matrix | `size=100 ndim=2` | 523 | 518 | 0.99x |
 | `pad_s8_2` | `pad_s8` | int8 张量 padding | 2 | `in=2x2x2` | 455 | 449 | 0.99x |
 | `concatenation_s8_w_basic` | `concatenation_s8` | int8 张量按维度拼接 | w_basic | `in=3x2x1x2` | 97 | 95 | 0.98x |
@@ -279,11 +279,11 @@
 
 | 分档 | 数量 | 占比 |
 |------|------|------|
-| 加速（>1.0x）| 172 | 86.9% |
-| 未加速（≤1.0x）| 26 | 13.1% |
+| 加速（>1.0x）| 178 | 89.9% |
+| 未加速（≤1.0x）| 20 | 10.1% |
 | **合计（单算子）** | 198 | 100% |
 
-- **平均加速比（仅加速档）**：约 **1.40x**
+- **平均加速比（仅加速档）**：约 **1.46x**
 - **最大加速**：`fully_connected_s16_typical` **3.24x**（DSP 56,556 → no-DSP 183,385 cycles）
 - **未加速用例中表现最差**：`relu_q15_basic` **0.75x**（DSP 88 vs no-DSP 66 cycles）
 - **整网推理**（`ds_cnn_s_s8_inference`）：**2.20x**（DSP 4,745,756 → no-DSP 10,461,584 cycles），详见第二节
