@@ -1,12 +1,12 @@
 #!/bin/bash
 #
-# Build and run CMSIS-NN benchmarks on real hardware via GDB/OpenOCD.
+# Build and run CMSIS-NN benchmarks on real hardware via GDB remote debug.
 #
-# Builds both DSP and non-DSP variants, then loads and runs each ELF
+# Builds both DSP and non-DSP baremetal ELFs, then loads and runs each
 # on the target board through a GDB remote connection.
 #
 # Prerequisites:
-#   - OpenOCD connected to the target board
+#   - Debug server connected to the target board (e.g., CKLink DebugServer)
 #   - riscv64-unknown-elf-gdb in PATH (or set CROSS_COMPILE / --gdb=)
 #   - UART output monitored separately (e.g., minicom on the serial port)
 #
@@ -20,11 +20,14 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CMSIS_PATH="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
 GDB_TARGET="${GDB_TARGET:-}"
-GDB="${GDB:-${CROSS_COMPILE:-riscv64-unknown-elf-}gdb}"
-PLATFORM="${PLATFORM:-Platform/d133cbs}"
+CROSS_COMPILE="${CROSS_COMPILE:-riscv64-unknown-elf-}"
+GDB="${GDB:-${CROSS_COMPILE}gdb}"
+PLATFORM="${PLATFORM:-${SCRIPT_DIR}/Platform/d133cbs}"
 UART="${UART:-0x18710000}"
+UART_DIVISOR=""
 WAIT_SEC=5
 DO_BUILD=1
 RUN_DSP=1
@@ -36,15 +39,20 @@ for arg in "$@"; do
         --gdb=*)       GDB="${arg#*=}" ;;
         --platform=*)  PLATFORM="${arg#*=}" ;;
         --uart=*)      UART="${arg#*=}" ;;
+        --divisor=*)   UART_DIVISOR="${arg#*=}" ;;
         --wait=*)      WAIT_SEC="${arg#*=}" ;;
         --no-build)    DO_BUILD=0 ;;
         --dsp-only)    RUN_NODSP=0 ;;
         --nodsp-only)  RUN_DSP=0 ;;
+        --clean)
+            rm -rf "${SCRIPT_DIR}/build-rtos-dsp" "${SCRIPT_DIR}/build-rtos-nodsp"
+            echo "Cleaned."
+            exit 0 ;;
         --help|-h)
             cat <<'EOF'
 Usage: run_benchmarks_gdb.sh [options]
 
-Build and run CMSIS-NN benchmarks on real hardware via GDB/OpenOCD.
+Build and run CMSIS-NN benchmarks on real hardware via GDB remote debug.
 
 Required (one of):
   --target=HOST:PORT    GDB remote target (e.g., 192.168.1.100:3334)
@@ -58,6 +66,8 @@ Options:
   --gdb=PATH            GDB binary path (default: ${CROSS_COMPILE}gdb)
   --platform=DIR        Platform directory (default: Platform/d133cbs)
   --uart=ADDR           UART base address (default: 0x18710000)
+  --divisor=N           UART baud divisor override
+  --clean               Remove all build directories
   --help, -h            Show this help
 
 Environment variables:
@@ -99,33 +109,46 @@ if ! command -v "$GDB" &>/dev/null; then
     exit 1
 fi
 
-cd "$SCRIPT_DIR"
+# ---- Build function ----
+#   build_variant <cpu> <build_dir> <label>
+#   e.g., build_variant e907fdp build-rtos-dsp "DSP (-mcpu=e907fdp)"
+build_variant() {
+    local cpu="$1"
+    local build_dir="${SCRIPT_DIR}/$2"
+    local label="$3"
+
+    echo ""
+    echo "============================================================"
+    echo "  Build: $label"
+    echo "  UART:     $UART"
+    echo "  Platform: $PLATFORM"
+    echo "============================================================"
+
+    cmake -S "${SCRIPT_DIR}" -B "${build_dir}" \
+        -DCMSIS_PATH="${CMSIS_PATH}" \
+        -DCMAKE_TOOLCHAIN_FILE="${SCRIPT_DIR}/toolchain-riscv-gcc.cmake" \
+        -DCROSS_COMPILE="${CROSS_COMPILE}" \
+        -DCPU="${cpu}" \
+        -DBUILD_RTOS=ON \
+        -DPLATFORM_DIR="${PLATFORM}" \
+        -DBENCH_UART_BASE="${UART}" \
+        ${UART_DIVISOR:+-DBENCH_UART_DIVISOR="${UART_DIVISOR}"}
+
+    cmake --build "${build_dir}" -j"$(nproc)"
+
+    echo "=== Build complete: $label ==="
+}
 
 # ---- Build ----
 if [ "$DO_BUILD" -eq 1 ]; then
-    echo "============================================================"
-    echo "  Step 1: Clean"
-    echo "============================================================"
-    bash benchmark_rtos.sh --clean
+    rm -rf "${SCRIPT_DIR}/build-rtos-dsp" "${SCRIPT_DIR}/build-rtos-nodsp"
 
     if [ "$RUN_DSP" -eq 1 ]; then
-        echo ""
-        echo "============================================================"
-        echo "  Step 2: Build DSP"
-        echo "============================================================"
-        bash benchmark_rtos.sh --build-only \
-            --platform="$PLATFORM" \
-            --uart="$UART"
+        build_variant "e907fdp" "build-rtos-dsp" "DSP (-mcpu=e907fdp)"
     fi
 
     if [ "$RUN_NODSP" -eq 1 ]; then
-        echo ""
-        echo "============================================================"
-        echo "  Step 3: Build non-DSP"
-        echo "============================================================"
-        bash benchmark_rtos.sh --build-only --no-dsp \
-            --platform="$PLATFORM" \
-            --uart="$UART"
+        build_variant "e907fd" "build-rtos-nodsp" "non-DSP (-mcpu=e907fd)"
     fi
 fi
 
@@ -160,7 +183,7 @@ run_bench() {
 }
 
 run_all() {
-    local build_dir="$1"
+    local build_dir="${SCRIPT_DIR}/$1"
     local label="$2"
 
     if [ ! -d "$build_dir/BenchmarkCases" ]; then
