@@ -25,9 +25,9 @@
 #       minicom -D /dev/ttyUSBx -b 115200
 #
 # Usage:
-#   ./run_gdb_fpga.sh --target=10.63.56.49:1025
-#   ./run_gdb_fpga.sh --target=10.63.56.49:1025 --no-build
-#   ./run_gdb_fpga.sh --target=10.63.56.49:1025 --dsp-only \
+#   ./benchmarks_gdb_r1s3p5.sh --target=10.63.56.49:1025
+#   ./benchmarks_gdb_r1s3p5.sh --target=10.63.56.49:1025 --no-build
+#   ./benchmarks_gdb_r1s3p5.sh --target=10.63.56.49:1025 --dsp-only \
 #                     --only=bench_softmax_s8 --wait=15
 #
 
