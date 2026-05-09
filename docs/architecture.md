@@ -69,8 +69,8 @@ CMSIS-NN/
 │       │   ├── TestData/           # 自动生成的测试数据 (.h)
 │       │   └── Common/             # 共享测试工具
 │       ├── Unity/                  # Unity v2.5.0 测试框架
-│       ├── generate_test_data.py   # 测试数据生成脚本
-│       └── *.py                    # 各模块测试配置脚本
+│
+│ 
 │
 └── docs/                       # 项目文档
     ├── architecture.md             # 架构文档 (本文件)
@@ -382,8 +382,6 @@ Tests/UnitTest/
 │   │       └── TestRunner/
 │   │           └── unity_test_riscv_<op>_runner.c  # 自动生成的测试运行器
 │   └── TestData/            # 预生成的测试向量 (.h)
-├── generate_test_data.py    # TensorFlow 模型生成测试数据
-└── *_settings.py            # 各模块测试参数配置
 ```
 
 ### 8.2 测试执行方式
@@ -409,14 +407,6 @@ Tests/UnitTest/
 - 逐元素: elementwise_add_s8, elementwise_add_s16, elementwise_mul_s8, ...
 - 其他: softmax_s8, softmax_s16, lstm_unidirectional_s8, svdf_s8, pad_s8, ...
 
-### 8.4 添加新测试
-
-1. 创建 `Tests/UnitTest/TestCases/test_riscv_<op>/` 目录
-2. 编写 `test_riscv_<op>.c` 测试文件
-3. 添加 `Unity/unity_test_riscv_<op>.c` 注册入口
-4. 添加 `Unity/TestRunner/unity_test_riscv_<op>_runner.c` 运行器
-5. 添加 `CMakeLists.txt` 定义构建目标
-6. 在 `Tests/UnitTest/CMakeLists.txt` 中添加 `add_subdirectory(TestCases/test_riscv_<op>)`
 
 ---
 
