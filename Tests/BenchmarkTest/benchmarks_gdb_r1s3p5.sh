@@ -95,13 +95,13 @@ Advanced options:
 
 Examples:
   # Full clean build + run all (DSP and non-DSP)
-  ./run_gdb_fpga.sh --target=10.63.56.49:1025
+  ./benchmarks_gdb_r1s3p5.sh --target=10.63.56.49:1025
 
   # Re-run without rebuilding
-  ./run_gdb_fpga.sh --target=10.63.56.49:1025 --no-build
+  ./benchmarks_gdb_r1s3p5.sh --target=10.63.56.49:1025 --no-build
 
   # One benchmark only, generous wait, DSP only
-  ./run_gdb_fpga.sh --target=10.63.56.49:1025 --dsp-only \
+  ./benchmarks_gdb_r1s3p5.sh --target=10.63.56.49:1025 --dsp-only \
                     --only=bench_ds_cnn_s_s8 --wait=30
 EOF
             exit 0 ;;
