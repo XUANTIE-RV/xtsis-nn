@@ -69,7 +69,7 @@ for arg in "$@"; do
             exit 0 ;;
         --help|-h)
             cat <<'EOF'
-Usage: run_gdb_fpga.sh [options]
+Usage: benchmarks_gdb_r1s3p5.sh [options]
 
 Build and run CMSIS-NN benchmarks on Xuantie FPGA (smartl) via GDB remote.
 Boot/load sequence mirrors rtos_sdk/solutions/bare_helloworld/gdbinit.e907fdp.
