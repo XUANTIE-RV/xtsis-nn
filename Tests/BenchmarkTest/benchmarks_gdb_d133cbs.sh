@@ -25,7 +25,7 @@ CMSIS_PATH="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 GDB_TARGET="${GDB_TARGET:-}"
 CROSS_COMPILE="${CROSS_COMPILE:-riscv64-unknown-elf-}"
 GDB="${GDB:-${CROSS_COMPILE}gdb}"
-PLATFORM="${PLATFORM:-${SCRIPT_DIR}/Platform/d133cbs}"
+PLATFORM="${PLATFORM:-${SCRIPT_DIR}/Platform/D133CBS}"
 UART="${UART:-0x18710000}"
 UART_DIVISOR=""
 WAIT_SEC=5
@@ -64,7 +64,7 @@ Options:
   --nodsp-only          Run non-DSP benchmarks only
   --wait=SECONDS        Per-benchmark wait time (default: 5)
   --gdb=PATH            GDB binary path (default: ${CROSS_COMPILE}gdb)
-  --platform=DIR        Platform directory (default: Platform/d133cbs)
+  --platform=DIR        Platform directory (default: Platform/D133CBS)
   --uart=ADDR           UART base address (default: 0x18710000)
   --divisor=N           UART baud divisor override
   --clean               Remove all build directories
