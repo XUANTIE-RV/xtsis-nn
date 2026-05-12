@@ -798,7 +798,7 @@ _trap_entry:
               ret
     /* x1  */ lw t0, 12(sp)   /* ra saved on stack */
               ret
-    /* x2  */ addi t0, sp, 16 /* original sp before our push */
+    /* x2  */ addi t0, sp, 32 /* original sp before our push */
               ret
     /* x3  */ mv t0, gp
               ret
