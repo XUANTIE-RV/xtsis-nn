@@ -202,10 +202,11 @@ _trap_entry:
     srli    ra, t2, 7
     andi    ra, ra, 0x1f    /* ra = rd index */
 
-    /* Determine width from opcode + funct3 */
-    andi    t0, t2, 0x7f    /* opcode */
-    li      ra, 0x0b        /* custom-0 opcode (T-HEAD) */
-    beq     t0, ra, .Lcheck_thead_load
+    /* Determine width from opcode + funct3.
+     * IMPORTANT: ra holds rd index — do NOT clobber it! */
+    andi    t0, t2, 0x7f    /* t0 = opcode */
+    li      t2, 0x0b        /* custom-0 (T-HEAD) */
+    beq     t0, t2, .Lcheck_thead_load
     li      t2, 0x03        /* LOAD opcode */
     bne     t0, t2, .Lload_4byte  /* unknown opcode → assume 4-byte load */
 
