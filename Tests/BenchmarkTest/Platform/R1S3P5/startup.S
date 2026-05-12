@@ -402,13 +402,16 @@ _trap_entry:
 
 .Lrd_ra:  sw t0, 12(sp)
           j .Lload_done
-.Lrd_sp:  /* writing to sp: restore saved regs first, then set sp */
-          mv t1, t0       /* save loaded value */
+.Lrd_sp:  /* writing to sp: restore saved regs first, then set sp.
+             We need t1 as temp to hold the new sp value, but must also
+             restore the real t1. Solution: save new-sp to scratch slot,
+             restore all regs, then load new-sp and set sp. */
+          sw t0, 16(sp)   /* save loaded value (new sp) to scratch slot */
           lw t0, 0(sp)
+          lw t1, 4(sp)
           lw t2, 8(sp)
           lw ra, 12(sp)
-          addi sp, sp, 32
-          mv sp, t1
+          lw sp, 16(sp)   /* set sp = new value (clobbers old stack frame) */
           mret
 .Lrd_t0:  sw t0, 0(sp)     /* will be restored to t0 at .Lload_done */
           j .Lload_done
@@ -563,8 +566,8 @@ _trap_entry:
     mv t0, gp;              ret    /* x3 */
     mv t0, tp;              ret    /* x4 */
     lw t0, 0(sp);           ret    /* x5=t0 */
-    lw t0, 4(sp);           ret    /* x6=t1 ← but slot holds increment! */
-    lw t0, 8(sp);           ret    /* x7=t2 ← but slot holds rs1_idx! */
+    lw t0, 4(sp);           ret    /* x6=t1 (saved at sp+4) */
+    lw t0, 8(sp);           ret    /* x7=t2 (saved at sp+8) */
     mv t0, s0;              ret    /* x8 */
     mv t0, s1;              ret    /* x9 */
     mv t0, a0;              ret    /* x10 */
@@ -764,8 +767,8 @@ _trap_entry:
     j       .Lstore_exit
 
 .Lcswsp:
-    /* c.swsp: rs2 in bits[11:7] */
-    srli    ra, t2, 7
+    /* c.swsp: rs2 in bits[6:2] (CSS format) */
+    srli    ra, t2, 2
     andi    ra, ra, 0x1f
 
     la      t0, .Lrs2_table
@@ -931,7 +934,10 @@ _trap_entry:
     /* → jumps to .Llwia_done which advances mepc+4, restores, mrets */
 
 .Lstore_4byte_from_thead:
-    /* Not th.swia → re-extract rs2 and do plain store */
+    /* Not th.swia — plain T-HEAD store (th.srw etc.).
+     * Extract rs2 from bits[11:7], read value, do 4-byte store.
+     * Must NOT jump to .Lstore_get_rs2 (which re-checks opcode and
+     * would loop back here via .Lcheck_thead_store). */
     csrr    t0, mepc
     lhu     t2, 0(t0)
     lhu     t0, 2(t0)
@@ -939,7 +945,22 @@ _trap_entry:
     or      t2, t2, t0
     srli    ra, t2, 7
     andi    ra, ra, 0x1f
-    j       .Lstore_get_rs2
+
+    /* Read rs2 value into t0 */
+    la      t0, .Lrs2_table
+    slli    t2, ra, 3
+    add     t0, t0, t2
+    jalr    ra, t0, 0
+
+    /* 4-byte store to mtval (t1) */
+    sb      t0, 0(t1)
+    srli    t0, t0, 8
+    sb      t0, 1(t1)
+    srli    t0, t0, 8
+    sb      t0, 2(t1)
+    srli    t0, t0, 8
+    sb      t0, 3(t1)
+    j       .Lstore_done_32
 
 
 .option pop
