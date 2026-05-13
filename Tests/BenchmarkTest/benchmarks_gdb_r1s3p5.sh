@@ -219,12 +219,15 @@ run_bench() {
     fi
 
     # Sanity check: confirm ELF entry is in smartl ISRAM (0x00000000-0x00030000)
-    local entry
+    local entry entry_val
     entry=$(${CROSS_COMPILE}readelf -h "$binary" 2>/dev/null \
             | awk '/Entry point/ {print $NF}')
-    if [ -n "$entry" ] && [[ "$entry" != 0x0* ]]; then
-        echo "  WARNING: entry $entry is NOT in ISRAM (0x00000000-0x00030000)."
-        echo "           This ELF was built for a different platform."
+    if [ -n "$entry" ]; then
+        entry_val=$((entry))
+        if [ "$entry_val" -lt 0 ] || [ "$entry_val" -ge $((0x30000)) ]; then
+            echo "  WARNING: entry $entry is NOT in ISRAM (0x00000000-0x00030000)."
+            echo "           This ELF was built for a different platform."
+        fi
     fi
 
     "$GDB" -batch -nx -x "${GDBINIT_FILE}" "$binary" &
