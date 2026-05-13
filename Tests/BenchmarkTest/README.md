@@ -108,8 +108,9 @@ The two variants differ only in the `-mcpu` flag and produce separate build dire
 
 ### CMake Options
 
+D133CBS 示例：
 ```bash
-cmake -S . -B build \
+cmake -S . -B build-rtos-dsp \
     -DCMSIS_PATH=../../ \
     -DCMAKE_TOOLCHAIN_FILE=toolchain-riscv-gcc.cmake \
     -DBUILD_RTOS=ON \
@@ -118,13 +119,24 @@ cmake -S . -B build \
     -DBENCH_UART_BASE=0x18710000
 ```
 
+R1S3P5 示例：
+```bash
+cmake -S . -B build-fpga-dsp \
+    -DCMSIS_PATH=../../ \
+    -DCMAKE_TOOLCHAIN_FILE=toolchain-riscv-gcc.cmake \
+    -DBUILD_RTOS=ON \
+    -DCPU=e907fdp \
+    -DPLATFORM_DIR=Platform/R1S3P5 \
+    -DBENCH_UART_BASE=0x40015000
+```
+
 | Option | Default | Description |
 |--------|---------|-------------|
 | `CMSIS_PATH` | (required) | Path to CMSIS-NN repository root |
 | `BUILD_RTOS` | OFF | ON = baremetal ELF (links startup + retarget); OFF = static linking |
 | `CPU` | e907fdp | Passed to `-mcpu=`, controls P extension enablement |
-| `PLATFORM_DIR` | — | Board support directory (startup.S, linker.ld, retarget.c) |
-| `BENCH_UART_BASE` | 0x40015000 | UART base address |
+| `PLATFORM_DIR` | Platform/D133CBS | Board support directory (startup.S, linker.ld, retarget.c) |
+| `BENCH_UART_BASE` | (platform dependent) | D133CBS: 0x18710000, R1S3P5: 0x40015000 |
 | `BENCH_UART_DIVISOR` | — | UART baud divisor: uart_clk / (16 * baud) |
 | `CROSS_COMPILE` | riscv64-unknown-elf- | Toolchain prefix |
 
