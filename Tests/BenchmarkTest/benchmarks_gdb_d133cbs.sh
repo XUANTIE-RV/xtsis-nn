@@ -11,10 +11,10 @@
 #   - UART output monitored separately (e.g., minicom on the serial port)
 #
 # Usage:
-#   ./run_benchmarks_gdb.sh --target=192.168.1.100:3334
-#   ./run_benchmarks_gdb.sh --target=192.168.1.100:3334 --no-build
-#   ./run_benchmarks_gdb.sh --target=192.168.1.100:3334 --dsp-only
-#   GDB_TARGET=192.168.1.100:3334 ./run_benchmarks_gdb.sh
+#   ./benchmarks_gdb_d133cbs.sh --target=192.168.1.100:3334
+#   ./benchmarks_gdb_d133cbs.sh --target=192.168.1.100:3334 --no-build
+#   ./benchmarks_gdb_d133cbs.sh --target=192.168.1.100:3334 --dsp-only
+#   GDB_TARGET=192.168.1.100:3334 ./benchmarks_gdb_d133cbs.sh
 #
 
 set -euo pipefail
@@ -50,7 +50,7 @@ for arg in "$@"; do
             exit 0 ;;
         --help|-h)
             cat <<'EOF'
-Usage: run_benchmarks_gdb.sh [options]
+Usage: benchmarks_gdb_d133cbs.sh [options]
 
 Build and run CMSIS-NN benchmarks on real hardware via GDB remote debug.
 
@@ -79,17 +79,17 @@ Environment variables:
 
 Examples:
   # Full build + run
-  ./run_benchmarks_gdb.sh --target=192.168.1.100:3334
+  ./benchmarks_gdb_d133cbs.sh --target=192.168.1.100:3334
 
   # Re-run without rebuilding
-  ./run_benchmarks_gdb.sh --target=192.168.1.100:3334 --no-build
+  ./benchmarks_gdb_d133cbs.sh --target=192.168.1.100:3334 --no-build
 
   # Only DSP, longer wait for slow benchmarks
-  ./run_benchmarks_gdb.sh --target=192.168.1.100:3334 --dsp-only --wait=15
+  ./benchmarks_gdb_d133cbs.sh --target=192.168.1.100:3334 --dsp-only --wait=15
 
   # Using environment variable
   export GDB_TARGET=192.168.1.100:3334
-  ./run_benchmarks_gdb.sh
+  ./benchmarks_gdb_d133cbs.sh
 EOF
             exit 0 ;;
         *) echo "Unknown option: $arg (try --help)"; exit 1 ;;

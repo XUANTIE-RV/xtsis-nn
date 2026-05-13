@@ -8,7 +8,8 @@ Performance benchmark suite for CMSIS-NN operators on RISC-V (E907). Runs on rea
 BenchmarkTest/
 ├── CMakeLists.txt                  # Top-level CMake, manages all benchmark targets
 ├── toolchain-riscv-gcc.cmake       # RISC-V cross-compilation toolchain file
-├── run_benchmarks_gdb.sh           # Build + run script via GDB remote loading
+├── benchmarks_gdb_d133cbs.sh       # Build + run script for D133CBS board
+├── benchmarks_gdb_r1s3p5.sh        # Build + run script for R1S3P5 FPGA
 ├── BenchmarkCases/
 │   ├── bench_framework.h           # Benchmark framework (timing, output format)
 │   ├── bench_cycle_count.h         # rdcycle wrapper
@@ -18,13 +19,22 @@ BenchmarkTest/
 │   ├── ...                         # 35 benchmarks total (see full list below)
 │   └── bench_transpose_s8/
 ├── Platform/
-│   └── d133cbs/                    # D133CBS board support
-│       ├── startup.S               # Startup code (cache/FPU init)
-│       ├── linker.ld               # Linker script (SRAM layout)
-│       └── retarget.c              # Baremetal runtime (UART printf, malloc)
-├── bench_report.md                 # Speedup report (DSP vs non-DSP)
-├── bench-full.md                   # Full benchmark data (all shapes)
-└── bench-typical.md                # Typical-shape benchmark data
+│   ├── D133CBS/                    # D133CBS board support (ArtInChip)
+│   │   ├── startup.S
+│   │   ├── linker.ld
+│   │   └── retarget.c
+│   └── R1S3P5/                     # R1S3P5 FPGA support (XuanTie smartl)
+│       ├── startup.S               # Includes misaligned access trap handler
+│       ├── linker.ld
+│       └── retarget.c
+└── Results/
+    ├── D133CBS/
+    │   ├── bench-full.md           # Full benchmark data (all shapes)
+    │   └── bench-typical.md        # Typical-shape benchmark data
+    ├── R1S3P5/
+    │   ├── bench-full.md           # Full benchmark data (all shapes)
+    │   └── bench-typical.md        # Typical-shape benchmark data
+    └── R1S3P5-vs-D133CBS.md        # Cross-platform performance comparison
 ```
 
 ## Prerequisites
@@ -39,25 +49,35 @@ BenchmarkTest/
 
 Make sure the debug server is connected to the target board (e.g., CKLink DebugServer), and UART output is monitored in a separate terminal (e.g., `minicom`).
 
+### D133CBS
+
 ```bash
 # Full flow: build DSP + non-DSP, load and run each via GDB
-./run_benchmarks_gdb.sh --target=<IP>:<PORT>
+./benchmarks_gdb_d133cbs.sh --target=<IP>:<PORT>
 
 # Skip build, run existing ELFs
-./run_benchmarks_gdb.sh --target=<IP>:<PORT> --no-build
+./benchmarks_gdb_d133cbs.sh --target=<IP>:<PORT> --no-build
 
 # Run DSP benchmarks only
-./run_benchmarks_gdb.sh --target=<IP>:<PORT> --dsp-only
+./benchmarks_gdb_d133cbs.sh --target=<IP>:<PORT> --dsp-only
+```
 
-# Run non-DSP benchmarks only
-./run_benchmarks_gdb.sh --target=<IP>:<PORT> --nodsp-only
+### R1S3P5 FPGA
+
+```bash
+# Full flow: build DSP + non-DSP, load and run each via GDB
+./benchmarks_gdb_r1s3p5.sh --target=<IP>:<PORT>
+
+# Run a single benchmark with extended wait time
+./benchmarks_gdb_r1s3p5.sh --target=<IP>:<PORT> --dsp-only \
+                    --only=bench_ds_cnn_s_s8 --wait=30
 ```
 
 `--target` can also be set via environment variable:
 
 ```bash
 export GDB_TARGET=192.168.1.100:3334
-./run_benchmarks_gdb.sh
+./benchmarks_gdb_d133cbs.sh
 ```
 
 ### Script Options
@@ -67,10 +87,12 @@ export GDB_TARGET=192.168.1.100:3334
 --no-build            Skip build, run existing ELFs
 --dsp-only            Run DSP benchmarks only
 --nodsp-only          Run non-DSP benchmarks only
---wait=SEC            Per-benchmark wait time (default: 5)
+--wait=SEC            Per-benchmark wait time (default: 5 for D133CBS, 8 for R1S3P5)
+--only=NAME           Run a single benchmark by name (e.g. bench_softmax_s8)
 --gdb=PATH            GDB binary path (default: ${CROSS_COMPILE}gdb)
---platform=DIR        Platform support directory (default: Platform/d133cbs)
---uart=ADDR           UART base address (default: 0x18710000)
+--platform=DIR        Platform support directory
+--uart=ADDR           UART base address
+--clean               Remove build directories and exit
 ```
 
 ## Build System
@@ -81,8 +103,8 @@ The two variants differ only in the `-mcpu` flag and produce separate build dire
 
 | Variant | Compiler Flag | Build Directory | Description |
 |---------|--------------|-----------------|-------------|
-| DSP | `-mcpu=e907fdp` | `build-rtos-dsp/` | P extension enabled, uses SMAQA and other SIMD instructions |
-| non-DSP | `-mcpu=e907fd` | `build-rtos-nodsp/` | Scalar C fallback path |
+| DSP | `-mcpu=e907fdp` | `build-fpga-dsp/` | P extension enabled, uses SMAQA and other SIMD instructions |
+| non-DSP | `-mcpu=e907fd` | `build-fpga-nodsp/` | Scalar C fallback path |
 
 ### CMake Options
 
@@ -92,7 +114,7 @@ cmake -S . -B build \
     -DCMAKE_TOOLCHAIN_FILE=toolchain-riscv-gcc.cmake \
     -DBUILD_RTOS=ON \
     -DCPU=e907fdp \
-    -DPLATFORM_DIR=Platform/d133cbs \
+    -DPLATFORM_DIR=Platform/D133CBS \
     -DBENCH_UART_BASE=0x18710000
 ```
 
@@ -101,9 +123,9 @@ cmake -S . -B build \
 | `CMSIS_PATH` | (required) | Path to CMSIS-NN repository root |
 | `BUILD_RTOS` | OFF | ON = baremetal ELF (links startup + retarget); OFF = static linking |
 | `CPU` | e907fdp | Passed to `-mcpu=`, controls P extension enablement |
-| `PLATFORM_DIR` | Platform/d133cbs | Board support directory (startup.S, linker.ld, retarget.c) |
-| `BENCH_UART_BASE` | 0x40015000 | UART base address (D133CBS board uses 0x18710000) |
-| `BENCH_UART_DIVISOR` | 26 | UART baud divisor: uart_clk / (16 * baud) |
+| `PLATFORM_DIR` | — | Board support directory (startup.S, linker.ld, retarget.c) |
+| `BENCH_UART_BASE` | 0x40015000 | UART base address |
+| `BENCH_UART_DIVISOR` | — | UART baud divisor: uart_clk / (16 * baud) |
 | `CROSS_COMPILE` | riscv64-unknown-elf- | Toolchain prefix |
 
 ## Benchmark Framework
@@ -176,18 +198,30 @@ Fields: `name, min_cycles, avg_cycles, max_cycles, iterations`
 
 ## Platform Support
 
-`Platform/d133cbs/` provides baremetal runtime for the D133CBS (ArtInChip) board:
+### D133CBS (ArtInChip)
+
+`Platform/D133CBS/` provides baremetal runtime for the D133CBS board:
 
 - **startup.S** — E907 reset handler: I/D-Cache, FPU, interrupt vector init; clears BSS and jumps to main
 - **linker.ld** — SRAM layout: 256KB code (0x30040000) + 768KB data (0x30080000), 32KB heap
 - **retarget.c** — Full newlib replacement (`-nostdlib`): DW UART 16550 driver, lightweight printf, bump allocator
 
-To add support for another board, create a `Platform/<board>/` directory with these three files and specify it via `--platform=`.
+### R1S3P5 (XuanTie FPGA)
+
+`Platform/R1S3P5/` provides baremetal runtime for the R1S3P5 XuanTie FPGA (smartl bitstream):
+
+- **startup.S** — E907 reset handler with misaligned load/store trap handler. The R1S3P5 FPGA does not support hardware misaligned memory access (unlike the D133CBS silicon), so the trap handler emulates misaligned `lw`/`lh`/`sw`/`sh` and T-HEAD vendor instructions (`th.lrw`, `th.lwia`, `th.srw`, `th.swia`) using byte-level access.
+- **linker.ld** — SRAM layout: 192KB ISRAM (0x00000000) + 768KB DSRAM (0x20000000)
+- **retarget.c** — DW UART 16550 driver for smartl FPGA (UART @ 0x40015000)
+
+To add support for another board, create a `Platform/<board>/` directory with these three files.
 
 ## Performance Reports
 
 | File | Content |
 |------|---------|
-| `bench_report.md` | DSP vs non-DSP speedup comparison |
-| `bench-typical.md` | Typical-shape benchmark data |
-| `bench-full.md` | Full benchmark data (all shape variants) |
+| `Results/D133CBS/bench-full.md` | D133CBS full benchmark data (all shapes) |
+| `Results/D133CBS/bench-typical.md` | D133CBS typical-shape benchmark data |
+| `Results/R1S3P5/bench-full.md` | R1S3P5 FPGA full benchmark data (all shapes) |
+| `Results/R1S3P5/bench-typical.md` | R1S3P5 FPGA typical-shape benchmark data |
+| `Results/R1S3P5-vs-D133CBS.md` | Cross-platform performance comparison |
