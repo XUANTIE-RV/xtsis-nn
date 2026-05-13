@@ -38,7 +38,7 @@ option(BUILD_RTOS "Build for RTOS/baremetal target (e.g., FPGA)" OFF)
 set(PLATFORM_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Platform/D133CBS" CACHE PATH
     "Platform support directory containing startup.S, linker.ld, retarget.c")
 
-set(BENCH_UART_BASE "0x40015000" CACHE STRING
+set(BENCH_UART_BASE "0x18710000" CACHE STRING
     "UART base address for printf output in baremetal mode")
 
 set(BENCH_UART_DIVISOR "" CACHE STRING

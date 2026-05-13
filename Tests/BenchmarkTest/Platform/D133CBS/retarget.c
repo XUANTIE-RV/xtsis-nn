@@ -5,7 +5,7 @@
  *
  * Self-contained baremetal runtime for -nostdlib builds.
  * Replaces newlib entirely — provides printf, malloc, memset, memcpy, etc.
- * UART address configurable via -DBENCH_UART_BASE=0x40015000.
+ * UART address configurable via -DBENCH_UART_BASE=0x18710000.
  */
 
 #include <stdint.h>
@@ -17,7 +17,7 @@
  * ================================================================ */
 
 #ifndef BENCH_UART_BASE
-#define BENCH_UART_BASE 0x40015000
+#define BENCH_UART_BASE 0x18710000
 #endif
 
 #define UART_REG(off) (*(volatile uint32_t *)((uintptr_t)BENCH_UART_BASE + (off)))
