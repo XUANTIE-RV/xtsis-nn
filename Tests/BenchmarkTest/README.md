@@ -103,8 +103,8 @@ The two variants differ only in the `-mcpu` flag and produce separate build dire
 
 | Variant | Compiler Flag | Build Directory | Description |
 |---------|--------------|-----------------|-------------|
-| DSP | `-mcpu=e907fdp` | `build-fpga-dsp/` | P extension enabled, uses SMAQA and other SIMD instructions |
-| non-DSP | `-mcpu=e907fd` | `build-fpga-nodsp/` | Scalar C fallback path |
+| DSP | `-mcpu=e907fdp` | `build-rtos-dsp/` (D133CBS) / `build-fpga-dsp/` (R1S3P5) | P extension enabled, uses SMAQA and other SIMD instructions |
+| non-DSP | `-mcpu=e907fd` | `build-rtos-nodsp/` (D133CBS) / `build-fpga-nodsp/` (R1S3P5) | Scalar C fallback path |
 
 ### CMake Options
 

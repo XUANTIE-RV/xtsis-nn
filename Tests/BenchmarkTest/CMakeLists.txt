@@ -35,7 +35,7 @@ endif()
 # When OFF (default), benchmarks are linked with -static for QEMU user-mode.
 option(BUILD_RTOS "Build for RTOS/baremetal target (e.g., FPGA)" OFF)
 
-set(PLATFORM_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Platform/d133cbs" CACHE PATH
+set(PLATFORM_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Platform/D133CBS" CACHE PATH
     "Platform support directory containing startup.S, linker.ld, retarget.c")
 
 set(BENCH_UART_BASE "0x40015000" CACHE STRING
