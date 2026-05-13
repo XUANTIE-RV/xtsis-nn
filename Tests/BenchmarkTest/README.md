@@ -34,7 +34,6 @@ BenchmarkTest/
     ├── R1S3P5/
     │   ├── bench-full.md           # Full benchmark data (all shapes)
     │   └── bench-typical.md        # Typical-shape benchmark data
-    └── R1S3P5-vs-D133CBS.md        # Cross-platform performance comparison
 ```
 
 ## Prerequisites
@@ -236,4 +235,3 @@ To add support for another board, create a `Platform/<board>/` directory with th
 | `Results/D133CBS/bench-typical.md` | D133CBS typical-shape benchmark data |
 | `Results/R1S3P5/bench-full.md` | R1S3P5 FPGA full benchmark data (all shapes) |
 | `Results/R1S3P5/bench-typical.md` | R1S3P5 FPGA typical-shape benchmark data |
-| `Results/R1S3P5-vs-D133CBS.md` | Cross-platform performance comparison |

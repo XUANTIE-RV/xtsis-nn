@@ -6,7 +6,7 @@
 | 项目 | 值 |
 |---|---|
 | 平台 | R1S3P5 XuanTie FPGA (smartl bitstream) |
-| CPU | E907 RISC-V (FPGA), 480 MHz (标称) |
+| CPU | E907 RISC-V (FPGA), 2.526 MHz |
 | DSP 扩展 | P extension (zpn0p9) |
 | 编译器 | Xuantie-900-gcc V3.4.0 (GCC 14.3.0) |
 | 优化级别 | -Ofast |
@@ -18,10 +18,10 @@
 
 ## 二、整网推理（DS-CNN-S）
 
-| Case | Shape / 网络 | Min | Max | Avg | Iter | 延迟 @480 MHz | 模式 |
+| Case | Shape / 网络 | Min | Max | Avg | Iter | 延迟 @2.526 MHz | 模式 |
 |---|---|---:|---:|---:|---:|---:|---|
-| `ds_cnn_s_s8_inference` | DS-CNN-S int8 (KWS, 13 层级联) | 4,685,998 | 4,686,350 | **4,686,088** | 5 | **9.763 ms** | DSP 启用 |
-| `ds_cnn_s_s8_inference` | DS-CNN-S int8 (KWS, 13 层级联) | 10,434,807 | 10,435,083 | 10,434,875 | 5 | 21.739 ms | DSP 关闭 |
+| `ds_cnn_s_s8_inference` | DS-CNN-S int8 (KWS, 13 层级联) | 4,685,998 | 4,686,350 | **4,686,088** | 5 | **1,854.9 ms** | DSP 启用 |
+| `ds_cnn_s_s8_inference` | DS-CNN-S int8 (KWS, 13 层级联) | 10,434,807 | 10,435,083 | 10,434,875 | 5 | 4,130.5 ms | DSP 关闭 |
 
 **整网加速比（No-DSP avg / DSP avg）：2.23x**
 
