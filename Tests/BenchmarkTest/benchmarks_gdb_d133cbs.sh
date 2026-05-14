@@ -139,6 +139,7 @@ build_variant() {
     echo ""
     echo "------------------------------------------------------------"
     echo "  Build: $label  ->  $2/"
+    [ -n "$ONLY_BENCH" ] && echo "  Target: ${ONLY_BENCH} (single)"
     echo "------------------------------------------------------------"
 
     cmake -S "${SCRIPT_DIR}" -B "${build_dir}" \
@@ -156,7 +157,10 @@ build_variant() {
             exit 1
         }
 
-    cmake --build "${build_dir}" -j"$(nproc)" \
+    local build_target_args=()
+    [ -n "$ONLY_BENCH" ] && build_target_args=(--target "$ONLY_BENCH")
+
+    cmake --build "${build_dir}" "${build_target_args[@]}" -j"$(nproc)" \
         > "${build_dir}.build.log" 2>&1 || {
             echo "Build failed. See ${build_dir}.build.log"
             tail -30 "${build_dir}.build.log"
