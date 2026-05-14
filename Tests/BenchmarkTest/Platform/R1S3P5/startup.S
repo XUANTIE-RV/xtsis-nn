@@ -48,7 +48,6 @@
 #define E907_MHCR_VAL       (0x103f & ~0x3)    /* = 0x103c, cache OFF */
 #define E907_MHCR_CACHE_EN  0x3                /* bit 0 = IE, bit 1 = DE */
 
-/* mcause exception codes */
 
     .section .vectors, "aw", @progbits
     .align  6
