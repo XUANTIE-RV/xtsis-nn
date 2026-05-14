@@ -1079,7 +1079,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x4_ia(const int8_t **in_s8)
 __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x2_ia(const int8_t **in_s8)
 {
     int32_t val;
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    val = (int32_t)*(const nn_alias_int16_t *)(*in_s8);
+#else
     memcpy(&val, *in_s8, 2);
+#endif
     *in_s8 += 2;
 
     return (val);
@@ -1142,7 +1146,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x2(const int8_t *in_s8)
  */
 __STATIC_FORCEINLINE void riscv_nn_write_s8x4_ia(int8_t **in, int32_t value)
 {
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    *(nn_alias_int32_t *)(*in) = value;
+#else
     memcpy(*in, &value, 4);
+#endif
     *in += 4;
 }
 
@@ -1722,9 +1730,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_one_over_one_plus_x_for_x_in_0_1(int32_t v
  */
 __STATIC_FORCEINLINE void riscv_nn_write_q15x2_ia(int16_t **dest_q15, int32_t src_q31)
 {
-    int32_t val = src_q31;
-
-    memcpy(*dest_q15, &val, 4);
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    *(nn_alias_int32_t *)(*dest_q15) = src_q31;
+#else
+    memcpy(*dest_q15, &src_q31, 4);
+#endif
     *dest_q15 += 2;
 }
 
@@ -1735,7 +1745,11 @@ __STATIC_FORCEINLINE void riscv_nn_write_q15x2_ia(int16_t **dest_q15, int32_t sr
  */
 __STATIC_FORCEINLINE void riscv_nn_write_s8x2_ia(int8_t **dst, int16_t src)
 {
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    *(nn_alias_int16_t *)(*dst) = src;
+#else
     memcpy(*dst, &src, 2);
+#endif
     *dst += 2;
 }
 

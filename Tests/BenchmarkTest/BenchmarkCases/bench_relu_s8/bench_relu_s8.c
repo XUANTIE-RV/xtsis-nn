@@ -108,6 +108,18 @@ static void bench_relu_q7_typical(void)
                     { (void)0; });
 }
 
+static void bench_relu_q15_typical(void)
+{
+    for (int i = 0; i < TYPICAL_RELU_SIZE; i++)
+        typical_relu_q15_data[i] = (int16_t)((i * 1031) % 65536 - 32768);
+
+    BENCH_RUN_SHAPE("relu_q15_typical",
+                    "size=" STR(TYPICAL_RELU_SIZE),
+                    { (void)0; },
+                    { riscv_relu_q15(typical_relu_q15_data, TYPICAL_RELU_SIZE); },
+                    { (void)0; });
+}
+
 static void bench_relu6_s8_typical(void)
 {
     for (int i = 0; i < TYPICAL_RELU_SIZE; i++)
@@ -135,6 +147,7 @@ int main(void)
     bench_relu6_s8_basic();
     bench_relu6_s8_tail();
     bench_relu_q7_typical();
+    bench_relu_q15_typical();
     bench_relu6_s8_typical();
     return 0;
 }
