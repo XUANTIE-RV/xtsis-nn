@@ -49,8 +49,6 @@
 #define E907_MHCR_CACHE_EN  0x3                /* bit 0 = IE, bit 1 = DE */
 
 /* mcause exception codes */
-#define EXC_MISALIGNED_LOAD   4
-#define EXC_MISALIGNED_STORE  6
 
     .section .vectors, "aw", @progbits
     .align  6
@@ -86,7 +84,7 @@ Reset_Handler:
     la      gp, __global_pointer$
 .option pop
 
-    /* ---- Trap vector: point to misaligned-aware handler ---- */
+    /* ---- Trap vector (direct mode + CLIC vectored: low 2 bits = 3) ---- */
     la      a0, Default_Handler
     ori     a0, a0, 3
     csrw    mtvec, a0
