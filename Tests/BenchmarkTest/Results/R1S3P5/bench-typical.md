@@ -12,7 +12,6 @@
 | 优化级别 | -Ofast |
 | 迭代次数 | 5 (1 warmup + 5 measured) |
 | 计时方式 | rdcycle 指令 (cycle-accurate) |
-| 非对齐访问 | 硬件支持（CSR_MXSTATUS bit 31+30） |
 
 ---
 

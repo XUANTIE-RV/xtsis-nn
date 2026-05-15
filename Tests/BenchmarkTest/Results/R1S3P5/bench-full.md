@@ -12,7 +12,6 @@
 | 优化级别 | -Ofast |
 | 迭代次数 | 5 (1 warmup + 5 measured) |
 | 计时方式 | rdcycle 指令 (cycle-accurate) |
-| 非对齐访问 | 硬件支持（CSR_MXSTATUS bit 31+30） |
 
 ---
 
@@ -414,13 +413,3 @@
 
 ---
 
-## 五、平台说明
-
-R1S3P5 FPGA 的 E907 实现需要显式启用硬件非对齐内存访问。
-通过在 `Tests/BenchmarkTest/Platform/R1S3P5/startup.S` 的 Reset_Handler 中
-向 `CSR_MXSTATUS` 写入 `0xc0408000`（bit 31 + bit 30），
-开启 word/halfword load/store 对未对齐地址的硬件直接访问。
-此修复替代了此前的软件 trap handler 模拟方案（已移除），
-使 DSP 扩展（P extension）下大量算子获得显著加速：
-最高 9× 提升（`convolve_1x1_s8_fast_kernel1x1` 等），
-原来标注为「DSP 反而变慢」的多数 case 已翻转为正向加速。
