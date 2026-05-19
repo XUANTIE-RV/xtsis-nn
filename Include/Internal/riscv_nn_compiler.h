@@ -22,8 +22,8 @@
  * Title:        riscv_nn_compiler.h
  * Description:  Generic compiler header
  *
- * $Date:        3 April 2026
- * $Revision:    V.1.8.0
+ * $Date:        30 April 2026
+ * $Revision:    V.1.9.0
  *
  * Target :  RISC-V Cores
  * -------------------------------------------------------------------- */
@@ -163,6 +163,26 @@ __STATIC_FORCEINLINE uint32_t ZUNPKD810(uint32_t op1)
     return result;
 }
 
+// SUNPKD810: sign-extend byte0 to half0, byte1 to half1
+// {byte3, byte2, byte1, byte0} -> {sext(byte1), sext(byte0)}
+__STATIC_FORCEINLINE uint32_t SUNPKD810(uint32_t op1)
+{
+    uint32_t result;
+
+    __ASM volatile("sunpkd810 %0, %1" : "=r"(result) : "r"(op1));
+    return result;
+}
+
+// SUNPKD832: sign-extend byte2 to half0, byte3 to half1
+// {byte3, byte2, byte1, byte0} -> {sext(byte3), sext(byte2)}
+__STATIC_FORCEINLINE uint32_t SUNPKD832(uint32_t op1)
+{
+    uint32_t result;
+
+    __ASM volatile("sunpkd832 %0, %1" : "=r"(result) : "r"(op1));
+    return result;
+}
+
 __STATIC_FORCEINLINE uint32_t SXTAB16(uint32_t op1, uint32_t op2)
 {
     return SADD16(op1, SXTB16(op2));
@@ -173,6 +193,56 @@ __STATIC_FORCEINLINE uint32_t SMLAD(uint32_t op1, uint32_t op2, uint32_t op3)
     __ASM volatile("kmada %0, %1, %2" : "+r"(op3) : "r"(op1), "r"(op2));
     return op3;
 }
+
+// SMAQA: Signed int8x4 multiply-accumulate quad add.
+// acc += Rs1.B[0]*Rs2.B[0] + Rs1.B[1]*Rs2.B[1] + Rs1.B[2]*Rs2.B[2] + Rs1.B[3]*Rs2.B[3]
+// 4 int8 MACs in 1 instruction, no pack/unpack needed.
+__STATIC_FORCEINLINE int32_t SMAQA(int32_t acc, int32_t op1, int32_t op2)
+{
+    __ASM volatile("smaqa %0, %1, %2" : "+r"(acc) : "r"(op1), "r"(op2));
+    return acc;
+}
+
+// SMAQA.SU: Signed×Unsigned int8x4 multiply-accumulate quad add.
+// acc += Rs1.B[i](signed) × Rs2.B[i](unsigned)
+// Use case: acc += rhs(signed) × (lhs+offset)(unsigned) — eliminates rhs_sum loop.
+__STATIC_FORCEINLINE int32_t SMAQA_SU(int32_t acc, int32_t op1_signed, int32_t op2_unsigned)
+{
+    __ASM volatile("smaqa.su %0, %1, %2" : "+r"(acc) : "r"(op1_signed), "r"(op2_unsigned));
+    return acc;
+}
+
+// ADD8: SIMD 4×int8 parallel addition. Each byte is added independently.
+__STATIC_FORCEINLINE int32_t ADD8(int32_t op1, int32_t op2)
+{
+    int32_t result;
+    __ASM volatile("add8 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
+// SRAI8(x, 4): SIMD 4×int8 arithmetic shift right by 4. Each byte is
+// signed-shifted independently. Used for nibble sign-extension tricks
+// (byte containing a 4-bit signed nibble in high position → SE byte).
+__STATIC_FORCEINLINE int32_t SRAI8_4(int32_t op1)
+{
+    int32_t result;
+    __ASM volatile("srai8 %0, %1, 4" : "=r"(result) : "r"(op1));
+    return result;
+}
+
+// KWMMUL_U: signed 32×32 doubled, rounded, take high word, saturating.
+// Rd = sat32(((int64_t)op1 * op2 + (1 << 30)) >> 31)
+// Single-instruction replacement for the rounded "doubling high mult" used
+// in requantization. Saturates only when |op1 * op2| ≥ 2^61, which CMSIS-NN
+// inputs do not reach in practice (multipliers ≤ INT32_MAX, accumulators
+// bounded by network size).
+__STATIC_FORCEINLINE int32_t KWMMUL_U(int32_t op1, int32_t op2)
+{
+    int32_t result;
+    __ASM volatile("kwmmul.u %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
 
 // SMLALD: Dual 16-bit signed multiply with 64-bit accumulate.
 // e907 lacks the 64-bit accumulate instruction (smalda), so we use
@@ -254,6 +324,14 @@ __STATIC_FORCEINLINE uint32_t SMAX8(uint32_t op1, uint32_t op2)
     uint32_t result;
 
     __ASM volatile("smax8 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
+    return result;
+}
+
+__STATIC_FORCEINLINE uint32_t SMIN8(uint32_t op1, uint32_t op2)
+{
+    uint32_t result;
+
+    __ASM volatile("smin8 %0, %1, %2" : "=r"(result) : "r"(op1), "r"(op2));
     return result;
 }
 

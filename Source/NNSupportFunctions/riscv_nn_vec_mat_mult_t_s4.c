@@ -71,11 +71,14 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
     const int rhs_cols_offset = rhs_cols;
 
 #if defined(RISCV_MATH_DSP)
-    const int16_t lhs_offset_s16 = (int16_t)lhs_offset;
-    const uint32_t lhs_offset_s16x2 = PKHBT(lhs_offset_s16, lhs_offset_s16, 16);
-#endif
-
+    const uint32_t ones = 0x01010101u;
+    int32_t spillover_dot0 = 0;
+    int32_t spillover_dot1 = 0;
+    int32_t spillover_sum0 = 0;
+    int32_t spillover_sum1 = 0;
+#else
     int32_t spillover0, spillover1;
+#endif
 
 #if defined(RISCV_MATH_DSP)
 
@@ -84,6 +87,8 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
         const int8_t *lhs_ptr = &lhs[0];
         int32_t res0 = 0;
         int32_t res1 = 0;
+        int32_t rhs0_sum = 0;
+        int32_t rhs1_sum = 0;
 
         if (bias)
         {
@@ -94,20 +99,16 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
 
         for (int rhs_cols_idx = 0; rhs_cols_idx < (rhs_cols / 4); ++rhs_cols_idx)
         {
-            int32_t lhs_high, rhs_high0, rhs_low0, lhs_low, rhs_high1, rhs_low1;
-
-            read_and_pad_s4(rhs_ptr, &rhs_low0, &rhs_high0);
-            read_and_pad_s4((const int8_t *)&rhs_ptr[rhs_offset], &rhs_low1, &rhs_high1);
+            int32_t rhs0_4 = read_s4x4_to_s8x4_packed(rhs_ptr);
+            int32_t rhs1_4 = read_s4x4_to_s8x4_packed((const int8_t *)&rhs_ptr[rhs_offset]);
             rhs_ptr += 2;
 
-            lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
-            lhs_low = SXTAB16(lhs_offset_s16x2, lhs_high);
-            lhs_high = SXTAB16_RORn(lhs_offset_s16x2, lhs_high, 8);
+            int32_t lhs_4 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
 
-            res0 = SMLAD(lhs_low, rhs_low0, res0);
-            res0 = SMLAD(lhs_high, rhs_high0, res0);
-            res1 = SMLAD(lhs_low, rhs_low1, res1);
-            res1 = SMLAD(lhs_high, rhs_high1, res1);
+            res0 = SMAQA(res0, lhs_4, rhs0_4);
+            res1 = SMAQA(res1, lhs_4, rhs1_4);
+            rhs0_sum = SMAQA(rhs0_sum, rhs0_4, ones);
+            rhs1_sum = SMAQA(rhs1_sum, rhs1_4, ones);
         }
 
         if (((rhs_cols % 4) == 2) || ((rhs_cols % 4) == 3))
@@ -120,13 +121,16 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
             const int32_t lower1 = (int8_t)(rhs_value1 << 4) >> 4;
             const int32_t higher1 = rhs_value1 >> 4;
 
-            const int32_t lhs_value_0 = lhs_ptr[0] + lhs_offset;
-            const int32_t lhs_value_1 = lhs_ptr[1] + lhs_offset;
+            const int32_t lhs_value_0 = (int8_t)lhs_ptr[0];
+            const int32_t lhs_value_1 = (int8_t)lhs_ptr[1];
 
             res0 += lhs_value_0 * lower0;
             res0 += lhs_value_1 * higher0;
             res1 += lhs_value_0 * lower1;
             res1 += lhs_value_1 * higher1;
+
+            rhs0_sum += lower0 + higher0;
+            rhs1_sum += lower1 + higher1;
 
             ++rhs_ptr;
             lhs_ptr += 2;
@@ -139,24 +143,34 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
             const int32_t rhs_low1 = (int8_t)(rhs_ptr[rhs_offset] << 4) >> 4;
             const int32_t rhs_high1 = rhs_ptr[rhs_offset] >> 4;
 
-            const int32_t lhs_low = (int8_t)lhs_ptr[0] + lhs_offset;
+            const int32_t lhs_tail = (int8_t)lhs_ptr[0];
             lhs_ptr = &lhs[0];
-            const int32_t lhs_high = (int8_t)lhs_ptr[0] + lhs_offset;
+            const int32_t lhs_first = (int8_t)lhs_ptr[0];
             ++lhs_ptr;
 
-            res0 += lhs_low * rhs_low0;
-            spillover0 = lhs_high * rhs_high0;
-            res1 += lhs_low * rhs_low1;
-            spillover1 = lhs_high * rhs_high1;
+            res0 += lhs_tail * rhs_low0;
+            res1 += lhs_tail * rhs_low1;
+            rhs0_sum += rhs_low0;
+            rhs1_sum += rhs_low1;
+
+            spillover_dot0 = lhs_first * rhs_high0;
+            spillover_dot1 = lhs_first * rhs_high1;
+            spillover_sum0 = rhs_high0;
+            spillover_sum1 = rhs_high1;
 
             ++rhs_ptr;
         }
         else
         {
-            spillover0 = 0;
-            spillover1 = 0;
+            spillover_dot0 = 0;
+            spillover_dot1 = 0;
+            spillover_sum0 = 0;
+            spillover_sum1 = 0;
             lhs_ptr = &lhs[0];
         }
+
+        res0 += lhs_offset * rhs0_sum;
+        res1 += lhs_offset * rhs1_sum;
 
         // Quantize down
         res0 = riscv_nn_requantize(res0, dst_multiplier, dst_shift);
@@ -176,8 +190,11 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
         *(dst + 2 * row_loop_cnt) = (int8_t)res1;
         dst++;
 
-        res0 = spillover0;
-        res1 = spillover1;
+        // ===== Second inner block: row i+1 (carry spillover) =====
+        res0 = spillover_dot0;
+        res1 = spillover_dot1;
+        rhs0_sum = spillover_sum0;
+        rhs1_sum = spillover_sum1;
 
         if (bias)
         {
@@ -188,20 +205,16 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
 
         for (int rhs_cols_idx = 0; rhs_cols_idx < rhs_cols / 4; ++rhs_cols_idx)
         {
-            int32_t lhs_high, rhs_high0, rhs_low0, lhs_low, rhs_high1, rhs_low1;
-
-            read_and_pad_s4(rhs_ptr, &rhs_low0, &rhs_high0);
-            read_and_pad_s4((const int8_t *)&rhs_ptr[rhs_offset], &rhs_low1, &rhs_high1);
+            int32_t rhs0_4 = read_s4x4_to_s8x4_packed(rhs_ptr);
+            int32_t rhs1_4 = read_s4x4_to_s8x4_packed((const int8_t *)&rhs_ptr[rhs_offset]);
             rhs_ptr += 2;
 
-            lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
-            lhs_low = SXTAB16(lhs_offset_s16x2, lhs_high);
-            lhs_high = SXTAB16_RORn(lhs_offset_s16x2, lhs_high, 8);
+            int32_t lhs_4 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
 
-            res0 = SMLAD(lhs_low, rhs_low0, res0);
-            res0 = SMLAD(lhs_high, rhs_high0, res0);
-            res1 = SMLAD(lhs_low, rhs_low1, res1);
-            res1 = SMLAD(lhs_high, rhs_high1, res1);
+            res0 = SMAQA(res0, lhs_4, rhs0_4);
+            res1 = SMAQA(res1, lhs_4, rhs1_4);
+            rhs0_sum = SMAQA(rhs0_sum, rhs0_4, ones);
+            rhs1_sum = SMAQA(rhs1_sum, rhs1_4, ones);
         }
 
         if (((rhs_cols % 4) == 2) || ((rhs_cols % 4) == 3))
@@ -214,17 +227,23 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
             const int32_t lower1 = (int8_t)(rhs_value1 << 4) >> 4;
             const int32_t higher1 = rhs_value1 >> 4;
 
-            const int32_t lhs_value_0 = lhs_ptr[0] + lhs_offset;
-            const int32_t lhs_value_1 = lhs_ptr[1] + lhs_offset;
+            const int32_t lhs_value_0 = (int8_t)lhs_ptr[0];
+            const int32_t lhs_value_1 = (int8_t)lhs_ptr[1];
 
             res0 += lhs_value_0 * lower0;
             res0 += lhs_value_1 * higher0;
             res1 += lhs_value_0 * lower1;
             res1 += lhs_value_1 * higher1;
 
+            rhs0_sum += lower0 + higher0;
+            rhs1_sum += lower1 + higher1;
+
             ++rhs_ptr;
             lhs_ptr += 2;
         }
+
+        res0 += lhs_offset * rhs0_sum;
+        res1 += lhs_offset * rhs1_sum;
 
         // Quantize down
         res0 = riscv_nn_requantize(res0, dst_multiplier, dst_shift);
@@ -376,11 +395,21 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
 #endif
 
     const int8_t *lhs_ptr = &lhs[0];
+#if defined(RISCV_MATH_DSP)
+    spillover_dot0 = 0;
+    spillover_sum0 = 0;
+#else
     spillover0 = 0;
+#endif
 
     for (int32_t i_row_loop_cnt = 0; i_row_loop_cnt < rhs_rows % 4; ++i_row_loop_cnt)
     {
+#if defined(RISCV_MATH_DSP)
+        int32_t res0 = spillover_dot0;
+        int32_t rhs0_sum = spillover_sum0;
+#else
         int32_t res0 = spillover0;
+#endif
         if (bias)
         {
             res0 += bias[2 * row_loop_cnt];
@@ -390,17 +419,13 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
 #if defined(RISCV_MATH_DSP)
         for (int32_t rhs_cols_idx = 0; rhs_cols_idx < rhs_cols_offset / 4; ++rhs_cols_idx)
         {
-            int32_t lhs_high, rhs_high0, rhs_low0, lhs_low;
-
-            read_and_pad_s4((const int8_t *)&rhs_ptr[rhs_offset], &rhs_high0, &rhs_low0);
+            int32_t rhs_4 = read_s4x4_to_s8x4_packed((const int8_t *)&rhs_ptr[rhs_offset]);
             rhs_ptr += 2;
 
-            lhs_high = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
-            lhs_low = SXTAB16(lhs_offset_s16x2, lhs_high);
-            lhs_high = SXTAB16_RORn(lhs_offset_s16x2, lhs_high, 8);
+            int32_t lhs_4 = riscv_nn_read_s8x4_ia((const int8_t **)&lhs_ptr);
 
-            res0 = SMLAD(lhs_low, rhs_high0, res0);
-            res0 = SMLAD(lhs_high, rhs_low0, res0);
+            res0 = SMAQA(res0, lhs_4, rhs_4);
+            rhs0_sum = SMAQA(rhs0_sum, rhs_4, ones);
         }
 
         if ((rhs_cols % 4) == 2 || (rhs_cols % 4 == 3))
@@ -409,11 +434,12 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
             const int32_t lower0 = (int8_t)(rhs_value0 << 4) >> 4;
             const int32_t higher0 = rhs_value0 >> 4;
 
-            const int32_t lhs_value_0 = lhs_ptr[0] + lhs_offset;
-            const int32_t lhs_value_1 = lhs_ptr[1] + lhs_offset;
+            const int32_t lhs_value_0 = (int8_t)lhs_ptr[0];
+            const int32_t lhs_value_1 = (int8_t)lhs_ptr[1];
 
             res0 += lhs_value_0 * lower0;
             res0 += lhs_value_1 * higher0;
+            rhs0_sum += lower0 + higher0;
 
             ++rhs_ptr;
             lhs_ptr += 2;
@@ -440,20 +466,36 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
             const int32_t rhs_low0 = (int8_t)(rhs_ptr[rhs_offset] << 4) >> 4;
             const int32_t rhs_high0 = rhs_ptr[rhs_offset] >> 4;
 
-            const int32_t lhs_low = (int8_t)lhs_ptr[0] + lhs_offset;
+            const int32_t lhs_tail = (int8_t)lhs_ptr[0];
             lhs_ptr = &lhs[0];
-            const int32_t lhs_high = (int8_t)lhs_ptr[0] + lhs_offset;
+            const int32_t lhs_first = (int8_t)lhs_ptr[0];
             ++lhs_ptr;
 
-            res0 += lhs_low * rhs_low0;
-            spillover0 = lhs_high * rhs_high0;
+#if defined(RISCV_MATH_DSP)
+            res0 += lhs_tail * rhs_low0;
+            rhs0_sum += rhs_low0;
+            spillover_dot0 = lhs_first * rhs_high0;
+            spillover_sum0 = rhs_high0;
+#else
+            res0 += (lhs_tail + lhs_offset) * rhs_low0;
+            spillover0 = (lhs_first + lhs_offset) * rhs_high0;
+#endif
             ++rhs_ptr;
         }
         else
         {
+#if defined(RISCV_MATH_DSP)
+            spillover_dot0 = 0;
+            spillover_sum0 = 0;
+#else
             spillover0 = 0;
+#endif
             lhs_ptr = &lhs[0];
         }
+
+#if defined(RISCV_MATH_DSP)
+        res0 += lhs_offset * rhs0_sum;
+#endif
 
         // Quantize down
         res0 = riscv_nn_requantize(res0, dst_multiplier, dst_shift);

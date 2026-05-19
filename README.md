@@ -4,6 +4,11 @@ CMSIS-NN for RISC-V is a port of the ARM CMSIS-NN efficient neural network kerne
 optimized for RISC-V processors with P extension (zpn v0.9.4) DSP instructions.
 Verified on Xuantie e907 core.
 
+## Documentation
+
+- [Architecture](docs/architecture.md) — 架构设计、模块组织、DSP 优化策略、构建系统与测试框架
+- [API Reference](docs/api_reference.md) — 完整的公共类型定义与函数接口说明
+
 ## Supported Framework
 
 The library follows the [int8](https://www.tensorflow.org/lite/performance/quantization_spec) and int16
@@ -57,7 +62,7 @@ cmake -S . -B build \
   -DCMAKE_SYSTEM_NAME=Generic \
   -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
   -DCMAKE_C_COMPILER=riscv64-unknown-elf-gcc \
-  -DCMAKE_C_FLAGS="-mcpu=e907fp -mabi=ilp32"
+  -DCMAKE_C_FLAGS="-mcpu=e907fdp -mabi=ilp32"
 ```
 
 ```sh
@@ -81,7 +86,7 @@ The output `libcmsis-nn.a` can be linked into your RTOS project.
 > and can be linked into any RTOS or bare-metal project.
 ### Additional Prerequisites for Testing
 
-- QEMU (riscv32, with e907fp cpu model)
+- QEMU (riscv32, with e907fdp cpu model)
 - Python 3 (for generating test runners)
 
 ### Running All Unit Tests
@@ -96,9 +101,9 @@ cmake -S Tests/UnitTest -B build-test \
   -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
   -DCMAKE_C_COMPILER=riscv64-unknown-elf-gcc \
   -DCMAKE_CXX_COMPILER=riscv64-unknown-elf-g++ \
-  -DCMAKE_C_FLAGS="-mcpu=e907fp -mabi=ilp32 -static" \
-  -DCMAKE_CXX_FLAGS="-mcpu=e907fp -mabi=ilp32 -static" \
-  -DCMAKE_CROSSCOMPILING_EMULATOR="qemu-riscv32;-cpu;e907fp" \
+  -DCMAKE_C_FLAGS="-mcpu=e907fdp -mabi=ilp32 -static" \
+  -DCMAKE_CXX_FLAGS="-mcpu=e907fdp -mabi=ilp32 -static" \
+  -DCMAKE_CROSSCOMPILING_EMULATOR="qemu-riscv32;-cpu;e907fdp" \
   -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 ```
 

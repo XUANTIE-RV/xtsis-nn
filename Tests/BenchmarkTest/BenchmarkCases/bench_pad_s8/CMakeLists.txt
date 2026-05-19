@@ -1,0 +1,2 @@
+add_cmsis_nn_benchmark_executable(bench_pad_s8)
+target_sources(bench_pad_s8 PRIVATE bench_pad_s8.c)

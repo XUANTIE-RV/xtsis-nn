@@ -1,0 +1,2 @@
+add_cmsis_nn_benchmark_executable(bench_avgpool_s16)
+target_sources(bench_avgpool_s16 PRIVATE bench_avgpool_s16.c)

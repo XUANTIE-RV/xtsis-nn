@@ -37,6 +37,12 @@
 
 #include <stdbool.h>
 
+/* Alias-safe int32 type for type-punned loads, used when hardware supports misaligned access. */
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+typedef int32_t __attribute__((may_alias)) nn_alias_int32_t;
+typedef int16_t __attribute__((may_alias)) nn_alias_int16_t;
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -192,7 +198,7 @@ void riscv_s8_to_s16_unordered_with_offset(const int8_t *src, int16_t *dst, int3
  *        This is for processors with DSP extension.
  *        Refer to riscv_depthwise_conv_s8_opt_get_buffer_size() for function argument details.
  *
- * @note  Intended for compilation on Host. If compiling for an Arm target, use
+ * @note  Intended for compilation on Host. If compiling for a RISC-V target, use
  *        riscv_depthwise_conv_s8_opt_get_buffer_size(). Note also this is a support function,
  *        so not recommended to call directly even on Host.
  *
@@ -1037,7 +1043,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_read_q15x2_ia(const int16_t **in_q15)
 {
     int32_t val;
 
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    val = *(const nn_alias_int32_t *)(*in_q15);
+#else
     memcpy(&val, *in_q15, 4);
+#endif
     *in_q15 += 2;
 
     return (val);
@@ -1051,7 +1061,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_read_q15x2_ia(const int16_t **in_q15)
 __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x4_ia(const int8_t **in_s8)
 {
     int32_t val;
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    val = *(const nn_alias_int32_t *)(*in_s8);
+#else
     memcpy(&val, *in_s8, 4);
+#endif
     *in_s8 += 4;
 
     return (val);
@@ -1079,7 +1093,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x2_ia(const int8_t **in_s8)
 __STATIC_FORCEINLINE int32_t riscv_nn_read_s16x2(const int16_t *in)
 {
     int32_t val;
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    val = *(const nn_alias_int32_t *)in;
+#else
     memcpy(&val, in, 4);
+#endif
 
     return (val);
 }
@@ -1092,7 +1110,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_read_s16x2(const int16_t *in)
 __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x4(const int8_t *in_s8)
 {
     int32_t val;
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    val = *(const nn_alias_int32_t *)in_s8;
+#else
     memcpy(&val, in_s8, 4);
+#endif
 
     return (val);
 }
@@ -1104,7 +1126,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x4(const int8_t *in_s8)
 __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x2(const int8_t *in_s8)
 {
     int32_t val;
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    val = (int32_t)*(const nn_alias_int16_t *)in_s8;
+#else
     memcpy(&val, in_s8, 2);
+#endif
 
     return (val);
 }
@@ -1144,6 +1170,55 @@ __STATIC_FORCEINLINE void read_and_pad_s4(const int8_t *source, int32_t *out1, i
 
     *out1 = SXTB16_RORn(SXTB16(inA << 4), 4);
     *out2 = SXTB16_RORn(SXTB16(inA), 4);
+}
+
+/**
+ * @brief Read 2 packed s4 bytes (4 nibbles) and pack into one int8x4 for SMAQA.
+ *        byte order matches lhs read_s8x4_ia: [b0_low, b0_high, b1_low, b1_high].
+ */
+__STATIC_FORCEINLINE int32_t read_s4x4_to_s8x4_packed(const int8_t *source)
+{
+    uint32_t v = (uint32_t)(uint16_t)(int16_t)riscv_nn_read_s8x2(source);
+    uint32_t spread = ZUNPKD810(v);                        // bytes [0, b1, 0, b0]
+    int32_t high_se = SRAI8_4((int32_t)spread);            // bytes [0, SE(b1_hi), 0, SE(b0_hi)]
+    int32_t low_shifted = (int32_t)((spread & 0x0F0F0F0Fu) << 4); // low nib into high pos
+    int32_t low_se = SRAI8_4(low_shifted);                 // bytes [0, SE(b1_lo), 0, SE(b0_lo)]
+    return (int32_t)((uint32_t)low_se | ((uint32_t)high_se << 8));
+}
+
+/**
+ * @brief Read 4 s4 weights starting at HIGH nibble of source[0] (nibble-shifted by 1).
+ *        Output matches read_s4x4_to_s8x4_packed's int8x4 layout:
+ *            byte 0 = SE(source[0].hi)    (weight 0)
+ *            byte 1 = SE(source[1].lo)    (weight 1)
+ *            byte 2 = SE(source[1].hi)    (weight 2)
+ *            byte 3 = SE(source[2].lo)    (weight 3)
+ *        Used when reading odd-indexed rhs rows for odd rhs_cols (nibbles straddle
+ *        the boundary byte of the previous row).
+ *        Reads 3 bytes from source. After consuming 4 weights advance source by 2
+ *        bytes (the next call reads source[2], source[3], source[4]).
+ */
+__STATIC_FORCEINLINE int32_t read_s4x4_to_s8x4_packed_hi_start(const int8_t *source)
+{
+    uint32_t b01 = (uint32_t)(uint16_t)(int16_t)riscv_nn_read_s8x2(source);
+    uint32_t b0 = b01 & 0xFFu;
+    uint32_t b1 = (b01 >> 8) & 0xFFu;
+    uint32_t b2 = (uint32_t)(uint8_t)source[2];
+
+    /* Virtual byte 0 = [weight0 in low nib | weight1 in high nib]
+     *                = (b0 >> 4)            | ((b1 & 0xF) << 4)
+     * Virtual byte 1 = [weight2 in low nib | weight3 in high nib]
+     *                = ((b1 >> 4) & 0xF)    | ((b2 & 0xF) << 4)
+     * Then apply the same unpack chain as read_s4x4_to_s8x4_packed. */
+    uint32_t vbyte0 = ((b0 >> 4) & 0x0Fu) | ((b1 & 0x0Fu) << 4);
+    uint32_t vbyte1 = ((b1 >> 4) & 0x0Fu) | ((b2 & 0x0Fu) << 4);
+    uint32_t v = vbyte0 | (vbyte1 << 8);
+
+    uint32_t spread = ZUNPKD810(v);
+    int32_t high_se = SRAI8_4((int32_t)spread);
+    int32_t low_shifted = (int32_t)((spread & 0x0F0F0F0Fu) << 4);
+    int32_t low_se = SRAI8_4(low_shifted);
+    return (int32_t)((uint32_t)low_se | ((uint32_t)high_se << 8));
 }
 
 /**
@@ -1444,6 +1519,13 @@ __STATIC_FORCEINLINE int32_t riscv_nn_doubling_high_mult(const int32_t m1, const
  */
 __STATIC_FORCEINLINE int32_t riscv_nn_doubling_high_mult_no_sat(const int32_t m1, const int32_t m2)
 {
+#if defined(RISCV_MATH_DSP)
+    /* Single-instruction equivalent: kwmmul.u computes
+     *   sat32(((int64_t)m1 * m2 + (1 << 30)) >> 31)
+     * which matches the C body below modulo saturation at |m1 * m2| ≥ 2^61.
+     * CMSIS-NN inputs do not reach that magnitude in practice. */
+    return KWMMUL_U(m1, m2);
+#else
     int32_t result = 0;
     union riscv_nn_long_long mult;
 
@@ -1459,6 +1541,7 @@ __STATIC_FORCEINLINE int32_t riscv_nn_doubling_high_mult_no_sat(const int32_t m1
     result = (int32_t)(mult.long_long >> 31);
 
     return result;
+#endif
 }
 
 /**

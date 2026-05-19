@@ -1,0 +1,2 @@
+add_cmsis_nn_benchmark_executable(bench_lstm_unidirectional_s8)
+target_sources(bench_lstm_unidirectional_s8 PRIVATE bench_lstm_unidirectional_s8.c)

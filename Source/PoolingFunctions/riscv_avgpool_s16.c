@@ -22,8 +22,8 @@
  * Title:        riscv_avgpool_s16.c
  * Description:  Pooling function implementations
  *
- * $Date:        01 April 2026
- * $Revision:    V.2.6.0
+ * $Date:        30 April 2026
+ * $Revision:    V.2.7.0
  *
  * Target :  RISC-V Cores
  *
@@ -32,28 +32,6 @@
 #include "riscv_nnfunctions.h"
 #include "riscv_nnsupportfunctions.h"
 
-#if defined(RISCV_MATH_DSP)
-
-static void scale_q31_to_q15_and_clamp(const int32_t *buffer,
-                                       int16_t *target,
-                                       int32_t length,
-                                       const int32_t count,
-                                       const int act_min,
-                                       const int act_max)
-{
-    const int half_count = count / 2;
-
-    for (int i = 0; i < length; i++)
-    {
-        int32_t sum = buffer[i] > 0 ? (buffer[i] + half_count) : (buffer[i] - half_count);
-        sum = sum / count;
-        sum = MAX(sum, act_min);
-        sum = MIN(sum, act_max);
-
-        target[i] = (int16_t)sum;
-    }
-}
-#endif
 
 /**
  *  @ingroup Public
@@ -101,70 +79,132 @@ riscv_cmsis_nn_status riscv_avgpool_s16(const cmsis_nn_context *ctx,
     }
 
 #if defined(RISCV_MATH_DSP)
-    /* Run the following code for CPU's with DSP extension
-     */
-    int32_t *buffer = (int32_t *)ctx->buf;
-
-    if (buffer == NULL)
-    {
-        return RISCV_CMSIS_NN_ARG_ERROR;
-    }
+    (void)ctx;
+    const uint32_t ones = 0x00010001u;
 
     while (batch_cnt)
     {
-
         for (int i_y = 0, idx_y = -pad_y; i_y < output_y; idx_y += stride_y, i_y++)
         {
             for (int i_x = 0, idx_x = -pad_x; i_x < output_x; idx_x += stride_x, i_x++)
             {
-                /* Condition for kernel start dimension:
-                   (base_idx_<x,y> + kernel_<x,y>_start) >= 0 */
                 const int32_t kernel_y_start = MAX(0, -idx_y);
                 const int32_t kernel_x_start = MAX(0, -idx_x);
-
-                /* Condition for kernel end dimension:
-                   (base_idx_<x,y> + kernel_<x,y>_end) < dim_src_<width,height> */
                 const int32_t kernel_y_end = MIN(kernel_y, input_y - idx_y);
                 const int32_t kernel_x_end = MIN(kernel_x, input_x - idx_x);
+                const int32_t ky_count = kernel_y_end - kernel_y_start;
+                const int32_t kx_count = kernel_x_end - kernel_x_start;
+                const int32_t count = ky_count * kx_count;
 
-                int count = 0;
-
-                for (int k_y = kernel_y_start; k_y < kernel_y_end; k_y++)
-                {
-                    for (int k_x = kernel_x_start; k_x < kernel_x_end; k_x++)
-                    {
-                        const int16_t *start = src + ch_src * (k_x + idx_x + (k_y + idx_y) * input_x);
-
-                        if (count == 0)
-                        {
-                            for (int i = 0; i < ch_src; i++)
-                            {
-                                buffer[i] = start[i];
-                            }
-                        }
-                        else
-                        {
-                            for (int i = 0; i < ch_src; i++)
-                            {
-                                buffer[i] = QADD(start[i], buffer[i]);
-                            }
-                        }
-                        count++;
-                    }
-                }
-
-                // Prevent static code issue DIVIDE_BY_ZERO.
                 if (count == 0)
                 {
                     return RISCV_CMSIS_NN_ARG_ERROR;
                 }
 
-                scale_q31_to_q15_and_clamp(buffer, dst, ch_src, count, act_min, act_max);
+                const int32_t half_count = count / 2;
+                const int16_t *base =
+                    src + ch_src * ((kernel_y_start + idx_y) * input_x + (kernel_x_start + idx_x));
+                const int32_t row_step = ch_src * input_x;
+
+                int ch = 0;
+
+                for (; ch + 3 < ch_src; ch += 4)
+                {
+                    int32_t s0 = 0, s1 = 0, s2 = 0, s3 = 0;
+                    const int16_t *row = base + ch;
+
+                    for (int k_y = 0; k_y < ky_count; k_y++)
+                    {
+                        const int16_t *p = row;
+                        for (int k_x = 0; k_x < kx_count; k_x++)
+                        {
+                            int32_t p01 = riscv_nn_read_s16x2(p);
+                            int32_t p23 = riscv_nn_read_s16x2(p + 2);
+                            s0 = SMLABB((uint32_t)p01, ones, s0);
+                            s1 = SMLATT((uint32_t)p01, ones, s1);
+                            s2 = SMLABB((uint32_t)p23, ones, s2);
+                            s3 = SMLATT((uint32_t)p23, ones, s3);
+                            p += ch_src;
+                        }
+                        row += row_step;
+                    }
+
+                    s0 = s0 > 0 ? (s0 + half_count) / count : (s0 - half_count) / count;
+                    s0 = MAX(s0, act_min);
+                    s0 = MIN(s0, act_max);
+                    dst[ch] = (int16_t)s0;
+
+                    s1 = s1 > 0 ? (s1 + half_count) / count : (s1 - half_count) / count;
+                    s1 = MAX(s1, act_min);
+                    s1 = MIN(s1, act_max);
+                    dst[ch + 1] = (int16_t)s1;
+
+                    s2 = s2 > 0 ? (s2 + half_count) / count : (s2 - half_count) / count;
+                    s2 = MAX(s2, act_min);
+                    s2 = MIN(s2, act_max);
+                    dst[ch + 2] = (int16_t)s2;
+
+                    s3 = s3 > 0 ? (s3 + half_count) / count : (s3 - half_count) / count;
+                    s3 = MAX(s3, act_min);
+                    s3 = MIN(s3, act_max);
+                    dst[ch + 3] = (int16_t)s3;
+                }
+
+                for (; ch + 1 < ch_src; ch += 2)
+                {
+                    int32_t s0 = 0, s1 = 0;
+                    const int16_t *row = base + ch;
+
+                    for (int k_y = 0; k_y < ky_count; k_y++)
+                    {
+                        const int16_t *p = row;
+                        for (int k_x = 0; k_x < kx_count; k_x++)
+                        {
+                            int32_t p01 = riscv_nn_read_s16x2(p);
+                            s0 = SMLABB((uint32_t)p01, ones, s0);
+                            s1 = SMLATT((uint32_t)p01, ones, s1);
+                            p += ch_src;
+                        }
+                        row += row_step;
+                    }
+
+                    s0 = s0 > 0 ? (s0 + half_count) / count : (s0 - half_count) / count;
+                    s0 = MAX(s0, act_min);
+                    s0 = MIN(s0, act_max);
+                    dst[ch] = (int16_t)s0;
+
+                    s1 = s1 > 0 ? (s1 + half_count) / count : (s1 - half_count) / count;
+                    s1 = MAX(s1, act_min);
+                    s1 = MIN(s1, act_max);
+                    dst[ch + 1] = (int16_t)s1;
+                }
+
+                for (; ch < ch_src; ch++)
+                {
+                    int32_t sum = 0;
+                    const int16_t *row = base + ch;
+
+                    for (int k_y = 0; k_y < ky_count; k_y++)
+                    {
+                        const int16_t *p = row;
+                        for (int k_x = 0; k_x < kx_count; k_x++)
+                        {
+                            sum += *p;
+                            p += ch_src;
+                        }
+                        row += row_step;
+                    }
+
+                    sum = sum > 0 ? (sum + half_count) / count : (sum - half_count) / count;
+                    sum = MAX(sum, act_min);
+                    sum = MIN(sum, act_max);
+                    dst[ch] = (int16_t)sum;
+                }
+
                 dst += ch_src;
             }
         }
         src += batch_input;
-
         batch_cnt--;
     }
 

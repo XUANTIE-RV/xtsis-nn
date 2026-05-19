@@ -73,10 +73,48 @@ void riscv_nn_softmax_common_s8(const int8_t *input,
         // Find the maximum value in order to ensure numerical stability
         int8_t max = *input;
 
+#if defined(RISCV_MATH_DSP)
+        /* SIMD path: 4×int8 parallel max via SMAX8.
+         * Seed the packed accumulator with input[0] broadcast to all 4 lanes
+         * so the result is identical to the scalar path even if row_size < 4. */
+        col = 0;
+        if (row_size >= 4)
+        {
+            uint32_t seed = (uint8_t)input[0];
+            seed |= seed << 8;
+            seed |= seed << 16;
+            uint32_t max_x4 = seed;
+
+            for (; col + 4 <= row_size; col += 4)
+            {
+                uint32_t v = (uint32_t)riscv_nn_read_s8x4(input + col);
+                max_x4 = SMAX8(max_x4, v);
+            }
+
+            /* Horizontal reduction: unpack 4×int8 -> 4×int16 -> scalar max. */
+            int32_t lo = (int32_t)SUNPKD810(max_x4); /* lanes 0,1 */
+            int32_t hi = (int32_t)SUNPKD832(max_x4); /* lanes 2,3 */
+            int16_t m0 = (int16_t)(lo & 0xFFFF);
+            int16_t m1 = (int16_t)(lo >> 16);
+            int16_t m2 = (int16_t)(hi & 0xFFFF);
+            int16_t m3 = (int16_t)(hi >> 16);
+            int16_t mmax = m0;
+            mmax = MAX(mmax, m1);
+            mmax = MAX(mmax, m2);
+            mmax = MAX(mmax, m3);
+            max = (int8_t)mmax;
+        }
+        /* Scalar tail (also handles row_size < 4). */
+        for (; col < row_size; ++col)
+        {
+            max = MAX(max, input[col]);
+        }
+#else
         for (col = 1; col < row_size; ++col)
         {
             max = MAX(max, input[col]);
         }
+#endif
 
         int32_t diff = 0;
         int32_t sum = 0;

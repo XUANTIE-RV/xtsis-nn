@@ -22,8 +22,8 @@
  * Title:        riscv_maximum_s8
  * Description:  Minimum and Maximum
  *
- * $Date:        01 April 2026
- * $Revision:    V.1.1.0
+ * $Date:        30 April 2026
+ * $Revision:    V.1.2.0
  *
  * Target :  RISC-V Cores
  *
@@ -44,6 +44,19 @@
 static riscv_cmsis_nn_status
 riscv_max_no_broadcast_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output, int32_t flat_size)
 {
+#if defined(RISCV_MATH_DSP)
+    int32_t cnt = flat_size >> 2;
+    while (cnt > 0)
+    {
+        uint32_t a = riscv_nn_read_s8x4(input_1);
+        uint32_t b = riscv_nn_read_s8x4(input_2);
+        riscv_nn_write_s8x4_ia(&output, SMAX8(a, b));
+        input_1 += 4;
+        input_2 += 4;
+        cnt--;
+    }
+    flat_size &= 3;
+#endif
     while (flat_size > 0)
     {
         int8_t in1 = *input_1++;
@@ -59,6 +72,20 @@ static riscv_cmsis_nn_status
 riscv_max_scalar_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output, int32_t flat_size)
 {
     int8_t in1 = *input_1;
+#if defined(RISCV_MATH_DSP)
+    uint32_t scalar_packed = (uint8_t)in1;
+    scalar_packed |= scalar_packed << 8;
+    scalar_packed |= scalar_packed << 16;
+    int32_t cnt = flat_size >> 2;
+    while (cnt > 0)
+    {
+        uint32_t a = riscv_nn_read_s8x4(input_2);
+        riscv_nn_write_s8x4_ia(&output, SMAX8(a, scalar_packed));
+        input_2 += 4;
+        cnt--;
+    }
+    flat_size &= 3;
+#endif
     while (flat_size > 0)
     {
         int8_t in2 = *input_2++;

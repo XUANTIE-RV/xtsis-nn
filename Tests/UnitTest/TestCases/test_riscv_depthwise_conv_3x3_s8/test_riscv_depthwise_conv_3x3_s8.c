@@ -99,7 +99,7 @@ void depthwise_kernel_3x3_riscv_depthwise_conv_3x3_s8(void)
     const int32_t buf_size =
         riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
-    TEST_ASSERT_EQUAL(buf_size, 0);
+    TEST_ASSERT_EQUAL(buf_size, (int32_t)(input_dims.c * sizeof(int32_t)));
 
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
@@ -298,7 +298,7 @@ void depthwise_kernel_3x3_null_bias_riscv_depthwise_conv_3x3_null_bias_s8(void)
     const int32_t buf_size =
         riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
-    TEST_ASSERT_EQUAL(buf_size, 0);
+    TEST_ASSERT_EQUAL(buf_size, (int32_t)(input_dims.c * sizeof(int32_t)));
 
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
@@ -396,7 +396,7 @@ void stride2pad1_riscv_depthwise_conv_3x3_s8(void)
     const int32_t buf_size =
         riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
-    TEST_ASSERT_EQUAL(buf_size, 0);
+    TEST_ASSERT_EQUAL(buf_size, (int32_t)(input_dims.c * sizeof(int32_t)));
 
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;

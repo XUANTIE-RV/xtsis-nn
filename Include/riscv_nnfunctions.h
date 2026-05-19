@@ -126,7 +126,7 @@ int32_t riscv_convolve_wrapper_s4_get_buffer_size(const cmsis_nn_conv_params *co
  * @brief Get the required buffer size for riscv_convolve_wrapper_s4 for processors with DSP extension.
  *        Refer to riscv_convolve_wrapper_s4_get_buffer_size() for function argument details.
  *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
+ * @note       Intended for compilation on Host. If compiling for a RISC-V target, use
  *             riscv_convolve_wrapper_s4_get_buffer_size().
  *
  */
@@ -198,7 +198,7 @@ int32_t riscv_convolve_wrapper_s8_get_buffer_size(const cmsis_nn_conv_params *co
  * @brief Get the required buffer size for riscv_convolve_wrapper_s8 for processors with DSP extension.
  *        Refer to riscv_convolve_wrapper_s8_get_buffer_size() for function argument details.
  *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
+ * @note       Intended for compilation on Host. If compiling for a RISC-V target, use
  *             riscv_convolve_wrapper_s8_get_buffer_size().
  *
  */
@@ -270,7 +270,7 @@ int32_t riscv_convolve_wrapper_s16_get_buffer_size(const cmsis_nn_conv_params *c
  * @brief Get the required buffer size for riscv_convolve_wrapper_s16 for for processors with DSP extension.
  *        Refer to riscv_convolve_wrapper_s16_get_buffer_size() for function argument details.
  *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
+ * @note       Intended for compilation on Host. If compiling for a RISC-V target, use
  *             riscv_convolve_wrapper_s16_get_buffer_size().
  *
  */
@@ -558,7 +558,7 @@ int32_t riscv_transpose_conv_s8_get_reverse_conv_buffer_size(const cmsis_nn_tran
  * @brief Get size of additional buffer required by riscv_transpose_conv_s8() for processors with DSP extension.
  *        Refer to riscv_transpose_conv_s8_get_buffer_size() for function argument details.
  *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
+ * @note       Intended for compilation on Host. If compiling for a RISC-V target, use
  *             riscv_transpose_conv_s8_get_buffer_size().
  *
  */
@@ -1052,7 +1052,7 @@ int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size(const cmsis_nn_dw_conv_p
  * @brief Get size of additional buffer required by riscv_depthwise_conv_wrapper_s8() for processors with DSP extension.
  *        Refer to riscv_depthwise_conv_wrapper_s8_get_buffer_size() for function argument details.
  *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
+ * @note       Intended for compilation on Host. If compiling for a RISC-V target, use
  *             riscv_depthwise_conv_wrapper_s8_get_buffer_size().
  *
  */
@@ -1084,7 +1084,7 @@ int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size(const cmsis_nn_dw_conv_p
  * @brief Get size of additional buffer required by riscv_depthwise_conv_wrapper_s4() for processors with DSP extension.
  *        Refer to riscv_depthwise_conv_wrapper_s4_get_buffer_size() for function argument details.
  *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
+ * @note       Intended for compilation on Host. If compiling for a RISC-V target, use
  *             riscv_depthwise_conv_wrapper_s4_get_buffer_size().
  *
  */
@@ -1285,7 +1285,7 @@ int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size(const cmsis_nn_dw_conv_
  * @brief Get size of additional buffer required by riscv_depthwise_conv_wrapper_s16() for processors with DSP extension.
  *        Refer to riscv_depthwise_conv_wrapper_s16_get_buffer_size() for function argument details.
  *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
+ * @note       Intended for compilation on Host. If compiling for a RISC-V target, use
  *             riscv_depthwise_conv_wrapper_s16_get_buffer_size().
  *
  */
@@ -1707,7 +1707,7 @@ int32_t riscv_fully_connected_s8_get_buffer_size(const cmsis_nn_dims *filter_dim
  * @brief Get size of additional buffer required by riscv_fully_connected_s8() for processors with DSP extension.
  *        Refer to riscv_fully_connected_s8_get_buffer_size() for function argument details.
  *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
+ * @note       Intended for compilation on Host. If compiling for a RISC-V target, use
  *             riscv_fully_connected_s8_get_buffer_size().
  *
  */
@@ -1773,7 +1773,7 @@ int32_t riscv_fully_connected_s16_get_buffer_size(const cmsis_nn_dims *filter_di
  * @brief Get size of additional buffer required by riscv_fully_connected_s16() for processors with DSP extension.
  *        Refer to riscv_fully_connected_s16_get_buffer_size() for function argument details.
  *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
+ * @note       Intended for compilation on Host. If compiling for a RISC-V target, use
  *             riscv_fully_connected_s16_get_buffer_size().
  *
  */
@@ -2022,7 +2022,7 @@ int32_t riscv_avgpool_s8_get_buffer_size(const int dim_dst_width, const int ch_s
  * @brief Get the required buffer size for S8 average pooling function for processors with DSP extension.
  *        Refer to riscv_avgpool_s8_get_buffer_size() for function argument details.
  *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
+ * @note       Intended for compilation on Host. If compiling for a RISC-V target, use
  *             riscv_avgpool_s8_get_buffer_size().
  *
  */
@@ -2076,7 +2076,7 @@ int32_t riscv_avgpool_s16_get_buffer_size(const int dim_dst_width, const int ch_
  * @brief Get the required buffer size for S16 average pooling function for processors with DSP extension.
  *        Refer to riscv_avgpool_s16_get_buffer_size() for function argument details.
  *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
+ * @note       Intended for compilation on Host. If compiling for a RISC-V target, use
  *             riscv_avgpool_s16_get_buffer_size().
  *
  */
@@ -2607,7 +2607,7 @@ int32_t riscv_svdf_s8_get_buffer_size(const cmsis_nn_dims *filter_dims);
  * @brief Get size of additional buffer required by riscv_svdf_s8() for processors with DSP extension.
  *        Refer to riscv_svdf_s8_get_buffer_size() for function argument details.
  *
- * @note       Intended for compilation on Host. If compiling for an Arm target, use
+ * @note       Intended for compilation on Host. If compiling for a RISC-V target, use
  *             riscv_svdf_s8_get_buffer_size().
  *
  */

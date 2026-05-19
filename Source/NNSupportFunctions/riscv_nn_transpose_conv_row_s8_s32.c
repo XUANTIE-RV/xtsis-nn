@@ -22,8 +22,8 @@
  * Title:        riscv_nn_transpose_conv_row_s8_s32.c
  * Description:  Transpose convolution help function.
  *
- * $Date:        31 March 2026
- * $Revision:    V.1.1.0
+ * $Date:        23 April 2026
+ * $Revision:    V.1.2.0
  *
  * Target :  RISC-V Cores
  *
@@ -91,42 +91,36 @@ riscv_cmsis_nn_status riscv_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                     int32_t result3 = 0;
 
 #if defined(RISCV_MATH_DSP)
-                    const int16_t lhs_offset_s16 = (int16_t)lhs_offset;
-                    const uint32_t lhs_offset_s16x2 = PKHBT(lhs_offset_s16, lhs_offset_s16, 16);
+                    const int32_t offset_x4 = (int32_t)(
+                        ((uint32_t)(uint8_t)lhs_offset) |
+                        ((uint32_t)(uint8_t)lhs_offset << 8) |
+                        ((uint32_t)(uint8_t)lhs_offset << 16) |
+                        ((uint32_t)(uint8_t)lhs_offset << 24));
 
                     for (int32_t channel_count = input_channels; channel_count > 3; channel_count -= 4)
                     {
                         const int8_t *lhs_temp = lhs_ptr0;
                         int32_t lhs00 = riscv_nn_read_s8x4(lhs_temp);
-                        int32_t lhs01 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)lhs00, 8);
-                        lhs00 = SXTAB16(lhs_offset_s16x2, lhs00);
                         lhs_temp += input_channels;
                         int32_t lhs10 = riscv_nn_read_s8x4(lhs_temp);
-                        int32_t lhs11 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)lhs10, 8);
-                        lhs10 = SXTAB16(lhs_offset_s16x2, lhs10);
                         lhs_temp += input_channels;
                         int32_t lhs20 = riscv_nn_read_s8x4(lhs_temp);
-                        int32_t lhs21 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)lhs20, 8);
-                        lhs20 = SXTAB16(lhs_offset_s16x2, lhs20);
                         lhs_temp += input_channels;
                         int32_t lhs30 = riscv_nn_read_s8x4(lhs_temp);
-                        int32_t lhs31 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)lhs30, 8);
-                        lhs30 = SXTAB16(lhs_offset_s16x2, lhs30);
                         lhs_ptr0 += 4;
 
                         int32_t rhs0 = riscv_nn_read_s8x4(rhs_ptr);
-                        int32_t rhs1 = SXTB16_RORn((uint32_t)rhs0, 8);
-                        rhs0 = SXTB16(rhs0);
                         rhs_ptr += 4;
 
-                        result0 = SMLAD(lhs00, rhs0, result0);
-                        result0 = SMLAD(lhs01, rhs1, result0);
-                        result1 = SMLAD(lhs10, rhs0, result1);
-                        result1 = SMLAD(lhs11, rhs1, result1);
-                        result2 = SMLAD(lhs20, rhs0, result2);
-                        result2 = SMLAD(lhs21, rhs1, result2);
-                        result3 = SMLAD(lhs30, rhs0, result3);
-                        result3 = SMLAD(lhs31, rhs1, result3);
+                        /* SMAQA.SU: rhs(signed) × lhs+offset(unsigned) */
+                        int32_t lhs00_u = ADD8(lhs00, offset_x4);
+                        int32_t lhs10_u = ADD8(lhs10, offset_x4);
+                        int32_t lhs20_u = ADD8(lhs20, offset_x4);
+                        int32_t lhs30_u = ADD8(lhs30, offset_x4);
+                        result0 = SMAQA_SU(result0, rhs0, lhs00_u);
+                        result1 = SMAQA_SU(result1, rhs0, lhs10_u);
+                        result2 = SMAQA_SU(result2, rhs0, lhs20_u);
+                        result3 = SMAQA_SU(result3, rhs0, lhs30_u);
                     }
 
                     for (int32_t i = 0; i < (input_channels & 0b11); i++)
@@ -271,30 +265,27 @@ riscv_cmsis_nn_status riscv_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                     int32_t result1 = 0;
 
 #if defined(RISCV_MATH_DSP)
-                    const int16_t lhs_offset_s16 = (int16_t)lhs_offset;
-                    const uint32_t lhs_offset_s16x2 = PKHBT(lhs_offset_s16, lhs_offset_s16, 16);
+                    const int32_t offset_x4 = (int32_t)(
+                        ((uint32_t)(uint8_t)lhs_offset) |
+                        ((uint32_t)(uint8_t)lhs_offset << 8) |
+                        ((uint32_t)(uint8_t)lhs_offset << 16) |
+                        ((uint32_t)(uint8_t)lhs_offset << 24));
 
                     for (int32_t channel_count = input_channels; channel_count > 3; channel_count -= 4)
                     {
                         const int8_t *lhs_temp = lhs_ptr0;
                         int32_t lhs00 = riscv_nn_read_s8x4(lhs_temp);
-                        int32_t lhs01 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)lhs00, 8);
-                        lhs00 = SXTAB16(lhs_offset_s16x2, lhs00);
                         lhs_temp += input_channels;
                         int32_t lhs10 = riscv_nn_read_s8x4(lhs_temp);
-                        int32_t lhs11 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)lhs10, 8);
-                        lhs10 = SXTAB16(lhs_offset_s16x2, lhs10);
                         lhs_ptr0 += 4;
 
                         int32_t rhs0 = riscv_nn_read_s8x4(rhs_ptr);
-                        int32_t rhs1 = SXTB16_RORn((uint32_t)rhs0, 8);
-                        rhs0 = SXTB16(rhs0);
                         rhs_ptr += 4;
 
-                        result0 = SMLAD(lhs00, rhs0, result0);
-                        result0 = SMLAD(lhs01, rhs1, result0);
-                        result1 = SMLAD(lhs10, rhs0, result1);
-                        result1 = SMLAD(lhs11, rhs1, result1);
+                        int32_t lhs00_u = ADD8(lhs00, offset_x4);
+                        int32_t lhs10_u = ADD8(lhs10, offset_x4);
+                        result0 = SMAQA_SU(result0, rhs0, lhs00_u);
+                        result1 = SMAQA_SU(result1, rhs0, lhs10_u);
                     }
 
                     for (int32_t i = 0; i < (input_channels & 0b11); i++)
@@ -375,30 +366,27 @@ riscv_cmsis_nn_status riscv_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
 
                     int32_t result0 = 0;
 #if defined(RISCV_MATH_DSP)
-                    const int16_t lhs_offset_s16 = (int16_t)lhs_offset;
-                    const uint32_t lhs_offset_s16x2 = PKHBT(lhs_offset_s16, lhs_offset_s16, 16);
+                    const int32_t offset_x4 = (int32_t)(
+                        ((uint32_t)(uint8_t)lhs_offset) |
+                        ((uint32_t)(uint8_t)lhs_offset << 8) |
+                        ((uint32_t)(uint8_t)lhs_offset << 16) |
+                        ((uint32_t)(uint8_t)lhs_offset << 24));
 
                     for (int32_t channel_count = input_channels; channel_count > 3; channel_count -= 4)
                     {
-                        const int8_t *lhs_temp = lhs_ptr0;
-                        int32_t lhs00 = riscv_nn_read_s8x4(lhs_temp);
-                        int32_t lhs01 = SXTAB16_RORn(lhs_offset_s16x2, (uint32_t)lhs00, 8);
-                        lhs00 = SXTAB16(lhs_offset_s16x2, lhs00);
+                        int32_t lhs00 = riscv_nn_read_s8x4(lhs_ptr0);
                         lhs_ptr0 += 4;
 
                         int32_t rhs0 = riscv_nn_read_s8x4(rhs_ptr);
-                        int32_t rhs1 = SXTB16_RORn((uint32_t)rhs0, 8);
-                        rhs0 = SXTB16(rhs0);
                         rhs_ptr += 4;
 
-                        result0 = SMLAD(lhs00, rhs0, result0);
-                        result0 = SMLAD(lhs01, rhs1, result0);
+                        int32_t lhs00_u = ADD8(lhs00, offset_x4);
+                        result0 = SMAQA_SU(result0, rhs0, lhs00_u);
                     }
 
                     for (int32_t i = 0; i < (input_channels & 0b11); i++)
                     {
-                        const int8_t *lhs_temp = lhs_ptr0;
-                        const int32_t lhs_val00 = *lhs_temp + lhs_offset;
+                        const int32_t lhs_val00 = *lhs_ptr0 + lhs_offset;
                         lhs_ptr0++;
 
                         const int32_t rhs_val0 = *rhs_ptr++;
