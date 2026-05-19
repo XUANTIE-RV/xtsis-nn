@@ -28,20 +28,23 @@ quantization specification of TensorFlow Lite for Microcontrollers.
 | Conv2D          | Yes    | Yes     | Yes     | Yes      | Yes       | Yes       |
 | DepthwiseConv2D | Yes    | Yes     | Yes     | Yes      | Yes       | Yes       |
 | TransposeConv2D | Yes    | No      | No      | Yes      | No        | No        |
+| GroupedConv2D   | Yes    | No      | No      | No       | No        | No        |
 | Fully Connected | Yes    | Yes     | Yes     | Yes      | Yes       | Yes       |
 | Batch Matmul    | Yes    | Yes     | No      | Yes      | Yes       | No        |
 | Add             | Yes    | Yes     | N/A     | Yes      | Yes       | N/A       |
 | Mul             | Yes    | Yes     | N/A     | Yes      | Yes       | N/A       |
-| Minimum         | Yes    | No      | N/A     | No       | No        | N/A       |
-| Maximum         | Yes    | No      | N/A     | No       | No        | N/A       |
-| MaxPooling      | Yes    | Yes     | N/A     | Yes      | Yes       | N/A       |
+| Minimum         | Yes    | No      | N/A     | Yes      | No        | N/A       |
+| Maximum         | Yes    | No      | N/A     | Yes      | No        | N/A       |
+| MaxPooling      | Yes    | Yes     | N/A     | No       | Yes       | N/A       |
 | AvgPooling      | Yes    | Yes     | N/A     | Yes      | Yes       | N/A       |
-| Softmax         | Yes    | Yes     | N/A     | Yes      | Yes       | N/A       |
+| Softmax         | Yes    | Yes     | N/A     | Yes      | No        | N/A       |
+| Activation      | Yes    | Yes     | N/A     | Yes      | Yes       | N/A       |
 | LSTM            | Yes    | Yes     | No      | Yes      | Yes       | No        |
 | SVDF            | Yes    | No      | No      | Yes      | No        | No        |
 | Pad             | Yes    | No      | N/A     | No       | No        | N/A       |
 | Reshape         | Yes    | No      | N/A     | No       | No        | N/A       |
 | Transpose       | Yes    | No      | N/A     | No       | No        | N/A       |
+| Concatenation   | Yes    | No      | N/A     | No       | No        | N/A       |
 
 \* int4 weights + int8 activations
 
@@ -119,21 +122,26 @@ ctest --test-dir build-test --output-on-failure
 
 ## DSP Optimization Details
 
-When the compiler detects RISC-V P extension (`__riscv_dsp` / `__riscv_p` / `__riscv_zpn`),
-the `RISCV_MATH_DSP` macro is automatically defined, enabling P extension DSP instruction
-acceleration:
+When the compiler targets a RISC-V processor with P extension support (`__riscv` + one of
+`__riscv_dsp` / `__riscv_p` / `__riscv_zpn`), the `RISCV_MATH_DSP` macro is automatically
+defined in `Include/riscv_nn_math_types.h`, enabling P extension DSP instruction acceleration:
 
 | DSP Instruction | Purpose | Wrapper Macro |
 |-----------------|---------|---------------|
 | `kmada`         | Dual 16-bit multiply-accumulate | SMLAD |
 | `smbb16` / `smtt16` | 16-bit half-word multiply | SMULBB / SMULTT |
+| `kmabb` / `kmatt` | 16-bit multiply-accumulate (single half-word) | SMLABB / SMLATT |
+| `smaqa`         | Signed int8×4 quad multiply-accumulate | SMAQA |
+| `smaqa.su`      | Signed×Unsigned int8×4 quad MAC | SMAQA_SU |
+| `kwmmul.u`      | Saturating doubling high-word multiply | KWMMUL_U |
 | `sunpkd820`     | Sign-extend byte to half-word (byte0, byte2) | SXTB16 |
 | `sunpkd810`     | Sign-extend byte to half-word (byte0, byte1) | SUNPKD810 |
 | `zunpkd810`     | Zero-extend byte to half-word | ZUNPKD810 |
 | `add16`         | Parallel 16-bit addition | SADD16 |
 | `pkbb16` / `pkbt16` / `pktt16` / `pktb16` | Half-word packing | PKHBT / PKHTB |
-| `kmabb` / `kmatt` | 16-bit multiply-accumulate (single half-word) | SMLABB / SMLATT |
 | `kaddw`         | Saturating addition | QADD |
+| `smax8` / `smin8` | Parallel byte-level max/min | SMAX8 / SMIN8 |
+| `smax16` / `smin16` | Parallel 16-bit max/min | SMAX16 / SMIN16 |
 
 ## Unit Test Guide
 
@@ -141,9 +149,3 @@ The test framework is based on [Unity](https://github.com/ThrowTheSwitch/Unity).
 Test cases are located under `Tests/UnitTest/TestCases/`, with each operator having
 a corresponding `test_riscv_*` directory.
 
-To add a new test:
-1. Create `Tests/UnitTest/TestCases/<test_target>/` directory with test `.c` files
-2. Add `Unity/unity_<test_target>.c` wrapper
-3. Add `Unity/TestRunner/unity_<test_target>_runner.c` runner
-4. Add `CMakeLists.txt` defining the build target
-5. Add `add_subdirectory(TestCases/<test_target>)` entry in `Tests/UnitTest/CMakeLists.txt`

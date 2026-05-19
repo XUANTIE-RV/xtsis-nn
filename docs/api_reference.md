@@ -1,6 +1,6 @@
 # CMSIS-NN for RISC-V API 接口文档
 
-> 版本: V.18.1.0 | 日期: 2026-04-09 | 目标架构: RISC-V Cores
+> 版本: V.18.2.0 | 日期: 2026-05-09 | 目标架构: RISC-V Cores
 
 ## 目录
 
@@ -156,6 +156,18 @@ typedef struct {
     int32_t multiplier;  // 全张量乘法器
     int32_t shift;       // 全张量移位
 } cmsis_nn_per_tensor_quant_params;
+```
+
+#### cmsis_nn_quant_params
+
+通用量化参数（支持逐通道和逐张量，推荐用于新算子）。
+
+```c
+typedef struct {
+    int32_t *multiplier;    // 乘法器数组
+    int32_t *shift;         // 移位数组
+    int32_t is_per_channel; // 0=逐张量, 1=逐通道
+} cmsis_nn_quant_params;
 ```
 
 #### cmsis_nn_scaling
@@ -444,6 +456,7 @@ riscv_cmsis_nn_status riscv_convolve_s8(
     const int8_t *filter_data,
     const cmsis_nn_dims *bias_dims,
     const int32_t *bias_data,
+    const cmsis_nn_dims *upscale_dims,     // 上采样维度 (设为 2 时在 h/w 方向插零)
     const cmsis_nn_dims *output_dims,
     int8_t *output_data);
 
@@ -542,11 +555,13 @@ int32_t riscv_convolve_1x1_s8_fast_get_buffer_size(const cmsis_nn_dims *input_di
 int32_t riscv_convolve_1_x_n_s8_get_buffer_size(
     const cmsis_nn_conv_params *conv_params,
     const cmsis_nn_dims *input_dims,
-    const cmsis_nn_dims *filter_dims);
+    const cmsis_nn_dims *filter_dims,
+    const cmsis_nn_dims *output_dims);
 int32_t riscv_convolve_1_x_n_s4_get_buffer_size(
     const cmsis_nn_conv_params *conv_params,
     const cmsis_nn_dims *input_dims,
-    const cmsis_nn_dims *filter_dims);
+    const cmsis_nn_dims *filter_dims,
+    const cmsis_nn_dims *output_dims);
 ```
 
 ---
@@ -581,7 +596,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s16(
     const cmsis_nn_dims *filter_dims,
     const int8_t *filter_data,
     const cmsis_nn_dims *bias_dims,
-    const cmsis_nn_bias_data *bias_data,
+    const int64_t *bias_data,
     const cmsis_nn_dims *output_dims,
     int16_t *output_data);
 ```
@@ -599,7 +614,15 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s8(
     const cmsis_nn_dims *output_dims, int8_t *output_data);
 
 riscv_cmsis_nn_status riscv_depthwise_conv_s4(...);   // int4 打包权重
-riscv_cmsis_nn_status riscv_depthwise_conv_s16(...);  // int16 激活 + int8 权重
+
+riscv_cmsis_nn_status riscv_depthwise_conv_s16(
+    const cmsis_nn_context *ctx,
+    const cmsis_nn_dw_conv_params *dw_conv_params,
+    const cmsis_nn_per_channel_quant_params *quant_params,
+    const cmsis_nn_dims *input_dims, const int16_t *input_data,
+    const cmsis_nn_dims *filter_dims, const int8_t *filter_data,
+    const cmsis_nn_dims *bias_dims, const int64_t *bias_data,
+    const cmsis_nn_dims *output_dims, int16_t *output_data);
 ```
 
 ### 5.3 优化变体
@@ -620,7 +643,14 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s8_opt(...);
 riscv_cmsis_nn_status riscv_depthwise_conv_s4_opt(...);
 
 // 快速 int16 版本
-riscv_cmsis_nn_status riscv_depthwise_conv_fast_s16(...);
+riscv_cmsis_nn_status riscv_depthwise_conv_fast_s16(
+    const cmsis_nn_context *ctx,
+    const cmsis_nn_dw_conv_params *dw_conv_params,
+    const cmsis_nn_per_channel_quant_params *quant_params,
+    const cmsis_nn_dims *input_dims, const int16_t *input_data,
+    const cmsis_nn_dims *filter_dims, const int8_t *filter_data,
+    const cmsis_nn_dims *bias_dims, const int64_t *bias_data,
+    const cmsis_nn_dims *output_dims, int16_t *output_data);
 ```
 
 ### 5.4 深度卷积缓冲区大小查询
@@ -676,8 +706,7 @@ int32_t riscv_transpose_conv_s8_get_buffer_size(
     const cmsis_nn_dims *output_dims);
 int32_t riscv_transpose_conv_s8_get_reverse_conv_buffer_size(
     const cmsis_nn_transpose_conv_params *transposed_conv_params,
-    const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims,
-    const cmsis_nn_dims *output_dims);
+    const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
 int32_t riscv_transpose_conv_s8_get_buffer_size_dsp(
     const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims,
     const cmsis_nn_dims *output_dims);
@@ -725,7 +754,7 @@ riscv_cmsis_nn_status riscv_fully_connected_s16(
     const cmsis_nn_dims *filter_dims,
     const int8_t *filter_data,
     const cmsis_nn_dims *bias_dims,
-    const cmsis_nn_bias_data *bias_data,
+    const int64_t *bias_data,
     const cmsis_nn_dims *output_dims,
     int16_t *output_data);
 ```
@@ -753,7 +782,7 @@ riscv_cmsis_nn_status riscv_fully_connected_per_channel_s8(
 riscv_cmsis_nn_status riscv_fully_connected_wrapper_s8(
     const cmsis_nn_context *ctx,
     const cmsis_nn_fc_params *fc_params,
-    const cmsis_nn_per_tensor_quant_params *quant_params,
+    const cmsis_nn_quant_params *quant_params,
     const cmsis_nn_dims *input_dims,
     const int8_t *input_data,
     const cmsis_nn_dims *filter_dims,
@@ -771,13 +800,18 @@ riscv_cmsis_nn_status riscv_vector_sum_s8(
     int32_t *vector_sum_buf,
     int32_t vector_cols,
     int32_t vector_rows,
-    const int8_t *vector_data);
+    const int8_t *vector_data,
+    const int32_t lhs_offset,
+    const int32_t rhs_offset,
+    const int32_t *bias_data);
 
 riscv_cmsis_nn_status riscv_vector_sum_s8_s64(
     int64_t *vector_sum_buf,
     int32_t vector_cols,
     int32_t vector_rows,
-    const int8_t *vector_data);
+    const int8_t *vector_data,
+    const int32_t lhs_offset,
+    const int64_t *bias_data);
 ```
 
 ### 7.5 全连接缓冲区大小查询
@@ -812,7 +846,7 @@ riscv_cmsis_nn_status riscv_elementwise_add_s8(
     const int32_t out_shift,
     const int32_t out_activation_min,
     const int32_t out_activation_max,
-    const uint32_t block_size);
+    const int32_t block_size);
 
 riscv_cmsis_nn_status riscv_elementwise_add_s16(
     const int16_t *input_1_vect,
@@ -830,7 +864,7 @@ riscv_cmsis_nn_status riscv_elementwise_add_s16(
     const int32_t out_shift,
     const int32_t out_activation_min,
     const int32_t out_activation_max,
-    const uint32_t block_size);
+    const int32_t block_size);
 ```
 
 ### 8.2 逐元素乘法
@@ -847,7 +881,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s8(
     const int32_t out_shift,
     const int32_t out_activation_min,
     const int32_t out_activation_max,
-    const uint32_t block_size);
+    const int32_t block_size);
 
 riscv_cmsis_nn_status riscv_elementwise_mul_s16(
     const int16_t *input_1_vect,
@@ -860,7 +894,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s16(
     const int32_t out_shift,
     const int32_t out_activation_min,
     const int32_t out_activation_max,
-    const uint32_t block_size);
+    const int32_t block_size);
 ```
 
 ---
@@ -879,13 +913,13 @@ riscv_cmsis_nn_status riscv_nn_activation_s16(
     int16_t *output,
     const int32_t size,
     const int32_t left_shift,
-    const int16_t *lut);           // 查找表指针
+    const riscv_nn_activation_type type);  // RISCV_SIGMOID 或 RISCV_TANH
 ```
 
 **说明:**
 - `riscv_relu_q7()` / `riscv_relu_q15()`: 就地 ReLU，将负值置零
 - `riscv_relu6_s8()`: 就地 ReLU6，裁剪到 [0, 6] 量化范围
-- `riscv_nn_activation_s16()`: 通过查找表实现 Sigmoid 或 Tanh
+- `riscv_nn_activation_s16()`: 通过激活类型枚举实现 Sigmoid 或 Tanh
 
 ---
 
@@ -1019,18 +1053,21 @@ riscv_cmsis_nn_status riscv_lstm_unidirectional_s16(
 ```c
 riscv_cmsis_nn_status riscv_svdf_s8(
     const cmsis_nn_context *ctx,
+    const cmsis_nn_context *input_ctx,
+    const cmsis_nn_context *output_ctx,
     const cmsis_nn_svdf_params *svdf_params,
     const cmsis_nn_per_tensor_quant_params *input_quant_params,
     const cmsis_nn_per_tensor_quant_params *output_quant_params,
     const cmsis_nn_dims *input_dims,
     const int8_t *input_data,
+    const cmsis_nn_dims *state_dims,
+    int8_t *state_data,
     const cmsis_nn_dims *weights_feature_dims,
     const int8_t *weights_feature_data,
     const cmsis_nn_dims *weights_time_dims,
-    const int16_t *weights_time_data,
+    const int8_t *weights_time_data,
     const cmsis_nn_dims *bias_dims,
     const int32_t *bias_data,
-    int16_t *state_data,
     const cmsis_nn_dims *output_dims,
     int8_t *output_data);
 
@@ -1042,13 +1079,14 @@ riscv_cmsis_nn_status riscv_svdf_state_s16_s8(
     const cmsis_nn_per_tensor_quant_params *output_quant_params,
     const cmsis_nn_dims *input_dims,
     const int8_t *input_data,
+    const cmsis_nn_dims *state_dims,
+    int16_t *state_data,
     const cmsis_nn_dims *weights_feature_dims,
     const int8_t *weights_feature_data,
     const cmsis_nn_dims *weights_time_dims,
     const int16_t *weights_time_data,
     const cmsis_nn_dims *bias_dims,
     const int32_t *bias_data,
-    int16_t *state_data,
     const cmsis_nn_dims *output_dims,
     int8_t *output_data);
 
@@ -1066,10 +1104,10 @@ riscv_cmsis_nn_status riscv_batch_matmul_s8(
     const cmsis_nn_context *ctx,
     const cmsis_nn_bmm_params *bmm_params,
     const cmsis_nn_per_tensor_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,
-    const int8_t *input,
-    const cmsis_nn_dims *filter_dims,
-    const int8_t *filter,
+    const cmsis_nn_dims *input_lhs_dims,
+    const int8_t *input_lhs,
+    const cmsis_nn_dims *input_rhs_dims,
+    const int8_t *input_rhs,
     const cmsis_nn_dims *output_dims,
     int8_t *output);
 
@@ -1077,10 +1115,10 @@ riscv_cmsis_nn_status riscv_batch_matmul_s16(
     const cmsis_nn_context *ctx,
     const cmsis_nn_bmm_params *bmm_params,
     const cmsis_nn_per_tensor_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,
-    const int16_t *input,
-    const cmsis_nn_dims *filter_dims,
-    const int8_t *filter,
+    const cmsis_nn_dims *input_lhs_dims,
+    const int16_t *input_lhs,
+    const cmsis_nn_dims *input_rhs_dims,
+    const int16_t *input_rhs,
     const cmsis_nn_dims *output_dims,
     int16_t *output);
 ```
@@ -1117,8 +1155,7 @@ riscv_cmsis_nn_status riscv_pad_s8(
     const int8_t pad_value,
     const cmsis_nn_dims *input_size,
     const cmsis_nn_dims *pre_pad,          // 各维度前端填充量
-    const cmsis_nn_dims *post_pad,         // 各维度后端填充量
-    const cmsis_nn_dims *output_size);
+    const cmsis_nn_dims *post_pad);        // 各维度后端填充量
 ```
 
 ### 15.4 拼接
@@ -1177,21 +1214,21 @@ void riscv_concatenation_s8_w(
 ```c
 riscv_cmsis_nn_status riscv_minimum_s8(
     const cmsis_nn_context *ctx,
-    const int8_t *input_1,
-    const int8_t *input_2,
+    const int8_t *input_1_data,
     const cmsis_nn_dims *input_1_dims,
+    const int8_t *input_2_data,
     const cmsis_nn_dims *input_2_dims,
-    const cmsis_nn_dims *output_dims,
-    int8_t *output);
+    int8_t *output_data,
+    const cmsis_nn_dims *output_dims);
 
 riscv_cmsis_nn_status riscv_maximum_s8(
     const cmsis_nn_context *ctx,
-    const int8_t *input_1,
-    const int8_t *input_2,
+    const int8_t *input_1_data,
     const cmsis_nn_dims *input_1_dims,
+    const int8_t *input_2_data,
     const cmsis_nn_dims *input_2_dims,
-    const cmsis_nn_dims *output_dims,
-    int8_t *output);
+    int8_t *output_data,
+    const cmsis_nn_dims *output_dims);
 ```
 
 ---
@@ -1276,8 +1313,8 @@ int32_t buf_size = riscv_convolve_wrapper_s8_get_buffer_size(
 | `riscv_avgpool_s8` | 池化 | `riscv_cmsis_nn_status` |
 | `riscv_avgpool_s8_get_buffer_size` | 池化 | `int32_t` |
 | `riscv_avgpool_s8_get_buffer_size_dsp` | 池化 | `int32_t` |
-| `riscv_batch_matmul_s16` | 全连接 | `riscv_cmsis_nn_status` |
-| `riscv_batch_matmul_s8` | 全连接 | `riscv_cmsis_nn_status` |
+| `riscv_batch_matmul_s16` | 批量矩阵乘法 | `riscv_cmsis_nn_status` |
+| `riscv_batch_matmul_s8` | 批量矩阵乘法 | `riscv_cmsis_nn_status` |
 | `riscv_concatenation_s8_w` | 拼接 | `void` |
 | `riscv_concatenation_s8_x` | 拼接 | `void` |
 | `riscv_concatenation_s8_y` | 拼接 | `void` |

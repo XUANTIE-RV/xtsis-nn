@@ -1,11 +1,18 @@
 /*
- * SPDX-FileCopyrightText: Copyright 2024-2026 C-SKY Microsystems Co., Ltd. All rights reserved.
+ * Self-contained baremetal runtime for Xuantie FPGA (smartl) benchmarks.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * Differences vs Platform/d133cbs/retarget.c:
+ *   - Default UART base: 0x40015000  (smartl DW_UART0_BASE, see rtos_sdk
+ *                                     components/chip_riscv_dummy/include/soc.h)
+ *   - No explicit CMU clock gating: the smartl FPGA bitstream brings UART0
+ *     up enabled by default.  rtos_sdk's board_uart_init() also performs no
+ *     clock-enable sequence on this board.
+ *   - Baud divisor: uart_clk(20MHz) / (16 * 115200) ~= 11
  *
- * Self-contained baremetal runtime for -nostdlib builds.
- * Replaces newlib entirely — provides printf, malloc, memset, memcpy, etc.
- * UART address configurable via -DBENCH_UART_BASE=0x40015000.
+ * Provides: printf / puts / putchar
+ *           malloc / free / calloc / realloc  (bump allocator)
+ *           memset / memcpy / memmove / memcmp / strlen
+ *           _exit / abort
  */
 
 #include <stdint.h>
@@ -17,7 +24,7 @@
  * ================================================================ */
 
 #ifndef BENCH_UART_BASE
-#define BENCH_UART_BASE 0x40015000
+#define BENCH_UART_BASE 0x40015000UL    /* smartl DW_UART0 */
 #endif
 
 #define UART_REG(off) (*(volatile uint32_t *)((uintptr_t)BENCH_UART_BASE + (off)))
@@ -31,57 +38,35 @@
 
 static int _uart_ready = 0;
 
-/*
- * D133CBS CMU (Clock Management Unit) register for UART0.
- * CMU_BASE = 0x18020000, CLK_UART0 offset = 0x0840.
- * Bit  8: MOD_CLK_EN  (module clock enable)
- * Bit 12: MOD_BUS_EN  (bus gate enable)
- * Bit 13: MOD_RSTN    (deassert reset, active-high)
- */
-#define CMU_UART0_REG (*(volatile uint32_t *)0x18020840UL)
-
-static void _delay(volatile int n) { while (n-- > 0) ; }
-
-static void uart_clk_enable(void)
-{
-    uint32_t val = CMU_UART0_REG;
-    val |= (1 << 8) | (1 << 12); /* clock enable + bus gate */
-    CMU_UART0_REG = val;
-    _delay(1000);
-    val |= (1 << 13); /* deassert reset */
-    CMU_UART0_REG = val;
-    _delay(1000);
-}
-
 static void uart_init(void)
 {
     if (_uart_ready)
         return;
-    uart_clk_enable();
+
+    /* No CMU clock gating: bitstream already enables UART0. */
+
     UART_IER = 0;
-    UART_LCR = 0x80; /* DLAB=1 */
-    /* Baud divisor: uart_clk(48MHz) / (16 * BAUD). Override with -DBENCH_UART_DIVISOR=N */
+    UART_LCR = 0x80;                    /* DLAB=1, expose divisor regs */
 #ifndef BENCH_UART_DIVISOR
-#define BENCH_UART_DIVISOR 26 /* 48MHz / (16 * 115200) ≈ 26 */
+#define BENCH_UART_DIVISOR 11           /* 20MHz / (16 * 115200) ~= 11 */
 #endif
-    UART_DLL = BENCH_UART_DIVISOR;
-    UART_DLH = 0;
-    UART_LCR = 0x03; /* 8N1, DLAB=0 */
-    UART_FCR = 0x07; /* enable + reset FIFOs */
+    UART_DLL = BENCH_UART_DIVISOR & 0xff;
+    UART_DLH = (BENCH_UART_DIVISOR >> 8) & 0xff;
+    UART_LCR = 0x03;                    /* 8N1, DLAB=0 */
+    UART_FCR = 0x07;                    /* enable + reset FIFOs */
     _uart_ready = 1;
 }
 
 static void uart_putc(int c)
 {
-    while (!(UART_LSR & (1 << 5)))
+    while (!(UART_LSR & (1 << 5)))      /* wait THR empty */
         ;
     UART_THR = (uint32_t)(uint8_t)c;
 }
 
 static void uart_puts(const char *s)
 {
-    while (*s)
-    {
+    while (*s) {
         if (*s == '\n')
             uart_putc('\r');
         uart_putc(*s++);
@@ -89,7 +74,7 @@ static void uart_puts(const char *s)
 }
 
 /* ================================================================
- *  Lightweight printf  (%s %d %u %lu %ld %x %% supported)
+ *  Lightweight printf  (%s %d %u %lu %ld %lx %x %% supported)
  * ================================================================ */
 
 static void _put_uint(uint32_t v)
@@ -123,18 +108,16 @@ int printf(const char *fmt, ...)
     va_list ap;
     va_start(ap, fmt);
 
-    for (; *fmt; fmt++)
-    {
+    for (; *fmt; fmt++) {
         if (*fmt != '%') {
             if (*fmt == '\n') uart_putc('\r');
             uart_putc(*fmt);
             continue;
         }
         fmt++;
-        switch (*fmt)
-        {
+        switch (*fmt) {
         case 's': { const char *s = va_arg(ap, const char *);
-                     uart_puts(s ? s : "(null)"); break; }
+                    uart_puts(s ? s : "(null)"); break; }
         case 'd': _put_int(va_arg(ap, int32_t)); break;
         case 'u': _put_uint(va_arg(ap, uint32_t)); break;
         case 'x': _put_hex(va_arg(ap, uint32_t)); break;
@@ -169,7 +152,7 @@ int putchar(int c)
 }
 
 /* ================================================================
- *  malloc / free  (bump allocator, sufficient for benchmarks)
+ *  malloc / free  (bump allocator)
  * ================================================================ */
 
 extern char __heap_start;
@@ -179,7 +162,7 @@ static char *_brk = 0;
 void *malloc(size_t size)
 {
     if (!_brk) _brk = &__heap_start;
-    size = (size + 7) & ~(size_t)7; /* align 8 */
+    size = (size + 7) & ~(size_t)7;     /* align 8 */
     if (size == 0) size = 8;
     if (_brk + size > &__heap_end) return (void *)0;
     void *p = _brk;
@@ -187,31 +170,23 @@ void *malloc(size_t size)
     return p;
 }
 
-void free(void *ptr)
-{
-    (void)ptr; /* bump allocator — no reclaim */
-}
+void free(void *ptr) { (void)ptr; }     /* bump allocator: no reclaim */
 
 void *calloc(size_t n, size_t size)
 {
     size_t total = n * size;
     void *p = malloc(total);
-    if (p)
-    {
+    if (p) {
         uint8_t *d = (uint8_t *)p;
         for (size_t i = 0; i < total; i++) d[i] = 0;
     }
     return p;
 }
 
-void *realloc(void *ptr, size_t size)
-{
-    (void)ptr;
-    return malloc(size);
-}
+void *realloc(void *ptr, size_t size) { (void)ptr; return malloc(size); }
 
 /* ================================================================
- *  memset / memcpy / memmove / strlen
+ *  mem / str helpers
  * ================================================================ */
 
 void *memset(void *s, int c, size_t n)
@@ -238,6 +213,17 @@ void *memmove(void *dest, const void *src, size_t n)
     return dest;
 }
 
+int memcmp(const void *s1, const void *s2, size_t n)
+{
+    const uint8_t *a = (const uint8_t *)s1;
+    const uint8_t *b = (const uint8_t *)s2;
+    while (n--) {
+        if (*a != *b) return *a - *b;
+        a++; b++;
+    }
+    return 0;
+}
+
 size_t strlen(const char *s)
 {
     const char *p = s;
@@ -245,29 +231,9 @@ size_t strlen(const char *s)
     return (size_t)(p - s);
 }
 
-int memcmp(const void *s1, const void *s2, size_t n)
-{
-    const uint8_t *a = (const uint8_t *)s1;
-    const uint8_t *b = (const uint8_t *)s2;
-    while (n--)
-    {
-        if (*a != *b) return *a - *b;
-        a++; b++;
-    }
-    return 0;
-}
-
 /* ================================================================
- *  _exit
+ *  exit / abort
  * ================================================================ */
 
-void _exit(int status)
-{
-    (void)status;
-    while (1) ;
-}
-
-void abort(void)
-{
-    _exit(1);
-}
+void _exit(int status) { (void)status; while (1) ; }
+void abort(void)       { _exit(1); }

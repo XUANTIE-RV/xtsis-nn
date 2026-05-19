@@ -69,8 +69,8 @@ CMSIS-NN/
 │       │   ├── TestData/           # 自动生成的测试数据 (.h)
 │       │   └── Common/             # 共享测试工具
 │       ├── Unity/                  # Unity v2.5.0 测试框架
-│       ├── generate_test_data.py   # 测试数据生成脚本
-│       └── *.py                    # 各模块测试配置脚本
+│
+│ 
 │
 └── docs/                       # 项目文档
     ├── architecture.md             # 架构文档 (本文件)
@@ -161,7 +161,7 @@ CMakeLists.txt (顶层)
 ├── 设置编译优化级别 (-Ofast)
 ├── 导出 Include/ 为公共头文件路径
 └── Source/CMakeLists.txt (模块层)
-    ├── 定义 12 个可选功能模块开关 (默认全部开启)
+    ├── 定义 13 个可选功能模块开关 (默认全部开启)
     ├── 添加 CMSIS-Core 头文件依赖
     └── 各功能目录/CMakeLists.txt (文件层)
         └── 使用 file(GLOB) 收集 .c 源文件
@@ -242,12 +242,14 @@ void riscv_some_function(...)
 
 ### 5.2 DSP 宏自动检测
 
-编译器检测机制定义在 `Include/Internal/riscv_nn_compiler.h` 中：
+编译器检测机制定义在 `Include/riscv_nn_math_types.h` 中：
 
 ```c
 // 自动检测 RISC-V P 扩展支持
-#if defined(__riscv_dsp) || defined(__riscv_p) || defined(__riscv_zpn)
-#define RISCV_MATH_DSP 1
+#if defined(__riscv) && (defined(__riscv_dsp) || defined(__riscv_p) || defined(__riscv_zpn))
+    #ifndef RISCV_MATH_DSP
+        #define RISCV_MATH_DSP 1
+    #endif
 #endif
 ```
 
@@ -275,7 +277,7 @@ void riscv_some_function(...)
 
 ### 5.4 DSP 优化覆盖
 
-约 42% 的源文件 (48/113) 包含 DSP 优化路径。优化主要集中在：
+约 43% 的源文件 (49/113) 包含 DSP 优化路径。优化主要集中在：
 
 - **矩阵乘法内核** (`riscv_nn_mat_mult_*`, `riscv_nn_vec_mat_mult_*`): 使用双路 MAC 指令实现 2 倍吞吐
 - **卷积运算** (`riscv_convolve_*`, `riscv_depthwise_conv_*`): im2col + DSP 加速 GEMM
@@ -380,8 +382,6 @@ Tests/UnitTest/
 │   │       └── TestRunner/
 │   │           └── unity_test_riscv_<op>_runner.c  # 自动生成的测试运行器
 │   └── TestData/            # 预生成的测试向量 (.h)
-├── generate_test_data.py    # TensorFlow 模型生成测试数据
-└── *_settings.py            # 各模块测试参数配置
 ```
 
 ### 8.2 测试执行方式
@@ -397,7 +397,7 @@ Tests/UnitTest/
 
 ### 8.3 测试覆盖
 
-当前共 58 个 `test_riscv_*` 测试目录，覆盖所有算子类别：
+当前共 59 个 `test_riscv_*` 测试目录，覆盖所有算子类别：
 
 - 卷积: convolve_s4, convolve_s8, convolve_s16, convolve_1x1_s8_fast, convolve_1_x_n_s8, ...
 - 深度卷积: depthwise_conv_s8, depthwise_conv_s16, depthwise_conv_3x3_s8, ...
@@ -407,14 +407,6 @@ Tests/UnitTest/
 - 逐元素: elementwise_add_s8, elementwise_add_s16, elementwise_mul_s8, ...
 - 其他: softmax_s8, softmax_s16, lstm_unidirectional_s8, svdf_s8, pad_s8, ...
 
-### 8.4 添加新测试
-
-1. 创建 `Tests/UnitTest/TestCases/test_riscv_<op>/` 目录
-2. 编写 `test_riscv_<op>.c` 测试文件
-3. 添加 `Unity/unity_test_riscv_<op>.c` 注册入口
-4. 添加 `Unity/TestRunner/unity_test_riscv_<op>_runner.c` 运行器
-5. 添加 `CMakeLists.txt` 定义构建目标
-6. 在 `Tests/UnitTest/CMakeLists.txt` 中添加 `add_subdirectory(TestCases/test_riscv_<op>)`
 
 ---
 
