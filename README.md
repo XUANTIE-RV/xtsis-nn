@@ -1,6 +1,6 @@
-# CMSIS-NN for RISC-V
+# ennl
 
-CMSIS-NN for RISC-V is a port of the ARM CMSIS-NN efficient neural network kernel library,
+ennl is a RISC-V port of the ARM CMSIS-NN efficient neural network kernel library,
 optimized for RISC-V processors with P extension (zpn v0.9.4) DSP instructions.
 Verified on Xuantie e907 core.
 
@@ -85,7 +85,7 @@ The output `libcmsis-nn.a` can be linked into your RTOS project.
 > avoids the need for linker scripts, startup code, and UART drivers, making it easy
 > to verify operator correctness in any development environment. The test binaries are
 > not RTOS-style bare-metal ELFs — they behave like Linux executables solely for the
-> purpose of functional verification. The cmsis-nn library itself has no OS dependency
+> purpose of functional verification. The ennl library itself has no OS dependency
 > and can be linked into any RTOS or bare-metal project.
 ### Additional Prerequisites for Testing
 
