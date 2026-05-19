@@ -20,13 +20,13 @@ cmake_minimum_required(VERSION 3.15.6)
 
 project(ennl_benchmarks VERSION 0.0.1 LANGUAGES C ASM)
 
-set(ENNL_PATH "</path/to/CMSIS>" CACHE PATH "Path to CMSIS.")
+set(ENNL_PATH "</path/to/ennl>" CACHE PATH "Path to ennl repository root.")
 
 add_compile_options(-fomit-frame-pointer
                     -Wno-redundant-decls)
 
-if (${ENNL_PATH} STREQUAL "</path/to/CMSIS>")
-  message(FATAL_ERROR "ENNL_PATH not set. Did you provide -DENNL_PATH=<path/to/CMSIS>?")
+if (${ENNL_PATH} STREQUAL "</path/to/ennl>")
+  message(FATAL_ERROR "ENNL_PATH not set. Did you provide -DENNL_PATH=<path/to/ennl>?")
 endif()
 
 # ---- RTOS/Baremetal build option ----
