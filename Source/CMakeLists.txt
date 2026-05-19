@@ -41,9 +41,6 @@ option(NNSUPPORT            "NN Support"            ON)
 
 list(APPEND CMAKE_MODULE_PATH Source)
 
-# There is a dependency to CMSIS-Core.
-target_include_directories(ennl PUBLIC "${ROOT}/CMSIS/Core/Include")
-
 if (BASICMATHSNN)
   add_subdirectory(BasicMathFunctions)
 endif()

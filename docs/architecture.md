@@ -162,7 +162,6 @@ CMakeLists.txt (顶层)
 ├── 导出 Include/ 为公共头文件路径
 └── Source/CMakeLists.txt (模块层)
     ├── 定义 13 个可选功能模块开关 (默认全部开启)
-    ├── 添加 CMSIS-Core 头文件依赖
     └── 各功能目录/CMakeLists.txt (文件层)
         └── 使用 file(GLOB) 收集 .c 源文件
 ```
