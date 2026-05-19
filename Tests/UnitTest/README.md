@@ -1,6 +1,6 @@
-# Unit Tests for CMSIS-NN (RISC-V)
+# Unit Tests for ennl (RISC-V)
 
-Unit test CMSIS-NN functions using QEMU user-mode emulation on RISC-V.
+Unit test ennl functions using QEMU user-mode emulation on RISC-V.
 
 The [Unity test framework](http://www.throwtheswitch.org/unity) is used for running the actual unit tests.
 

@@ -1,6 +1,6 @@
-# CMSIS-NN Benchmark
+# ennl Benchmark
 
-Performance benchmark suite for CMSIS-NN operators on RISC-V (E907). Runs on real hardware via GDB remote debug, comparing DSP (P extension) and non-DSP paths.
+Performance benchmark suite for ennl operators on RISC-V (E907). Runs on real hardware via GDB remote debug, comparing DSP (P extension) and non-DSP paths.
 
 ## Directory Structure
 
@@ -131,7 +131,7 @@ cmake -S . -B build-fpga-dsp \
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `CMSIS_PATH` | (required) | Path to CMSIS-NN repository root |
+| `CMSIS_PATH` | (required) | Path to ennl repository root |
 | `BUILD_RTOS` | OFF | ON = baremetal ELF (links startup + retarget); OFF = static linking |
 | `CPU` | e907fdp | Passed to `-mcpu=`, controls P extension enablement |
 | `PLATFORM_DIR` | Platform/D133CBS | Board support directory (startup.S, linker.ld, retarget.c) |
