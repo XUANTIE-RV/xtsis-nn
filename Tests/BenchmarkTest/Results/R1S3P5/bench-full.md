@@ -1,4 +1,4 @@
-# CMSIS-NN Benchmark — R1S3P5 FPGA 全量测试数据
+# ennl Benchmark — R1S3P5 FPGA 全量测试数据
 
 
 ## 一、测试环境

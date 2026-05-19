@@ -1,4 +1,4 @@
-# CMSIS-NN Benchmark — 全量测试数据
+# ennl Benchmark — 全量测试数据
 
 ## 一、测试环境
 

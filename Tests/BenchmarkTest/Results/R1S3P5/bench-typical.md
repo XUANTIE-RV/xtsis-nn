@@ -1,4 +1,4 @@
-# CMSIS-NN Benchmark — R1S3P5 FPGA 典型形态测试数据（Typical）
+# ennl Benchmark — R1S3P5 FPGA 典型形态测试数据（Typical）
 
 
 ## 一、测试环境

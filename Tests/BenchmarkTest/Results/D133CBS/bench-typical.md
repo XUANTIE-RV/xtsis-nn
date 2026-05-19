@@ -1,4 +1,4 @@
-# CMSIS-NN Benchmark — 典型形态测试数据（Typical）
+# ennl Benchmark — 典型形态测试数据（Typical）
 
 ## 一、测试环境
 
