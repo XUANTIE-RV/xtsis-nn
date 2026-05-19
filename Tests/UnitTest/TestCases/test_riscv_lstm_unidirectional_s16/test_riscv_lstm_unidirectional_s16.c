@@ -37,7 +37,7 @@ int16_t buffer3[LARGEST_BUFFER_SIZE];
 void lstm_1_s16(void)
 {
     int16_t output[LSTM_1_S16_BATCH_SIZE * LSTM_1_S16_TIME_STEPS * LSTM_1_S16_HIDDEN_SIZE] = {0};
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     const int16_t *output_ref = &lstm_1_s16_output[0];
     const int32_t output_ref_size = LSTM_1_S16_BATCH_SIZE * LSTM_1_S16_TIME_STEPS * LSTM_1_S16_HIDDEN_SIZE;
 
@@ -183,7 +183,7 @@ void lstm_1_s16(void)
 void lstm_2_s16(void)
 {
     int16_t output[LSTM_2_S16_BATCH_SIZE * LSTM_2_S16_TIME_STEPS * LSTM_2_S16_HIDDEN_SIZE] = {0};
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     const int16_t *output_ref = &lstm_2_s16_output[0];
     const int32_t output_ref_size = LSTM_2_S16_BATCH_SIZE * LSTM_2_S16_TIME_STEPS * LSTM_2_S16_HIDDEN_SIZE;
 
@@ -330,7 +330,7 @@ void lstm_one_time_step_s16(void)
 {
     int16_t output[LSTM_ONE_TIME_STEP_S16_BATCH_SIZE * LSTM_ONE_TIME_STEP_S16_TIME_STEPS *
                    LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE] = {0};
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     const int16_t *output_ref = &lstm_one_time_step_s16_output[0];
     const int32_t output_ref_size =
         LSTM_ONE_TIME_STEP_S16_BATCH_SIZE * LSTM_ONE_TIME_STEP_S16_TIME_STEPS * LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE;

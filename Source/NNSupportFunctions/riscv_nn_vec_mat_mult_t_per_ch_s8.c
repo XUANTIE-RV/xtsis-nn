@@ -524,7 +524,7 @@ riscv_ennl_status riscv_nn_vec_mat_mult_t_per_ch_s8(const int8_t *lhs,
         }
 #endif
     }
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

@@ -76,7 +76,7 @@ void minimum_scalar_1_int8(void)
     }
 
     int dst_size = MINIMUM_SCALAR_1_INT8_DST_SIZE;
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, output_ref_data, dst_size));
 }
 
@@ -124,7 +124,7 @@ void minimum_scalar_2_int8(void)
     }
 
     int dst_size = MINIMUM_SCALAR_2_INT8_DST_SIZE;
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, output_ref_data, dst_size));
 }
 
@@ -171,7 +171,7 @@ void minimum_no_broadcast_int8(void)
     }
 
     int dst_size = MINIMUM_NO_BROADCAST_INT8_DST_SIZE;
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, output_ref_data, dst_size));
 }
 
@@ -218,7 +218,7 @@ void minimum_broadcast_batch_int8(void)
     }
 
     int dst_size = MINIMUM_BROADCAST_BATCH_INT8_DST_SIZE;
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, output_ref_data, dst_size));
 }
 
@@ -265,7 +265,7 @@ void minimum_broadcast_height_int8(void)
     }
 
     int dst_size = MINIMUM_BROADCAST_HEIGHT_INT8_DST_SIZE;
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, output_ref_data, dst_size));
 }
 
@@ -313,7 +313,7 @@ void minimum_broadcast_width_int8(void)
     }
 
     int dst_size = MINIMUM_BROADCAST_WIDTH_INT8_DST_SIZE;
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, output_ref_data, dst_size));
 }
 
@@ -361,6 +361,6 @@ void minimum_broadcast_ch_int8(void)
     }
 
     int dst_size = MINIMUM_BROADCAST_CH_INT8_DST_SIZE;
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, output_ref_data, dst_size));
 }

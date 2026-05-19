@@ -29,7 +29,7 @@
 
 void reverse_transpose_conv_1_riscv_transpose_conv_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[REVERSE_TRANSPOSE_CONV_1_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -120,7 +120,7 @@ void reverse_transpose_conv_1_riscv_transpose_conv_s8(void)
 
 void reverse_transpose_conv_2_riscv_transpose_conv_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[REVERSE_TRANSPOSE_CONV_2_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -210,7 +210,7 @@ void reverse_transpose_conv_2_riscv_transpose_conv_s8(void)
 
 void reverse_transpose_conv_3_riscv_transpose_conv_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[REVERSE_TRANSPOSE_CONV_3_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -300,7 +300,7 @@ void reverse_transpose_conv_3_riscv_transpose_conv_s8(void)
 
 void reverse_transpose_conv_4_riscv_transpose_conv_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[REVERSE_TRANSPOSE_CONV_4_DST_SIZE] = {0};
 
     ennl_context ctx;

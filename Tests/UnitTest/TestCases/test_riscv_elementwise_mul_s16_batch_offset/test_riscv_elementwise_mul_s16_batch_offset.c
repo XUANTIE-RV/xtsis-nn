@@ -33,7 +33,7 @@ static const int16_t mul_s16_batch_offset_strided_output_ref[] = {2,   -3,  4,  
 
 void basic_riscv_elementwise_mul_s16_batch_offset(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[sizeof(mul_s16_batch_offset_output_ref) / sizeof(mul_s16_batch_offset_output_ref[0])] = {0};
 
     const riscv_ennl_status result = riscv_elementwise_mul_s16_batch_offset(mul_s16_batch_offset_input1,
@@ -54,7 +54,7 @@ void basic_riscv_elementwise_mul_s16_batch_offset(void)
 
 void strided_riscv_elementwise_mul_s16_batch_offset(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[sizeof(mul_s16_batch_offset_strided_output_ref) /
                    sizeof(mul_s16_batch_offset_strided_output_ref[0])] = {0};
 

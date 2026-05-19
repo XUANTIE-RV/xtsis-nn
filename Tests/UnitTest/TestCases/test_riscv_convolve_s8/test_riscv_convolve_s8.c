@@ -39,7 +39,7 @@
 
 void basic_riscv_convolve_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[BASIC_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -135,7 +135,7 @@ void basic_riscv_convolve_s8(void)
 
 void stride2pad1_riscv_convolve_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[STRIDE2PAD1_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -230,7 +230,7 @@ void stride2pad1_riscv_convolve_s8(void)
 
 void conv_2_riscv_convolve_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[CONV_2_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -325,7 +325,7 @@ void conv_2_riscv_convolve_s8(void)
 
 void conv_3_riscv_convolve_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[CONV_3_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -420,7 +420,7 @@ void conv_3_riscv_convolve_s8(void)
 
 void conv_4_riscv_convolve_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[CONV_4_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -575,7 +575,7 @@ void conv_out_activation_riscv_convolve_s8(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, output_ref, output_ref_size));
 }
 
@@ -591,7 +591,7 @@ void conv_2x2_dilation_riscv_convolve_s8(void)
     ennl_dims bias_dims;
     ennl_dims output_dims;
 
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     const int32_t *bias_data = conv_2x2_dilation_biases;
     const int8_t *kernel_data = conv_2x2_dilation_weights;
     const int8_t *input_data = conv_2x2_dilation_input;
@@ -691,7 +691,7 @@ void conv_2x2_dilation_5x5_input_riscv_convolve_s8(void)
     const int8_t *input_data = conv_2x2_dilation_5x5_input_input;
     const int8_t *output_ref = conv_2x2_dilation_5x5_input_output_ref;
     const int32_t output_ref_size = CONV_2X2_DILATION_5X5_INPUT_DST_SIZE;
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
 
     input_dims.n = CONV_2X2_DILATION_5X5_INPUT_INPUT_BATCHES;
     input_dims.w = CONV_2X2_DILATION_5X5_INPUT_INPUT_W;
@@ -784,7 +784,7 @@ void conv_3x3_dilation_5x5_input_riscv_convolve_s8(void)
     const int8_t *input_data = conv_3x3_dilation_5x5_input_input;
     const int8_t *output_ref = conv_3x3_dilation_5x5_input_output_ref;
     const int32_t output_ref_size = CONV_3X3_DILATION_5X5_INPUT_DST_SIZE;
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
 
     input_dims.n = CONV_3X3_DILATION_5X5_INPUT_INPUT_BATCHES;
     input_dims.w = CONV_3X3_DILATION_5X5_INPUT_INPUT_W;
@@ -877,7 +877,7 @@ void conv_2x3_dilation_riscv_convolve_s8(void)
     const int8_t *input_data = conv_2x3_dilation_input;
     const int8_t *output_ref = conv_2x3_dilation_output_ref;
     const int32_t output_ref_size = CONV_2X3_DILATION_DST_SIZE;
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
 
     input_dims.n = CONV_2X3_DILATION_INPUT_BATCHES;
     input_dims.w = CONV_2X3_DILATION_INPUT_W;
@@ -970,7 +970,7 @@ void conv_3x2_dilation_riscv_convolve_s8(void)
     const int8_t *input_data = conv_3x2_dilation_input;
     const int8_t *output_ref = conv_3x2_dilation_output_ref;
     const int32_t output_ref_size = CONV_3X2_DILATION_DST_SIZE;
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
 
     input_dims.n = CONV_3X2_DILATION_INPUT_BATCHES;
     input_dims.w = CONV_3X2_DILATION_INPUT_W;
@@ -1063,7 +1063,7 @@ void conv_dilation_golden_riscv_convolve_s8(void)
     const int8_t *input_data = conv_dilation_golden_input;
     const int8_t *output_ref = conv_dilation_golden_output_ref;
     const int32_t output_ref_size = CONV_DILATION_GOLDEN_DST_SIZE;
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
 
     input_dims.n = CONV_DILATION_GOLDEN_INPUT_BATCHES;
     input_dims.w = CONV_DILATION_GOLDEN_INPUT_W;
@@ -1141,7 +1141,7 @@ void conv_dilation_golden_riscv_convolve_s8(void)
 
 void conv_5_riscv_convolve_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[CONV_5_DST_SIZE] = {0};
 
     ennl_context ctx;

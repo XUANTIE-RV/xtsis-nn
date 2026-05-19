@@ -64,7 +64,7 @@ riscv_ennl_status riscv_convolve_s4(const ennl_context *ctx,
 
     if (ctx->buf == NULL)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
     int16_t *buffer_a = (int16_t *)ctx->buf;
 
@@ -338,7 +338,7 @@ riscv_ennl_status riscv_convolve_s4(const ennl_context *ctx,
             output_data += (output_x * output_y * output_ch);
         }
 
-        return RISCV_CMSIS_NN_SUCCESS;
+        return RISCV_ENNL_SUCCESS;
     }
     else if ((rhs_cols & 1) == 0)
     {
@@ -605,7 +605,7 @@ riscv_ennl_status riscv_convolve_s4(const ennl_context *ctx,
             output_data += (output_x * output_y * output_ch);
         }
 
-        return RISCV_CMSIS_NN_SUCCESS;
+        return RISCV_ENNL_SUCCESS;
     }
     else
     {
@@ -999,7 +999,7 @@ riscv_ennl_status riscv_convolve_s4(const ennl_context *ctx,
             output_data += (output_x * output_y * output_ch);
         }
 
-        return RISCV_CMSIS_NN_SUCCESS;
+        return RISCV_ENNL_SUCCESS;
     }
 #endif
 
@@ -1063,7 +1063,7 @@ riscv_ennl_status riscv_convolve_s4(const ennl_context *ctx,
 
             if (out == NULL)
             {
-                return RISCV_CMSIS_NN_NO_IMPL_ERROR;
+                return RISCV_ENNL_NO_IMPL_ERROR;
             }
         }
 
@@ -1150,7 +1150,7 @@ riscv_ennl_status riscv_convolve_s4(const ennl_context *ctx,
     }
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

@@ -87,7 +87,7 @@ static riscv_ennl_status riscv_transpose_s8_nhcw(const int8_t *input,
         output_n += out_strides[0];
     }
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 static riscv_ennl_status riscv_transpose_s8_default(const int8_t *input,
@@ -121,7 +121,7 @@ static riscv_ennl_status riscv_transpose_s8_default(const int8_t *input,
         }
     }
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /*
@@ -155,7 +155,7 @@ riscv_ennl_status riscv_transpose_s8(const int8_t *input,
     {
         riscv_memcpy_s8(output, input, input_dims->n);
 
-        return RISCV_CMSIS_NN_SUCCESS;
+        return RISCV_ENNL_SUCCESS;
     }
     else if (transpose_params->num_dims == 2)
     {
@@ -174,7 +174,7 @@ riscv_ennl_status riscv_transpose_s8(const int8_t *input,
 
         if (perm[0] > 2 || perm[1] > 2 || perm[2] > 2)
         {
-            return RISCV_CMSIS_NN_ARG_ERROR;
+            return RISCV_ENNL_ARG_ERROR;
         }
 
         out_strides[0] = 0;
@@ -187,7 +187,7 @@ riscv_ennl_status riscv_transpose_s8(const int8_t *input,
 
     if (perm[0] > 3 || perm[1] > 3 || perm[2] > 3 || perm[3] > 3)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
     out_strides[perm[0]] = output_dims->h * output_dims->w * output_dims->c;

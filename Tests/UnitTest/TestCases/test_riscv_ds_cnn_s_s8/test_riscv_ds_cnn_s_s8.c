@@ -117,7 +117,7 @@ void ds_cnn_s_s8_inference(void)
     /* Test for a complete int8 DS_CNN_S keyword spotting network from https://github.com/ARM-software/ML-zoo &
      * Tag: 22.02 */
     ennl_context ctx;
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
 
     ctx.size = ds_cnn_s_s8_get_buffer_size();
     ctx.buf = malloc(ctx.size);

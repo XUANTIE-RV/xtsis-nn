@@ -30,7 +30,7 @@
 
 void avgpooling_riscv_avgpool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[AVGPOOLING_OUTPUT_W * AVGPOOLING_OUTPUT_H * AVGPOOLING_BATCH_SIZE * AVGPOOLING_OUTPUT_C] = {0};
 
     ennl_context ctx;
@@ -79,7 +79,7 @@ void avgpooling_riscv_avgpool_s8(void)
 
 void avgpooling_1_riscv_avgpool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[AVGPOOLING_1_OUTPUT_W * AVGPOOLING_1_OUTPUT_H * AVGPOOLING_1_BATCH_SIZE * AVGPOOLING_1_OUTPUT_C] = {
         0};
 
@@ -129,7 +129,7 @@ void avgpooling_1_riscv_avgpool_s8(void)
 
 void avgpooling_2_riscv_avgpool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[AVGPOOLING_2_OUTPUT_W * AVGPOOLING_2_OUTPUT_H * AVGPOOLING_2_BATCH_SIZE * AVGPOOLING_2_OUTPUT_C] = {
         0};
 
@@ -179,7 +179,7 @@ void avgpooling_2_riscv_avgpool_s8(void)
 
 void avgpooling_3_riscv_avgpool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[AVGPOOLING_3_OUTPUT_W * AVGPOOLING_3_OUTPUT_H * AVGPOOLING_3_BATCH_SIZE * AVGPOOLING_3_OUTPUT_C] = {
         0};
 
@@ -229,7 +229,7 @@ void avgpooling_3_riscv_avgpool_s8(void)
 
 void avgpooling_4_riscv_avgpool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[AVGPOOLING_4_OUTPUT_W * AVGPOOLING_4_OUTPUT_H * AVGPOOLING_4_BATCH_SIZE * AVGPOOLING_4_OUTPUT_C] = {
         0};
 
@@ -279,7 +279,7 @@ void avgpooling_4_riscv_avgpool_s8(void)
 
 void avgpooling_5_riscv_avgpool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[AVGPOOLING_5_OUTPUT_W * AVGPOOLING_5_OUTPUT_H * AVGPOOLING_5_BATCH_SIZE * AVGPOOLING_5_OUTPUT_C] = {
         0};
 
@@ -340,7 +340,7 @@ void buffer_size_dsp_riscv_avgpool_s8(void)
 
 void avgpooling_param_fail_riscv_avgpool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_ARG_ERROR;
+    const riscv_ennl_status expected = RISCV_ENNL_ARG_ERROR;
     int8_t output[AVGPOOLING_5_OUTPUT_W * AVGPOOLING_5_OUTPUT_H * AVGPOOLING_5_BATCH_SIZE * AVGPOOLING_5_OUTPUT_C] = {
         0};
 

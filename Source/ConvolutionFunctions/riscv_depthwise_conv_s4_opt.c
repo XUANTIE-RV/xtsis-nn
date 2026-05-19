@@ -69,12 +69,12 @@ riscv_ennl_status riscv_depthwise_conv_s4_opt(const ennl_context *ctx,
     /* Check depth multiplier is 1 */
     if (input_ch != output_ch)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
     if (ctx->buf == NULL)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
     const int32_t input_x = input_dims->w;
@@ -651,7 +651,7 @@ riscv_ennl_status riscv_depthwise_conv_s4_opt(const ennl_context *ctx,
 #endif /* RISCV_MATH_DSP */
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

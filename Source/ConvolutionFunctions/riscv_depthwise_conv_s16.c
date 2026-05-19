@@ -517,7 +517,7 @@ riscv_ennl_status riscv_depthwise_conv_s16(const ennl_context *ctx,
             input += input_x * input_y * input_ch;
         }
 
-        return RISCV_CMSIS_NN_SUCCESS;
+        return RISCV_ENNL_SUCCESS;
     }
 #else
     (void)ctx;
@@ -548,7 +548,7 @@ riscv_ennl_status riscv_depthwise_conv_s16(const ennl_context *ctx,
                                    dilation_y);
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

@@ -71,8 +71,8 @@ riscv_ennl_status riscv_nn_mat_mult_nt_t_s16(const int16_t *lhs,
     (void)rhs_rows;
     (void)rhs_cols;
 
-    return RISCV_CMSIS_NN_NO_IMPL_ERROR;
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_NO_IMPL_ERROR;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

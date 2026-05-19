@@ -92,13 +92,13 @@ riscv_ennl_status riscv_svdf_s8(const ennl_context *ctx,
 
     if (input_ctx->buf == NULL)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
     int32_t *buffer_a = (int32_t *)input_ctx->buf;
 
     if (output_ctx->buf == NULL)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
     int32_t *buffer_b = (int32_t *)output_ctx->buf;
 
@@ -133,7 +133,7 @@ riscv_ennl_status riscv_svdf_s8(const ennl_context *ctx,
                                                            time_batches,
                                                            0);
 
-        if (res != RISCV_CMSIS_NN_SUCCESS)
+        if (res != RISCV_ENNL_SUCCESS)
         {
             return res;
         }
@@ -226,7 +226,7 @@ riscv_ennl_status riscv_svdf_s8(const ennl_context *ctx,
             riscv_nn_requantize(buffer_b[i], multiplier_out, shift_2) + zp_out, out_activation_max, out_activation_min);
     }
 
-    return (RISCV_CMSIS_NN_SUCCESS);
+    return (RISCV_ENNL_SUCCESS);
 }
 
 /**

@@ -33,7 +33,7 @@ static const int8_t mul_s16_s8_batch_output_ref[] = {2,  -3, 4,  -5, 77, 77, 77,
 
 void basic_riscv_elementwise_mul_s16_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[sizeof(mul_s16_s8_output_ref) / sizeof(mul_s16_s8_output_ref[0])] = {0};
 
     const riscv_ennl_status result = riscv_elementwise_mul_s16_s8(mul_s16_s8_input1,
@@ -52,7 +52,7 @@ void basic_riscv_elementwise_mul_s16_s8(void)
 
 void batch_offset_riscv_elementwise_mul_s16_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[sizeof(mul_s16_s8_batch_output_ref) / sizeof(mul_s16_s8_batch_output_ref[0])];
 
     for (int i = 0; i < (int)(sizeof(output) / sizeof(output[0])); i++)

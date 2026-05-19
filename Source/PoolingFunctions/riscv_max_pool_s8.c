@@ -155,7 +155,7 @@ riscv_ennl_status riscv_max_pool_s8(const ennl_context *ctx,
 
     if (batch_cnt < 1)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
     while (batch_cnt)
@@ -204,7 +204,7 @@ riscv_ennl_status riscv_max_pool_s8(const ennl_context *ctx,
         batch_cnt--;
     }
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

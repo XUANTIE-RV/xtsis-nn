@@ -534,7 +534,7 @@ riscv_ennl_status riscv_depthwise_conv_s4(const ennl_context *ctx,
                               dilation_x,
                               dilation_y);
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

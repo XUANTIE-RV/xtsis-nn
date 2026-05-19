@@ -84,7 +84,7 @@ riscv_ennl_status riscv_fully_connected_s16(const ennl_context *ctx,
         batch_cnt--;
     }
 
-    return (RISCV_CMSIS_NN_SUCCESS);
+    return (RISCV_ENNL_SUCCESS);
 }
 
 /**

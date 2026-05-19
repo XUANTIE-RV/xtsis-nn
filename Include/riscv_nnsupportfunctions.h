@@ -438,7 +438,7 @@ int8_t *riscv_nn_mat_mul_core_4x_s8(const int32_t row_elements,
  * @param[in]  activation_max     Maximum value to clamp up the output. Range : int8
  * @param[in]  lhs_cols_offset    Column offset between subsequent lhs_rows
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  */
 riscv_ennl_status riscv_nn_mat_mult_nt_t_s4(const int8_t *lhs,
@@ -487,7 +487,7 @@ riscv_ennl_status riscv_nn_mat_mult_nt_t_s4(const int8_t *lhs,
  * @param[in]  activation_max     Maximum value to clamp up the output. Range : int8
  * @param[in]  lhs_cols_offset    Column offset between subsequent lhs_rows
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  */
 riscv_ennl_status riscv_nn_mat_mult_nt_interleaved_t_even_s4(const int8_t *lhs,
@@ -533,7 +533,7 @@ riscv_ennl_status riscv_nn_mat_mult_nt_interleaved_t_even_s4(const int8_t *lhs,
  * @param[in]  row_address_offset Address offset between rows in output.
  * @param[in]  lhs_cols_offset    Column offset between subsequent lhs_rows
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  */
 riscv_ennl_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
@@ -578,8 +578,8 @@ riscv_ennl_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
  * @param[in]  activation_max     Maximum value to clamp up the output. Range : int16
  *
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code> or
- *                                  <code>RISCV_CMSIS_NN_NO_IMPL_ERROR</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code> or
+ *                                  <code>RISCV_ENNL_NO_IMPL_ERROR</code>
  *
  */
 riscv_ennl_status riscv_nn_mat_mult_nt_t_s16(const int16_t *lhs,
@@ -611,7 +611,7 @@ riscv_ennl_status riscv_nn_mat_mult_nt_t_s16(const int16_t *lhs,
  * @param[in]  lhs_offset         Offset to be applied to the LHS input value
  * @param[in]  dst_idx_offset     Offset between subsequent output results
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  */
 riscv_ennl_status riscv_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
@@ -640,7 +640,7 @@ riscv_ennl_status riscv_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
  * @param[in]      activation_min  Minimum value to clamp the output to. Range: int8
  * @param[in]      activation_max  Maximum value to clamp the output to. Range: int8
  *
- * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  */
 riscv_ennl_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
@@ -678,7 +678,7 @@ riscv_ennl_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
  * @param[in]      rhs_offset      Offset to be added to the input values of the right-hand side vector.
  *                                 Range: -127 to 128
  *
- * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  */
 riscv_ennl_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
@@ -719,7 +719,7 @@ riscv_ennl_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
  * @param[in]      rhs_offset      Offset to be added to the input values of the right-hand side vector.
  *                                 Range: -127 to 128
  *
- * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  */
 riscv_ennl_status riscv_nn_vec_mat_mult_t_per_ch_s8(const int8_t *lhs,
@@ -752,7 +752,7 @@ riscv_ennl_status riscv_nn_vec_mat_mult_t_per_ch_s8(const int8_t *lhs,
  * @param[in]      activation_min  Minimum value to clamp the output to. Range: int16
  * @param[in]      activation_max  Maximum value to clamp the output to. Range: int16
  *
- * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  */
 riscv_ennl_status riscv_nn_vec_mat_mult_t_s16(const int16_t *lhs,
@@ -780,7 +780,7 @@ riscv_ennl_status riscv_nn_vec_mat_mult_t_s16(const int16_t *lhs,
  * @param[in]      activation_min  Minimum value to clamp the output to. Range: int16
  * @param[in]      activation_max  Maximum value to clamp the output to. Range: int16
  *
- * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  */
 riscv_ennl_status riscv_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
@@ -811,7 +811,7 @@ riscv_ennl_status riscv_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
  * @param[in]      activation_min  Minimum value to clamp the output to. Range: int16
  * @param[in]      activation_max  Maximum value to clamp the output to. Range: int16
  *
- * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  */
 riscv_ennl_status riscv_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
@@ -1013,7 +1013,7 @@ int16_t *riscv_nn_depthwise_conv_nt_t_s16(const int16_t *lhs,
  * @param[in]      skip_row_top    Skip rows on top of the filter, used for padding.
  * @param[in]      skip_row_bottom Skip rows in the bottom of the filter, used for padding.
  *
- * @return         The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return         The function returns RISCV_ENNL_SUCCESS
  *
  * @note           Rolling buffer refers to how the function wraps around the scratch buffer, e.g. it starts writing at
  * [output_start + output_index], writes to [output_start + output_max] and then continues at [output_start] again.
@@ -1586,7 +1586,7 @@ __STATIC_FORCEINLINE int32_t riscv_nn_divide_by_power_of_two(const int32_t divid
 /**
  * @brief           Requantize a given value.
  * @details         Essentially returns (val * multiplier)/(2 ^ shift) with different rounding depending if
- *                  CMSIS_NN_USE_SINGLE_ROUNDING is defined or not.
+ *                  ENNL_USE_SINGLE_ROUNDING is defined or not.
  * @param[in]       val         Value to be requantized
  * @param[in]       multiplier  Multiplier. Range {NN_Q31_MIN + 1, Q32_MAX}
  * @param[in]       shift       Shift. Range: {-31, 30}
@@ -1604,7 +1604,7 @@ __STATIC_FORCEINLINE int32_t riscv_nn_divide_by_power_of_two(const int32_t divid
  */
 __STATIC_FORCEINLINE int32_t riscv_nn_requantize(const int32_t val, const int32_t multiplier, const int32_t shift)
 {
-#ifdef CMSIS_NN_USE_SINGLE_ROUNDING
+#ifdef ENNL_USE_SINGLE_ROUNDING
     const int64_t total_shift = 31 - shift;
     const int64_t new_val = val * (int64_t)multiplier;
 
@@ -1768,7 +1768,7 @@ __STATIC_FORCEINLINE void riscv_nn_write_s8x2_ia(int8_t **dst, int16_t src)
  * E.g for params->timing_major = true, all batches for t=0 are stored sequentially, so batch offset = 1.
  * For params->time major = false, all time steps are stored continously before the next batch, so
  * batch offset = params->time_steps.
- * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return                                      The function returns RISCV_ENNL_SUCCESS
 
  */
 riscv_ennl_status riscv_nn_lstm_step_s8(const int8_t *data_in,
@@ -1792,7 +1792,7 @@ riscv_ennl_status riscv_nn_lstm_step_s8(const int8_t *data_in,
  * E.g for params->timing_major = true, all batches for t=0 are stored sequentially, so batch offset = 1.
  * For params->time major = false, all time steps are stored continously before the next batch, so
  * batch offset = params->time_steps.
- * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return                                      The function returns RISCV_ENNL_SUCCESS
 
  */
 riscv_ennl_status riscv_nn_lstm_step_s16(const int16_t *data_in,
@@ -1814,7 +1814,7 @@ riscv_ennl_status riscv_nn_lstm_step_s16(const int16_t *data_in,
  * @param[out]  output                          Hidden state/ recurrent output pointer
  * @param[in]   batch_offset                    Number of timesteps between consecutive batches, see
  * riscv_nn_lstm_step_s8.
- * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return                                      The function returns RISCV_ENNL_SUCCESS
  */
 riscv_ennl_status riscv_nn_lstm_calculate_gate_s8_s16(const int8_t *data_in,
                                                       const int8_t *hidden_in,
@@ -1835,7 +1835,7 @@ riscv_ennl_status riscv_nn_lstm_calculate_gate_s8_s16(const int8_t *data_in,
  * @param[out]  output                          Hidden state/ recurrent output pointer
  * @param[in]   batch_offset                    Number of timesteps between consecutive batches, see
  * riscv_nn_lstm_step_s16.
- * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return                                      The function returns RISCV_ENNL_SUCCESS
  */
 riscv_ennl_status riscv_nn_lstm_calculate_gate_s16(const int16_t *data_in,
                                                    const int16_t *hidden_in,
@@ -1860,7 +1860,7 @@ riscv_ennl_status riscv_nn_lstm_calculate_gate_s16(const int16_t *data_in,
  * @param[in]   batches          Batch size
  * @param[in]   batch_offset     Number of timesteps between consecutive batches in input, see riscv_nn_lstm_step_s8. Note
  that the output is always stored with sequential batches.
- * @return                       The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return                       The function returns <code>RISCV_ENNL_SUCCESS</code>
 
  */
 riscv_ennl_status riscv_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
@@ -1890,7 +1890,7 @@ riscv_ennl_status riscv_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
  * @param[in]   batches          Batch size
  * @param[in]   batch_offset     Number of timesteps between consecutive batches in input, see riscv_nn_lstm_step_s16.
  Note that the output is always stored with sequential batches.
- * @return                       The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return                       The function returns <code>RISCV_ENNL_SUCCESS</code>
 
  */
 riscv_ennl_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
@@ -1916,7 +1916,7 @@ riscv_ennl_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
  * @param[in]       batch_size          number of samples per batch
  * @param[in]       batch_offset        Number of timesteps between consecutive batches in output, see
  * riscv_nn_lstm_step_s8. Note that it is assumed that the input is stored with sequential batches.
- * @return          The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return          The function returns RISCV_ENNL_SUCCESS
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
@@ -1942,7 +1942,7 @@ riscv_ennl_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
  * @param[in]       batch_size          number of samples per batch
  * @param[in]       batch_offset        Number of timesteps between consecutive batches in output, see
  * riscv_nn_lstm_step_s16. Note that it is assumed that the input is stored with sequential batches.
- * @return          The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return          The function returns RISCV_ENNL_SUCCESS
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
@@ -1969,7 +1969,7 @@ riscv_ennl_status riscv_elementwise_mul_s16_batch_offset(const int16_t *input_1_
  * @param[in]       out_activation_min  minimum value to clamp output to. Min: -32768
  * @param[in]       out_activation_max  maximum value to clamp output to. Max: 32767
  * @param[in]       block_size          number of samples
- * @return          The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return          The function returns RISCV_ENNL_SUCCESS
  *
  * @details   Supported framework: TensorFlow Lite micro
  */

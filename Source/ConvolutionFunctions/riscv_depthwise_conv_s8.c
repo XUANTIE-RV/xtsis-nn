@@ -329,7 +329,7 @@ riscv_ennl_status riscv_depthwise_conv_s8(const ennl_context *ctx,
     }
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

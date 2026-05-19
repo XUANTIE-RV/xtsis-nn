@@ -65,7 +65,7 @@ riscv_ennl_status riscv_convolve_1x1_s4(const ennl_context *ctx,
     (void)bias_dims;
     if (conv_params->padding.w != 0 || conv_params->padding.h != 0)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
     const int32_t lhs_rows = output_dims->w;
@@ -98,7 +98,7 @@ riscv_ennl_status riscv_convolve_1x1_s4(const ennl_context *ctx,
                                                                  conv_params->activation.min,
                                                                  conv_params->activation.max,
                                                                  rhs_cols * stride_w);
-            if (result != RISCV_CMSIS_NN_SUCCESS)
+            if (result != RISCV_ENNL_SUCCESS)
             {
                 return result;
             }
@@ -108,7 +108,7 @@ riscv_ennl_status riscv_convolve_1x1_s4(const ennl_context *ctx,
     }
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

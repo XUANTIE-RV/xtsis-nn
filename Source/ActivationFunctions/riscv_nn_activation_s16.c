@@ -114,7 +114,7 @@ riscv_ennl_status riscv_nn_activation_s16(const int16_t *input,
         *output = (int16_t)result;
     }
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

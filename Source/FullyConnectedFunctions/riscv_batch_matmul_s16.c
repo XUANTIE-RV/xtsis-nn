@@ -98,7 +98,7 @@ riscv_ennl_status riscv_batch_matmul_s16(const ennl_context *ctx,
         input_rhs += outer_rhs_diff;
     }
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

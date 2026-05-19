@@ -124,7 +124,7 @@ riscv_ennl_status riscv_elementwise_mul_s16(const int16_t *input_1_vect,
         /* Decrement loop counter */
         loop_count--;
     }
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

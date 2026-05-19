@@ -25,7 +25,7 @@
 
 void mul_riscv_elementwise_mul_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[MUL_DST_SIZE] = {0};
 
     const int8_t *input_data1 = mul_input1;

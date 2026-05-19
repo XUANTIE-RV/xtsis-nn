@@ -67,17 +67,17 @@ riscv_ennl_status riscv_depthwise_conv_fast_s16(const ennl_context *ctx,
     /* Check input constraints input_ch == output_ch */
     if (input_ch != output_ch)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
     if (filter_dims->w * filter_dims->h >= MAX_COL_COUNT)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
     if (ctx->buf == NULL && riscv_depthwise_conv_fast_s16_get_buffer_size(input_dims, filter_dims) > 0)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
 #if defined(RISCV_MATH_DSP)
@@ -326,7 +326,7 @@ riscv_ennl_status riscv_depthwise_conv_fast_s16(const ennl_context *ctx,
 #endif /* RISCV_MATH_DSP */
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

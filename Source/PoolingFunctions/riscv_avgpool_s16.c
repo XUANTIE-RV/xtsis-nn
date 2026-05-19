@@ -75,7 +75,7 @@ riscv_ennl_status riscv_avgpool_s16(const ennl_context *ctx,
 
     if (batch_cnt < 1)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
 #if defined(RISCV_MATH_DSP)
@@ -98,7 +98,7 @@ riscv_ennl_status riscv_avgpool_s16(const ennl_context *ctx,
 
                 if (count == 0)
                 {
-                    return RISCV_CMSIS_NN_ARG_ERROR;
+                    return RISCV_ENNL_ARG_ERROR;
                 }
 
                 const int32_t half_count = count / 2;
@@ -243,7 +243,7 @@ riscv_ennl_status riscv_avgpool_s16(const ennl_context *ctx,
                     // Prevent static code issue DIVIDE_BY_ZERO.
                     if (count == 0)
                     {
-                        return RISCV_CMSIS_NN_ARG_ERROR;
+                        return RISCV_ENNL_ARG_ERROR;
                     }
 
                     sum = sum > 0 ? (sum + count / 2) / count : (sum - count / 2) / count;
@@ -261,7 +261,7 @@ riscv_ennl_status riscv_avgpool_s16(const ennl_context *ctx,
     }
 #endif
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

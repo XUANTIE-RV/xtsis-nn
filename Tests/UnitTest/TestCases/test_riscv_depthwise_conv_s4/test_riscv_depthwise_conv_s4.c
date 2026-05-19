@@ -32,7 +32,7 @@
 
 void depthwise_int4_generic_riscv_depthwise_conv_s4(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -125,7 +125,7 @@ void depthwise_int4_generic_riscv_depthwise_conv_s4(void)
 
 void depthwise_int4_generic_2_riscv_depthwise_conv_s4(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_2_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -218,7 +218,7 @@ void depthwise_int4_generic_2_riscv_depthwise_conv_s4(void)
 
 void depthwise_int4_generic_3_riscv_depthwise_conv_s4(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_3_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -311,7 +311,7 @@ void depthwise_int4_generic_3_riscv_depthwise_conv_s4(void)
 
 void depthwise_int4_generic_4_riscv_depthwise_conv_s4(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_4_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -404,7 +404,7 @@ void depthwise_int4_generic_4_riscv_depthwise_conv_s4(void)
 
 void depthwise_int4_generic_5_riscv_depthwise_conv_s4(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_5_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -497,7 +497,7 @@ void depthwise_int4_generic_5_riscv_depthwise_conv_s4(void)
 
 void depthwise_int4_generic_6_riscv_depthwise_conv_s4(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_6_DST_SIZE] = {0};
 
     ennl_context ctx;

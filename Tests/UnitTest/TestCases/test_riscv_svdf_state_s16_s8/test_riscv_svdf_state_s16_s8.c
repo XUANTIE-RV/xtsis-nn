@@ -44,7 +44,7 @@ static bool check_null_bias(const int32_t *bias, int32_t size)
 
 void svdf_riscv_svdf_state_s16_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     ennl_context input_ctx;
     ennl_context output_ctx;
     ennl_svdf_params svdf_params;
@@ -130,7 +130,7 @@ void svdf_riscv_svdf_state_s16_s8(void)
 
 void svdf_1_riscv_svdf_state_s16_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     ennl_context input_ctx;
     ennl_context output_ctx;
     ennl_svdf_params svdf_1_params;
@@ -215,7 +215,7 @@ void svdf_1_riscv_svdf_state_s16_s8(void)
 
 void svdf_2_riscv_svdf_state_s16_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     ennl_context input_ctx;
     ennl_context output_ctx;
     ennl_svdf_params svdf_2_params;
@@ -300,7 +300,7 @@ void svdf_2_riscv_svdf_state_s16_s8(void)
 
 void svdf_3_riscv_svdf_state_s16_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     ennl_context input_ctx;
     ennl_context output_ctx;
     ennl_svdf_params svdf_3_params;

@@ -34,7 +34,7 @@
 
 void dw_int16xint8_fast_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -131,7 +131,7 @@ void dw_int16xint8_fast_riscv_depthwise_conv_fast_s16(void)
 
 void dw_int16xint8_fast_spill_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_SPILL_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -227,7 +227,7 @@ void dw_int16xint8_fast_spill_riscv_depthwise_conv_fast_s16(void)
 
 void dw_int16xint8_fast_stride_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_STRIDE_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -323,7 +323,7 @@ void dw_int16xint8_fast_stride_riscv_depthwise_conv_fast_s16(void)
 
 void dw_int16xint8_fast_null_bias_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_NULL_BIAS_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -420,7 +420,7 @@ void dw_int16xint8_fast_null_bias_riscv_depthwise_conv_fast_s16(void)
 
 void dw_int16xint8_fast_stride_null_bias_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_STRIDE_NULL_BIAS_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -517,7 +517,7 @@ void dw_int16xint8_fast_stride_null_bias_riscv_depthwise_conv_fast_s16(void)
 
 void dw_int16xint8_fast_spill_null_bias_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_SPILL_NULL_BIAS_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -614,7 +614,7 @@ void dw_int16xint8_fast_spill_null_bias_riscv_depthwise_conv_fast_s16(void)
 
 void dw_int16xint8_fast_test_bias_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_TEST_BIAS_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -711,7 +711,7 @@ void dw_int16xint8_fast_test_bias_riscv_depthwise_conv_fast_s16(void)
 
 void dw_int16xint8_fast_multiple_batches_uneven_buffers_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_MULTIPLE_BATCHES_UNEVEN_BUFFERS_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -808,7 +808,7 @@ void dw_int16xint8_fast_multiple_batches_uneven_buffers_riscv_depthwise_conv_fas
 
 void dw_int16xint8_fast_multiple_batches_uneven_buffers_null_bias_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_MULTIPLE_BATCHES_UNEVEN_BUFFERS_NULL_BIAS_DST_SIZE] = {0};
 
     ennl_context ctx;

@@ -417,7 +417,7 @@ riscv_ennl_status riscv_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
             rhs_ptr += skip_post_rows;
         }
     }
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

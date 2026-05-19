@@ -80,7 +80,7 @@ void batch_matmul_1_s8(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, batch_matmul_1_s8_output, output_size));
 }
 
@@ -128,7 +128,7 @@ void batch_matmul_2_s8(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, batch_matmul_2_s8_output, output_size));
 }
 
@@ -177,7 +177,7 @@ void batch_matmul_3_s8(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, batch_matmul_3_s8_output, output_size));
 }
 
@@ -226,7 +226,7 @@ void batch_matmul_4_s8(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, batch_matmul_4_s8_output, output_size));
 }
 
@@ -274,6 +274,6 @@ void batch_matmul_5_s8(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, batch_matmul_5_s8_output, output_size));
 }

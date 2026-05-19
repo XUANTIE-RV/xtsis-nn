@@ -67,12 +67,12 @@ riscv_ennl_status riscv_depthwise_conv_s8_opt(const ennl_context *ctx,
     /* Check depth multiplier is 1 */
     if (input_ch != output_ch)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
     if (ctx->buf == NULL && riscv_depthwise_conv_s8_opt_get_buffer_size(input_dims, filter_dims) > 0)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 #ifdef RISCV_MATH_DSP
     (void)bias_dims;
@@ -303,7 +303,7 @@ riscv_ennl_status riscv_depthwise_conv_s8_opt(const ennl_context *ctx,
 #endif /* RISCV_MATH_DSP */
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

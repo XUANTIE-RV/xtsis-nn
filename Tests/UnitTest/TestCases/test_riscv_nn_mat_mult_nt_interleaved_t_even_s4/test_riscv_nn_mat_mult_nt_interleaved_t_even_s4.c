@@ -232,7 +232,7 @@ void mat_mult_nt_interleaved_t_even_s4_basic_riscv(void)
         lhs, packed_rhs, bias, output, dst_multipliers, dst_shifts, 2, 4, 4, lhs_offset, dst_offset, -128, 127,
         lhs_cols_offset);
 
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_EQUAL_INT8_ARRAY(expected, output, 8);
 }
 
@@ -268,6 +268,6 @@ void mat_mult_nt_interleaved_t_even_s4_with_offset_riscv(void)
         lhs, packed_rhs, bias, output, dst_multipliers, dst_shifts, 2, 4, 4, lhs_offset, dst_offset, -128, 127,
         lhs_cols_offset);
 
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_EQUAL_INT8_ARRAY(expected, output, 8);
 }

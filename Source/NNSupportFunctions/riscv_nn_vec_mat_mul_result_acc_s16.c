@@ -215,7 +215,7 @@ riscv_ennl_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
         lhs += rhs_cols * batch_offset;
     }
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

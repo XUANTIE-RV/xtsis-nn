@@ -59,7 +59,7 @@ riscv_ennl_status riscv_depthwise_conv_wrapper_s4(const ennl_context *ctx,
                                                   const ennl_dims *output_dims,
                                                   int8_t *output)
 {
-    riscv_ennl_status status = RISCV_CMSIS_NN_SUCCESS;
+    riscv_ennl_status status = RISCV_ENNL_SUCCESS;
     if (1 == dw_conv_params->ch_mult && input_dims->n == 1 && dw_conv_params->dilation.w == 1 &&
         dw_conv_params->dilation.h == 1)
     {

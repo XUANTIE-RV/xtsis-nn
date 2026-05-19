@@ -26,7 +26,7 @@
 
 void mul_s16_riscv_elementwise_mul_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[MUL_S16_DST_SIZE] = {0};
 
     const int16_t *input_data1 = mul_s16_input1;
@@ -60,7 +60,7 @@ void mul_s16_riscv_elementwise_mul_s16(void)
 
 void mul_s16_spill_riscv_elementwise_mul_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[MUL_S16_SPILL_DST_SIZE] = {0};
 
     const int16_t *input_data1 = mul_s16_spill_input1;

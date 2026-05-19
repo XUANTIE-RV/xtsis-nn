@@ -30,7 +30,7 @@
 
 void fully_connected_riscv_fully_connected_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[FULLY_CONNECTED_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -94,7 +94,7 @@ void fully_connected_riscv_fully_connected_s8(void)
 
 void fully_connected_w_zp_riscv_fully_connected_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[FULLY_CONNECTED_W_ZP_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -160,7 +160,7 @@ void fully_connected_w_zp_riscv_fully_connected_s8(void)
 
 void fully_connected_null_bias_0_riscv_fully_connected_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[FULLY_CONNECTED_NULL_BIAS_0_DST_SIZE] = {0};
     ennl_context ctx;
     ennl_fc_params fc_params;
@@ -190,12 +190,12 @@ void fully_connected_null_bias_0_riscv_fully_connected_s8(void)
     quant_params.multiplier = FULLY_CONNECTED_NULL_BIAS_0_OUTPUT_MULTIPLIER;
     quant_params.shift = FULLY_CONNECTED_NULL_BIAS_0_OUTPUT_SHIFT;
 
-    riscv_ennl_status ip_check = RISCV_CMSIS_NN_SUCCESS;
+    riscv_ennl_status ip_check = RISCV_ENNL_SUCCESS;
     for (int i = 0; i < FULLY_CONNECTED_NULL_BIAS_0_OUT_CH; i++)
     {
         if (bias_data && (bias_data[i] != 0))
         {
-            ip_check = RISCV_CMSIS_NN_ARG_ERROR;
+            ip_check = RISCV_ENNL_ARG_ERROR;
             break;
         }
     }
@@ -229,7 +229,7 @@ void fully_connected_null_bias_0_riscv_fully_connected_s8(void)
 
 void fully_connected_out_activation_riscv_fully_connected_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[FULLY_CONNECTED_OUT_ACTIVATION_DST_SIZE] = {0};
     ennl_context ctx;
     ennl_fc_params fc_params;
@@ -287,7 +287,7 @@ void fully_connected_out_activation_riscv_fully_connected_s8(void)
 
 void fc_per_ch_riscv_fully_connected_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[FC_PER_CH_DST_SIZE] = {0};
 
     ennl_context ctx;

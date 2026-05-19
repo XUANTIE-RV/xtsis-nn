@@ -36,7 +36,7 @@
 
 void transpose_default_riscv_transpose_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output_data[TRANSPOSE_DEFAULT_SIZE] = {0};
     int8_t *output_ptr = output_data;
 
@@ -58,7 +58,7 @@ void transpose_default_riscv_transpose_s8(void)
 
 void transpose_nhcw_riscv_transpose_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output_data[TRANSPOSE_NHCW_SIZE] = {0};
     int8_t *output_ptr = output_data;
 
@@ -80,7 +80,7 @@ void transpose_nhcw_riscv_transpose_s8(void)
 
 void transpose_wchn_riscv_transpose_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output_data[TRANSPOSE_WCHN_SIZE] = {0};
     int8_t *output_ptr = output_data;
 
@@ -102,7 +102,7 @@ void transpose_wchn_riscv_transpose_s8(void)
 
 void transpose_nchw_riscv_transpose_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output_data[TRANSPOSE_NCHW_SIZE] = {0};
     int8_t *output_ptr = output_data;
 
@@ -124,7 +124,7 @@ void transpose_nchw_riscv_transpose_s8(void)
 
 void transpose_chwn_riscv_transpose_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output_data[TRANSPOSE_CHWN_SIZE] = {0};
     int8_t *output_ptr = output_data;
 
@@ -146,7 +146,7 @@ void transpose_chwn_riscv_transpose_s8(void)
 
 void transpose_matrix_riscv_transpose_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output_data[TRANSPOSE_MATRIX_SIZE] = {0};
     int8_t *output_ptr = output_data;
 
@@ -168,7 +168,7 @@ void transpose_matrix_riscv_transpose_s8(void)
 
 void transpose_ncwh_riscv_transpose_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output_data[TRANSPOSE_NCWH_SIZE] = {0};
     int8_t *output_ptr = output_data;
 
@@ -190,7 +190,7 @@ void transpose_ncwh_riscv_transpose_s8(void)
 
 void transpose_nwhc_riscv_transpose_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output_data[TRANSPOSE_NWHC_SIZE] = {0};
     int8_t *output_ptr = output_data;
 
@@ -212,7 +212,7 @@ void transpose_nwhc_riscv_transpose_s8(void)
 
 void transpose_3dim_riscv_transpose_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output_data[TRANSPOSE_3DIM_SIZE] = {0};
     int8_t *output_ptr = output_data;
 
@@ -234,7 +234,7 @@ void transpose_3dim_riscv_transpose_s8(void)
 
 void transpose_3dim2_riscv_transpose_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output_data[TRANSPOSE_3DIM2_SIZE] = {0};
     int8_t *output_ptr = output_data;
 

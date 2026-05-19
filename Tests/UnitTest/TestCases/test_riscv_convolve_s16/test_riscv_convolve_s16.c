@@ -101,7 +101,7 @@ void int16xint8_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -124,7 +124,7 @@ void int16xint8_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -190,7 +190,7 @@ void requantize_s64_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -214,7 +214,7 @@ void requantize_s64_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -280,7 +280,7 @@ void int16xint8_dilation_1_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -304,7 +304,7 @@ void int16xint8_dilation_1_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -370,7 +370,7 @@ void int16xint8_dilation_2_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -394,7 +394,7 @@ void int16xint8_dilation_2_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -460,7 +460,7 @@ void int16xint8_dilation_3_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -484,7 +484,7 @@ void int16xint8_dilation_3_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -627,7 +627,7 @@ void int16xint8_spill_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -650,7 +650,7 @@ void int16xint8_spill_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -717,7 +717,7 @@ void int16xint8_spill2_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -740,7 +740,7 @@ void int16xint8_spill2_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -807,7 +807,7 @@ void int16xint8xint32_1_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -830,7 +830,7 @@ void int16xint8xint32_1_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -897,7 +897,7 @@ void int16xint8xint32_2_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -920,7 +920,7 @@ void int16xint8xint32_2_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -987,7 +987,7 @@ void int16xint8xint32_3_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -1010,7 +1010,7 @@ void int16xint8xint32_3_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -1077,7 +1077,7 @@ void int16xint8xint32_4_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -1100,7 +1100,7 @@ void int16xint8xint32_4_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -1167,7 +1167,7 @@ void int16xint8xint32_5_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -1190,7 +1190,7 @@ void int16xint8xint32_5_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }
 
@@ -1257,7 +1257,7 @@ void int16xint8xint32_6_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
@@ -1280,6 +1280,6 @@ void int16xint8xint32_6_riscv_convolve_s16(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
 }

@@ -72,11 +72,11 @@ riscv_ennl_status riscv_convolve_even_s4(const ennl_context *ctx,
     (void)output_dims;
     (void)output_data;
 
-    return RISCV_CMSIS_NN_NO_IMPL_ERROR;
+    return RISCV_ENNL_NO_IMPL_ERROR;
 
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

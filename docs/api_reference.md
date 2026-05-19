@@ -49,10 +49,10 @@
 
 ```c
 typedef enum {
-    RISCV_CMSIS_NN_SUCCESS        =  0,  // 成功
-    RISCV_CMSIS_NN_ARG_ERROR      = -1,  // 参数错误
-    RISCV_CMSIS_NN_NO_IMPL_ERROR  = -2,  // 无可用实现
-    RISCV_CMSIS_NN_FAILURE        = -3,  // 逻辑错误
+    RISCV_ENNL_SUCCESS        =  0,  // 成功
+    RISCV_ENNL_ARG_ERROR      = -1,  // 参数错误
+    RISCV_ENNL_NO_IMPL_ERROR  = -2,  // 无可用实现
+    RISCV_ENNL_FAILURE        = -3,  // 逻辑错误
 } riscv_ennl_status;
 ```
 
@@ -1279,7 +1279,7 @@ void conv2d_example(void)
         &bias_dims, bias_data,
         &output_dims, output_data);
 
-    if (status != RISCV_CMSIS_NN_SUCCESS) {
+    if (status != RISCV_ENNL_SUCCESS) {
         // 错误处理
     }
 }

@@ -64,7 +64,7 @@ riscv_ennl_status riscv_nn_mat_mul_core_1x_s4(int32_t row_elements,
     (void)quant_params;
     (void)bias;
     (void)output;
-    return RISCV_CMSIS_NN_NO_IMPL_ERROR;
+    return RISCV_ENNL_NO_IMPL_ERROR;
 }
 
 /**

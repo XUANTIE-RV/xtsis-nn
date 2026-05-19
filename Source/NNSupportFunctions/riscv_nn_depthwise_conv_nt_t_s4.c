@@ -74,7 +74,7 @@ riscv_ennl_status riscv_nn_depthwise_conv_nt_t_s4(const int8_t *lhs,
     (void)row_x_col;
     (void)output_bias;
     (void)out;
-    return RISCV_CMSIS_NN_NO_IMPL_ERROR;
+    return RISCV_ENNL_NO_IMPL_ERROR;
 }
 
 /**

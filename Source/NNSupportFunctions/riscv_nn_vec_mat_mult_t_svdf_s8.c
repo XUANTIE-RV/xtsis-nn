@@ -61,7 +61,7 @@ riscv_ennl_status riscv_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
 {
     if (rhs_cols < 0 || (NN_Q31_MAX - rhs_cols) < 16 || dst_offset < 0)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
 #if defined(RISCV_MATH_DSP)
@@ -237,7 +237,7 @@ riscv_ennl_status riscv_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
             }
         }
 
-        return RISCV_CMSIS_NN_SUCCESS;
+        return RISCV_ENNL_SUCCESS;
     }
 
     const uint32_t ones_s8x4 = 0x01010101;
@@ -452,7 +452,7 @@ riscv_ennl_status riscv_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
     }
 #endif
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

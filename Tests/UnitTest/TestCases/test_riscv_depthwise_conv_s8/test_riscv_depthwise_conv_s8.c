@@ -30,7 +30,7 @@
 
 void depthwise_2_riscv_depthwise_conv_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_2_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -126,7 +126,7 @@ void depthwise_2_riscv_depthwise_conv_s8(void)
 
 void depthwise_mult_batches_riscv_depthwise_conv_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_MULT_BATCHES_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -222,7 +222,7 @@ void depthwise_mult_batches_riscv_depthwise_conv_s8(void)
 
 void depthwise_null_bias_1_riscv_depthwise_conv_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_NULL_BIAS_1_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -317,7 +317,7 @@ void depthwise_null_bias_1_riscv_depthwise_conv_s8(void)
 
 void depthwise_dilation_riscv_depthwise_conv_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_DILATION_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -449,7 +449,7 @@ void buffer_size_dsp_riscv_depthwise_conv_s8(void)
 
 void in_ch_one_out_ch_larger_one_riscv_depthwise_conv_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[IN_CH_ONE_OUT_CH_LARGER_ONE_DST_SIZE] = {0};
     ennl_context ctx;
     ennl_dw_conv_params dw_conv_params;

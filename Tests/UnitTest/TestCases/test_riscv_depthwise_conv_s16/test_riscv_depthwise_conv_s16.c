@@ -27,7 +27,7 @@
 
 void dw_int16xint8_riscv_depthwise_conv_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[DW_INT16XINT8_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -129,7 +129,7 @@ void dw_int16xint8_riscv_depthwise_conv_s16(void)
 
 void dw_int16xint8_dilation_riscv_depthwise_conv_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[DW_INT16XINT8_DILATION_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -231,7 +231,7 @@ void dw_int16xint8_dilation_riscv_depthwise_conv_s16(void)
 
 void dw_int16xint8_mult4_riscv_depthwise_conv_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[DW_INT16XINT8_MULT4_DST_SIZE] = {0};
 
     ennl_context ctx;

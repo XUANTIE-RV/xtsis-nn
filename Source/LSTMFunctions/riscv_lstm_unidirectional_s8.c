@@ -63,7 +63,7 @@ riscv_ennl_status riscv_lstm_unidirectional_s8(const int8_t *input,
             const int8_t *data_in = input + (t * params->batch_size * params->input_size);
             int8_t *hidden_out = output + (t * params->batch_size * params->hidden_size);
             riscv_ennl_status status = riscv_nn_lstm_step_s8(data_in, hidden_in, hidden_out, params, buffers, 1);
-            if (status != RISCV_CMSIS_NN_SUCCESS)
+            if (status != RISCV_ENNL_SUCCESS)
             {
                 return status;
             }
@@ -80,7 +80,7 @@ riscv_ennl_status riscv_lstm_unidirectional_s8(const int8_t *input,
             int8_t *hidden_out = output + (t * params->hidden_size);
             riscv_ennl_status status =
                 riscv_nn_lstm_step_s8(data_in, hidden_in, hidden_out, params, buffers, params->time_steps);
-            if (status != RISCV_CMSIS_NN_SUCCESS)
+            if (status != RISCV_ENNL_SUCCESS)
             {
                 return status;
             }
@@ -88,7 +88,7 @@ riscv_ennl_status riscv_lstm_unidirectional_s8(const int8_t *input,
             hidden_in = &hidden_out[0];
         }
     }
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

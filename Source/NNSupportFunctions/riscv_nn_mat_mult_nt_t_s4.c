@@ -316,7 +316,7 @@ riscv_ennl_status riscv_nn_mat_mult_nt_t_s4(const int8_t *lhs,
             }
         }
 
-        return RISCV_CMSIS_NN_SUCCESS;
+        return RISCV_ENNL_SUCCESS;
     }
     else
     {
@@ -619,7 +619,7 @@ riscv_ennl_status riscv_nn_mat_mult_nt_t_s4(const int8_t *lhs,
             }
         }
 
-        return RISCV_CMSIS_NN_SUCCESS;
+        return RISCV_ENNL_SUCCESS;
     }
     /* Unreachable — both branches above return. Kept for structural clarity. */
 #endif
@@ -1110,7 +1110,7 @@ riscv_ennl_status riscv_nn_mat_mult_nt_t_s4(const int8_t *lhs,
         ++dst;
     }
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

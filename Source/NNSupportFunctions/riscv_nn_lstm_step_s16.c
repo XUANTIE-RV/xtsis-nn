@@ -109,7 +109,7 @@ riscv_ennl_status riscv_nn_lstm_step_s16(const int16_t *data_in,
                                          params->batch_size,
                                          batch_offset);
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 /**
  * @} end of supportLSTM group

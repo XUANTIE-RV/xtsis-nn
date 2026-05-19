@@ -64,7 +64,7 @@ riscv_ennl_status riscv_convolve_s8(const ennl_context *ctx,
 
     if (ctx->buf == NULL)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
     int16_t *buffer_a = (int16_t *)ctx->buf;
 
@@ -99,7 +99,7 @@ riscv_ennl_status riscv_convolve_s8(const ennl_context *ctx,
 
     if (input_ch % groups != 0 || output_ch % groups != 0)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
     // For upscale_dims == 2, the actual index of the input data is the index of the upscaled input divided by two. In
@@ -464,7 +464,7 @@ riscv_ennl_status riscv_convolve_s8(const ennl_context *ctx,
 
             if (out == NULL)
             {
-                return RISCV_CMSIS_NN_NO_IMPL_ERROR;
+                return RISCV_ENNL_NO_IMPL_ERROR;
             }
 
             /* Handle left over columns */
@@ -573,7 +573,7 @@ riscv_ennl_status riscv_convolve_s8(const ennl_context *ctx,
     }
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

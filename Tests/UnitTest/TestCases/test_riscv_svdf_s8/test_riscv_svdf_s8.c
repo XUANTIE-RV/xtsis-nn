@@ -30,7 +30,7 @@ void svdf_int8_riscv_svdf_s8(void)
 {
     const int32_t output_ref_size = SVDF_INT8_DST_SIZE;
     const int8_t *output_ref = svdf_int8_output_ref;
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     ennl_context input_ctx;
     ennl_context output_ctx;
     ennl_svdf_params svdf_int8_params;
@@ -141,7 +141,7 @@ void svdf_int8_2_riscv_svdf_s8(void)
 {
     const int32_t output_ref_size = SVDF_INT8_2_DST_SIZE;
     const int8_t *output_ref = svdf_int8_2_output_ref;
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     ennl_context input_ctx;
     ennl_context output_ctx;
     ennl_svdf_params svdf_int8_2_params;

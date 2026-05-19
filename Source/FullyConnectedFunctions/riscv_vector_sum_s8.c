@@ -81,7 +81,7 @@ riscv_ennl_status riscv_vector_sum_s8(int32_t *vector_sum_buf,
         }
     }
 
-    return (RISCV_CMSIS_NN_SUCCESS);
+    return (RISCV_ENNL_SUCCESS);
 }
 
 /**

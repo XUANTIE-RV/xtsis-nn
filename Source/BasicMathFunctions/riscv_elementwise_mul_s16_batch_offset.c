@@ -122,7 +122,7 @@ riscv_ennl_status riscv_elementwise_mul_s16_batch_offset(const int16_t *input_1_
 
         output += (batch_offset - 1) * block_size;
     }
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

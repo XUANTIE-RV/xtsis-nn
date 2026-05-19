@@ -50,7 +50,7 @@ riscv_ennl_status riscv_softmax_s16(const int16_t *input,
 
     if (softmax_params->exp_lut == NULL || softmax_params->one_by_one_lut == NULL)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
     for (row_idx = 0; row_idx < num_rows; ++row_idx)
@@ -115,7 +115,7 @@ riscv_ennl_status riscv_softmax_s16(const int16_t *input,
         input += row_size;
     }
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

@@ -64,7 +64,7 @@ riscv_ennl_status riscv_transpose_conv_wrapper_s8(const ennl_context *ctx,
 
     if (ctx->buf == NULL)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
     const bool reverse_conv_possible =
@@ -76,7 +76,7 @@ riscv_ennl_status riscv_transpose_conv_wrapper_s8(const ennl_context *ctx,
 
         if (reverse_conv_ctx->buf == NULL)
         {
-            return RISCV_CMSIS_NN_ARG_ERROR;
+            return RISCV_ENNL_ARG_ERROR;
         }
 
         const int32_t stride_w = transpose_conv_params->stride.w;

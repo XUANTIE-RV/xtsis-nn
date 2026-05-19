@@ -62,7 +62,7 @@ riscv_ennl_status riscv_convolve_1x1_s8_fast(const ennl_context *ctx,
     if (conv_params->padding.w != 0 || conv_params->padding.h != 0 || conv_params->stride.w != 1 ||
         conv_params->stride.h != 1)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
     (void)filter_dims;
@@ -95,7 +95,7 @@ riscv_ennl_status riscv_convolve_1x1_s8_fast(const ennl_context *ctx,
                             rhs_cols);
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

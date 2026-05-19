@@ -89,7 +89,7 @@ riscv_ennl_status riscv_nn_lstm_calculate_gate_s8_s16(const int8_t *data_in,
 
     riscv_nn_activation_s16(output, output, params->hidden_size * params->batch_size, 0, gate->activation_type);
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 /**
  * @} end of supportLSTM group

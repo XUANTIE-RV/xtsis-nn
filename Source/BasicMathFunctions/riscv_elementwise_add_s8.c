@@ -178,7 +178,7 @@ riscv_ennl_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
     }
 
 
-    return (RISCV_CMSIS_NN_SUCCESS);
+    return (RISCV_ENNL_SUCCESS);
 }
 
 /**

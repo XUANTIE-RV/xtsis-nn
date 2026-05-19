@@ -1399,7 +1399,7 @@ riscv_ennl_status riscv_nn_mat_mult_nt_interleaved_t_even_s4(const int8_t *lhs,
 
 #endif
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

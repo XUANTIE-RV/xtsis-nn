@@ -26,7 +26,7 @@
 
 void add_riscv_elementwise_add_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[ADD_S16_DST_SIZE] = {0};
 
     const int16_t *input_data1 = add_s16_input1;
@@ -71,7 +71,7 @@ void add_riscv_elementwise_add_s16(void)
 
 void add_riscv_elementwise_add_s16_spill(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[ADD_S16_SPILL_DST_SIZE] = {0};
 
     const int16_t *input_data1 = add_s16_spill_input1;

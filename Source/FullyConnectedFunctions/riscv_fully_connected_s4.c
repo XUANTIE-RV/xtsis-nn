@@ -86,7 +86,7 @@ riscv_ennl_status riscv_fully_connected_s4(const ennl_context *ctx,
         output += output_dims->c;
         batch_cnt--;
     }
-    return (RISCV_CMSIS_NN_SUCCESS);
+    return (RISCV_ENNL_SUCCESS);
 }
 
 /**

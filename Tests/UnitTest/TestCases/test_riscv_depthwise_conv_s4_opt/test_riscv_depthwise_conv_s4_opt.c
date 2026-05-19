@@ -30,7 +30,7 @@
 
 void depthwise_int4_1_riscv_depthwise_conv_s4_opt(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_INT4_1_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -147,7 +147,7 @@ void depthwise_int4_1_riscv_depthwise_conv_s4_opt(void)
 
 void depthwise_int4_2_riscv_depthwise_conv_s4_opt(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_INT4_2_DST_SIZE] = {};
 
     ennl_context ctx;
@@ -263,7 +263,7 @@ void depthwise_int4_2_riscv_depthwise_conv_s4_opt(void)
 
 void depthwise_int4_3_riscv_depthwise_conv_s4_opt(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_INT4_3_DST_SIZE] = {};
 
     ennl_context ctx;
@@ -380,7 +380,7 @@ void depthwise_int4_3_riscv_depthwise_conv_s4_opt(void)
 
 void depthwise_int4_4_riscv_depthwise_conv_s4_opt(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_INT4_4_DST_SIZE] = {0};
 
     ennl_context ctx;

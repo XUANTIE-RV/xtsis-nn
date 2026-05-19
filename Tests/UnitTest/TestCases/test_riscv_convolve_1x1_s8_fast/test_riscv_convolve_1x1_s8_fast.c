@@ -30,7 +30,7 @@
 
 void kernel1x1_riscv_convolve_1x1_s8_fast(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[KERNEL1X1_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -102,7 +102,7 @@ void kernel1x1_riscv_convolve_1x1_s8_fast(void)
 
 void kernel1x1_stride_x_riscv_convolve_1x1_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -172,7 +172,7 @@ void kernel1x1_stride_x_riscv_convolve_1x1_s8(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_ARG_ERROR, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_ARG_ERROR, result);
 
     result = riscv_convolve_1x1_s8(&ctx,
                                  &conv_params,
@@ -192,7 +192,7 @@ void kernel1x1_stride_x_riscv_convolve_1x1_s8(void)
 
 void kernel1x1_stride_x_y_riscv_convolve_1x1_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_Y_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -285,7 +285,7 @@ void kernel1x1_stride_x_y_riscv_convolve_1x1_s8(void)
 
 void kernel1x1_stride_x_y_1_riscv_convolve_1x1_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_Y_1_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -354,7 +354,7 @@ void kernel1x1_stride_x_y_1_riscv_convolve_1x1_s8(void)
 
 void kernel1x1_stride_x_y_2_riscv_convolve_1x1_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_Y_2_DST_SIZE] = {0};
 
     ennl_context ctx;

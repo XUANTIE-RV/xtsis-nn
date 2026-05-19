@@ -97,12 +97,12 @@ riscv_ennl_status riscv_avgpool_s8(const ennl_context *ctx,
 
     if (batch_cnt < 1)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
     if (ctx->buf == NULL && riscv_avgpool_s8_get_buffer_size(output_dims->w, input_dims->c))
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
     #if defined(RISCV_MATH_DSP)
@@ -176,7 +176,7 @@ riscv_ennl_status riscv_avgpool_s8(const ennl_context *ctx,
                     // Prevent static code issue DIVIDE_BY_ZERO.
                     if (count == 0)
                     {
-                        return RISCV_CMSIS_NN_ARG_ERROR;
+                        return RISCV_ENNL_ARG_ERROR;
                     }
 
                     scale_s16_to_s8_and_clamp(buffer, dst, ch_src, count, act_min, act_max);
@@ -216,7 +216,7 @@ riscv_ennl_status riscv_avgpool_s8(const ennl_context *ctx,
                     // Prevent static code issue DIVIDE_BY_ZERO.
                     if (count == 0)
                     {
-                        return RISCV_CMSIS_NN_ARG_ERROR;
+                        return RISCV_ENNL_ARG_ERROR;
                     }
 
                     const int8_t *row = src + ch_src * ((ky_start + idx_y) * input_x + (kx_start + idx_x));
@@ -310,7 +310,7 @@ riscv_ennl_status riscv_avgpool_s8(const ennl_context *ctx,
             batch_cnt--;
         }
     }
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 

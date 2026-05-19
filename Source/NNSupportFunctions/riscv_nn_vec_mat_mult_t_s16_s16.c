@@ -197,7 +197,7 @@ riscv_ennl_status riscv_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
     }
 #endif     // RISCV_MATH_DSP
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

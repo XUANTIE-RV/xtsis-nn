@@ -58,13 +58,13 @@ riscv_ennl_status riscv_convolve_1_x_n_s8(const ennl_context *ctx,
                                           const ennl_dims *output_dims,
                                           int8_t *output_data)
 {
-    riscv_ennl_status status = RISCV_CMSIS_NN_SUCCESS;
+    riscv_ennl_status status = RISCV_ENNL_SUCCESS;
 
     /* The wrapper API is the ultimate reference for argument check */
     if ((input_dims->h != 1) || conv_params->dilation.w != 1 || ctx->buf == NULL || conv_params->stride.w == 0 ||
         (conv_params->stride.w * input_dims->c % 4 != 0))
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_ENNL_ARG_ERROR;
     }
 
     status = riscv_convolve_s8(ctx,

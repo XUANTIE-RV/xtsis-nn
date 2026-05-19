@@ -89,7 +89,7 @@ riscv_ennl_status riscv_fully_connected_per_channel_s8(const ennl_context *ctx,
         output_data += output_dims->c;
         batch_cnt--;
     }
-    return (RISCV_CMSIS_NN_SUCCESS);
+    return (RISCV_ENNL_SUCCESS);
 }
 
 /**

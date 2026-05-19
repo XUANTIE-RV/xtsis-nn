@@ -34,7 +34,7 @@
 
 void maxpooling_riscv_max_pool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[MAXPOOLING_OUTPUT_W * MAXPOOLING_OUTPUT_H * MAXPOOLING_INPUT_C * MAXPOOLING_BATCH_SIZE] = {0};
 
     ennl_context ctx;
@@ -78,7 +78,7 @@ void maxpooling_riscv_max_pool_s8(void)
 
 void maxpooling_1_riscv_max_pool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[MAXPOOLING_1_OUTPUT_W * MAXPOOLING_1_OUTPUT_H * MAXPOOLING_1_INPUT_C * MAXPOOLING_1_BATCH_SIZE] = {0};
 
     ennl_context ctx;
@@ -122,7 +122,7 @@ void maxpooling_1_riscv_max_pool_s8(void)
 
 void maxpooling_2_riscv_max_pool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[MAXPOOLING_2_OUTPUT_W * MAXPOOLING_2_OUTPUT_H * MAXPOOLING_2_INPUT_C * MAXPOOLING_2_BATCH_SIZE] = {0};
 
     ennl_context ctx;
@@ -166,7 +166,7 @@ void maxpooling_2_riscv_max_pool_s8(void)
 
 void maxpooling_3_riscv_max_pool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[MAXPOOLING_3_OUTPUT_W * MAXPOOLING_3_OUTPUT_H * MAXPOOLING_3_INPUT_C * MAXPOOLING_3_BATCH_SIZE] = {0};
 
     ennl_context ctx;
@@ -210,7 +210,7 @@ void maxpooling_3_riscv_max_pool_s8(void)
 
 void maxpooling_4_riscv_max_pool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[MAXPOOLING_4_OUTPUT_W * MAXPOOLING_4_OUTPUT_H * MAXPOOLING_4_INPUT_C * MAXPOOLING_4_BATCH_SIZE] = {0};
 
     ennl_context ctx;
@@ -254,7 +254,7 @@ void maxpooling_4_riscv_max_pool_s8(void)
 
 void maxpooling_5_riscv_max_pool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[MAXPOOLING_5_OUTPUT_W * MAXPOOLING_5_OUTPUT_H * MAXPOOLING_5_INPUT_C * MAXPOOLING_5_BATCH_SIZE] = {0};
 
     ennl_context ctx;
@@ -298,7 +298,7 @@ void maxpooling_5_riscv_max_pool_s8(void)
 
 void maxpooling_6_riscv_max_pool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[MAXPOOLING_6_OUTPUT_W * MAXPOOLING_6_OUTPUT_H * MAXPOOLING_6_INPUT_C * MAXPOOLING_6_BATCH_SIZE] = {0};
 
     ennl_context ctx;
@@ -342,7 +342,7 @@ void maxpooling_6_riscv_max_pool_s8(void)
 
 void maxpooling_7_riscv_max_pool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[MAXPOOLING_7_OUTPUT_W * MAXPOOLING_7_OUTPUT_H * MAXPOOLING_7_INPUT_C * MAXPOOLING_7_BATCH_SIZE] = {0};
 
     ennl_context ctx;
@@ -386,7 +386,7 @@ void maxpooling_7_riscv_max_pool_s8(void)
 
 void maxpooling_param_fail_riscv_max_pool_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_ARG_ERROR;
+    const riscv_ennl_status expected = RISCV_ENNL_ARG_ERROR;
     int8_t output[MAXPOOLING_7_OUTPUT_W * MAXPOOLING_7_OUTPUT_H * MAXPOOLING_7_INPUT_C * MAXPOOLING_7_BATCH_SIZE] = {0};
 
     ennl_context ctx = {};

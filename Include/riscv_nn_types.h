@@ -52,10 +52,10 @@ typedef enum
 /** Function return codes */
 typedef enum
 {
-    RISCV_CMSIS_NN_SUCCESS = 0,        /**< No error */
-    RISCV_CMSIS_NN_ARG_ERROR = -1,     /**< One or more arguments are incorrect */
-    RISCV_CMSIS_NN_NO_IMPL_ERROR = -2, /**<  No implementation available */
-    RISCV_CMSIS_NN_FAILURE = -3,       /**<  Logical error */
+    RISCV_ENNL_SUCCESS = 0,        /**< No error */
+    RISCV_ENNL_ARG_ERROR = -1,     /**< One or more arguments are incorrect */
+    RISCV_ENNL_NO_IMPL_ERROR = -2, /**<  No implementation available */
+    RISCV_ENNL_FAILURE = -3,       /**<  Logical error */
 } riscv_ennl_status;
 
 /** ennl object to contain the width and height of a tile */

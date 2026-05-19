@@ -29,7 +29,7 @@
 
 void depthwise_kernel_3x3_riscv_depthwise_conv_3x3_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_KERNEL_3X3_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -128,7 +128,7 @@ void depthwise_kernel_3x3_riscv_depthwise_conv_3x3_s8(void)
 // Negative check to see non 3x3 dimensions return an error
 void depthwise_kernel_3x3_riscv_depthwise_conv_3x3_1_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_ARG_ERROR;
+    const riscv_ennl_status expected = RISCV_ENNL_ARG_ERROR;
     int8_t output[DEPTHWISE_KERNEL_3X3_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -191,7 +191,7 @@ void depthwise_kernel_3x3_riscv_depthwise_conv_3x3_1_s8(void)
     }
     TEST_ASSERT_EQUAL(expected, result);
 
-    const riscv_ennl_status expected_wrapper = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected_wrapper = RISCV_ENNL_SUCCESS;
     const int32_t buf_size =
         riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
@@ -227,7 +227,7 @@ void depthwise_kernel_3x3_riscv_depthwise_conv_3x3_1_s8(void)
 
 void depthwise_kernel_3x3_null_bias_riscv_depthwise_conv_3x3_null_bias_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[DEPTHWISE_KERNEL_3X3_NULL_BIAS_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -294,7 +294,7 @@ void depthwise_kernel_3x3_null_bias_riscv_depthwise_conv_3x3_null_bias_s8(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_kernel_3x3_null_bias_output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    const riscv_ennl_status expected_wrapper = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected_wrapper = RISCV_ENNL_SUCCESS;
     const int32_t buf_size =
         riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
@@ -326,7 +326,7 @@ void depthwise_kernel_3x3_null_bias_riscv_depthwise_conv_3x3_null_bias_s8(void)
 
 void stride2pad1_riscv_depthwise_conv_3x3_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int8_t output[STRIDE2PAD1_DST_SIZE] = {0};
 
     ennl_context ctx;

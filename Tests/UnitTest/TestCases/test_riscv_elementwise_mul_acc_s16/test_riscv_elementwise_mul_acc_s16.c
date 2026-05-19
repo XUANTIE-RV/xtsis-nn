@@ -27,7 +27,7 @@
 
 void riscv_elementwise_mul_acc_s16_test(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     // 添加大小检查以防止栈溢出
     #define MAX_STACK_BUFFER_SIZE 4096
     #if MUL_ACC_S16_DST_SIZE > MAX_STACK_BUFFER_SIZE
@@ -58,7 +58,7 @@ void riscv_elementwise_mul_acc_s16_test(void)
 
 void riscv_elementwise_mul_acc_s16_spill_test(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[MUL_ACC_S16_SPILL_DST_SIZE];
 
     for (int i = 0; i < MUL_ACC_S16_SPILL_DST_SIZE; i++)

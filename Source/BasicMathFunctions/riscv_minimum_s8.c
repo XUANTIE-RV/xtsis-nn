@@ -65,7 +65,7 @@ riscv_min_no_broadcast_s8(const int8_t *input_1, const int8_t *input_2, int8_t *
         --flat_size;
     }
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 static riscv_ennl_status
@@ -92,7 +92,7 @@ riscv_min_scalar_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output
         *output++ = in1 >= in2 ? in2 : in1;
         --flat_size;
     }
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /*
@@ -250,7 +250,7 @@ riscv_ennl_status riscv_minimum_s8(const ennl_context *ctx,
         riscv_min_no_broadcast_s8(input_1_data, input_2_data, output_data, flat_size_1);
     }
 
-    return (RISCV_CMSIS_NN_SUCCESS);
+    return (RISCV_ENNL_SUCCESS);
 }
 
 /**

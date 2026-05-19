@@ -110,7 +110,7 @@ riscv_ennl_status riscv_pad_s8(const int8_t *input,
     }
     riscv_memset_s8(output, pad_value, batch_block_size * post_pad->n);
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_ENNL_SUCCESS;
 }
 
 /**

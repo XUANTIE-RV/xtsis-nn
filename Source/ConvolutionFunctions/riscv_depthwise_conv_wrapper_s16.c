@@ -60,7 +60,7 @@ riscv_ennl_status riscv_depthwise_conv_wrapper_s16(const ennl_context *ctx,
                                                    const ennl_dims *output_dims,
                                                    int16_t *output)
 {
-    riscv_ennl_status status = RISCV_CMSIS_NN_SUCCESS;
+    riscv_ennl_status status = RISCV_ENNL_SUCCESS;
 
     if (USE_FAST_DW_CONV_S16_FUNCTION(dw_conv_params, filter_dims, input_dims))
     {

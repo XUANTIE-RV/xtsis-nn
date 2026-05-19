@@ -30,7 +30,7 @@ void sigmoid_l0_riscv_nn_activation_s16(void)
     const riscv_ennl_status result = riscv_nn_activation_s16(
         input, output, (int32_t)(sizeof(input) / sizeof(input[0])), 0, RISCV_SIGMOID);
 
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, expected, (int32_t)(sizeof(expected) / sizeof(expected[0]))));
 }
 
@@ -43,7 +43,7 @@ void sigmoid_l1_riscv_nn_activation_s16(void)
     const riscv_ennl_status result = riscv_nn_activation_s16(
         input, output, (int32_t)(sizeof(input) / sizeof(input[0])), 1, RISCV_SIGMOID);
 
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, expected, (int32_t)(sizeof(expected) / sizeof(expected[0]))));
 }
 
@@ -56,7 +56,7 @@ void tanh_l0_riscv_nn_activation_s16(void)
     const riscv_ennl_status result =
         riscv_nn_activation_s16(input, output, (int32_t)(sizeof(input) / sizeof(input[0])), 0, RISCV_TANH);
 
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, expected, (int32_t)(sizeof(expected) / sizeof(expected[0]))));
 }
 
@@ -69,7 +69,7 @@ void tanh_lm1_riscv_nn_activation_s16(void)
     const riscv_ennl_status result =
         riscv_nn_activation_s16(input, output, (int32_t)(sizeof(input) / sizeof(input[0])), -1, RISCV_TANH);
 
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_TRUE(validate_s16(output, expected, (int32_t)(sizeof(expected) / sizeof(expected[0]))));
 }
 
@@ -80,6 +80,6 @@ void zero_length_riscv_nn_activation_s16(void)
 
     const riscv_ennl_status result = riscv_nn_activation_s16(input, output, 0, 0, RISCV_SIGMOID);
 
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
     TEST_ASSERT_EQUAL_INT16(5678, output[0]);
 }

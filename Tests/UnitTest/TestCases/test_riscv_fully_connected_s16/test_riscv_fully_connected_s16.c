@@ -28,7 +28,7 @@
 
 void fully_connected_int16_riscv_fully_connected_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[FULLY_CONNECTED_INT16_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -93,7 +93,7 @@ void fully_connected_int16_riscv_fully_connected_s16(void)
 
 void fully_connected_int16_big_riscv_fully_connected_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[FULLY_CONNECTED_INT16_BIG_DST_SIZE] = {0};
 
     ennl_context ctx;
@@ -157,7 +157,7 @@ void fully_connected_int16_big_riscv_fully_connected_s16(void)
 
 void fc_int16_slow_riscv_fully_connected_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
     int16_t output[FC_INT16_SLOW_DST_SIZE] = {0};
 
     ennl_context ctx;

@@ -86,8 +86,8 @@ extern "C" {
  * @param[out]     output_data    Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  */
 riscv_ennl_status riscv_convolve_wrapper_s4(const ennl_context *ctx,
@@ -158,8 +158,8 @@ int32_t riscv_convolve_wrapper_s4_get_buffer_size_dsp(const ennl_conv_params *co
  * @param[out]     output_data    Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  */
 riscv_ennl_status riscv_convolve_wrapper_s8(const ennl_context *ctx,
@@ -231,8 +231,8 @@ int32_t riscv_convolve_wrapper_s8_get_buffer_size_dsp(const ennl_conv_params *co
  * @param[out]     output_data    Output data pointer. Data type: int16
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  */
 riscv_ennl_status riscv_convolve_wrapper_s16(const ennl_context *ctx,
@@ -300,7 +300,7 @@ int32_t riscv_convolve_wrapper_s16_get_buffer_size_dsp(const ennl_conv_params *c
  * @param[in]      output_dims    Output tensor dimensions. Format: [N, H, W, C_OUT]
  * @param[out]     output_data    Output data pointer. Data type: int8
 
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
@@ -339,9 +339,9 @@ riscv_ennl_status riscv_convolve_s4(const ennl_context *ctx,
  * @param[in]      output_dims    Output tensor dimensions. Format: [N, H, W, C_OUT]
  * @param[out]     output_data    Output data pointer. Data type: int8
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code> if successful or
- *                                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if incorrect arguments or
- *                                  <code>RISCV_CMSIS_NN_NO_IMPL_ERROR</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code> if successful or
+ *                                  <code>RISCV_ENNL_ARG_ERROR</code> if incorrect arguments or
+ *                                  <code>RISCV_ENNL_NO_IMPL_ERROR</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
@@ -384,9 +384,9 @@ riscv_ennl_status riscv_convolve_even_s4(const ennl_context *ctx,
  * @param[in]      output_dims    Output tensor dimensions. Format: [N, H, W, C_OUT]
  * @param[out]     output_data    Output data pointer. Data type: int8
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code> if successful or
- *                                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if incorrect arguments or
- *                                  <code>RISCV_CMSIS_NN_NO_IMPL_ERROR</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code> if successful or
+ *                                  <code>RISCV_ENNL_ARG_ERROR</code> if incorrect arguments or
+ *                                  <code>RISCV_ENNL_NO_IMPL_ERROR</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
@@ -455,8 +455,8 @@ int32_t riscv_convolve_s8_get_buffer_size(const ennl_dims *input_dims, const enn
  * @param[out]     output_data           Output data pointer. Data type: int8
 
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
@@ -503,8 +503,8 @@ riscv_ennl_status riscv_transpose_conv_wrapper_s8(const ennl_context *ctx,
  * @param[out]     output_data           Output data pointer. Data type: int8
 
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
@@ -588,9 +588,9 @@ int32_t riscv_transpose_conv_s8_get_buffer_size_dsp(const ennl_dims *input_dims,
  * @param[in]      output_dims    Output tensor dimensions. Format: [N, H, W, C_OUT]
  * @param[out]     output_data    Output data pointer. Data type: int16
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code> if successful or
- *                                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if incorrect arguments or
- *                                  <code>RISCV_CMSIS_NN_NO_IMPL_ERROR</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code> if successful or
+ *                                  <code>RISCV_ENNL_ARG_ERROR</code> if incorrect arguments or
+ *                                  <code>RISCV_ENNL_NO_IMPL_ERROR</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
@@ -641,8 +641,8 @@ int32_t riscv_convolve_s16_get_buffer_size(const ennl_dims *input_dims, const en
  * @param[out]     output_data   Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  * @details
  *   - Supported framework : TensorFlow Lite Micro
@@ -683,8 +683,8 @@ riscv_ennl_status riscv_convolve_1x1_s4_fast(const ennl_context *ctx,
  * @param[out]     output_data   Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  * @details
  *   - Supported framework : TensorFlow Lite Micro
  *   - The following constrains on the arguments apply
@@ -724,8 +724,8 @@ riscv_ennl_status riscv_convolve_1x1_s4(const ennl_context *ctx,
  * @param[out]     output_data   Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  * @details
  *   - Supported framework : TensorFlow Lite Micro
@@ -784,8 +784,8 @@ int32_t riscv_convolve_1x1_s8_fast_get_buffer_size(const ennl_dims *input_dims);
  * @param[out]     output_data   Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  * @details
  *   - Supported framework : TensorFlow Lite Micro
  *   - The following constrains on the arguments apply
@@ -826,8 +826,8 @@ riscv_ennl_status riscv_convolve_1x1_s8(const ennl_context *ctx,
  * @param[out]     output_data   Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  * @details
  *   - Supported framework : TensorFlow Lite Micro
@@ -875,8 +875,8 @@ riscv_ennl_status riscv_convolve_1_x_n_s8(const ennl_context *ctx,
  * @param[out]     output_data   Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  * @details
  *   - Supported framework : TensorFlow Lite Micro
@@ -964,7 +964,7 @@ int32_t riscv_convolve_1_x_n_s4_get_buffer_size(const ennl_conv_params *conv_par
  * @param[in]      output_dims     Output tensor dimensions. Format: [1, H, W, C_OUT]
  * @param[in, out] output_data     Output data pointer. Data type: int8
  * @return     The function returns
- *                <code>RISCV_CMSIS_NN_SUCCESS</code>   -  Successful completion.
+ *                <code>RISCV_ENNL_SUCCESS</code>   -  Successful completion.
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1013,7 +1013,7 @@ riscv_ennl_status riscv_depthwise_conv_wrapper_s8(const ennl_context *ctx,
  * @param[in]      output_dims     Output tensor dimensions. Format: [1, H, W, C_OUT]
  * @param[in, out] output_data     Output data pointer. Data type: int8
  * @return     The function returns
- *                <code>RISCV_CMSIS_NN_SUCCESS</code>   -  Successful completion.
+ *                <code>RISCV_ENNL_SUCCESS</code>   -  Successful completion.
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1118,7 +1118,7 @@ int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size_dsp(const ennl_dw_conv_p
  * @param[in]      bias_data       Bias data pointer. Data type: int32
  * @param[in]      output_dims     Output tensor dimensions. Format: [N, H, W, C_OUT]
  * @param[in, out] output_data     Output data pointer. Data type: int8
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1160,7 +1160,7 @@ riscv_ennl_status riscv_depthwise_conv_s8(const ennl_context *ctx,
  * @param[in]      bias            Bias data pointer. Data type: int32
  * @param[in]      output_dims     Output tensor dimensions. Format: [N, H, W, C_OUT]
  * @param[in, out] output          Output data pointer. Data type: int8
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1201,7 +1201,7 @@ riscv_ennl_status riscv_depthwise_conv_s4(const ennl_context *ctx,
  * @param[in]      bias_data       Bias data pointer. Data type: int64
  * @param[in]      output_dims     Output tensor dimensions. Format: [N, H, W, C_OUT]
  * @param[in, out] output_data     Output data pointer. Data type: int16
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1243,7 +1243,7 @@ riscv_ennl_status riscv_depthwise_conv_s16(const ennl_context *ctx,
  * @param[in]      output_dims     Output tensor dimensions. Format: [1, H, W, C_OUT]
  * @param[in, out] output_data     Output data pointer. Data type: int16
  * @return     The function returns
- *                <code>RISCV_CMSIS_NN_SUCCESS</code>   -  Successful completion.
+ *                <code>RISCV_ENNL_SUCCESS</code>   -  Successful completion.
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1300,12 +1300,12 @@ int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp(const ennl_dw_conv_
  *        Refer riscv_depthwise_conv_s16() for function argument details.
  *
  * @return     The function returns one of the following
- *                <code>RISCV_CMSIS_NN_ARG_ERROR</code> - ctx-buff == NULL and
+ *                <code>RISCV_ENNL_ARG_ERROR</code> - ctx-buff == NULL and
  *                                                      riscv_depthwise_conv_fast_s16_get_buffer_size() > 0 or
  *                                                      input channel != output channel or
  *                                                      ch_mult != 1
  *
- *                <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
+ *                <code>RISCV_ENNL_SUCCESS</code> - Successful operation
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1343,9 +1343,9 @@ int32_t riscv_depthwise_conv_fast_s16_get_buffer_size(const ennl_dims *input_dim
  *        argument details.
  *
  * @return     The function returns one of the following
- *                <code>RISCV_CMSIS_NN_ARG_ERROR</code> - Unsupported dimension of tensors
+ *                <code>RISCV_ENNL_ARG_ERROR</code> - Unsupported dimension of tensors
  *                                                    - Unsupported pad size along the x axis
- *                <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
+ *                <code>RISCV_ENNL_SUCCESS</code> - Successful operation
  *
  * @details
  *   - Supported framework : TensorFlow Lite Micro
@@ -1372,9 +1372,9 @@ riscv_ennl_status riscv_depthwise_conv_3x3_s8(const ennl_context *ctx,
  *        Refer riscv_depthwise_conv_s8() for function argument details.
  *
  * @return     The function returns one of the following
- *                <code>RISCV_CMSIS_NN_ARG_ERROR</code> - input channel != output channel or
+ *                <code>RISCV_ENNL_ARG_ERROR</code> - input channel != output channel or
  *                                                      ch_mult != 1
- *                <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
+ *                <code>RISCV_ENNL_SUCCESS</code> - Successful operation
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1400,9 +1400,9 @@ riscv_ennl_status riscv_depthwise_conv_s8_opt(const ennl_context *ctx,
  *        Refer riscv_depthwise_conv_s4() for function argument details.
  *
  * @return     The function returns one of the following
- *                <code>RISCV_CMSIS_NN_ARG_ERROR</code> - input channel != output channel or
+ *                <code>RISCV_ENNL_ARG_ERROR</code> - input channel != output channel or
  *                                                      ch_mult != 1
- *                <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
+ *                <code>RISCV_ENNL_SUCCESS</code> - Successful operation
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1489,7 +1489,7 @@ int32_t riscv_depthwise_conv_s4_opt_get_buffer_size(const ennl_dims *input_dims,
  *                               C_OUT : Output depth
  *                               H & W : Not used.
  * @param[in, out] output_data    Output data pointer. Data type: int8
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1538,8 +1538,8 @@ riscv_ennl_status riscv_fully_connected_s4(const ennl_context *ctx,
  * @param[in, out] output_data    Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1588,8 +1588,8 @@ riscv_ennl_status riscv_fully_connected_s8(const ennl_context *ctx,
  * @param[in, out] output_data    Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1638,8 +1638,8 @@ riscv_ennl_status riscv_fully_connected_per_channel_s8(const ennl_context *ctx,
  * @param[in, out] output_data    Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1666,7 +1666,7 @@ riscv_ennl_status riscv_fully_connected_wrapper_s8(const ennl_context *ctx,
  * @param[in]           rhs_offset                  Constant added to each vector element before sum
  * @param[in]           bias_data                   Vector of bias data, added to each sum.
  * @return              The function returns
- *                         <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
+ *                         <code>RISCV_ENNL_SUCCESS</code> - Successful operation
  */
 riscv_ennl_status riscv_vector_sum_s8(int32_t *vector_sum_buf,
                                       const int32_t vector_cols,
@@ -1685,7 +1685,7 @@ riscv_ennl_status riscv_vector_sum_s8(int32_t *vector_sum_buf,
  * @param[in]           lhs_offset                  Constant multiplied with each sum
  * @param[in]           bias_data                   Vector of bias data, added to each sum.
  * @return              The function returns
- *                         <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
+ *                         <code>RISCV_ENNL_SUCCESS</code> - Successful operation
  */
 riscv_ennl_status riscv_vector_sum_s8_s64(int64_t *vector_sum_buf,
                                           const int32_t vector_cols,
@@ -1744,7 +1744,7 @@ int32_t riscv_fully_connected_s8_get_buffer_size_dsp(const ennl_dims *filter_dim
  *                               C_OUT : Output depth
  *                               H & W : Not used.
  * @param[in, out] output_data    Output data pointer. Data type: int16
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1805,7 +1805,7 @@ int32_t riscv_fully_connected_s16_get_buffer_size_dsp(const ennl_dims *filter_di
  * @param[in]       out_activation_min  minimum value to clamp output to. Min: -128
  * @param[in]       out_activation_max  maximum value to clamp output to. Max: 127
  * @param[in]       block_size          number of samples
- * @return          The function returns    RISCV_CMSIS_NN_SUCCESS
+ * @return          The function returns    RISCV_ENNL_SUCCESS
  */
 riscv_ennl_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
                                              const int8_t *input_2_vect,
@@ -1842,7 +1842,7 @@ riscv_ennl_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
  * @param[in]       out_activation_min  minimum value to clamp output to. Min: -32768
  * @param[in]       out_activation_max  maximum value to clamp output to. Max: 32767
  * @param[in]       block_size          number of samples
- * @return          The function returns  RISCV_CMSIS_NN_SUCCESS
+ * @return          The function returns  RISCV_ENNL_SUCCESS
  */
 riscv_ennl_status riscv_elementwise_add_s16(const int16_t *input_1_vect,
                                               const int16_t *input_2_vect,
@@ -1874,7 +1874,7 @@ riscv_ennl_status riscv_elementwise_add_s16(const int16_t *input_1_vect,
  * @param[in]       out_activation_min  minimum value to clamp output to. Min: -128
  * @param[in]       out_activation_max  maximum value to clamp output to. Max: 127
  * @param[in]       block_size          number of samples
- * @return          The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return          The function returns RISCV_ENNL_SUCCESS
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
@@ -1903,7 +1903,7 @@ riscv_ennl_status riscv_elementwise_mul_s8(const int8_t *input_1_vect,
  * @param[in]       out_activation_min  minimum value to clamp output to. Min: -32768
  * @param[in]       out_activation_max  maximum value to clamp output to. Max: 32767
  * @param[in]       block_size          number of samples
- * @return          The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return          The function returns RISCV_ENNL_SUCCESS
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
@@ -1955,7 +1955,7 @@ void riscv_relu_q15(int16_t *data, uint16_t size);
  * @param[in]       size        number of elements
  * @param[in]       left_shift  bit-width of the integer part, assumed to be smaller than 3.
  * @param[in]       type        type of activation functions
- * @return                      The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return                      The function returns <code>RISCV_ENNL_SUCCESS</code>
 
  *
  * @details Supported framework: TensorFlow Lite for Microcontrollers.
@@ -1994,8 +1994,8 @@ riscv_ennl_status riscv_nn_activation_s16(const int16_t *input,
  * @param[in, out] output_data Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  * @details
  *    - Supported Framework: TensorFlow Lite
@@ -2048,8 +2048,8 @@ int32_t riscv_avgpool_s8_get_buffer_size_dsp(const int dim_dst_width, const int 
  * @param[in, out] output_data  Output data pointer. Data type: int16
  *
  * @return                        The function returns
- *                                    <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
- *                                    <code>RISCV_CMSIS_NN_ARG_ERROR</code> - In case of invalid arguments
+ *                                    <code>RISCV_ENNL_SUCCESS</code> - Successful operation
+ *                                    <code>RISCV_ENNL_ARG_ERROR</code> - In case of invalid arguments
  *
  * @details
  *    - Supported Framework: TensorFlow Lite
@@ -2103,8 +2103,8 @@ int32_t riscv_avgpool_s16_get_buffer_size_dsp(const int dim_dst_width, const int
  * @param[in, out] output_data    Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  * @details
  *    - Supported Framework: TensorFlow Lite
@@ -2138,8 +2138,8 @@ riscv_ennl_status riscv_max_pool_s8(const ennl_context *ctx,
  * @param[in, out] dst          Output data pointer. Data type: int16
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  * @details
  *    - Supported Framework: TensorFlow Lite
@@ -2218,8 +2218,8 @@ void riscv_softmax_s8_s16(const int8_t *input,
  *                             - Lookup table for 1 / (1 + x), where x uniform distributed between [0.0 , 1.0]
  * @param[out] output          Pointer to the output tensor
  * @return                        The function returns
- *                                    <code>RISCV_CMSIS_NN_ARG_ERROR</code> Argument error check failed
- *                                    <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
+ *                                    <code>RISCV_ENNL_ARG_ERROR</code> Argument error check failed
+ *                                    <code>RISCV_ENNL_SUCCESS</code> - Successful operation
  *
  * @note Supported framework: TensorFlow Lite micro (bit-accurate)
  *
@@ -2289,8 +2289,8 @@ void riscv_reshape_s8(const int8_t *input, int8_t *output, const uint32_t total_
  * @param[in]       transpose_params      Transpose parameters. Contains permutation dimensions.
  *
  * @return          The function returns either
- *                      <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                      <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                      <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                      <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  */
 riscv_ennl_status riscv_transpose_s8(const int8_t *input_data,
@@ -2522,8 +2522,8 @@ void riscv_concatenation_s8_w(const int8_t *input,
  * @param[out]  output_data           Pointer to the output tensor
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_ENNL_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_ENNL_SUCCESS</code> on successful completion.
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
@@ -2572,7 +2572,7 @@ riscv_ennl_status riscv_svdf_s8(const ennl_context *ctx,
  * @param[in]   output_dims           Output tensor dimensions
  * @param[out]  output_data           Pointer to the output tensor
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
@@ -2629,7 +2629,7 @@ int32_t riscv_svdf_s8_get_buffer_size_dsp(const ennl_dims *filter_dims);
  * lstm operator, see riscv_nn_types.
  *
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite Micro
@@ -2650,7 +2650,7 @@ riscv_ennl_status riscv_lstm_unidirectional_s8(const int8_t *input,
  * lstm operator, see riscv_nn_types.
  *
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite Micro
@@ -2681,7 +2681,7 @@ riscv_ennl_status riscv_lstm_unidirectional_s16(const int16_t *input,
  * @param[in]   output_dims           Output tensor dimensions
  * @param[out]  output                Pointer to the output tensor
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite Micro
@@ -2718,7 +2718,7 @@ riscv_ennl_status riscv_batch_matmul_s8(const ennl_context *ctx,
  * @param[in]   output_dims           Output tensor dimensions
  * @param[out]  output                Pointer to the output tensor
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite Micro
@@ -2750,7 +2750,7 @@ riscv_ennl_status riscv_batch_matmul_s16(const ennl_context *ctx,
  * @param[in]   pre_pad                           Padding to apply before data in each dimension
  * @param[in]        post_pad                   Padding to apply after data in each dimension
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  */
 riscv_ennl_status riscv_pad_s8(const int8_t *input,
@@ -2772,7 +2772,7 @@ riscv_ennl_status riscv_pad_s8(const int8_t *input,
  * @param[out]  output_data           Pointer to the output tensor
  * @param[in]   output_dims           Output tensor dimensions
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite Micro
@@ -2798,7 +2798,7 @@ riscv_ennl_status riscv_minimum_s8(const ennl_context *ctx,
  * @param[out]  output_data           Pointer to the output tensor
  * @param[in]   output_dims           Output tensor dimensions
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_ENNL_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite Micro
