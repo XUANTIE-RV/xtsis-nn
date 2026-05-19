@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Build and run CMSIS-NN benchmarks on Xuantie FPGA (smartl bitstream)
+# Build and run ennl benchmarks on Xuantie FPGA (smartl bitstream)
 # via T-Head DebugServer GDB-remote.
 #
 # Mirrors the proven boot flow from:
@@ -71,7 +71,7 @@ for arg in "$@"; do
             cat <<'EOF'
 Usage: benchmarks_gdb_r1s3p5.sh [options]
 
-Build and run CMSIS-NN benchmarks on Xuantie FPGA (smartl) via GDB remote.
+Build and run ennl benchmarks on Xuantie FPGA (smartl) via GDB remote.
 Boot/load sequence mirrors rtos_sdk/solutions/bare_helloworld/gdbinit.e907fdp.
 
 Required (one of):
@@ -127,7 +127,7 @@ fi
 
 # ---- Banner ----
 echo "============================================================"
-echo "  CMSIS-NN Benchmark — Xuantie FPGA (smartl) Runner"
+echo "  ennl Benchmark — Xuantie FPGA (smartl) Runner"
 echo "  Platform : ${PLATFORM}"
 echo "  UART     : ${UART}${UART_DIVISOR:+ (divisor=${UART_DIVISOR})}"
 echo "  GDB      : ${GDB}"
@@ -187,7 +187,7 @@ if [ "$DO_BUILD" -eq 1 ]; then
 fi
 
 # ---- Generate per-run gdbinit (verbatim from rtos_sdk gdbinit.e907fdp) ----
-GDBINIT_FILE=$(mktemp -t cmsis-nn-fpga-gdbinit.XXXXXX)
+GDBINIT_FILE=$(mktemp -t ennl-fpga-gdbinit.XXXXXX)
 trap 'rm -f "${GDBINIT_FILE}"' EXIT
 
 cat > "${GDBINIT_FILE}" <<EOF

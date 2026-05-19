@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Build and run CMSIS-NN benchmarks on D133CBS production silicon
+# Build and run ennl benchmarks on D133CBS production silicon
 # via T-Head DebugServer GDB-remote.
 #
 # D133CBS is real silicon (E907fdp core); the on-chip ROM bootloader has
@@ -65,7 +65,7 @@ for arg in "$@"; do
             cat <<'EOF'
 Usage: benchmarks_gdb_d133cbs.sh [options]
 
-Build and run CMSIS-NN benchmarks on D133CBS production silicon via GDB remote.
+Build and run ennl benchmarks on D133CBS production silicon via GDB remote.
 Per-benchmark GDB session is just `load` + `continue` (ROM already initialized).
 
 Required (one of):
@@ -121,7 +121,7 @@ fi
 
 # ---- Banner ----
 echo "============================================================"
-echo "  CMSIS-NN Benchmark — D133CBS Production Silicon Runner"
+echo "  ennl Benchmark — D133CBS Production Silicon Runner"
 echo "  Platform : ${PLATFORM}"
 echo "  UART     : ${UART}${UART_DIVISOR:+ (divisor=${UART_DIVISOR})}"
 echo "  GDB      : ${GDB}"
@@ -181,7 +181,7 @@ if [ "$DO_BUILD" -eq 1 ]; then
 fi
 
 # ---- Generate per-run gdbinit ----
-GDBINIT_FILE=$(mktemp -t cmsis-nn-d133cbs-gdbinit.XXXXXX)
+GDBINIT_FILE=$(mktemp -t ennl-d133cbs-gdbinit.XXXXXX)
 trap 'rm -f "${GDBINIT_FILE}"' EXIT
 
 cat > "${GDBINIT_FILE}" <<EOF
