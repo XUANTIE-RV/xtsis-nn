@@ -41,7 +41,7 @@
  * @{
  */
 
-int32_t riscv_depthwise_conv_s4_opt_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
+int32_t riscv_depthwise_conv_s4_opt_get_buffer_size(const ennl_dims *input_dims, const ennl_dims *filter_dims)
 {
 #if defined(RISCV_MATH_DSP)
     /* Round 9 SMAQA layout (riscv_depthwise_conv_s4_opt.c):
@@ -63,10 +63,10 @@ int32_t riscv_depthwise_conv_s4_opt_get_buffer_size(const cmsis_nn_dims *input_d
 #endif
 }
 
-int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                      const cmsis_nn_dims *input_dims,
-                                                      const cmsis_nn_dims *filter_dims,
-                                                      const cmsis_nn_dims *output_dims)
+int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size(const ennl_dw_conv_params *dw_conv_params,
+                                                      const ennl_dims *input_dims,
+                                                      const ennl_dims *filter_dims,
+                                                      const ennl_dims *output_dims)
 {
     int32_t size = 0;
 
@@ -79,10 +79,10 @@ int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size(const cmsis_nn_dw_conv_p
     return size;
 }
 
-int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                          const cmsis_nn_dims *input_dims,
-                                                          const cmsis_nn_dims *filter_dims,
-                                                          const cmsis_nn_dims *output_dims)
+int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size_dsp(const ennl_dw_conv_params *dw_conv_params,
+                                                          const ennl_dims *input_dims,
+                                                          const ennl_dims *filter_dims,
+                                                          const ennl_dims *output_dims)
 {
     return riscv_depthwise_conv_wrapper_s4_get_buffer_size(dw_conv_params, input_dims, filter_dims, output_dims);
 }

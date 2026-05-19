@@ -31,13 +31,13 @@ static void bench_fully_connected_s8_basic(void)
 {
     int8_t output[FULLY_CONNECTED_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_fc_params fc_params;
-    cmsis_nn_per_tensor_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_fc_params fc_params;
+    ennl_per_tensor_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = fully_connected_biases;
     const int8_t *kernel_data = fully_connected_weights;
@@ -94,13 +94,13 @@ static void bench_fully_connected_s8_w_zp(void)
 {
     int8_t output[FULLY_CONNECTED_W_ZP_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_fc_params fc_params;
-    cmsis_nn_per_tensor_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_fc_params fc_params;
+    ennl_per_tensor_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = fully_connected_w_zp_biases;
     const int8_t *kernel_data = fully_connected_w_zp_weights;
@@ -157,13 +157,13 @@ static void bench_fully_connected_s8_out_activation(void)
 {
     int8_t output[FULLY_CONNECTED_OUT_ACTIVATION_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_fc_params fc_params;
-    cmsis_nn_per_tensor_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_fc_params fc_params;
+    ennl_per_tensor_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = fully_connected_out_activation_biases;
     const int8_t *kernel_data = fully_connected_out_activation_weights;
@@ -235,13 +235,13 @@ static void bench_fully_connected_s8_typical(void)
     for (int i = 0; i < TYPICAL_FC_OUT; i++)
         typical_fc_bias[i] = i * 100;
 
-    cmsis_nn_context ctx;
-    cmsis_nn_fc_params fc_params;
-    cmsis_nn_per_tensor_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_fc_params fc_params;
+    ennl_per_tensor_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     input_dims.n = 1;
     input_dims.w = 1;

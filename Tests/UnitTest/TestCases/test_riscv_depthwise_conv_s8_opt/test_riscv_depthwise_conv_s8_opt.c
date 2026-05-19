@@ -32,16 +32,16 @@
 
 void basic_riscv_depthwise_conv_s8_opt(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[BASIC_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = basic_biases;
     const int8_t *kernel_data = basic_weights;
@@ -83,7 +83,7 @@ void basic_riscv_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_s8_opt(&ctx,
+    riscv_ennl_status result = riscv_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -134,16 +134,16 @@ void basic_riscv_depthwise_conv_s8_opt(void)
 
 void depthwise_eq_in_out_ch_riscv_depthwise_conv_s8_opt(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_EQ_IN_OUT_CH_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = get_bias_address(depthwise_eq_in_out_ch_biases, DEPTHWISE_EQ_IN_OUT_CH_IN_CH);
     const int8_t *kernel_data = depthwise_eq_in_out_ch_weights;
@@ -185,7 +185,7 @@ void depthwise_eq_in_out_ch_riscv_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_s8_opt(&ctx,
+    riscv_ennl_status result = riscv_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -235,16 +235,16 @@ void depthwise_eq_in_out_ch_riscv_depthwise_conv_s8_opt(void)
 
 void depthwise_sub_block_riscv_depthwise_conv_s8_opt(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_SUB_BLOCK_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = get_bias_address(depthwise_sub_block_biases, DEPTHWISE_SUB_BLOCK_IN_CH);
     const int8_t *kernel_data = depthwise_sub_block_weights;
@@ -286,7 +286,7 @@ void depthwise_sub_block_riscv_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_s8_opt(&ctx,
+    riscv_ennl_status result = riscv_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -335,16 +335,16 @@ void depthwise_sub_block_riscv_depthwise_conv_s8_opt(void)
 
 void depthwise_out_activation_riscv_depthwise_conv_s8_opt(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_OUT_ACTIVATION_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {};
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims = {};
+    ennl_dims output_dims;
 
     const int32_t output_ref_size = DEPTHWISE_OUT_ACTIVATION_DST_SIZE;
     const int32_t *bias_data = get_bias_address(depthwise_out_activation_biases, DEPTHWISE_OUT_ACTIVATION_OUT_CH);
@@ -386,7 +386,7 @@ void depthwise_out_activation_riscv_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_s8_opt(&ctx,
+    riscv_ennl_status result = riscv_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -438,16 +438,16 @@ void depthwise_out_activation_riscv_depthwise_conv_s8_opt(void)
 
 void depthwise_null_bias_0_riscv_depthwise_conv_s8_opt(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_NULL_BIAS_0_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {};
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims = {};
+    ennl_dims output_dims;
 
     const int32_t *bias_data = get_bias_address(depthwise_null_bias_0_biases, DEPTHWISE_NULL_BIAS_0_OUT_CH);
     const int8_t *kernel_data = depthwise_null_bias_0_weights;
@@ -489,7 +489,7 @@ void depthwise_null_bias_0_riscv_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_s8_opt(&ctx,
+    riscv_ennl_status result = riscv_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -540,16 +540,16 @@ void depthwise_null_bias_0_riscv_depthwise_conv_s8_opt(void)
 
 void depthwise_x_stride_riscv_depthwise_conv_s8_opt(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_X_STRIDE_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = get_bias_address(depthwise_x_stride_biases, DEPTHWISE_X_STRIDE_IN_CH);
     const int8_t *kernel_data = depthwise_x_stride_weights;
@@ -591,7 +591,7 @@ void depthwise_x_stride_riscv_depthwise_conv_s8_opt(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_s8_opt(&ctx,
+    riscv_ennl_status result = riscv_depthwise_conv_s8_opt(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -640,10 +640,10 @@ void depthwise_x_stride_riscv_depthwise_conv_s8_opt(void)
 
 void buffer_size_riscv_depthwise_conv_s8_opt(void)
 {
-    cmsis_nn_dw_conv_params conv_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_dw_conv_params conv_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     input_dims.n = DEPTHWISE_X_STRIDE_INPUT_BATCHES;
     input_dims.w = DEPTHWISE_X_STRIDE_INPUT_W;
@@ -678,10 +678,10 @@ void buffer_size_riscv_depthwise_conv_s8_opt(void)
 void buffer_size_dsp_riscv_depthwise_conv_s8_opt(void)
 {
 #if defined(RISCV_MATH_DSP)
-    cmsis_nn_dw_conv_params conv_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_dw_conv_params conv_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     input_dims.n = DEPTHWISE_X_STRIDE_INPUT_BATCHES;
     input_dims.w = DEPTHWISE_X_STRIDE_INPUT_W;

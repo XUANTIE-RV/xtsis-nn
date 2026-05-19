@@ -36,9 +36,9 @@
     {                                                                                                                  \
         int16_t output[prefix##_OUTPUT_C * prefix##_OUTPUT_W * prefix##_OUTPUT_H * prefix##_BATCH_SIZE];               \
                                                                                                                        \
-        cmsis_nn_context ctx;                                                                                          \
-        cmsis_nn_pool_params pool_params;                                                                              \
-        cmsis_nn_dims input_dims, filter_dims, output_dims;                                                            \
+        ennl_context ctx;                                                                                          \
+        ennl_pool_params pool_params;                                                                              \
+        ennl_dims input_dims, filter_dims, output_dims;                                                            \
                                                                                                                        \
         input_dims.n = prefix##_BATCH_SIZE;                                                                            \
         input_dims.w = prefix##_INPUT_W;                                                                               \
@@ -109,9 +109,9 @@ static void bench_avgpool_s16_typical(void)
     for (int i = 0; i < in_size; i++)
         typical_avgpool_s16_input[i] = (int16_t)(i % 9 - 4);
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims, filter_dims, output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims, filter_dims, output_dims;
 
     input_dims.n  = 1;
     input_dims.w  = TYPICAL_AVGPOOL_S16_INPUT_W;

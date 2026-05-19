@@ -203,8 +203,8 @@ void riscv_s8_to_s16_unordered_with_offset(const int8_t *src, int16_t *dst, int3
  *        so not recommended to call directly even on Host.
  *
  */
-int32_t riscv_depthwise_conv_s8_opt_get_buffer_size_dsp(const cmsis_nn_dims *input_dims,
-                                                      const cmsis_nn_dims *filter_dims);
+int32_t riscv_depthwise_conv_s8_opt_get_buffer_size_dsp(const ennl_dims *input_dims,
+                                                      const ennl_dims *filter_dims);
 
 /**
  * @brief Depthwise conv on an im2col buffer where the input channel equals output channel.
@@ -304,7 +304,7 @@ int16_t *riscv_nn_mat_mult_kernel_s16(const int8_t *input_a,
                                     const int32_t activation_min,
                                     const int32_t activation_max,
                                     const int32_t num_col_a,
-                                    const cmsis_nn_bias_data *const bias_data,
+                                    const ennl_bias_data *const bias_data,
                                     int16_t *out_0);
 
 /**
@@ -334,13 +334,13 @@ int16_t *riscv_nn_mat_mult_kernel_s16(const int8_t *input_a,
  *
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mul_core_1x_s8(int32_t row_elements,
+riscv_ennl_status riscv_nn_mat_mul_core_1x_s8(int32_t row_elements,
                                               const int32_t skipped_row_elements,
                                               const int8_t *row_base_ref,
                                               const int8_t *col_base_ref,
                                               const int32_t out_ch,
-                                              const cmsis_nn_conv_params *conv_params,
-                                              const cmsis_nn_per_channel_quant_params *quant_params,
+                                              const ennl_conv_params *conv_params,
+                                              const ennl_per_channel_quant_params *quant_params,
                                               const int32_t *bias,
                                               int8_t *output);
 
@@ -372,13 +372,13 @@ riscv_cmsis_nn_status riscv_nn_mat_mul_core_1x_s8(int32_t row_elements,
  *
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mul_core_1x_s4(int32_t row_elements,
+riscv_ennl_status riscv_nn_mat_mul_core_1x_s4(int32_t row_elements,
                                               const int32_t skipped_row_elements,
                                               const int8_t *row_base_ref,
                                               const int8_t *col_base_ref,
                                               const int32_t out_ch,
-                                              const cmsis_nn_conv_params *conv_params,
-                                              const cmsis_nn_per_channel_quant_params *quant_params,
+                                              const ennl_conv_params *conv_params,
+                                              const ennl_per_channel_quant_params *quant_params,
                                               const int32_t *bias,
                                               int8_t *output);
 
@@ -404,8 +404,8 @@ int8_t *riscv_nn_mat_mul_core_4x_s8(const int32_t row_elements,
                                   const int8_t *row_base,
                                   const int8_t *col_base,
                                   const int32_t out_ch,
-                                  const cmsis_nn_conv_params *conv_params,
-                                  const cmsis_nn_per_channel_quant_params *quant_params,
+                                  const ennl_conv_params *conv_params,
+                                  const ennl_per_channel_quant_params *quant_params,
                                   const int32_t *bias,
                                   int8_t *output);
 
@@ -441,7 +441,7 @@ int8_t *riscv_nn_mat_mul_core_4x_s8(const int32_t row_elements,
  * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s4(const int8_t *lhs,
+riscv_ennl_status riscv_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                                             const int8_t *rhs,
                                             const int32_t *bias,
                                             int8_t *dst,
@@ -490,7 +490,7 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s4(const int8_t *lhs,
  * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mult_nt_interleaved_t_even_s4(const int8_t *lhs,
+riscv_ennl_status riscv_nn_mat_mult_nt_interleaved_t_even_s4(const int8_t *lhs,
                                                              const int8_t *rhs,
                                                              const int32_t *bias,
                                                              int8_t *dst,
@@ -536,7 +536,7 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_interleaved_t_even_s4(const int8_t *l
  * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
+riscv_ennl_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
                                             const int8_t *rhs,
                                             const int32_t *bias,
                                             int8_t *dst,
@@ -582,9 +582,9 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
  *                                  <code>RISCV_CMSIS_NN_NO_IMPL_ERROR</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s16(const int16_t *lhs,
+riscv_ennl_status riscv_nn_mat_mult_nt_t_s16(const int16_t *lhs,
                                              const int8_t *rhs,
-                                             const cmsis_nn_bias_data *bias_data,
+                                             const ennl_bias_data *bias_data,
                                              int16_t *dst,
                                              const int32_t *dst_multipliers,
                                              const int32_t *dst_shifts,
@@ -614,7 +614,7 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s16(const int16_t *lhs,
  * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
+riscv_ennl_status riscv_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
                                                 const int8_t *rhs,
                                                 int32_t *dst,
                                                 const int32_t lhs_rows,
@@ -643,7 +643,7 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
  * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
+riscv_ennl_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
                                              const int8_t *packed_rhs,
                                              const int32_t *bias,
                                              int8_t *dst,
@@ -681,7 +681,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
  * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
+riscv_ennl_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
                                              const int8_t *rhs,
                                              const int32_t *kernel_sum,
                                              const int32_t *bias,
@@ -722,7 +722,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
  * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_per_ch_s8(const int8_t *lhs,
+riscv_ennl_status riscv_nn_vec_mat_mult_t_per_ch_s8(const int8_t *lhs,
                                                     const int8_t *rhs,
                                                     const int32_t *kernel_sum,
                                                     const int32_t *bias,
@@ -755,7 +755,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_per_ch_s8(const int8_t *lhs,
  * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s16(const int16_t *lhs,
+riscv_ennl_status riscv_nn_vec_mat_mult_t_s16(const int16_t *lhs,
                                               const int8_t *rhs,
                                               const int64_t *bias,
                                               int16_t *dst,
@@ -783,7 +783,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s16(const int16_t *lhs,
  * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
+riscv_ennl_status riscv_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
                                                   const int16_t *rhs,
                                                   const int64_t *bias,
                                                   int16_t *dst,
@@ -814,7 +814,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
  * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
+riscv_ennl_status riscv_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
                                                   const int8_t *rhs,
                                                   int16_t *dst,
                                                   const int32_t lhs_offset,
@@ -855,7 +855,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
  *                  - Output bias
  *                  - rhs
  */
-riscv_cmsis_nn_status riscv_nn_depthwise_conv_nt_t_padded_s8(const int8_t *lhs,
+riscv_ennl_status riscv_nn_depthwise_conv_nt_t_padded_s8(const int8_t *lhs,
                                                          const int8_t *rhs,
                                                          const int32_t lhs_offset,
                                                          const int32_t active_ch,
@@ -898,7 +898,7 @@ riscv_cmsis_nn_status riscv_nn_depthwise_conv_nt_t_padded_s8(const int8_t *lhs,
  *                  - Output bias
  *                  - rhs
  */
-riscv_cmsis_nn_status riscv_nn_depthwise_conv_nt_t_s8(const int8_t *lhs,
+riscv_ennl_status riscv_nn_depthwise_conv_nt_t_s8(const int8_t *lhs,
                                                   const int8_t *rhs,
                                                   const int32_t lhs_offset,
                                                   const int32_t active_ch,
@@ -942,7 +942,7 @@ riscv_cmsis_nn_status riscv_nn_depthwise_conv_nt_t_s8(const int8_t *lhs,
  *                  - Output bias
  *                  - rhs
  */
-riscv_cmsis_nn_status riscv_nn_depthwise_conv_nt_t_s4(const int8_t *lhs,
+riscv_ennl_status riscv_nn_depthwise_conv_nt_t_s4(const int8_t *lhs,
                                                   const int8_t *rhs,
                                                   const int32_t lhs_offset,
                                                   const int32_t active_ch,
@@ -1018,7 +1018,7 @@ int16_t *riscv_nn_depthwise_conv_nt_t_s16(const int16_t *lhs,
  * @note           Rolling buffer refers to how the function wraps around the scratch buffer, e.g. it starts writing at
  * [output_start + output_index], writes to [output_start + output_max] and then continues at [output_start] again.
  */
-riscv_cmsis_nn_status riscv_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
+riscv_ennl_status riscv_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                                                      const int8_t *rhs,
                                                      int32_t *output_start,
                                                      const int32_t output_index,
@@ -1771,11 +1771,11 @@ __STATIC_FORCEINLINE void riscv_nn_write_s8x2_ia(int8_t **dst, int16_t src)
  * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
 
  */
-riscv_cmsis_nn_status riscv_nn_lstm_step_s8(const int8_t *data_in,
+riscv_ennl_status riscv_nn_lstm_step_s8(const int8_t *data_in,
                                         const int8_t *hidden_in,
                                         int8_t *hidden_out,
-                                        const cmsis_nn_lstm_params *params,
-                                        cmsis_nn_lstm_context *buffers,
+                                        const ennl_lstm_params *params,
+                                        ennl_lstm_context *buffers,
                                         const int32_t batch_offset);
 
 /**
@@ -1795,11 +1795,11 @@ riscv_cmsis_nn_status riscv_nn_lstm_step_s8(const int8_t *data_in,
  * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
 
  */
-riscv_cmsis_nn_status riscv_nn_lstm_step_s16(const int16_t *data_in,
+riscv_ennl_status riscv_nn_lstm_step_s16(const int16_t *data_in,
                                          const int16_t *hidden_in,
                                          int16_t *hidden_out,
-                                         const cmsis_nn_lstm_params *params,
-                                         cmsis_nn_lstm_context *buffers,
+                                         const ennl_lstm_params *params,
+                                         ennl_lstm_context *buffers,
                                          const int32_t batch_offset);
 
 /**
@@ -1816,10 +1816,10 @@ riscv_cmsis_nn_status riscv_nn_lstm_step_s16(const int16_t *data_in,
  * riscv_nn_lstm_step_s8.
  * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
  */
-riscv_cmsis_nn_status riscv_nn_lstm_calculate_gate_s8_s16(const int8_t *data_in,
+riscv_ennl_status riscv_nn_lstm_calculate_gate_s8_s16(const int8_t *data_in,
                                                       const int8_t *hidden_in,
-                                                      const cmsis_nn_lstm_gate *gate_data,
-                                                      const cmsis_nn_lstm_params *params,
+                                                      const ennl_lstm_gate *gate_data,
+                                                      const ennl_lstm_params *params,
                                                       int16_t *output,
                                                       const int32_t batch_offset);
 
@@ -1837,10 +1837,10 @@ riscv_cmsis_nn_status riscv_nn_lstm_calculate_gate_s8_s16(const int8_t *data_in,
  * riscv_nn_lstm_step_s16.
  * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
  */
-riscv_cmsis_nn_status riscv_nn_lstm_calculate_gate_s16(const int16_t *data_in,
+riscv_ennl_status riscv_nn_lstm_calculate_gate_s16(const int16_t *data_in,
                                                    const int16_t *hidden_in,
-                                                   const cmsis_nn_lstm_gate *gate_data,
-                                                   const cmsis_nn_lstm_params *params,
+                                                   const ennl_lstm_gate *gate_data,
+                                                   const ennl_lstm_params *params,
                                                    int16_t *output,
                                                    const int32_t batch_offset);
 
@@ -1863,7 +1863,7 @@ riscv_cmsis_nn_status riscv_nn_lstm_calculate_gate_s16(const int16_t *data_in,
  * @return                       The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
 
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
+riscv_ennl_status riscv_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
                                                          const int8_t *rhs,
                                                          const int32_t *effective_bias,
                                                          int16_t *dst,
@@ -1893,7 +1893,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
  * @return                       The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
 
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
+riscv_ennl_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
                                                       const int8_t *rhs,
                                                       const int64_t *effective_bias,
                                                       int16_t *dst,
@@ -1920,7 +1920,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-riscv_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
+riscv_ennl_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
                                                  const int16_t *input_2_vect,
                                                  int8_t *output,
                                                  const int32_t out_offset,
@@ -1946,7 +1946,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-riscv_cmsis_nn_status riscv_elementwise_mul_s16_batch_offset(const int16_t *input_1_vect,
+riscv_ennl_status riscv_elementwise_mul_s16_batch_offset(const int16_t *input_1_vect,
                                                            const int16_t *input_2_vect,
                                                            int16_t *output,
                                                            const int32_t out_offset,
@@ -1973,7 +1973,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s16_batch_offset(const int16_t *inpu
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-riscv_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
+riscv_ennl_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
                                                   const int16_t *input_2_vect,
                                                   const int32_t input_1_offset,
                                                   const int32_t input_2_offset,
@@ -1986,7 +1986,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
                                                   const int32_t block_size);
 
 /**
- * @brief Check if a broadcast is required between 2 cmsis_nn_dims.
+ * @brief Check if a broadcast is required between 2 ennl_dims.
  * @param[in]       shape_1             pointer to input tensor 1
  * @param[in]       shape_2             pointer to input tensor 2
  * @return          The function returns 1 if a broadcast is required, or 0 if not.
@@ -1994,7 +1994,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
  * @details   Compares each dimension and returns 1 if any dimension does not match.
  *            This function does not check that broadcast rules are met.
  */
-__STATIC_FORCEINLINE int32_t riscv_check_broadcast_required(const cmsis_nn_dims *shape_1, const cmsis_nn_dims *shape_2)
+__STATIC_FORCEINLINE int32_t riscv_check_broadcast_required(const ennl_dims *shape_1, const ennl_dims *shape_2)
 {
     if ((shape_1->n != shape_2->n) || (shape_1->h != shape_2->h) || (shape_1->w != shape_2->w) ||
         (shape_1->c != shape_2->c))

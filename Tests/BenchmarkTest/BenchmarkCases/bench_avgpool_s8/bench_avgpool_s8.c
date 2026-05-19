@@ -34,11 +34,11 @@ static void bench_avgpool_s8_avgpooling(void)
 {
     int8_t output[AVGPOOLING_OUTPUT_W * AVGPOOLING_OUTPUT_H * AVGPOOLING_BATCH_SIZE * AVGPOOLING_OUTPUT_C];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = avgpooling_input_tensor;
 
@@ -82,11 +82,11 @@ static void bench_avgpool_s8_avgpooling_1(void)
 {
     int8_t output[AVGPOOLING_1_OUTPUT_W * AVGPOOLING_1_OUTPUT_H * AVGPOOLING_1_BATCH_SIZE * AVGPOOLING_1_OUTPUT_C];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = avgpooling_1_input_tensor;
 
@@ -133,11 +133,11 @@ static void bench_avgpool_s8_avgpooling_2(void)
 {
     int8_t output[AVGPOOLING_2_OUTPUT_W * AVGPOOLING_2_OUTPUT_H * AVGPOOLING_2_BATCH_SIZE * AVGPOOLING_2_OUTPUT_C];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = avgpooling_2_input_tensor;
 
@@ -185,11 +185,11 @@ static void bench_avgpool_s8_avgpooling_3(void)
 {
     int8_t output[AVGPOOLING_3_OUTPUT_W * AVGPOOLING_3_OUTPUT_H * AVGPOOLING_3_BATCH_SIZE * AVGPOOLING_3_OUTPUT_C];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = avgpooling_3_input_tensor;
 
@@ -237,11 +237,11 @@ static void bench_avgpool_s8_avgpooling_4(void)
 {
     int8_t output[AVGPOOLING_4_OUTPUT_W * AVGPOOLING_4_OUTPUT_H * AVGPOOLING_4_BATCH_SIZE * AVGPOOLING_4_OUTPUT_C];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = avgpooling_4_input_tensor;
 
@@ -289,11 +289,11 @@ static void bench_avgpool_s8_avgpooling_5(void)
 {
     int8_t output[AVGPOOLING_5_OUTPUT_W * AVGPOOLING_5_OUTPUT_H * AVGPOOLING_5_BATCH_SIZE * AVGPOOLING_5_OUTPUT_C];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = avgpooling_5_input_tensor;
 
@@ -357,11 +357,11 @@ static void bench_avgpool_s8_typical(void)
     for (int i = 0; i < in_size; i++)
         typical_avgpool_input[i] = (int8_t)(i % 9 - 4);
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     input_dims.n  = 1;
     input_dims.w  = TYPICAL_AVGPOOL_INPUT_W;

@@ -44,11 +44,11 @@
  * Calculate the output state tensor of an LSTM step, s16 input/output/weights and s16 internal buffers version.
  * Refer to header file for details.
  */
-riscv_cmsis_nn_status riscv_nn_lstm_step_s16(const int16_t *data_in,
+riscv_ennl_status riscv_nn_lstm_step_s16(const int16_t *data_in,
                                          const int16_t *hidden_in,
                                          int16_t *hidden_out,
-                                         const cmsis_nn_lstm_params *params,
-                                         cmsis_nn_lstm_context *buffers,
+                                         const ennl_lstm_params *params,
+                                         ennl_lstm_context *buffers,
                                          const int32_t batch_offset)
 {
     int16_t *forget_gate = buffers->temp1;

@@ -338,7 +338,7 @@ riscv_convolve_wrapper_s8()
 
 ### 7.1 零动态分配
 
-库**不执行任何动态内存分配** (`malloc`/`free`)。所有临时缓冲区由调用者预分配并通过 `cmsis_nn_context` 传入：
+库**不执行任何动态内存分配** (`malloc`/`free`)。所有临时缓冲区由调用者预分配并通过 `ennl_context` 传入：
 
 ```c
 // 1. 查询所需缓冲区大小
@@ -348,7 +348,7 @@ int32_t buf_size = riscv_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
 uint8_t buf[buf_size];  // 栈分配或静态分配
 
 // 3. 传入上下文
-cmsis_nn_context ctx = { .buf = buf, .size = buf_size };
+ennl_context ctx = { .buf = buf, .size = buf_size };
 riscv_convolve_s8(&ctx, &conv_params, ...);
 ```
 

@@ -43,10 +43,10 @@
     static void bench_##label(void)                                                                  \
     {                                                                                                \
         int8_t output[UP##_DST_SIZE];                                                                \
-        cmsis_nn_context ctx = {.buf = NULL, .size = 0};                                             \
-        const cmsis_nn_dims in1 = {UP##_BATCH_1, UP##_HEIGHT_1, UP##_WIDTH_1, UP##_CHANNEL_1};      \
-        const cmsis_nn_dims in2 = {UP##_BATCH_2, UP##_HEIGHT_2, UP##_WIDTH_2, UP##_CHANNEL_2};      \
-        const cmsis_nn_dims out = {UP##_OUTPUT_BATCH, UP##_OUTPUT_HEIGHT,                            \
+        ennl_context ctx = {.buf = NULL, .size = 0};                                             \
+        const ennl_dims in1 = {UP##_BATCH_1, UP##_HEIGHT_1, UP##_WIDTH_1, UP##_CHANNEL_1};      \
+        const ennl_dims in2 = {UP##_BATCH_2, UP##_HEIGHT_2, UP##_WIDTH_2, UP##_CHANNEL_2};      \
+        const ennl_dims out = {UP##_OUTPUT_BATCH, UP##_OUTPUT_HEIGHT,                            \
                                    UP##_OUTPUT_WIDTH,  UP##_OUTPUT_CHANNEL};                         \
         BENCH_RUN_SHAPE(#label,                                                                          \
                   "out=" STR(UP##_DST_SIZE),                                                             \
@@ -85,8 +85,8 @@ static void bench_maximum_typical(void)
         typical_maxmin_input2[i] = (int8_t)((i + 3) % 9 - 4);
     }
 
-    cmsis_nn_context ctx = {.buf = NULL, .size = 0};
-    const cmsis_nn_dims dims = {1, 5, 25, 64};
+    ennl_context ctx = {.buf = NULL, .size = 0};
+    const ennl_dims dims = {1, 5, 25, 64};
 
     BENCH_RUN_SHAPE("maximum_typical",
                     "out=" STR(TYPICAL_MAXMIN_SIZE),
@@ -104,8 +104,8 @@ static void bench_minimum_typical(void)
         typical_maxmin_input2[i] = (int8_t)((i + 3) % 9 - 4);
     }
 
-    cmsis_nn_context ctx = {.buf = NULL, .size = 0};
-    const cmsis_nn_dims dims = {1, 5, 25, 64};
+    ennl_context ctx = {.buf = NULL, .size = 0};
+    const ennl_dims dims = {1, 5, 25, 64};
 
     BENCH_RUN_SHAPE("minimum_typical",
                     "out=" STR(TYPICAL_MAXMIN_SIZE),

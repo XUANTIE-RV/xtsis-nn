@@ -42,16 +42,16 @@
  * @{
  */
 
-int32_t riscv_convolve_s4_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
+int32_t riscv_convolve_s4_get_buffer_size(const ennl_dims *input_dims, const ennl_dims *filter_dims)
 {
     const int32_t rhs_cols = filter_dims->w * filter_dims->h * input_dims->c;
     return (2 * rhs_cols) * (int32_t)sizeof(int16_t);
 }
 
-int32_t riscv_convolve_1_x_n_s4_get_buffer_size(const cmsis_nn_conv_params *conv_params,
-                                              const cmsis_nn_dims *input_dims,
-                                              const cmsis_nn_dims *filter_dims,
-                                              const cmsis_nn_dims *output_dims)
+int32_t riscv_convolve_1_x_n_s4_get_buffer_size(const ennl_conv_params *conv_params,
+                                              const ennl_dims *input_dims,
+                                              const ennl_dims *filter_dims,
+                                              const ennl_dims *output_dims)
 {
     (void)conv_params;
     (void)output_dims;
@@ -59,7 +59,7 @@ int32_t riscv_convolve_1_x_n_s4_get_buffer_size(const cmsis_nn_conv_params *conv
     return riscv_convolve_s4_get_buffer_size(input_dims, filter_dims);
 }
 
-int32_t riscv_convolve_1x1_s4_fast_get_buffer_size(const cmsis_nn_dims *input_dims)
+int32_t riscv_convolve_1x1_s4_fast_get_buffer_size(const ennl_dims *input_dims)
 {
     (void)input_dims;
     return 0;
@@ -72,10 +72,10 @@ int32_t riscv_convolve_1x1_s4_fast_get_buffer_size(const cmsis_nn_dims *input_di
  * Refer to header file for details.
  *
  */
-int32_t riscv_convolve_wrapper_s4_get_buffer_size(const cmsis_nn_conv_params *conv_params,
-                                                const cmsis_nn_dims *input_dims,
-                                                const cmsis_nn_dims *filter_dims,
-                                                const cmsis_nn_dims *output_dims)
+int32_t riscv_convolve_wrapper_s4_get_buffer_size(const ennl_conv_params *conv_params,
+                                                const ennl_dims *input_dims,
+                                                const ennl_dims *filter_dims,
+                                                const ennl_dims *output_dims)
 {
     (void)output_dims;
     if ((conv_params->padding.w == 0) && (conv_params->padding.h == 0) && (filter_dims->w == 1) &&
@@ -96,10 +96,10 @@ int32_t riscv_convolve_wrapper_s4_get_buffer_size(const cmsis_nn_conv_params *co
     }
 }
 
-int32_t riscv_convolve_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
-                                                    const cmsis_nn_dims *input_dims,
-                                                    const cmsis_nn_dims *filter_dims,
-                                                    const cmsis_nn_dims *output_dims)
+int32_t riscv_convolve_wrapper_s4_get_buffer_size_dsp(const ennl_conv_params *conv_params,
+                                                    const ennl_dims *input_dims,
+                                                    const ennl_dims *filter_dims,
+                                                    const ennl_dims *output_dims)
 {
     return riscv_convolve_wrapper_s4_get_buffer_size(conv_params, input_dims, filter_dims, output_dims);
 }

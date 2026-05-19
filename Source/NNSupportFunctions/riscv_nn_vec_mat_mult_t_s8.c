@@ -59,7 +59,7 @@
      * Loop unrolling inflates code 4x (438→1692 instructions) causing I-cache
      * pressure that outweighs any pipeline benefit on e907. */
 #endif
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
+riscv_ennl_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
                                              const int8_t *rhs,
                                              const int32_t *kernel_sum,
                                              const int32_t *bias,

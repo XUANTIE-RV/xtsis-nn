@@ -49,7 +49,7 @@
  *
  */
 
-riscv_cmsis_nn_status riscv_nn_activation_s16(const int16_t *input,
+riscv_ennl_status riscv_nn_activation_s16(const int16_t *input,
                                             int16_t *output,
                                             const int32_t size,
                                             const int32_t left_shift,

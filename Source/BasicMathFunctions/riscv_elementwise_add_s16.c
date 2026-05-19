@@ -66,7 +66,7 @@ __STATIC_FORCEINLINE int32_t riscv_nn_clamp_and_pack_s16x2(const int32_t value_0
 
 /* Note: __SHIFT is expected to be <=0 */
 
-riscv_cmsis_nn_status riscv_elementwise_add_s16(const int16_t *input_1_vect,
+riscv_ennl_status riscv_elementwise_add_s16(const int16_t *input_1_vect,
                                             const int16_t *input_2_vect,
                                             const int32_t input_1_offset,
                                             const int32_t input_1_mult,

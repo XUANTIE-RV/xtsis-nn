@@ -47,7 +47,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
+riscv_ennl_status riscv_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
                                                   const int8_t *rhs,
                                                   int16_t *dst,
                                                   const int32_t lhs_offset,

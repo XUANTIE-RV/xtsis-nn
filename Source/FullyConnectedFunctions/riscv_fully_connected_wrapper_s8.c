@@ -48,22 +48,22 @@
  *
  */
 
-riscv_cmsis_nn_status riscv_fully_connected_wrapper_s8(const cmsis_nn_context *ctx,
-                                                   const cmsis_nn_fc_params *fc_params,
-                                                   const cmsis_nn_quant_params *quant_params,
-                                                   const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_fully_connected_wrapper_s8(const ennl_context *ctx,
+                                                   const ennl_fc_params *fc_params,
+                                                   const ennl_quant_params *quant_params,
+                                                   const ennl_dims *input_dims,
                                                    const int8_t *input_data,
-                                                   const cmsis_nn_dims *filter_dims,
+                                                   const ennl_dims *filter_dims,
                                                    const int8_t *filter_data,
-                                                   const cmsis_nn_dims *bias_dims,
+                                                   const ennl_dims *bias_dims,
                                                    const int32_t *bias_data,
-                                                   const cmsis_nn_dims *output_dims,
+                                                   const ennl_dims *output_dims,
                                                    int8_t *output_data)
 {
 
     if (quant_params->is_per_channel)
     {
-        const cmsis_nn_per_channel_quant_params per_channel_quant_params = {quant_params->multiplier,
+        const ennl_per_channel_quant_params per_channel_quant_params = {quant_params->multiplier,
                                                                             quant_params->shift};
 
         return riscv_fully_connected_per_channel_s8(ctx,
@@ -80,7 +80,7 @@ riscv_cmsis_nn_status riscv_fully_connected_wrapper_s8(const cmsis_nn_context *c
     }
     else
     {
-        const cmsis_nn_per_tensor_quant_params per_tensor_quant_params = {*quant_params->multiplier,
+        const ennl_per_tensor_quant_params per_tensor_quant_params = {*quant_params->multiplier,
                                                                           *quant_params->shift};
         return riscv_fully_connected_s8(ctx,
                                       fc_params,

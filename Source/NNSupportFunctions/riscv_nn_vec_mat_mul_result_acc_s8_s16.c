@@ -41,7 +41,7 @@
 /*
  *  Refer to header file for details.
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
+riscv_ennl_status riscv_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
                                                          const int8_t *rhs,
                                                          const int32_t *effective_bias,
                                                          int16_t *dst,

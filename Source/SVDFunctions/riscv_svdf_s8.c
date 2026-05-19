@@ -48,23 +48,23 @@
  *
  */
 
-riscv_cmsis_nn_status riscv_svdf_s8(const cmsis_nn_context *ctx,
-                                const cmsis_nn_context *input_ctx,
-                                const cmsis_nn_context *output_ctx,
-                                const cmsis_nn_svdf_params *svdf_params,
-                                const cmsis_nn_per_tensor_quant_params *input_quant_params,
-                                const cmsis_nn_per_tensor_quant_params *output_quant_params,
-                                const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_svdf_s8(const ennl_context *ctx,
+                                const ennl_context *input_ctx,
+                                const ennl_context *output_ctx,
+                                const ennl_svdf_params *svdf_params,
+                                const ennl_per_tensor_quant_params *input_quant_params,
+                                const ennl_per_tensor_quant_params *output_quant_params,
+                                const ennl_dims *input_dims,
                                 const int8_t *input_data,
-                                const cmsis_nn_dims *state_dims,
+                                const ennl_dims *state_dims,
                                 int8_t *state_data,
-                                const cmsis_nn_dims *weights_feature_dims,
+                                const ennl_dims *weights_feature_dims,
                                 const int8_t *weights_feature_data,
-                                const cmsis_nn_dims *weights_time_dims,
+                                const ennl_dims *weights_time_dims,
                                 const int8_t *weights_time_data,
-                                const cmsis_nn_dims *bias_dims,
+                                const ennl_dims *bias_dims,
                                 const int32_t *bias_data,
-                                const cmsis_nn_dims *output_dims,
+                                const ennl_dims *output_dims,
                                 int8_t *output_data)
 {
     (void)bias_dims;
@@ -117,7 +117,7 @@ riscv_cmsis_nn_status riscv_svdf_s8(const cmsis_nn_context *ctx,
         int8_t *res_ptr = state_data + (time_batches * i_batch * feature_batches) + (time_batches - 1);
         const int8_t *input = input_data + i_batch * input_height;
 
-        riscv_cmsis_nn_status res = riscv_nn_vec_mat_mult_t_s8(input,
+        riscv_ennl_status res = riscv_nn_vec_mat_mult_t_s8(input,
                                                            weights_feature_data,
                                                            kernel_sum_data,
                                                            NULL,

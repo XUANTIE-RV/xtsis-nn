@@ -49,16 +49,16 @@
  *
  */
 
-riscv_cmsis_nn_status riscv_depthwise_conv_s4_opt(const cmsis_nn_context *ctx,
-                                              const cmsis_nn_dw_conv_params *dw_conv_params,
-                                              const cmsis_nn_per_channel_quant_params *quant_params,
-                                              const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_depthwise_conv_s4_opt(const ennl_context *ctx,
+                                              const ennl_dw_conv_params *dw_conv_params,
+                                              const ennl_per_channel_quant_params *quant_params,
+                                              const ennl_dims *input_dims,
                                               const int8_t *input,
-                                              const cmsis_nn_dims *filter_dims,
+                                              const ennl_dims *filter_dims,
                                               const int8_t *kernel,
-                                              const cmsis_nn_dims *bias_dims,
+                                              const ennl_dims *bias_dims,
                                               const int32_t *bias,
-                                              const cmsis_nn_dims *output_dims,
+                                              const ennl_dims *output_dims,
                                               int8_t *output)
 {
     (void)bias_dims;

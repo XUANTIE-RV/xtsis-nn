@@ -30,14 +30,14 @@
 
 void avgpooling_riscv_avgpool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[AVGPOOLING_OUTPUT_W * AVGPOOLING_OUTPUT_H * AVGPOOLING_BATCH_SIZE * AVGPOOLING_OUTPUT_C] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = avgpooling_input_tensor;
 
@@ -62,7 +62,7 @@ void avgpooling_riscv_avgpool_s8(void)
     ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_OUTPUT_W, AVGPOOLING_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result =
+    riscv_ennl_status result =
         riscv_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
@@ -79,15 +79,15 @@ void avgpooling_riscv_avgpool_s8(void)
 
 void avgpooling_1_riscv_avgpool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[AVGPOOLING_1_OUTPUT_W * AVGPOOLING_1_OUTPUT_H * AVGPOOLING_1_BATCH_SIZE * AVGPOOLING_1_OUTPUT_C] = {
         0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = avgpooling_1_input_tensor;
 
@@ -112,7 +112,7 @@ void avgpooling_1_riscv_avgpool_s8(void)
     ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_1_OUTPUT_W, AVGPOOLING_1_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result =
+    riscv_ennl_status result =
         riscv_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
@@ -129,15 +129,15 @@ void avgpooling_1_riscv_avgpool_s8(void)
 
 void avgpooling_2_riscv_avgpool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[AVGPOOLING_2_OUTPUT_W * AVGPOOLING_2_OUTPUT_H * AVGPOOLING_2_BATCH_SIZE * AVGPOOLING_2_OUTPUT_C] = {
         0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = avgpooling_2_input_tensor;
 
@@ -162,7 +162,7 @@ void avgpooling_2_riscv_avgpool_s8(void)
     ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_2_OUTPUT_W, AVGPOOLING_2_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result =
+    riscv_ennl_status result =
         riscv_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
@@ -179,15 +179,15 @@ void avgpooling_2_riscv_avgpool_s8(void)
 
 void avgpooling_3_riscv_avgpool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[AVGPOOLING_3_OUTPUT_W * AVGPOOLING_3_OUTPUT_H * AVGPOOLING_3_BATCH_SIZE * AVGPOOLING_3_OUTPUT_C] = {
         0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = avgpooling_3_input_tensor;
 
@@ -212,7 +212,7 @@ void avgpooling_3_riscv_avgpool_s8(void)
     ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_3_OUTPUT_W, AVGPOOLING_3_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result =
+    riscv_ennl_status result =
         riscv_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
@@ -229,15 +229,15 @@ void avgpooling_3_riscv_avgpool_s8(void)
 
 void avgpooling_4_riscv_avgpool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[AVGPOOLING_4_OUTPUT_W * AVGPOOLING_4_OUTPUT_H * AVGPOOLING_4_BATCH_SIZE * AVGPOOLING_4_OUTPUT_C] = {
         0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = avgpooling_4_input_tensor;
 
@@ -262,7 +262,7 @@ void avgpooling_4_riscv_avgpool_s8(void)
     ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_4_OUTPUT_W, AVGPOOLING_4_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result =
+    riscv_ennl_status result =
         riscv_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
@@ -279,15 +279,15 @@ void avgpooling_4_riscv_avgpool_s8(void)
 
 void avgpooling_5_riscv_avgpool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[AVGPOOLING_5_OUTPUT_W * AVGPOOLING_5_OUTPUT_H * AVGPOOLING_5_BATCH_SIZE * AVGPOOLING_5_OUTPUT_C] = {
         0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = avgpooling_5_input_tensor;
 
@@ -312,7 +312,7 @@ void avgpooling_5_riscv_avgpool_s8(void)
     ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_5_OUTPUT_W, AVGPOOLING_5_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result =
+    riscv_ennl_status result =
         riscv_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)
@@ -340,15 +340,15 @@ void buffer_size_dsp_riscv_avgpool_s8(void)
 
 void avgpooling_param_fail_riscv_avgpool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_ARG_ERROR;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_ARG_ERROR;
     int8_t output[AVGPOOLING_5_OUTPUT_W * AVGPOOLING_5_OUTPUT_H * AVGPOOLING_5_BATCH_SIZE * AVGPOOLING_5_OUTPUT_C] = {
         0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = avgpooling_5_input_tensor;
 
@@ -373,7 +373,7 @@ void avgpooling_param_fail_riscv_avgpool_s8(void)
     ctx.size = riscv_avgpool_s8_get_buffer_size(AVGPOOLING_5_OUTPUT_W, AVGPOOLING_5_INPUT_C);
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result =
+    riscv_ennl_status result =
         riscv_avgpool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     if (ctx.buf)

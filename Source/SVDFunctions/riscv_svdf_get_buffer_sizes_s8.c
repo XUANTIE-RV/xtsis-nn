@@ -40,13 +40,13 @@
  * @{
  */
 
-int32_t riscv_svdf_s8_get_buffer_size_dsp(const cmsis_nn_dims *weights_feature_dims)
+int32_t riscv_svdf_s8_get_buffer_size_dsp(const ennl_dims *weights_feature_dims)
 {
     (void)weights_feature_dims;
     return 0;
 }
 
-int32_t riscv_svdf_s8_get_buffer_size(const cmsis_nn_dims *weights_feature_dims)
+int32_t riscv_svdf_s8_get_buffer_size(const ennl_dims *weights_feature_dims)
 {
     return riscv_svdf_s8_get_buffer_size_dsp(weights_feature_dims);
 }

@@ -36,13 +36,13 @@ static void bench_convolve_s8_basic(void)
 {
     int8_t output[BASIC_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = basic_biases;
     const int8_t *kernel_data = basic_weights;
@@ -109,13 +109,13 @@ static void bench_convolve_s8_stride2pad1(void)
 {
     int8_t output[STRIDE2PAD1_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = stride2pad1_biases;
     const int8_t *kernel_data = stride2pad1_weights;
@@ -182,13 +182,13 @@ static void bench_convolve_s8_conv_2(void)
 {
     int8_t output[CONV_2_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = conv_2_biases;
     const int8_t *kernel_data = conv_2_weights;
@@ -255,13 +255,13 @@ static void bench_convolve_s8_conv_3(void)
 {
     int8_t output[CONV_3_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = conv_3_biases;
     const int8_t *kernel_data = conv_3_weights;
@@ -328,13 +328,13 @@ static void bench_grouped_convolve_s8_1(void)
 {
     int8_t output[GROUPED_CONV_1_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = grouped_conv_1_biases;
     const int8_t *kernel_data = grouped_conv_1_weights;
@@ -401,13 +401,13 @@ static void bench_grouped_convolve_s8_2(void)
 {
     int8_t output[GROUPED_CONV_2_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = grouped_conv_2_biases;
     const int8_t *kernel_data = grouped_conv_2_weights;
@@ -474,13 +474,13 @@ static void bench_grouped_convolve_s8_3(void)
 {
     int8_t output[GROUPED_CONV_3_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = grouped_conv_3_biases;
     const int8_t *kernel_data = grouped_conv_3_weights;
@@ -547,13 +547,13 @@ static void bench_grouped_convolve_s8_4(void)
 {
     int8_t output[GROUPED_CONV_4_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = grouped_conv_4_biases;
     const int8_t *kernel_data = grouped_conv_4_weights;
@@ -653,13 +653,13 @@ static void bench_convolve_s8_typical(void)
         typical_conv_shift[i] = -8;
     }
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {0};
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims = {0};
+    ennl_dims output_dims;
 
     input_dims.n  = 1;
     input_dims.w  = TYPICAL_CONV_INPUT_W;

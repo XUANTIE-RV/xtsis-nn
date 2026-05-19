@@ -44,14 +44,14 @@
  * s16 batch matrix multiplication
  * Refer to header file for details.
  */
-riscv_cmsis_nn_status riscv_batch_matmul_s16(const cmsis_nn_context *ctx,
-                                         const cmsis_nn_bmm_params *bmm_params,
-                                         const cmsis_nn_per_tensor_quant_params *quant_params,
-                                         const cmsis_nn_dims *input_lhs_dims,
+riscv_ennl_status riscv_batch_matmul_s16(const ennl_context *ctx,
+                                         const ennl_bmm_params *bmm_params,
+                                         const ennl_per_tensor_quant_params *quant_params,
+                                         const ennl_dims *input_lhs_dims,
                                          const int16_t *input_lhs,
-                                         const cmsis_nn_dims *input_rhs_dims,
+                                         const ennl_dims *input_rhs_dims,
                                          const int16_t *input_rhs,
-                                         const cmsis_nn_dims *output_dims,
+                                         const ennl_dims *output_dims,
                                          int16_t *output)
 {
     (void)ctx;

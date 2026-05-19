@@ -46,7 +46,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status riscv_vector_sum_s8(int32_t *vector_sum_buf,
+riscv_ennl_status riscv_vector_sum_s8(int32_t *vector_sum_buf,
                                       const int32_t vector_cols,
                                       const int32_t vector_rows,
                                       const int8_t *vector_data,

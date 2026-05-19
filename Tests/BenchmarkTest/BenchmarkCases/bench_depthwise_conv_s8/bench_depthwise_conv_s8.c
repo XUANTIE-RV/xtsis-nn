@@ -49,13 +49,13 @@ static void bench_depthwise_conv_s8_depthwise_2(void)
 {
     int8_t output[DEPTHWISE_2_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {};
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims = {};
+    ennl_dims output_dims;
 
     const int32_t *bias_data = get_bias_address(depthwise_2_biases, DEPTHWISE_2_OUT_CH);
     const int8_t *kernel_data = depthwise_2_weights;
@@ -115,13 +115,13 @@ static void bench_depthwise_conv_s8_mult_batches(void)
 {
     int8_t output[DEPTHWISE_MULT_BATCHES_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {};
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims = {};
+    ennl_dims output_dims;
 
     const int32_t *bias_data = get_bias_address(depthwise_mult_batches_biases, DEPTHWISE_MULT_BATCHES_OUT_CH);
     const int8_t *kernel_data = depthwise_mult_batches_weights;
@@ -180,13 +180,13 @@ static void bench_depthwise_conv_s8_dilation(void)
 {
     int8_t output[DEPTHWISE_DILATION_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {};
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims = {};
+    ennl_dims output_dims;
 
     const int32_t *bias_data = get_bias_address(depthwise_dilation_biases, DEPTHWISE_DILATION_OUT_CH);
     const int8_t *kernel_data = depthwise_dilation_weights;
@@ -247,13 +247,13 @@ static void bench_depthwise_conv_s8_kernel_3x3(void)
 {
     int8_t output[DEPTHWISE_KERNEL_3X3_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {};
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims = {};
+    ennl_dims output_dims;
 
     const int32_t *bias_data = get_bias_address(depthwise_kernel_3x3_biases, DEPTHWISE_KERNEL_3X3_OUT_CH);
     const int8_t *kernel_data = depthwise_kernel_3x3_weights;
@@ -321,13 +321,13 @@ static void bench_depthwise_conv_s8_kernel_3x3_typical(void)
 {
     int8_t output[DEPTHWISE_KERNEL_3X3_TYPICAL_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {};
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims = {};
+    ennl_dims output_dims;
 
     const int32_t *bias_data = get_bias_address(depthwise_kernel_3x3_typical_biases,
                                                  DEPTHWISE_KERNEL_3X3_TYPICAL_OUT_CH);
@@ -396,13 +396,13 @@ static void bench_depthwise_conv_s8_eq_in_out_ch(void)
 {
     int8_t output[DEPTHWISE_EQ_IN_OUT_CH_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {};
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims = {};
+    ennl_dims output_dims;
 
     const int32_t *bias_data = get_bias_address(depthwise_eq_in_out_ch_biases, DEPTHWISE_EQ_IN_OUT_CH_OUT_CH);
     const int8_t *kernel_data = depthwise_eq_in_out_ch_weights;
@@ -470,13 +470,13 @@ static void bench_depthwise_conv_s8_null_bias_1(void)
 {
     int8_t output[DEPTHWISE_NULL_BIAS_1_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {};
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims = {};
+    ennl_dims output_dims;
 
     const int32_t *bias_data = get_bias_address(depthwise_null_bias_1_biases, DEPTHWISE_NULL_BIAS_1_OUT_CH);
     const int8_t *kernel_data = depthwise_null_bias_1_weights;

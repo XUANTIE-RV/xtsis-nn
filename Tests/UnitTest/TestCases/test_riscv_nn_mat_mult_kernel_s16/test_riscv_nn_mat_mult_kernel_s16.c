@@ -30,7 +30,7 @@ static void reference_mat_mult_kernel_s16(const int8_t *input_a,
                                           int32_t activation_min,
                                           int32_t activation_max,
                                           int32_t num_col_a,
-                                          const cmsis_nn_bias_data *bias_data,
+                                          const ennl_bias_data *bias_data,
                                           int16_t *out)
 {
     const int64_t *bias_s64 = (const int64_t *)bias_data->data;
@@ -100,7 +100,7 @@ void mat_mult_kernel_s16_int32_bias_even_riscv(void)
     const int32_t out_shift[] = {0, 0};
     const int32_t out_mult[] = {INT32_MAX, INT32_MAX};
     const int32_t bias[] = {120, -180};
-    const cmsis_nn_bias_data bias_data = {
+    const ennl_bias_data bias_data = {
         .data = bias,
         .is_int32_bias = true,
     };
@@ -129,7 +129,7 @@ void mat_mult_kernel_s16_int64_bias_odd_riscv(void)
     const int32_t out_shift[] = {0, 0, 0};
     const int32_t out_mult[] = {INT32_MAX, INT32_MAX, INT32_MAX};
     const int64_t bias[] = {8000, -12000, 6000};
-    const cmsis_nn_bias_data bias_data = {
+    const ennl_bias_data bias_data = {
         .data = bias,
         .is_int32_bias = false,
     };

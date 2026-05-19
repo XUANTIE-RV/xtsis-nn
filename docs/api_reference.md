@@ -43,7 +43,7 @@
 
 ## 2. 枚举类型
 
-### 2.1 riscv_cmsis_nn_status
+### 2.1 riscv_ennl_status
 
 函数返回状态码。
 
@@ -53,7 +53,7 @@ typedef enum {
     RISCV_CMSIS_NN_ARG_ERROR      = -1,  // 参数错误
     RISCV_CMSIS_NN_NO_IMPL_ERROR  = -2,  // 无可用实现
     RISCV_CMSIS_NN_FAILURE        = -3,  // 逻辑错误
-} riscv_cmsis_nn_status;
+} riscv_ennl_status;
 ```
 
 ### 2.2 riscv_nn_activation_type
@@ -75,7 +75,7 @@ typedef enum {
 
 ### 3.1 基础结构体
 
-#### cmsis_nn_tile
+#### ennl_tile
 
 二维尺寸（宽度和高度）。
 
@@ -83,10 +83,10 @@ typedef enum {
 typedef struct {
     int32_t w;  // 宽度
     int32_t h;  // 高度
-} cmsis_nn_tile;
+} ennl_tile;
 ```
 
-#### cmsis_nn_context
+#### ennl_context
 
 函数上下文，传递优化所需的临时缓冲区。
 
@@ -94,12 +94,12 @@ typedef struct {
 typedef struct {
     void    *buf;   // 临时缓冲区指针
     int32_t  size;  // 缓冲区大小 (字节)
-} cmsis_nn_context;
+} ennl_context;
 ```
 
 **使用方式:** 调用 `*_get_buffer_size()` 获取所需大小，由调用者分配后传入。无需缓冲区时设 `buf=NULL, size=0`。
 
-#### cmsis_nn_dims
+#### ennl_dims
 
 张量维度，格式为 NHWC。
 
@@ -109,10 +109,10 @@ typedef struct {
     int32_t h;  // 高度
     int32_t w;  // 宽度
     int32_t c;  // 输入通道数
-} cmsis_nn_dims;
+} ennl_dims;
 ```
 
-#### cmsis_nn_activation
+#### ennl_activation
 
 量化 ReLU 激活裁剪范围。
 
@@ -120,10 +120,10 @@ typedef struct {
 typedef struct {
     int32_t min;  // 下界裁剪值
     int32_t max;  // 上界裁剪值
-} cmsis_nn_activation;
+} ennl_activation;
 ```
 
-#### cmsis_nn_bias_data
+#### ennl_bias_data
 
 偏置数据（支持 int32 或 int64 类型）。
 
@@ -131,12 +131,12 @@ typedef struct {
 typedef struct {
     const void *data;            // 偏置数据指针
     const bool  is_int32_bias;   // true=int32, false=int64
-} cmsis_nn_bias_data;
+} ennl_bias_data;
 ```
 
 ### 3.2 量化参数结构体
 
-#### cmsis_nn_per_channel_quant_params
+#### ennl_per_channel_quant_params
 
 逐通道量化参数。
 
@@ -144,10 +144,10 @@ typedef struct {
 typedef struct {
     int32_t *multiplier;  // 每通道乘法器数组
     int32_t *shift;       // 每通道移位数组
-} cmsis_nn_per_channel_quant_params;
+} ennl_per_channel_quant_params;
 ```
 
-#### cmsis_nn_per_tensor_quant_params
+#### ennl_per_tensor_quant_params
 
 逐张量量化参数。
 
@@ -155,10 +155,10 @@ typedef struct {
 typedef struct {
     int32_t multiplier;  // 全张量乘法器
     int32_t shift;       // 全张量移位
-} cmsis_nn_per_tensor_quant_params;
+} ennl_per_tensor_quant_params;
 ```
 
-#### cmsis_nn_quant_params
+#### ennl_quant_params
 
 通用量化参数（支持逐通道和逐张量，推荐用于新算子）。
 
@@ -167,10 +167,10 @@ typedef struct {
     int32_t *multiplier;    // 乘法器数组
     int32_t *shift;         // 移位数组
     int32_t is_per_channel; // 0=逐张量, 1=逐通道
-} cmsis_nn_quant_params;
+} ennl_quant_params;
 ```
 
-#### cmsis_nn_scaling
+#### ennl_scaling
 
 量化缩放参数。
 
@@ -178,12 +178,12 @@ typedef struct {
 typedef struct {
     int32_t multiplier;
     int32_t shift;
-} cmsis_nn_scaling;
+} ennl_scaling;
 ```
 
 ### 3.3 层参数结构体
 
-#### cmsis_nn_conv_params
+#### ennl_conv_params
 
 卷积层参数。
 
@@ -191,18 +191,18 @@ typedef struct {
 typedef struct {
     int32_t          input_offset;   // 输入零点的负值
     int32_t          output_offset;  // 输出零点的负值
-    cmsis_nn_tile    stride;         // 步幅 (w, h)
-    cmsis_nn_tile    padding;        // 填充 (w, h)
-    cmsis_nn_tile    dilation;       // 扩张 (w, h)
-    cmsis_nn_activation activation;  // 激活裁剪范围
-} cmsis_nn_conv_params;
+    ennl_tile    stride;         // 步幅 (w, h)
+    ennl_tile    padding;        // 填充 (w, h)
+    ennl_tile    dilation;       // 扩张 (w, h)
+    ennl_activation activation;  // 激活裁剪范围
+} ennl_conv_params;
 ```
 
 **offset 取值范围:**
 - s8: `input_offset` ∈ [-127, 128], `output_offset` ∈ [-128, 127]
 - s16: `input_offset` = 0, `output_offset` = 0 (对称量化)
 
-#### cmsis_nn_transpose_conv_params
+#### ennl_transpose_conv_params
 
 转置卷积层参数。
 
@@ -210,15 +210,15 @@ typedef struct {
 typedef struct {
     int32_t          input_offset;
     int32_t          output_offset;
-    cmsis_nn_tile    stride;
-    cmsis_nn_tile    padding;
-    cmsis_nn_tile    padding_offsets;  // 填充偏移
-    cmsis_nn_tile    dilation;
-    cmsis_nn_activation activation;
-} cmsis_nn_transpose_conv_params;
+    ennl_tile    stride;
+    ennl_tile    padding;
+    ennl_tile    padding_offsets;  // 填充偏移
+    ennl_tile    dilation;
+    ennl_activation activation;
+} ennl_transpose_conv_params;
 ```
 
-#### cmsis_nn_dw_conv_params
+#### ennl_dw_conv_params
 
 深度卷积层参数。
 
@@ -227,26 +227,26 @@ typedef struct {
     int32_t          input_offset;
     int32_t          output_offset;
     int32_t          ch_mult;       // 通道乘数: ch_mult * in_ch = out_ch
-    cmsis_nn_tile    stride;
-    cmsis_nn_tile    padding;
-    cmsis_nn_tile    dilation;
-    cmsis_nn_activation activation;
-} cmsis_nn_dw_conv_params;
+    ennl_tile    stride;
+    ennl_tile    padding;
+    ennl_tile    dilation;
+    ennl_activation activation;
+} ennl_dw_conv_params;
 ```
 
-#### cmsis_nn_pool_params
+#### ennl_pool_params
 
 池化层参数。
 
 ```c
 typedef struct {
-    cmsis_nn_tile       stride;
-    cmsis_nn_tile       padding;
-    cmsis_nn_activation activation;
-} cmsis_nn_pool_params;
+    ennl_tile       stride;
+    ennl_tile       padding;
+    ennl_activation activation;
+} ennl_pool_params;
 ```
 
-#### cmsis_nn_fc_params
+#### ennl_fc_params
 
 全连接层参数。
 
@@ -255,11 +255,11 @@ typedef struct {
     int32_t          input_offset;
     int32_t          filter_offset;
     int32_t          output_offset;
-    cmsis_nn_activation activation;
-} cmsis_nn_fc_params;
+    ennl_activation activation;
+} ennl_fc_params;
 ```
 
-#### cmsis_nn_bmm_params
+#### ennl_bmm_params
 
 批量矩阵乘法参数。
 
@@ -267,11 +267,11 @@ typedef struct {
 typedef struct {
     const bool       adj_x;      // 是否转置输入 X
     const bool       adj_y;      // 是否转置输入 Y
-    cmsis_nn_fc_params fc_params; // 全连接层参数
-} cmsis_nn_bmm_params;
+    ennl_fc_params fc_params; // 全连接层参数
+} ennl_bmm_params;
 ```
 
-#### cmsis_nn_svdf_params
+#### ennl_svdf_params
 
 SVDF 层参数。
 
@@ -280,12 +280,12 @@ typedef struct {
     int32_t          rank;
     int32_t          input_offset;
     int32_t          output_offset;
-    cmsis_nn_activation input_activation;
-    cmsis_nn_activation output_activation;
-} cmsis_nn_svdf_params;
+    ennl_activation input_activation;
+    ennl_activation output_activation;
+} ennl_svdf_params;
 ```
 
-#### cmsis_nn_transpose_params
+#### ennl_transpose_params
 
 转置层参数。
 
@@ -293,23 +293,23 @@ typedef struct {
 typedef struct {
     const int32_t    num_dims;       // 维度数量
     const uint32_t  *permutations;   // 维度置换数组
-} cmsis_nn_transpose_params;
+} ennl_transpose_params;
 ```
 
 ### 3.4 Softmax 查找表
 
-#### cmsis_nn_softmax_lut_s16
+#### ennl_softmax_lut_s16
 
 ```c
 typedef struct {
     const int16_t *exp_lut;         // 指数查找表
     const int16_t *one_by_one_lut;  // 1/(1+x) 查找表
-} cmsis_nn_softmax_lut_s16;
+} ennl_softmax_lut_s16;
 ```
 
 ### 3.5 LSTM 结构体
 
-#### cmsis_nn_lstm_dims
+#### ennl_lstm_dims
 
 ```c
 typedef struct {
@@ -317,10 +317,10 @@ typedef struct {
     int32_t num_inputs;
     int32_t num_batches;
     int32_t num_outputs;
-} cmsis_nn_lstm_dims;
+} ennl_lstm_dims;
 ```
 
-#### cmsis_nn_lstm_gate
+#### ennl_lstm_gate
 
 ```c
 typedef struct {
@@ -336,10 +336,10 @@ typedef struct {
 
     const void *bias;
     riscv_nn_activation_type activation_type;
-} cmsis_nn_lstm_gate;
+} ennl_lstm_gate;
 ```
 
-#### cmsis_nn_lstm_params
+#### ennl_lstm_params
 
 ```c
 typedef struct {
@@ -361,21 +361,21 @@ typedef struct {
     int32_t output_shift;
     int32_t output_offset;
 
-    cmsis_nn_lstm_gate forget_gate;
-    cmsis_nn_lstm_gate input_gate;
-    cmsis_nn_lstm_gate cell_gate;
-    cmsis_nn_lstm_gate output_gate;
-} cmsis_nn_lstm_params;
+    ennl_lstm_gate forget_gate;
+    ennl_lstm_gate input_gate;
+    ennl_lstm_gate cell_gate;
+    ennl_lstm_gate output_gate;
+} ennl_lstm_params;
 ```
 
-#### cmsis_nn_lstm_context
+#### ennl_lstm_context
 
 ```c
 typedef struct {
     void *temp1;
     void *temp2;
     void *cell_state;
-} cmsis_nn_lstm_context;
+} ennl_lstm_context;
 ```
 
 ---
@@ -387,90 +387,90 @@ typedef struct {
 Wrapper 函数自动选择最优内核（1x1 fast、1xN 或通用卷积）。
 
 ```c
-riscv_cmsis_nn_status riscv_convolve_wrapper_s4(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_conv_params *conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,       // [N, H, W, C_IN]
+riscv_ennl_status riscv_convolve_wrapper_s4(
+    const ennl_context *ctx,
+    const ennl_conv_params *conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims,       // [N, H, W, C_IN]
     const int8_t *input_data,              // int8 激活值
-    const cmsis_nn_dims *filter_dims,      // [C_OUT, HK, WK, C_IN]
+    const ennl_dims *filter_dims,      // [C_OUT, HK, WK, C_IN]
     const int8_t *filter_data,             // int4 权重 (2 个 int4 打包在 1 个 int8)
-    const cmsis_nn_dims *bias_dims,        // [C_OUT]
+    const ennl_dims *bias_dims,        // [C_OUT]
     const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims,      // [N, H, W, C_OUT]
+    const ennl_dims *output_dims,      // [N, H, W, C_OUT]
     int8_t *output_data);
 
-riscv_cmsis_nn_status riscv_convolve_wrapper_s8(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_conv_params *conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_convolve_wrapper_s8(
+    const ennl_context *ctx,
+    const ennl_conv_params *conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims,
     const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims,
+    const ennl_dims *filter_dims,
     const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims,
+    const ennl_dims *bias_dims,
     const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *output_dims,
     int8_t *output_data);
 
-riscv_cmsis_nn_status riscv_convolve_wrapper_s16(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_conv_params *conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_convolve_wrapper_s16(
+    const ennl_context *ctx,
+    const ennl_conv_params *conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims,
     const int16_t *input_data,             // int16 激活值
-    const cmsis_nn_dims *filter_dims,
+    const ennl_dims *filter_dims,
     const int8_t *filter_data,             // int8 权重
-    const cmsis_nn_dims *bias_dims,
-    const cmsis_nn_bias_data *bias_data,   // int32 或 int64 偏置
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *bias_dims,
+    const ennl_bias_data *bias_data,   // int32 或 int64 偏置
+    const ennl_dims *output_dims,
     int16_t *output_data);
 ```
 
 ### 4.2 基础卷积函数
 
 ```c
-riscv_cmsis_nn_status riscv_convolve_s4(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_conv_params *conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_convolve_s4(
+    const ennl_context *ctx,
+    const ennl_conv_params *conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims,
     const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims,
+    const ennl_dims *filter_dims,
     const int8_t *filter_data,             // int4 打包权重
-    const cmsis_nn_dims *bias_dims,
+    const ennl_dims *bias_dims,
     const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *output_dims,
     int8_t *output_data);
 
-riscv_cmsis_nn_status riscv_convolve_even_s4(
+riscv_ennl_status riscv_convolve_even_s4(
     ...);  // 偶数输入通道优化版本，参数同 riscv_convolve_s4
 
-riscv_cmsis_nn_status riscv_convolve_s8(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_conv_params *conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_convolve_s8(
+    const ennl_context *ctx,
+    const ennl_conv_params *conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims,
     const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims,
+    const ennl_dims *filter_dims,
     const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims,
+    const ennl_dims *bias_dims,
     const int32_t *bias_data,
-    const cmsis_nn_dims *upscale_dims,     // 上采样维度 (设为 2 时在 h/w 方向插零)
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *upscale_dims,     // 上采样维度 (设为 2 时在 h/w 方向插零)
+    const ennl_dims *output_dims,
     int8_t *output_data);
 
-riscv_cmsis_nn_status riscv_convolve_s16(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_conv_params *conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_convolve_s16(
+    const ennl_context *ctx,
+    const ennl_conv_params *conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims,
     const int16_t *input_data,
-    const cmsis_nn_dims *filter_dims,
+    const ennl_dims *filter_dims,
     const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims,
-    const cmsis_nn_bias_data *bias_data,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *bias_dims,
+    const ennl_bias_data *bias_data,
+    const ennl_dims *output_dims,
     int16_t *output_data);
 ```
 
@@ -479,26 +479,26 @@ riscv_cmsis_nn_status riscv_convolve_s16(
 当卷积核为 1x1 且 stride=1 时可使用，跳过 im2col 直接做矩阵乘法。
 
 ```c
-riscv_cmsis_nn_status riscv_convolve_1x1_s4_fast(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_conv_params *conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_convolve_1x1_s4_fast(
+    const ennl_context *ctx,
+    const ennl_conv_params *conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims,
     const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims,
+    const ennl_dims *filter_dims,
     const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims,
+    const ennl_dims *bias_dims,
     const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *output_dims,
     int8_t *output_data);
 
-riscv_cmsis_nn_status riscv_convolve_1x1_s4(
+riscv_ennl_status riscv_convolve_1x1_s4(
     ...);  // 参数同上
 
-riscv_cmsis_nn_status riscv_convolve_1x1_s8_fast(
+riscv_ennl_status riscv_convolve_1x1_s8_fast(
     ...);  // 参数同上 (filter_data 为 int8)
 
-riscv_cmsis_nn_status riscv_convolve_1x1_s8(
+riscv_ennl_status riscv_convolve_1x1_s8(
     ...);  // 参数同上
 ```
 
@@ -507,20 +507,20 @@ riscv_cmsis_nn_status riscv_convolve_1x1_s8(
 针对一维卷积核优化的实现。
 
 ```c
-riscv_cmsis_nn_status riscv_convolve_1_x_n_s8(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_conv_params *conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_convolve_1_x_n_s8(
+    const ennl_context *ctx,
+    const ennl_conv_params *conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims,
     const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims,
+    const ennl_dims *filter_dims,
     const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims,
+    const ennl_dims *bias_dims,
     const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *output_dims,
     int8_t *output_data);
 
-riscv_cmsis_nn_status riscv_convolve_1_x_n_s4(
+riscv_ennl_status riscv_convolve_1_x_n_s4(
     ...);  // 参数同上 (filter_data 为 int4 打包)
 ```
 
@@ -529,18 +529,18 @@ riscv_cmsis_nn_status riscv_convolve_1_x_n_s4(
 ```c
 // 基础卷积
 int32_t riscv_convolve_s4_get_buffer_size(
-    const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+    const ennl_dims *input_dims, const ennl_dims *filter_dims);
 int32_t riscv_convolve_s8_get_buffer_size(
-    const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+    const ennl_dims *input_dims, const ennl_dims *filter_dims);
 int32_t riscv_convolve_s16_get_buffer_size(
-    const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+    const ennl_dims *input_dims, const ennl_dims *filter_dims);
 
 // Wrapper (自动选择内核)
 int32_t riscv_convolve_wrapper_s4_get_buffer_size(
-    const cmsis_nn_conv_params *conv_params,
-    const cmsis_nn_dims *input_dims,
-    const cmsis_nn_dims *filter_dims,
-    const cmsis_nn_dims *output_dims);
+    const ennl_conv_params *conv_params,
+    const ennl_dims *input_dims,
+    const ennl_dims *filter_dims,
+    const ennl_dims *output_dims);
 int32_t riscv_convolve_wrapper_s4_get_buffer_size_dsp(...);  // DSP 版
 int32_t riscv_convolve_wrapper_s8_get_buffer_size(...);
 int32_t riscv_convolve_wrapper_s8_get_buffer_size_dsp(...);
@@ -548,20 +548,20 @@ int32_t riscv_convolve_wrapper_s16_get_buffer_size(...);
 int32_t riscv_convolve_wrapper_s16_get_buffer_size_dsp(...);
 
 // 1x1 快速版
-int32_t riscv_convolve_1x1_s4_fast_get_buffer_size(const cmsis_nn_dims *input_dims);
-int32_t riscv_convolve_1x1_s8_fast_get_buffer_size(const cmsis_nn_dims *input_dims);
+int32_t riscv_convolve_1x1_s4_fast_get_buffer_size(const ennl_dims *input_dims);
+int32_t riscv_convolve_1x1_s8_fast_get_buffer_size(const ennl_dims *input_dims);
 
 // 1xN
 int32_t riscv_convolve_1_x_n_s8_get_buffer_size(
-    const cmsis_nn_conv_params *conv_params,
-    const cmsis_nn_dims *input_dims,
-    const cmsis_nn_dims *filter_dims,
-    const cmsis_nn_dims *output_dims);
+    const ennl_conv_params *conv_params,
+    const ennl_dims *input_dims,
+    const ennl_dims *filter_dims,
+    const ennl_dims *output_dims);
 int32_t riscv_convolve_1_x_n_s4_get_buffer_size(
-    const cmsis_nn_conv_params *conv_params,
-    const cmsis_nn_dims *input_dims,
-    const cmsis_nn_dims *filter_dims,
-    const cmsis_nn_dims *output_dims);
+    const ennl_conv_params *conv_params,
+    const ennl_dims *input_dims,
+    const ennl_dims *filter_dims,
+    const ennl_dims *output_dims);
 ```
 
 ---
@@ -571,105 +571,105 @@ int32_t riscv_convolve_1_x_n_s4_get_buffer_size(
 ### 5.1 Wrapper 函数 (推荐使用)
 
 ```c
-riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s8(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_dw_conv_params *dw_conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,       // [N, H, W, C_IN]
+riscv_ennl_status riscv_depthwise_conv_wrapper_s8(
+    const ennl_context *ctx,
+    const ennl_dw_conv_params *dw_conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims,       // [N, H, W, C_IN]
     const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims,      // [1, HK, WK, C_OUT]
+    const ennl_dims *filter_dims,      // [1, HK, WK, C_OUT]
     const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims,        // [C_OUT]
+    const ennl_dims *bias_dims,        // [C_OUT]
     const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims,      // [N, H, W, C_OUT]
+    const ennl_dims *output_dims,      // [N, H, W, C_OUT]
     int8_t *output_data);
 
-riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s4(
+riscv_ennl_status riscv_depthwise_conv_wrapper_s4(
     ...);  // 参数同上 (filter_data 为 int4 打包)
 
-riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s16(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_dw_conv_params *dw_conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_depthwise_conv_wrapper_s16(
+    const ennl_context *ctx,
+    const ennl_dw_conv_params *dw_conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims,
     const int16_t *input_data,
-    const cmsis_nn_dims *filter_dims,
+    const ennl_dims *filter_dims,
     const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims,
+    const ennl_dims *bias_dims,
     const int64_t *bias_data,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *output_dims,
     int16_t *output_data);
 ```
 
 ### 5.2 基础深度卷积函数
 
 ```c
-riscv_cmsis_nn_status riscv_depthwise_conv_s8(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_dw_conv_params *dw_conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims, const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims, const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims, const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims, int8_t *output_data);
+riscv_ennl_status riscv_depthwise_conv_s8(
+    const ennl_context *ctx,
+    const ennl_dw_conv_params *dw_conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims, const int8_t *input_data,
+    const ennl_dims *filter_dims, const int8_t *filter_data,
+    const ennl_dims *bias_dims, const int32_t *bias_data,
+    const ennl_dims *output_dims, int8_t *output_data);
 
-riscv_cmsis_nn_status riscv_depthwise_conv_s4(...);   // int4 打包权重
+riscv_ennl_status riscv_depthwise_conv_s4(...);   // int4 打包权重
 
-riscv_cmsis_nn_status riscv_depthwise_conv_s16(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_dw_conv_params *dw_conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims, const int16_t *input_data,
-    const cmsis_nn_dims *filter_dims, const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims, const int64_t *bias_data,
-    const cmsis_nn_dims *output_dims, int16_t *output_data);
+riscv_ennl_status riscv_depthwise_conv_s16(
+    const ennl_context *ctx,
+    const ennl_dw_conv_params *dw_conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims, const int16_t *input_data,
+    const ennl_dims *filter_dims, const int8_t *filter_data,
+    const ennl_dims *bias_dims, const int64_t *bias_data,
+    const ennl_dims *output_dims, int16_t *output_data);
 ```
 
 ### 5.3 优化变体
 
 ```c
 // 3x3 核特化版本
-riscv_cmsis_nn_status riscv_depthwise_conv_3x3_s8(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_dw_conv_params *dw_conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims, const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims, const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims, const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims, int8_t *output_data);
+riscv_ennl_status riscv_depthwise_conv_3x3_s8(
+    const ennl_context *ctx,
+    const ennl_dw_conv_params *dw_conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims, const int8_t *input_data,
+    const ennl_dims *filter_dims, const int8_t *filter_data,
+    const ennl_dims *bias_dims, const int32_t *bias_data,
+    const ennl_dims *output_dims, int8_t *output_data);
 
 // 针对特定 depth_multiplier 优化
-riscv_cmsis_nn_status riscv_depthwise_conv_s8_opt(...);
-riscv_cmsis_nn_status riscv_depthwise_conv_s4_opt(...);
+riscv_ennl_status riscv_depthwise_conv_s8_opt(...);
+riscv_ennl_status riscv_depthwise_conv_s4_opt(...);
 
 // 快速 int16 版本
-riscv_cmsis_nn_status riscv_depthwise_conv_fast_s16(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_dw_conv_params *dw_conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims, const int16_t *input_data,
-    const cmsis_nn_dims *filter_dims, const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims, const int64_t *bias_data,
-    const cmsis_nn_dims *output_dims, int16_t *output_data);
+riscv_ennl_status riscv_depthwise_conv_fast_s16(
+    const ennl_context *ctx,
+    const ennl_dw_conv_params *dw_conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims, const int16_t *input_data,
+    const ennl_dims *filter_dims, const int8_t *filter_data,
+    const ennl_dims *bias_dims, const int64_t *bias_data,
+    const ennl_dims *output_dims, int16_t *output_data);
 ```
 
 ### 5.4 深度卷积缓冲区大小查询
 
 ```c
 int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size(
-    const cmsis_nn_dw_conv_params *dw_conv_params,
-    const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims, const cmsis_nn_dims *output_dims);
+    const ennl_dw_conv_params *dw_conv_params,
+    const ennl_dims *input_dims, const ennl_dims *filter_dims, const ennl_dims *output_dims);
 int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size_dsp(...);
 int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size(...);
 int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size_dsp(...);
 int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size(...);
 int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp(...);
 int32_t riscv_depthwise_conv_fast_s16_get_buffer_size(
-    const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+    const ennl_dims *input_dims, const ennl_dims *filter_dims);
 int32_t riscv_depthwise_conv_s8_opt_get_buffer_size(
-    const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+    const ennl_dims *input_dims, const ennl_dims *filter_dims);
 int32_t riscv_depthwise_conv_s4_opt_get_buffer_size(
-    const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+    const ennl_dims *input_dims, const ennl_dims *filter_dims);
 ```
 
 ---
@@ -678,38 +678,38 @@ int32_t riscv_depthwise_conv_s4_opt_get_buffer_size(
 
 ```c
 // Wrapper (推荐)
-riscv_cmsis_nn_status riscv_transpose_conv_wrapper_s8(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_context *output_ctx,    // 额外的输出缓冲区上下文
-    const cmsis_nn_transpose_conv_params *transpose_conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims, const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims, const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims, const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims, int8_t *output_data);
+riscv_ennl_status riscv_transpose_conv_wrapper_s8(
+    const ennl_context *ctx,
+    const ennl_context *output_ctx,    // 额外的输出缓冲区上下文
+    const ennl_transpose_conv_params *transpose_conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims, const int8_t *input_data,
+    const ennl_dims *filter_dims, const int8_t *filter_data,
+    const ennl_dims *bias_dims, const int32_t *bias_data,
+    const ennl_dims *output_dims, int8_t *output_data);
 
 // 基础实现
-riscv_cmsis_nn_status riscv_transpose_conv_s8(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_context *output_ctx,
-    const cmsis_nn_transpose_conv_params *transpose_conv_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims, const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims, const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims, const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims, int8_t *output_data);
+riscv_ennl_status riscv_transpose_conv_s8(
+    const ennl_context *ctx,
+    const ennl_context *output_ctx,
+    const ennl_transpose_conv_params *transpose_conv_params,
+    const ennl_per_channel_quant_params *quant_params,
+    const ennl_dims *input_dims, const int8_t *input_data,
+    const ennl_dims *filter_dims, const int8_t *filter_data,
+    const ennl_dims *bias_dims, const int32_t *bias_data,
+    const ennl_dims *output_dims, int8_t *output_data);
 
 // 缓冲区大小查询
 int32_t riscv_transpose_conv_s8_get_buffer_size(
-    const cmsis_nn_transpose_conv_params *transposed_conv_params,
-    const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims,
-    const cmsis_nn_dims *output_dims);
+    const ennl_transpose_conv_params *transposed_conv_params,
+    const ennl_dims *input_dims, const ennl_dims *filter_dims,
+    const ennl_dims *output_dims);
 int32_t riscv_transpose_conv_s8_get_reverse_conv_buffer_size(
-    const cmsis_nn_transpose_conv_params *transposed_conv_params,
-    const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+    const ennl_transpose_conv_params *transposed_conv_params,
+    const ennl_dims *input_dims, const ennl_dims *filter_dims);
 int32_t riscv_transpose_conv_s8_get_buffer_size_dsp(
-    const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims,
-    const cmsis_nn_dims *output_dims);
+    const ennl_dims *input_dims, const ennl_dims *filter_dims,
+    const ennl_dims *output_dims);
 ```
 
 ---
@@ -719,84 +719,84 @@ int32_t riscv_transpose_conv_s8_get_buffer_size_dsp(
 ### 7.1 基础全连接
 
 ```c
-riscv_cmsis_nn_status riscv_fully_connected_s4(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_fc_params *fc_params,
-    const cmsis_nn_per_tensor_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,       // [1, 1, 1, C_IN]
+riscv_ennl_status riscv_fully_connected_s4(
+    const ennl_context *ctx,
+    const ennl_fc_params *fc_params,
+    const ennl_per_tensor_quant_params *quant_params,
+    const ennl_dims *input_dims,       // [1, 1, 1, C_IN]
     const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims,      // [C_OUT, 1, 1, C_IN]
+    const ennl_dims *filter_dims,      // [C_OUT, 1, 1, C_IN]
     const int8_t *filter_data,             // int4 打包权重
-    const cmsis_nn_dims *bias_dims,        // [C_OUT]
+    const ennl_dims *bias_dims,        // [C_OUT]
     const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims,      // [1, 1, 1, C_OUT]
+    const ennl_dims *output_dims,      // [1, 1, 1, C_OUT]
     int8_t *output_data);
 
-riscv_cmsis_nn_status riscv_fully_connected_s8(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_fc_params *fc_params,
-    const cmsis_nn_per_tensor_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_fully_connected_s8(
+    const ennl_context *ctx,
+    const ennl_fc_params *fc_params,
+    const ennl_per_tensor_quant_params *quant_params,
+    const ennl_dims *input_dims,
     const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims,
+    const ennl_dims *filter_dims,
     const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims,
+    const ennl_dims *bias_dims,
     const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *output_dims,
     int8_t *output_data);
 
-riscv_cmsis_nn_status riscv_fully_connected_s16(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_fc_params *fc_params,
-    const cmsis_nn_per_tensor_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_fully_connected_s16(
+    const ennl_context *ctx,
+    const ennl_fc_params *fc_params,
+    const ennl_per_tensor_quant_params *quant_params,
+    const ennl_dims *input_dims,
     const int16_t *input_data,
-    const cmsis_nn_dims *filter_dims,
+    const ennl_dims *filter_dims,
     const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims,
+    const ennl_dims *bias_dims,
     const int64_t *bias_data,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *output_dims,
     int16_t *output_data);
 ```
 
 ### 7.2 逐通道量化全连接
 
 ```c
-riscv_cmsis_nn_status riscv_fully_connected_per_channel_s8(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_fc_params *fc_params,
-    const cmsis_nn_per_channel_quant_params *quant_params,  // 逐通道量化
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_fully_connected_per_channel_s8(
+    const ennl_context *ctx,
+    const ennl_fc_params *fc_params,
+    const ennl_per_channel_quant_params *quant_params,  // 逐通道量化
+    const ennl_dims *input_dims,
     const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims,
+    const ennl_dims *filter_dims,
     const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims,
+    const ennl_dims *bias_dims,
     const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *output_dims,
     int8_t *output_data);
 ```
 
 ### 7.3 Wrapper 函数
 
 ```c
-riscv_cmsis_nn_status riscv_fully_connected_wrapper_s8(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_fc_params *fc_params,
-    const cmsis_nn_quant_params *quant_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_fully_connected_wrapper_s8(
+    const ennl_context *ctx,
+    const ennl_fc_params *fc_params,
+    const ennl_quant_params *quant_params,
+    const ennl_dims *input_dims,
     const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims,
+    const ennl_dims *filter_dims,
     const int8_t *filter_data,
-    const cmsis_nn_dims *bias_dims,
+    const ennl_dims *bias_dims,
     const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *output_dims,
     int8_t *output_data);
 ```
 
 ### 7.4 向量求和辅助
 
 ```c
-riscv_cmsis_nn_status riscv_vector_sum_s8(
+riscv_ennl_status riscv_vector_sum_s8(
     int32_t *vector_sum_buf,
     int32_t vector_cols,
     int32_t vector_rows,
@@ -805,7 +805,7 @@ riscv_cmsis_nn_status riscv_vector_sum_s8(
     const int32_t rhs_offset,
     const int32_t *bias_data);
 
-riscv_cmsis_nn_status riscv_vector_sum_s8_s64(
+riscv_ennl_status riscv_vector_sum_s8_s64(
     int64_t *vector_sum_buf,
     int32_t vector_cols,
     int32_t vector_rows,
@@ -817,10 +817,10 @@ riscv_cmsis_nn_status riscv_vector_sum_s8_s64(
 ### 7.5 全连接缓冲区大小查询
 
 ```c
-int32_t riscv_fully_connected_s8_get_buffer_size(const cmsis_nn_dims *filter_dims);
-int32_t riscv_fully_connected_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
-int32_t riscv_fully_connected_s16_get_buffer_size(const cmsis_nn_dims *filter_dims);
-int32_t riscv_fully_connected_s16_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
+int32_t riscv_fully_connected_s8_get_buffer_size(const ennl_dims *filter_dims);
+int32_t riscv_fully_connected_s8_get_buffer_size_dsp(const ennl_dims *filter_dims);
+int32_t riscv_fully_connected_s16_get_buffer_size(const ennl_dims *filter_dims);
+int32_t riscv_fully_connected_s16_get_buffer_size_dsp(const ennl_dims *filter_dims);
 ```
 
 ---
@@ -830,7 +830,7 @@ int32_t riscv_fully_connected_s16_get_buffer_size_dsp(const cmsis_nn_dims *filte
 ### 8.1 逐元素加法
 
 ```c
-riscv_cmsis_nn_status riscv_elementwise_add_s8(
+riscv_ennl_status riscv_elementwise_add_s8(
     const int8_t *input_1_vect,
     const int8_t *input_2_vect,
     const int32_t input_1_offset,
@@ -848,7 +848,7 @@ riscv_cmsis_nn_status riscv_elementwise_add_s8(
     const int32_t out_activation_max,
     const int32_t block_size);
 
-riscv_cmsis_nn_status riscv_elementwise_add_s16(
+riscv_ennl_status riscv_elementwise_add_s16(
     const int16_t *input_1_vect,
     const int16_t *input_2_vect,
     const int32_t input_1_offset,
@@ -870,7 +870,7 @@ riscv_cmsis_nn_status riscv_elementwise_add_s16(
 ### 8.2 逐元素乘法
 
 ```c
-riscv_cmsis_nn_status riscv_elementwise_mul_s8(
+riscv_ennl_status riscv_elementwise_mul_s8(
     const int8_t *input_1_vect,
     const int8_t *input_2_vect,
     const int32_t input_1_offset,
@@ -883,7 +883,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s8(
     const int32_t out_activation_max,
     const int32_t block_size);
 
-riscv_cmsis_nn_status riscv_elementwise_mul_s16(
+riscv_ennl_status riscv_elementwise_mul_s16(
     const int16_t *input_1_vect,
     const int16_t *input_2_vect,
     const int32_t input_1_offset,
@@ -908,7 +908,7 @@ void riscv_relu_q15(int16_t *data, uint16_t size);
 void riscv_relu6_s8(int8_t *data, uint16_t size);
 
 // 通用激活 (Sigmoid / Tanh，基于查找表)
-riscv_cmsis_nn_status riscv_nn_activation_s16(
+riscv_ennl_status riscv_nn_activation_s16(
     const int16_t *input,
     int16_t *output,
     const int32_t size,
@@ -928,22 +928,22 @@ riscv_cmsis_nn_status riscv_nn_activation_s16(
 ### 10.1 平均池化
 
 ```c
-riscv_cmsis_nn_status riscv_avgpool_s8(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_pool_params *pool_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_avgpool_s8(
+    const ennl_context *ctx,
+    const ennl_pool_params *pool_params,
+    const ennl_dims *input_dims,
     const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims,      // 池化窗口大小
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *filter_dims,      // 池化窗口大小
+    const ennl_dims *output_dims,
     int8_t *output_data);
 
-riscv_cmsis_nn_status riscv_avgpool_s16(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_pool_params *pool_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_avgpool_s16(
+    const ennl_context *ctx,
+    const ennl_pool_params *pool_params,
+    const ennl_dims *input_dims,
     const int16_t *input_data,
-    const cmsis_nn_dims *filter_dims,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *filter_dims,
+    const ennl_dims *output_dims,
     int16_t *output_data);
 
 // 缓冲区大小查询
@@ -956,22 +956,22 @@ int32_t riscv_avgpool_s16_get_buffer_size_dsp(const int dim_dst_width, const int
 ### 10.2 最大池化
 
 ```c
-riscv_cmsis_nn_status riscv_max_pool_s8(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_pool_params *pool_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_max_pool_s8(
+    const ennl_context *ctx,
+    const ennl_pool_params *pool_params,
+    const ennl_dims *input_dims,
     const int8_t *input_data,
-    const cmsis_nn_dims *filter_dims,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *filter_dims,
+    const ennl_dims *output_dims,
     int8_t *output_data);
 
-riscv_cmsis_nn_status riscv_max_pool_s16(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_pool_params *pool_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_max_pool_s16(
+    const ennl_context *ctx,
+    const ennl_pool_params *pool_params,
+    const ennl_dims *input_dims,
     const int16_t *input_data,
-    const cmsis_nn_dims *filter_dims,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *filter_dims,
+    const ennl_dims *output_dims,
     int16_t *output_data);
 ```
 
@@ -1003,13 +1003,13 @@ void riscv_softmax_s8_s16(
     int16_t *output);
 
 // int16 → int16 (基于查找表)
-riscv_cmsis_nn_status riscv_softmax_s16(
+riscv_ennl_status riscv_softmax_s16(
     const int16_t *input,
     const int32_t num_rows,
     const int32_t row_size,
     const int32_t mult,
     const int32_t shift,
-    const cmsis_nn_softmax_lut_s16 *softmax_params,
+    const ennl_softmax_lut_s16 *softmax_params,
     int16_t *output);
 
 // uint8 → uint8
@@ -1028,17 +1028,17 @@ void riscv_softmax_u8(
 ## 12. LSTM 函数
 
 ```c
-riscv_cmsis_nn_status riscv_lstm_unidirectional_s8(
+riscv_ennl_status riscv_lstm_unidirectional_s8(
     const int8_t *input,
     int8_t *output,
-    const cmsis_nn_lstm_params *params,
-    cmsis_nn_lstm_context *buffers);
+    const ennl_lstm_params *params,
+    ennl_lstm_context *buffers);
 
-riscv_cmsis_nn_status riscv_lstm_unidirectional_s16(
+riscv_ennl_status riscv_lstm_unidirectional_s16(
     const int16_t *input,
     int16_t *output,
-    const cmsis_nn_lstm_params *params,
-    cmsis_nn_lstm_context *buffers);
+    const ennl_lstm_params *params,
+    ennl_lstm_context *buffers);
 ```
 
 **使用要点:**
@@ -1051,48 +1051,48 @@ riscv_cmsis_nn_status riscv_lstm_unidirectional_s16(
 ## 13. SVDF 函数
 
 ```c
-riscv_cmsis_nn_status riscv_svdf_s8(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_context *input_ctx,
-    const cmsis_nn_context *output_ctx,
-    const cmsis_nn_svdf_params *svdf_params,
-    const cmsis_nn_per_tensor_quant_params *input_quant_params,
-    const cmsis_nn_per_tensor_quant_params *output_quant_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_svdf_s8(
+    const ennl_context *ctx,
+    const ennl_context *input_ctx,
+    const ennl_context *output_ctx,
+    const ennl_svdf_params *svdf_params,
+    const ennl_per_tensor_quant_params *input_quant_params,
+    const ennl_per_tensor_quant_params *output_quant_params,
+    const ennl_dims *input_dims,
     const int8_t *input_data,
-    const cmsis_nn_dims *state_dims,
+    const ennl_dims *state_dims,
     int8_t *state_data,
-    const cmsis_nn_dims *weights_feature_dims,
+    const ennl_dims *weights_feature_dims,
     const int8_t *weights_feature_data,
-    const cmsis_nn_dims *weights_time_dims,
+    const ennl_dims *weights_time_dims,
     const int8_t *weights_time_data,
-    const cmsis_nn_dims *bias_dims,
+    const ennl_dims *bias_dims,
     const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *output_dims,
     int8_t *output_data);
 
-riscv_cmsis_nn_status riscv_svdf_state_s16_s8(
-    const cmsis_nn_context *input_ctx,
-    const cmsis_nn_context *output_ctx,
-    const cmsis_nn_svdf_params *svdf_params,
-    const cmsis_nn_per_tensor_quant_params *input_quant_params,
-    const cmsis_nn_per_tensor_quant_params *output_quant_params,
-    const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_svdf_state_s16_s8(
+    const ennl_context *input_ctx,
+    const ennl_context *output_ctx,
+    const ennl_svdf_params *svdf_params,
+    const ennl_per_tensor_quant_params *input_quant_params,
+    const ennl_per_tensor_quant_params *output_quant_params,
+    const ennl_dims *input_dims,
     const int8_t *input_data,
-    const cmsis_nn_dims *state_dims,
+    const ennl_dims *state_dims,
     int16_t *state_data,
-    const cmsis_nn_dims *weights_feature_dims,
+    const ennl_dims *weights_feature_dims,
     const int8_t *weights_feature_data,
-    const cmsis_nn_dims *weights_time_dims,
+    const ennl_dims *weights_time_dims,
     const int16_t *weights_time_data,
-    const cmsis_nn_dims *bias_dims,
+    const ennl_dims *bias_dims,
     const int32_t *bias_data,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *output_dims,
     int8_t *output_data);
 
 // 缓冲区大小查询
-int32_t riscv_svdf_s8_get_buffer_size(const cmsis_nn_dims *filter_dims);
-int32_t riscv_svdf_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
+int32_t riscv_svdf_s8_get_buffer_size(const ennl_dims *filter_dims);
+int32_t riscv_svdf_s8_get_buffer_size_dsp(const ennl_dims *filter_dims);
 ```
 
 ---
@@ -1100,26 +1100,26 @@ int32_t riscv_svdf_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
 ## 14. 批量矩阵乘法函数
 
 ```c
-riscv_cmsis_nn_status riscv_batch_matmul_s8(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_bmm_params *bmm_params,
-    const cmsis_nn_per_tensor_quant_params *quant_params,
-    const cmsis_nn_dims *input_lhs_dims,
+riscv_ennl_status riscv_batch_matmul_s8(
+    const ennl_context *ctx,
+    const ennl_bmm_params *bmm_params,
+    const ennl_per_tensor_quant_params *quant_params,
+    const ennl_dims *input_lhs_dims,
     const int8_t *input_lhs,
-    const cmsis_nn_dims *input_rhs_dims,
+    const ennl_dims *input_rhs_dims,
     const int8_t *input_rhs,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *output_dims,
     int8_t *output);
 
-riscv_cmsis_nn_status riscv_batch_matmul_s16(
-    const cmsis_nn_context *ctx,
-    const cmsis_nn_bmm_params *bmm_params,
-    const cmsis_nn_per_tensor_quant_params *quant_params,
-    const cmsis_nn_dims *input_lhs_dims,
+riscv_ennl_status riscv_batch_matmul_s16(
+    const ennl_context *ctx,
+    const ennl_bmm_params *bmm_params,
+    const ennl_per_tensor_quant_params *quant_params,
+    const ennl_dims *input_lhs_dims,
     const int16_t *input_lhs,
-    const cmsis_nn_dims *input_rhs_dims,
+    const ennl_dims *input_rhs_dims,
     const int16_t *input_rhs,
-    const cmsis_nn_dims *output_dims,
+    const ennl_dims *output_dims,
     int16_t *output);
 ```
 
@@ -1138,24 +1138,24 @@ void riscv_reshape_s8(const int8_t *input, int8_t *output, const uint32_t total_
 ### 15.2 转置
 
 ```c
-riscv_cmsis_nn_status riscv_transpose_s8(
+riscv_ennl_status riscv_transpose_s8(
     const int8_t *input_data,
     int8_t *output_data,
-    const cmsis_nn_dims *input_dims,
-    const cmsis_nn_dims *output_dims,
-    const cmsis_nn_transpose_params *params);  // 维度置换参数
+    const ennl_dims *input_dims,
+    const ennl_dims *output_dims,
+    const ennl_transpose_params *params);  // 维度置换参数
 ```
 
 ### 15.3 填充
 
 ```c
-riscv_cmsis_nn_status riscv_pad_s8(
+riscv_ennl_status riscv_pad_s8(
     const int8_t *input,
     int8_t *output,
     const int8_t pad_value,
-    const cmsis_nn_dims *input_size,
-    const cmsis_nn_dims *pre_pad,          // 各维度前端填充量
-    const cmsis_nn_dims *post_pad);        // 各维度后端填充量
+    const ennl_dims *input_size,
+    const ennl_dims *pre_pad,          // 各维度前端填充量
+    const ennl_dims *post_pad);        // 各维度后端填充量
 ```
 
 ### 15.4 拼接
@@ -1212,23 +1212,23 @@ void riscv_concatenation_s8_w(
 ## 16. 最小/最大值函数
 
 ```c
-riscv_cmsis_nn_status riscv_minimum_s8(
-    const cmsis_nn_context *ctx,
+riscv_ennl_status riscv_minimum_s8(
+    const ennl_context *ctx,
     const int8_t *input_1_data,
-    const cmsis_nn_dims *input_1_dims,
+    const ennl_dims *input_1_dims,
     const int8_t *input_2_data,
-    const cmsis_nn_dims *input_2_dims,
+    const ennl_dims *input_2_dims,
     int8_t *output_data,
-    const cmsis_nn_dims *output_dims);
+    const ennl_dims *output_dims);
 
-riscv_cmsis_nn_status riscv_maximum_s8(
-    const cmsis_nn_context *ctx,
+riscv_ennl_status riscv_maximum_s8(
+    const ennl_context *ctx,
     const int8_t *input_1_data,
-    const cmsis_nn_dims *input_1_dims,
+    const ennl_dims *input_1_dims,
     const int8_t *input_2_data,
-    const cmsis_nn_dims *input_2_dims,
+    const ennl_dims *input_2_dims,
     int8_t *output_data,
-    const cmsis_nn_dims *output_dims);
+    const ennl_dims *output_dims);
 ```
 
 ---
@@ -1243,7 +1243,7 @@ riscv_cmsis_nn_status riscv_maximum_s8(
 void conv2d_example(void)
 {
     // 1. 定义参数
-    cmsis_nn_conv_params conv_params = {
+    ennl_conv_params conv_params = {
         .input_offset  = 128,  // -zero_point
         .output_offset = -128,
         .stride  = { .w = 1, .h = 1 },
@@ -1253,15 +1253,15 @@ void conv2d_example(void)
     };
 
     // 2. 定义维度
-    cmsis_nn_dims input_dims  = { .n = 1, .h = 32, .w = 32, .c = 3 };
-    cmsis_nn_dims filter_dims = { .n = 16, .h = 3, .w = 3, .c = 3 };
-    cmsis_nn_dims bias_dims   = { .n = 16 };
-    cmsis_nn_dims output_dims = { .n = 1, .h = 32, .w = 32, .c = 16 };
+    ennl_dims input_dims  = { .n = 1, .h = 32, .w = 32, .c = 3 };
+    ennl_dims filter_dims = { .n = 16, .h = 3, .w = 3, .c = 3 };
+    ennl_dims bias_dims   = { .n = 16 };
+    ennl_dims output_dims = { .n = 1, .h = 32, .w = 32, .c = 16 };
 
     // 3. 量化参数 (逐通道)
     int32_t multipliers[16] = { /* ... */ };
     int32_t shifts[16]      = { /* ... */ };
-    cmsis_nn_per_channel_quant_params quant = {
+    ennl_per_channel_quant_params quant = {
         .multiplier = multipliers, .shift = shifts
     };
 
@@ -1269,10 +1269,10 @@ void conv2d_example(void)
     int32_t buf_size = riscv_convolve_wrapper_s8_get_buffer_size(
         &conv_params, &input_dims, &filter_dims, &output_dims);
     uint8_t buffer[buf_size];
-    cmsis_nn_context ctx = { .buf = buffer, .size = buf_size };
+    ennl_context ctx = { .buf = buffer, .size = buf_size };
 
     // 5. 执行推理
-    riscv_cmsis_nn_status status = riscv_convolve_wrapper_s8(
+    riscv_ennl_status status = riscv_convolve_wrapper_s8(
         &ctx, &conv_params, &quant,
         &input_dims, input_data,
         &filter_dims, filter_data,
@@ -1307,101 +1307,101 @@ int32_t buf_size = riscv_convolve_wrapper_s8_get_buffer_size(
 
 | 函数名 | 类别 | 返回类型 |
 |--------|------|----------|
-| `riscv_avgpool_s16` | 池化 | `riscv_cmsis_nn_status` |
+| `riscv_avgpool_s16` | 池化 | `riscv_ennl_status` |
 | `riscv_avgpool_s16_get_buffer_size` | 池化 | `int32_t` |
 | `riscv_avgpool_s16_get_buffer_size_dsp` | 池化 | `int32_t` |
-| `riscv_avgpool_s8` | 池化 | `riscv_cmsis_nn_status` |
+| `riscv_avgpool_s8` | 池化 | `riscv_ennl_status` |
 | `riscv_avgpool_s8_get_buffer_size` | 池化 | `int32_t` |
 | `riscv_avgpool_s8_get_buffer_size_dsp` | 池化 | `int32_t` |
-| `riscv_batch_matmul_s16` | 批量矩阵乘法 | `riscv_cmsis_nn_status` |
-| `riscv_batch_matmul_s8` | 批量矩阵乘法 | `riscv_cmsis_nn_status` |
+| `riscv_batch_matmul_s16` | 批量矩阵乘法 | `riscv_ennl_status` |
+| `riscv_batch_matmul_s8` | 批量矩阵乘法 | `riscv_ennl_status` |
 | `riscv_concatenation_s8_w` | 拼接 | `void` |
 | `riscv_concatenation_s8_x` | 拼接 | `void` |
 | `riscv_concatenation_s8_y` | 拼接 | `void` |
 | `riscv_concatenation_s8_z` | 拼接 | `void` |
-| `riscv_convolve_1_x_n_s4` | 卷积 | `riscv_cmsis_nn_status` |
+| `riscv_convolve_1_x_n_s4` | 卷积 | `riscv_ennl_status` |
 | `riscv_convolve_1_x_n_s4_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_1_x_n_s8` | 卷积 | `riscv_cmsis_nn_status` |
+| `riscv_convolve_1_x_n_s8` | 卷积 | `riscv_ennl_status` |
 | `riscv_convolve_1_x_n_s8_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_1x1_s4` | 卷积 | `riscv_cmsis_nn_status` |
-| `riscv_convolve_1x1_s4_fast` | 卷积 | `riscv_cmsis_nn_status` |
+| `riscv_convolve_1x1_s4` | 卷积 | `riscv_ennl_status` |
+| `riscv_convolve_1x1_s4_fast` | 卷积 | `riscv_ennl_status` |
 | `riscv_convolve_1x1_s4_fast_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_1x1_s8` | 卷积 | `riscv_cmsis_nn_status` |
-| `riscv_convolve_1x1_s8_fast` | 卷积 | `riscv_cmsis_nn_status` |
+| `riscv_convolve_1x1_s8` | 卷积 | `riscv_ennl_status` |
+| `riscv_convolve_1x1_s8_fast` | 卷积 | `riscv_ennl_status` |
 | `riscv_convolve_1x1_s8_fast_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_even_s4` | 卷积 | `riscv_cmsis_nn_status` |
-| `riscv_convolve_s16` | 卷积 | `riscv_cmsis_nn_status` |
+| `riscv_convolve_even_s4` | 卷积 | `riscv_ennl_status` |
+| `riscv_convolve_s16` | 卷积 | `riscv_ennl_status` |
 | `riscv_convolve_s16_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_s4` | 卷积 | `riscv_cmsis_nn_status` |
+| `riscv_convolve_s4` | 卷积 | `riscv_ennl_status` |
 | `riscv_convolve_s4_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_s8` | 卷积 | `riscv_cmsis_nn_status` |
+| `riscv_convolve_s8` | 卷积 | `riscv_ennl_status` |
 | `riscv_convolve_s8_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_wrapper_s16` | 卷积 | `riscv_cmsis_nn_status` |
+| `riscv_convolve_wrapper_s16` | 卷积 | `riscv_ennl_status` |
 | `riscv_convolve_wrapper_s16_get_buffer_size` | 卷积 | `int32_t` |
 | `riscv_convolve_wrapper_s16_get_buffer_size_dsp` | 卷积 | `int32_t` |
-| `riscv_convolve_wrapper_s4` | 卷积 | `riscv_cmsis_nn_status` |
+| `riscv_convolve_wrapper_s4` | 卷积 | `riscv_ennl_status` |
 | `riscv_convolve_wrapper_s4_get_buffer_size` | 卷积 | `int32_t` |
 | `riscv_convolve_wrapper_s4_get_buffer_size_dsp` | 卷积 | `int32_t` |
-| `riscv_convolve_wrapper_s8` | 卷积 | `riscv_cmsis_nn_status` |
+| `riscv_convolve_wrapper_s8` | 卷积 | `riscv_ennl_status` |
 | `riscv_convolve_wrapper_s8_get_buffer_size` | 卷积 | `int32_t` |
 | `riscv_convolve_wrapper_s8_get_buffer_size_dsp` | 卷积 | `int32_t` |
-| `riscv_depthwise_conv_3x3_s8` | 深度卷积 | `riscv_cmsis_nn_status` |
-| `riscv_depthwise_conv_fast_s16` | 深度卷积 | `riscv_cmsis_nn_status` |
+| `riscv_depthwise_conv_3x3_s8` | 深度卷积 | `riscv_ennl_status` |
+| `riscv_depthwise_conv_fast_s16` | 深度卷积 | `riscv_ennl_status` |
 | `riscv_depthwise_conv_fast_s16_get_buffer_size` | 深度卷积 | `int32_t` |
-| `riscv_depthwise_conv_s16` | 深度卷积 | `riscv_cmsis_nn_status` |
-| `riscv_depthwise_conv_s4` | 深度卷积 | `riscv_cmsis_nn_status` |
-| `riscv_depthwise_conv_s4_opt` | 深度卷积 | `riscv_cmsis_nn_status` |
+| `riscv_depthwise_conv_s16` | 深度卷积 | `riscv_ennl_status` |
+| `riscv_depthwise_conv_s4` | 深度卷积 | `riscv_ennl_status` |
+| `riscv_depthwise_conv_s4_opt` | 深度卷积 | `riscv_ennl_status` |
 | `riscv_depthwise_conv_s4_opt_get_buffer_size` | 深度卷积 | `int32_t` |
-| `riscv_depthwise_conv_s8` | 深度卷积 | `riscv_cmsis_nn_status` |
-| `riscv_depthwise_conv_s8_opt` | 深度卷积 | `riscv_cmsis_nn_status` |
+| `riscv_depthwise_conv_s8` | 深度卷积 | `riscv_ennl_status` |
+| `riscv_depthwise_conv_s8_opt` | 深度卷积 | `riscv_ennl_status` |
 | `riscv_depthwise_conv_s8_opt_get_buffer_size` | 深度卷积 | `int32_t` |
-| `riscv_depthwise_conv_wrapper_s16` | 深度卷积 | `riscv_cmsis_nn_status` |
+| `riscv_depthwise_conv_wrapper_s16` | 深度卷积 | `riscv_ennl_status` |
 | `riscv_depthwise_conv_wrapper_s16_get_buffer_size` | 深度卷积 | `int32_t` |
 | `riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp` | 深度卷积 | `int32_t` |
-| `riscv_depthwise_conv_wrapper_s4` | 深度卷积 | `riscv_cmsis_nn_status` |
+| `riscv_depthwise_conv_wrapper_s4` | 深度卷积 | `riscv_ennl_status` |
 | `riscv_depthwise_conv_wrapper_s4_get_buffer_size` | 深度卷积 | `int32_t` |
 | `riscv_depthwise_conv_wrapper_s4_get_buffer_size_dsp` | 深度卷积 | `int32_t` |
-| `riscv_depthwise_conv_wrapper_s8` | 深度卷积 | `riscv_cmsis_nn_status` |
+| `riscv_depthwise_conv_wrapper_s8` | 深度卷积 | `riscv_ennl_status` |
 | `riscv_depthwise_conv_wrapper_s8_get_buffer_size` | 深度卷积 | `int32_t` |
 | `riscv_depthwise_conv_wrapper_s8_get_buffer_size_dsp` | 深度卷积 | `int32_t` |
-| `riscv_elementwise_add_s16` | 逐元素运算 | `riscv_cmsis_nn_status` |
-| `riscv_elementwise_add_s8` | 逐元素运算 | `riscv_cmsis_nn_status` |
-| `riscv_elementwise_mul_s16` | 逐元素运算 | `riscv_cmsis_nn_status` |
-| `riscv_elementwise_mul_s8` | 逐元素运算 | `riscv_cmsis_nn_status` |
-| `riscv_fully_connected_per_channel_s8` | 全连接 | `riscv_cmsis_nn_status` |
-| `riscv_fully_connected_s16` | 全连接 | `riscv_cmsis_nn_status` |
+| `riscv_elementwise_add_s16` | 逐元素运算 | `riscv_ennl_status` |
+| `riscv_elementwise_add_s8` | 逐元素运算 | `riscv_ennl_status` |
+| `riscv_elementwise_mul_s16` | 逐元素运算 | `riscv_ennl_status` |
+| `riscv_elementwise_mul_s8` | 逐元素运算 | `riscv_ennl_status` |
+| `riscv_fully_connected_per_channel_s8` | 全连接 | `riscv_ennl_status` |
+| `riscv_fully_connected_s16` | 全连接 | `riscv_ennl_status` |
 | `riscv_fully_connected_s16_get_buffer_size` | 全连接 | `int32_t` |
 | `riscv_fully_connected_s16_get_buffer_size_dsp` | 全连接 | `int32_t` |
-| `riscv_fully_connected_s4` | 全连接 | `riscv_cmsis_nn_status` |
-| `riscv_fully_connected_s8` | 全连接 | `riscv_cmsis_nn_status` |
+| `riscv_fully_connected_s4` | 全连接 | `riscv_ennl_status` |
+| `riscv_fully_connected_s8` | 全连接 | `riscv_ennl_status` |
 | `riscv_fully_connected_s8_get_buffer_size` | 全连接 | `int32_t` |
 | `riscv_fully_connected_s8_get_buffer_size_dsp` | 全连接 | `int32_t` |
-| `riscv_fully_connected_wrapper_s8` | 全连接 | `riscv_cmsis_nn_status` |
-| `riscv_lstm_unidirectional_s16` | LSTM | `riscv_cmsis_nn_status` |
-| `riscv_lstm_unidirectional_s8` | LSTM | `riscv_cmsis_nn_status` |
-| `riscv_max_pool_s16` | 池化 | `riscv_cmsis_nn_status` |
-| `riscv_max_pool_s8` | 池化 | `riscv_cmsis_nn_status` |
-| `riscv_maximum_s8` | 最大值 | `riscv_cmsis_nn_status` |
-| `riscv_minimum_s8` | 最小值 | `riscv_cmsis_nn_status` |
-| `riscv_nn_activation_s16` | 激活 | `riscv_cmsis_nn_status` |
-| `riscv_pad_s8` | 填充 | `riscv_cmsis_nn_status` |
+| `riscv_fully_connected_wrapper_s8` | 全连接 | `riscv_ennl_status` |
+| `riscv_lstm_unidirectional_s16` | LSTM | `riscv_ennl_status` |
+| `riscv_lstm_unidirectional_s8` | LSTM | `riscv_ennl_status` |
+| `riscv_max_pool_s16` | 池化 | `riscv_ennl_status` |
+| `riscv_max_pool_s8` | 池化 | `riscv_ennl_status` |
+| `riscv_maximum_s8` | 最大值 | `riscv_ennl_status` |
+| `riscv_minimum_s8` | 最小值 | `riscv_ennl_status` |
+| `riscv_nn_activation_s16` | 激活 | `riscv_ennl_status` |
+| `riscv_pad_s8` | 填充 | `riscv_ennl_status` |
 | `riscv_relu6_s8` | 激活 | `void` |
 | `riscv_relu_q15` | 激活 | `void` |
 | `riscv_relu_q7` | 激活 | `void` |
 | `riscv_reshape_s8` | 重塑 | `void` |
-| `riscv_softmax_s16` | Softmax | `riscv_cmsis_nn_status` |
+| `riscv_softmax_s16` | Softmax | `riscv_ennl_status` |
 | `riscv_softmax_s8` | Softmax | `void` |
 | `riscv_softmax_s8_s16` | Softmax | `void` |
 | `riscv_softmax_u8` | Softmax | `void` |
-| `riscv_svdf_s8` | SVDF | `riscv_cmsis_nn_status` |
+| `riscv_svdf_s8` | SVDF | `riscv_ennl_status` |
 | `riscv_svdf_s8_get_buffer_size` | SVDF | `int32_t` |
 | `riscv_svdf_s8_get_buffer_size_dsp` | SVDF | `int32_t` |
-| `riscv_svdf_state_s16_s8` | SVDF | `riscv_cmsis_nn_status` |
-| `riscv_transpose_conv_s8` | 转置卷积 | `riscv_cmsis_nn_status` |
+| `riscv_svdf_state_s16_s8` | SVDF | `riscv_ennl_status` |
+| `riscv_transpose_conv_s8` | 转置卷积 | `riscv_ennl_status` |
 | `riscv_transpose_conv_s8_get_buffer_size` | 转置卷积 | `int32_t` |
 | `riscv_transpose_conv_s8_get_buffer_size_dsp` | 转置卷积 | `int32_t` |
 | `riscv_transpose_conv_s8_get_reverse_conv_buffer_size` | 转置卷积 | `int32_t` |
-| `riscv_transpose_conv_wrapper_s8` | 转置卷积 | `riscv_cmsis_nn_status` |
-| `riscv_transpose_s8` | 转置 | `riscv_cmsis_nn_status` |
-| `riscv_vector_sum_s8` | 全连接 | `riscv_cmsis_nn_status` |
-| `riscv_vector_sum_s8_s64` | 全连接 | `riscv_cmsis_nn_status` |
+| `riscv_transpose_conv_wrapper_s8` | 转置卷积 | `riscv_ennl_status` |
+| `riscv_transpose_s8` | 转置 | `riscv_ennl_status` |
+| `riscv_vector_sum_s8` | 全连接 | `riscv_ennl_status` |
+| `riscv_vector_sum_s8_s64` | 全连接 | `riscv_ennl_status` |

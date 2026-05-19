@@ -51,7 +51,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
+riscv_ennl_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
                                              const int8_t *packed_rhs,
                                              const int32_t *bias,
                                              int8_t *dst,

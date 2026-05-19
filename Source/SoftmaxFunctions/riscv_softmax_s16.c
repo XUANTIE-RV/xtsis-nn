@@ -37,12 +37,12 @@
  * @{
  */
 
-riscv_cmsis_nn_status riscv_softmax_s16(const int16_t *input,
+riscv_ennl_status riscv_softmax_s16(const int16_t *input,
                                     const int32_t num_rows,
                                     const int32_t row_size,
                                     const int32_t mult,
                                     const int32_t shift,
-                                    const cmsis_nn_softmax_lut_s16 *softmax_params,
+                                    const ennl_softmax_lut_s16 *softmax_params,
                                     int16_t *output)
 {
     int32_t col = 0;

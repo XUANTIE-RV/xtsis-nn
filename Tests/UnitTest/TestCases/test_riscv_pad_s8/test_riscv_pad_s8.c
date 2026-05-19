@@ -29,13 +29,13 @@ void pad_int8_1_riscv_pad_s8(void)
     const int8_t *input_ptr = pad_int8_1_input_tensor;
     int8_t output_ptr[PAD_INT8_1_OUTPUT_SIZE] = {0};
 
-    const cmsis_nn_dims input_size = {PAD_INT8_1_INPUT_N, PAD_INT8_1_INPUT_H, PAD_INT8_1_INPUT_W, PAD_INT8_1_INPUT_C};
-    const cmsis_nn_dims pre_pad = {
+    const ennl_dims input_size = {PAD_INT8_1_INPUT_N, PAD_INT8_1_INPUT_H, PAD_INT8_1_INPUT_W, PAD_INT8_1_INPUT_C};
+    const ennl_dims pre_pad = {
         PAD_INT8_1_PRE_PAD_N, PAD_INT8_1_PRE_PAD_H, PAD_INT8_1_PRE_PAD_W, PAD_INT8_1_PRE_PAD_C};
-    const cmsis_nn_dims post_pad = {
+    const ennl_dims post_pad = {
         PAD_INT8_1_POST_PAD_N, PAD_INT8_1_POST_PAD_H, PAD_INT8_1_POST_PAD_W, PAD_INT8_1_POST_PAD_C};
 
-    const riscv_cmsis_nn_status result =
+    const riscv_ennl_status result =
         riscv_pad_s8(input_ptr, output_ptr, PAD_INT8_1_PAD_VALUE, &input_size, &pre_pad, &post_pad);
     TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output_ptr, pad_int8_1_output, PAD_INT8_1_OUTPUT_SIZE));
@@ -46,13 +46,13 @@ void pad_int8_2_riscv_pad_s8(void)
     const int8_t *input_ptr = pad_int8_2_input_tensor;
     int8_t output_ptr[PAD_INT8_2_OUTPUT_SIZE] = {0};
 
-    const cmsis_nn_dims input_size = {PAD_INT8_2_INPUT_N, PAD_INT8_2_INPUT_H, PAD_INT8_2_INPUT_W, PAD_INT8_2_INPUT_C};
-    const cmsis_nn_dims pre_pad = {
+    const ennl_dims input_size = {PAD_INT8_2_INPUT_N, PAD_INT8_2_INPUT_H, PAD_INT8_2_INPUT_W, PAD_INT8_2_INPUT_C};
+    const ennl_dims pre_pad = {
         PAD_INT8_2_PRE_PAD_N, PAD_INT8_2_PRE_PAD_H, PAD_INT8_2_PRE_PAD_W, PAD_INT8_2_PRE_PAD_C};
-    const cmsis_nn_dims post_pad = {
+    const ennl_dims post_pad = {
         PAD_INT8_2_POST_PAD_N, PAD_INT8_2_POST_PAD_H, PAD_INT8_2_POST_PAD_W, PAD_INT8_2_POST_PAD_C};
 
-    const riscv_cmsis_nn_status result =
+    const riscv_ennl_status result =
         riscv_pad_s8(input_ptr, output_ptr, PAD_INT8_2_PAD_VALUE, &input_size, &pre_pad, &post_pad);
     TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output_ptr, pad_int8_2_output, PAD_INT8_2_OUTPUT_SIZE));

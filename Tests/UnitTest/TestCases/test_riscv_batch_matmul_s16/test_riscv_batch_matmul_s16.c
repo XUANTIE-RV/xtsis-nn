@@ -39,25 +39,25 @@
 // Adj_x = 0, Adj_y=0
 void batch_matmul_1_s16(void)
 {
-    cmsis_nn_context ctx;
-    cmsis_nn_bmm_params bmm_params = {0, // adj_x
+    ennl_context ctx;
+    ennl_bmm_params bmm_params = {0, // adj_x
                                       0, // adj_y
                                       {BATCH_MATMUL_1_S16_LHS_OFFSET,
                                        BATCH_MATMUL_1_S16_RHS_OFFSET,
                                        BATCH_MATMUL_1_S16_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_1_S16_ACTIVATION_MIN, BATCH_MATMUL_1_S16_ACTIVATION_MAX}}};
-    cmsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_1_S16_OUTPUT_MULTIPLIER,
+    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_1_S16_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_1_S16_OUTPUT_SHIFT};
-    cmsis_nn_dims lhs_shape_nt = {BATCH_MATMUL_1_S16_LHS_BATCH,
+    ennl_dims lhs_shape_nt = {BATCH_MATMUL_1_S16_LHS_BATCH,
                                   BATCH_MATMUL_1_S16_LHS_HEIGHT,
                                   BATCH_MATMUL_1_S16_LHS_ROWS,
                                   BATCH_MATMUL_1_S16_LHS_COLS};
     // Adj_y = 0, but we actually want to transpose rhs.
-    cmsis_nn_dims rhs_shape_t = {BATCH_MATMUL_1_S16_RHS_BATCH,
+    ennl_dims rhs_shape_t = {BATCH_MATMUL_1_S16_RHS_BATCH,
                                  BATCH_MATMUL_1_S16_RHS_HEIGHT,
                                  BATCH_MATMUL_1_S16_RHS_COLS,
                                  BATCH_MATMUL_1_S16_RHS_ROWS};
-    cmsis_nn_dims output_shape = {BATCH_MATMUL_1_S16_OUTPUT_BATCH,
+    ennl_dims output_shape = {BATCH_MATMUL_1_S16_OUTPUT_BATCH,
                                   BATCH_MATMUL_1_S16_OUTPUT_HEIGHT,
                                   BATCH_MATMUL_1_S16_OUTPUT_ROWS,
                                   BATCH_MATMUL_1_S16_OUTPUT_COLS};
@@ -70,7 +70,7 @@ void batch_matmul_1_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_batch_matmul_s16(
+    riscv_ennl_status result = riscv_batch_matmul_s16(
         &ctx, &bmm_params, &quant_params, &lhs_shape_nt, lhs_input, &rhs_shape_t, rhs_input, &output_shape, output);
 
     TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
@@ -80,25 +80,25 @@ void batch_matmul_1_s16(void)
 // Adj_x = 0, Adj_y=1
 void batch_matmul_2_s16(void)
 {
-    cmsis_nn_context ctx;
-    cmsis_nn_bmm_params bmm_params = {0, // adj_x
+    ennl_context ctx;
+    ennl_bmm_params bmm_params = {0, // adj_x
                                       1, // adj_y
                                       {BATCH_MATMUL_2_S16_LHS_OFFSET,
                                        BATCH_MATMUL_2_S16_RHS_OFFSET,
                                        BATCH_MATMUL_2_S16_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_2_S16_ACTIVATION_MIN, BATCH_MATMUL_2_S16_ACTIVATION_MAX}}};
-    cmsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_2_S16_OUTPUT_MULTIPLIER,
+    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_2_S16_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_2_S16_OUTPUT_SHIFT};
-    cmsis_nn_dims lhs_shape_nt = {BATCH_MATMUL_2_S16_LHS_BATCH,
+    ennl_dims lhs_shape_nt = {BATCH_MATMUL_2_S16_LHS_BATCH,
                                   BATCH_MATMUL_2_S16_LHS_HEIGHT,
                                   BATCH_MATMUL_2_S16_LHS_ROWS,
                                   BATCH_MATMUL_2_S16_LHS_COLS};
     // Adj_y = 1, but we do not want to transpose rhs.
-    cmsis_nn_dims rhs_shape_nt = {BATCH_MATMUL_2_S16_RHS_BATCH,
+    ennl_dims rhs_shape_nt = {BATCH_MATMUL_2_S16_RHS_BATCH,
                                   BATCH_MATMUL_2_S16_RHS_HEIGHT,
                                   BATCH_MATMUL_2_S16_RHS_ROWS,
                                   BATCH_MATMUL_2_S16_RHS_COLS};
-    cmsis_nn_dims output_shape = {BATCH_MATMUL_2_S16_OUTPUT_BATCH,
+    ennl_dims output_shape = {BATCH_MATMUL_2_S16_OUTPUT_BATCH,
                                   BATCH_MATMUL_2_S16_OUTPUT_HEIGHT,
                                   BATCH_MATMUL_2_S16_OUTPUT_ROWS,
                                   BATCH_MATMUL_2_S16_OUTPUT_COLS};
@@ -111,7 +111,7 @@ void batch_matmul_2_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_batch_matmul_s16(
+    riscv_ennl_status result = riscv_batch_matmul_s16(
         &ctx, &bmm_params, &quant_params, &lhs_shape_nt, lhs_input, &rhs_shape_nt, rhs_input, &output_shape, output);
 
     TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
@@ -121,26 +121,26 @@ void batch_matmul_2_s16(void)
 // Adj_x = 1, Adj_y=0
 void batch_matmul_3_s16(void)
 {
-    cmsis_nn_context ctx;
-    cmsis_nn_bmm_params bmm_params = {1, // adj_x
+    ennl_context ctx;
+    ennl_bmm_params bmm_params = {1, // adj_x
                                       0, // adj_y
                                       {BATCH_MATMUL_3_S16_LHS_OFFSET,
                                        BATCH_MATMUL_3_S16_RHS_OFFSET,
                                        BATCH_MATMUL_3_S16_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_3_S16_ACTIVATION_MIN, BATCH_MATMUL_3_S16_ACTIVATION_MAX}}};
-    cmsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_3_S16_OUTPUT_MULTIPLIER,
+    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_3_S16_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_3_S16_OUTPUT_SHIFT};
     // Adj_x = 1, so we transpose lhs
-    cmsis_nn_dims lhs_shape_t = {BATCH_MATMUL_3_S16_LHS_BATCH,
+    ennl_dims lhs_shape_t = {BATCH_MATMUL_3_S16_LHS_BATCH,
                                  BATCH_MATMUL_3_S16_LHS_HEIGHT,
                                  BATCH_MATMUL_3_S16_LHS_COLS,
                                  BATCH_MATMUL_3_S16_LHS_ROWS};
     // Adj_y = 0, but we want to transpose rhs
-    cmsis_nn_dims rhs_shape_t = {BATCH_MATMUL_3_S16_RHS_BATCH,
+    ennl_dims rhs_shape_t = {BATCH_MATMUL_3_S16_RHS_BATCH,
                                  BATCH_MATMUL_3_S16_RHS_HEIGHT,
                                  BATCH_MATMUL_3_S16_RHS_COLS,
                                  BATCH_MATMUL_3_S16_RHS_ROWS};
-    cmsis_nn_dims output_shape = {BATCH_MATMUL_3_S16_OUTPUT_BATCH,
+    ennl_dims output_shape = {BATCH_MATMUL_3_S16_OUTPUT_BATCH,
                                   BATCH_MATMUL_3_S16_OUTPUT_HEIGHT,
                                   BATCH_MATMUL_3_S16_OUTPUT_ROWS,
                                   BATCH_MATMUL_3_S16_OUTPUT_COLS};
@@ -153,7 +153,7 @@ void batch_matmul_3_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_batch_matmul_s16(
+    riscv_ennl_status result = riscv_batch_matmul_s16(
         &ctx, &bmm_params, &quant_params, &lhs_shape_t, lhs_input, &rhs_shape_t, rhs_input, &output_shape, output);
 
     TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
@@ -163,26 +163,26 @@ void batch_matmul_3_s16(void)
 // Adj_x = 1, Adj_y=1
 void batch_matmul_4_s16(void)
 {
-    cmsis_nn_context ctx;
-    cmsis_nn_bmm_params bmm_params = {1, // adj_x
+    ennl_context ctx;
+    ennl_bmm_params bmm_params = {1, // adj_x
                                       1, // adj_y
                                       {BATCH_MATMUL_4_S16_LHS_OFFSET,
                                        BATCH_MATMUL_4_S16_RHS_OFFSET,
                                        BATCH_MATMUL_4_S16_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_4_S16_ACTIVATION_MIN, BATCH_MATMUL_4_S16_ACTIVATION_MAX}}};
-    cmsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_4_S16_OUTPUT_MULTIPLIER,
+    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_4_S16_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_4_S16_OUTPUT_SHIFT};
     // Adj_x = 1, so we transpose lhs
-    cmsis_nn_dims lhs_shape_t = {BATCH_MATMUL_4_S16_LHS_BATCH,
+    ennl_dims lhs_shape_t = {BATCH_MATMUL_4_S16_LHS_BATCH,
                                  BATCH_MATMUL_4_S16_LHS_HEIGHT,
                                  BATCH_MATMUL_4_S16_LHS_COLS,
                                  BATCH_MATMUL_4_S16_LHS_ROWS};
     // Adj_y = 1, but we do not want to transpose rhs
-    cmsis_nn_dims rhs_shape_nt = {BATCH_MATMUL_4_S16_RHS_BATCH,
+    ennl_dims rhs_shape_nt = {BATCH_MATMUL_4_S16_RHS_BATCH,
                                   BATCH_MATMUL_4_S16_RHS_HEIGHT,
                                   BATCH_MATMUL_4_S16_RHS_ROWS,
                                   BATCH_MATMUL_4_S16_RHS_COLS};
-    cmsis_nn_dims output_shape = {BATCH_MATMUL_4_S16_OUTPUT_BATCH,
+    ennl_dims output_shape = {BATCH_MATMUL_4_S16_OUTPUT_BATCH,
                                   BATCH_MATMUL_4_S16_OUTPUT_HEIGHT,
                                   BATCH_MATMUL_4_S16_OUTPUT_ROWS,
                                   BATCH_MATMUL_4_S16_OUTPUT_COLS};
@@ -195,7 +195,7 @@ void batch_matmul_4_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_batch_matmul_s16(
+    riscv_ennl_status result = riscv_batch_matmul_s16(
         &ctx, &bmm_params, &quant_params, &lhs_shape_t, lhs_input, &rhs_shape_nt, rhs_input, &output_shape, output);
 
     TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
@@ -205,25 +205,25 @@ void batch_matmul_4_s16(void)
 // Adj_x = 0, Adj_y=1
 void batch_matmul_5_s16(void)
 {
-    cmsis_nn_context ctx;
-    cmsis_nn_bmm_params bmm_params = {0, // adj_x
+    ennl_context ctx;
+    ennl_bmm_params bmm_params = {0, // adj_x
                                       1, // adj_y
                                       {BATCH_MATMUL_5_S16_LHS_OFFSET,
                                        BATCH_MATMUL_5_S16_RHS_OFFSET,
                                        BATCH_MATMUL_5_S16_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_5_S16_ACTIVATION_MIN, BATCH_MATMUL_5_S16_ACTIVATION_MAX}}};
-    cmsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_5_S16_OUTPUT_MULTIPLIER,
+    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_5_S16_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_5_S16_OUTPUT_SHIFT};
-    cmsis_nn_dims lhs_shape_nt = {BATCH_MATMUL_5_S16_LHS_BATCH,
+    ennl_dims lhs_shape_nt = {BATCH_MATMUL_5_S16_LHS_BATCH,
                                   BATCH_MATMUL_5_S16_LHS_HEIGHT,
                                   BATCH_MATMUL_5_S16_LHS_ROWS,
                                   BATCH_MATMUL_5_S16_LHS_COLS};
     // Adj_y = 1, but we do not want to transpose rhs.
-    cmsis_nn_dims rhs_shape_nt = {BATCH_MATMUL_5_S16_RHS_BATCH,
+    ennl_dims rhs_shape_nt = {BATCH_MATMUL_5_S16_RHS_BATCH,
                                   BATCH_MATMUL_5_S16_RHS_HEIGHT,
                                   BATCH_MATMUL_5_S16_RHS_ROWS,
                                   BATCH_MATMUL_5_S16_RHS_COLS};
-    cmsis_nn_dims output_shape = {BATCH_MATMUL_5_S16_OUTPUT_BATCH,
+    ennl_dims output_shape = {BATCH_MATMUL_5_S16_OUTPUT_BATCH,
                                   BATCH_MATMUL_5_S16_OUTPUT_HEIGHT,
                                   BATCH_MATMUL_5_S16_OUTPUT_ROWS,
                                   BATCH_MATMUL_5_S16_OUTPUT_COLS};
@@ -236,7 +236,7 @@ void batch_matmul_5_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_batch_matmul_s16(
+    riscv_ennl_status result = riscv_batch_matmul_s16(
         &ctx, &bmm_params, &quant_params, &lhs_shape_nt, lhs_input, &rhs_shape_nt, rhs_input, &output_shape, output);
 
     TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);

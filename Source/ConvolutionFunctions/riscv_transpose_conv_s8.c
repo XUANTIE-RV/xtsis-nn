@@ -46,17 +46,17 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status riscv_transpose_conv_s8(const cmsis_nn_context *ctx,
-                                          const cmsis_nn_context *output_ctx,
-                                          const cmsis_nn_transpose_conv_params *transpose_conv_params,
-                                          const cmsis_nn_per_channel_quant_params *quant_params,
-                                          const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_transpose_conv_s8(const ennl_context *ctx,
+                                          const ennl_context *output_ctx,
+                                          const ennl_transpose_conv_params *transpose_conv_params,
+                                          const ennl_per_channel_quant_params *quant_params,
+                                          const ennl_dims *input_dims,
                                           const int8_t *input_data,
-                                          const cmsis_nn_dims *filter_dims,
+                                          const ennl_dims *filter_dims,
                                           const int8_t *filter_data,
-                                          const cmsis_nn_dims *bias_dims,
+                                          const ennl_dims *bias_dims,
                                           const int32_t *bias_data,
-                                          const cmsis_nn_dims *output_dims,
+                                          const ennl_dims *output_dims,
                                           int8_t *output_data)
 {
     (void)bias_dims;

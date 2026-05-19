@@ -228,7 +228,7 @@ void mat_mult_nt_interleaved_t_even_s4_basic_riscv(void)
     reference_mat_mult_nt_interleaved_t_even_s4(lhs, packed_rhs, bias, expected, dst_multipliers, dst_shifts,
                                                 2, 4, 4, lhs_offset, dst_offset, -128, 127, lhs_cols_offset);
 
-    riscv_cmsis_nn_status result = riscv_nn_mat_mult_nt_interleaved_t_even_s4(
+    riscv_ennl_status result = riscv_nn_mat_mult_nt_interleaved_t_even_s4(
         lhs, packed_rhs, bias, output, dst_multipliers, dst_shifts, 2, 4, 4, lhs_offset, dst_offset, -128, 127,
         lhs_cols_offset);
 
@@ -264,7 +264,7 @@ void mat_mult_nt_interleaved_t_even_s4_with_offset_riscv(void)
     reference_mat_mult_nt_interleaved_t_even_s4(lhs, packed_rhs, bias, expected, dst_multipliers, dst_shifts,
                                                 2, 4, 4, lhs_offset, dst_offset, -128, 127, lhs_cols_offset);
 
-    riscv_cmsis_nn_status result = riscv_nn_mat_mult_nt_interleaved_t_even_s4(
+    riscv_ennl_status result = riscv_nn_mat_mult_nt_interleaved_t_even_s4(
         lhs, packed_rhs, bias, output, dst_multipliers, dst_shifts, 2, 4, 4, lhs_offset, dst_offset, -128, 127,
         lhs_cols_offset);
 

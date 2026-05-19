@@ -34,16 +34,16 @@
 
 void dw_int16xint8_fast_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int64_t *bias_data = get_bias_s64_address(dw_int16xint8_fast_biases, DW_INT16XINT8_FAST_OUT_CH);
     const int16_t *input_data = dw_int16xint8_fast_input;
@@ -80,7 +80,7 @@ void dw_int16xint8_fast_riscv_depthwise_conv_fast_s16(void)
     int buf_size = riscv_depthwise_conv_fast_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_fast_s16(&ctx,
+    riscv_ennl_status result = riscv_depthwise_conv_fast_s16(&ctx,
                                                              &dw_conv_params,
                                                              &quant_params,
                                                              &input_dims,
@@ -131,16 +131,16 @@ void dw_int16xint8_fast_riscv_depthwise_conv_fast_s16(void)
 
 void dw_int16xint8_fast_spill_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_SPILL_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int64_t *bias_data = get_bias_s64_address(dw_int16xint8_fast_spill_biases, DW_INT16XINT8_FAST_SPILL_OUT_CH);
     const int16_t *input_data = dw_int16xint8_fast_spill_input;
@@ -177,7 +177,7 @@ void dw_int16xint8_fast_spill_riscv_depthwise_conv_fast_s16(void)
     int buf_size = riscv_depthwise_conv_fast_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_fast_s16(&ctx,
+    riscv_ennl_status result = riscv_depthwise_conv_fast_s16(&ctx,
                                                              &dw_conv_params,
                                                              &quant_params,
                                                              &input_dims,
@@ -227,16 +227,16 @@ void dw_int16xint8_fast_spill_riscv_depthwise_conv_fast_s16(void)
 
 void dw_int16xint8_fast_stride_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_STRIDE_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int64_t *bias_data = get_bias_s64_address(dw_int16xint8_fast_stride_biases, DW_INT16XINT8_FAST_STRIDE_OUT_CH);
     const int16_t *input_data = dw_int16xint8_fast_stride_input;
@@ -273,7 +273,7 @@ void dw_int16xint8_fast_stride_riscv_depthwise_conv_fast_s16(void)
     int buf_size = riscv_depthwise_conv_fast_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_fast_s16(&ctx,
+    riscv_ennl_status result = riscv_depthwise_conv_fast_s16(&ctx,
                                                              &dw_conv_params,
                                                              &quant_params,
                                                              &input_dims,
@@ -323,16 +323,16 @@ void dw_int16xint8_fast_stride_riscv_depthwise_conv_fast_s16(void)
 
 void dw_int16xint8_fast_null_bias_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_NULL_BIAS_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int64_t *bias_data =
         get_bias_s64_address(dw_int16xint8_fast_null_bias_biases, DW_INT16XINT8_FAST_NULL_BIAS_OUT_CH);
@@ -370,7 +370,7 @@ void dw_int16xint8_fast_null_bias_riscv_depthwise_conv_fast_s16(void)
     int buf_size = riscv_depthwise_conv_fast_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_fast_s16(&ctx,
+    riscv_ennl_status result = riscv_depthwise_conv_fast_s16(&ctx,
                                                              &dw_conv_params,
                                                              &quant_params,
                                                              &input_dims,
@@ -420,16 +420,16 @@ void dw_int16xint8_fast_null_bias_riscv_depthwise_conv_fast_s16(void)
 
 void dw_int16xint8_fast_stride_null_bias_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_STRIDE_NULL_BIAS_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int64_t *bias_data =
         get_bias_s64_address(dw_int16xint8_fast_stride_null_bias_biases, DW_INT16XINT8_FAST_STRIDE_NULL_BIAS_OUT_CH);
@@ -467,7 +467,7 @@ void dw_int16xint8_fast_stride_null_bias_riscv_depthwise_conv_fast_s16(void)
     int buf_size = riscv_depthwise_conv_fast_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_fast_s16(&ctx,
+    riscv_ennl_status result = riscv_depthwise_conv_fast_s16(&ctx,
                                                              &dw_conv_params,
                                                              &quant_params,
                                                              &input_dims,
@@ -517,16 +517,16 @@ void dw_int16xint8_fast_stride_null_bias_riscv_depthwise_conv_fast_s16(void)
 
 void dw_int16xint8_fast_spill_null_bias_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_SPILL_NULL_BIAS_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int64_t *bias_data =
         get_bias_s64_address(dw_int16xint8_fast_spill_null_bias_biases, DW_INT16XINT8_FAST_SPILL_NULL_BIAS_OUT_CH);
@@ -564,7 +564,7 @@ void dw_int16xint8_fast_spill_null_bias_riscv_depthwise_conv_fast_s16(void)
     int buf_size = riscv_depthwise_conv_fast_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_fast_s16(&ctx,
+    riscv_ennl_status result = riscv_depthwise_conv_fast_s16(&ctx,
                                                              &dw_conv_params,
                                                              &quant_params,
                                                              &input_dims,
@@ -614,16 +614,16 @@ void dw_int16xint8_fast_spill_null_bias_riscv_depthwise_conv_fast_s16(void)
 
 void dw_int16xint8_fast_test_bias_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_TEST_BIAS_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int64_t *bias_data =
         get_bias_s64_address(dw_int16xint8_fast_test_bias_biases, DW_INT16XINT8_FAST_TEST_BIAS_OUT_CH);
@@ -661,7 +661,7 @@ void dw_int16xint8_fast_test_bias_riscv_depthwise_conv_fast_s16(void)
     int buf_size = riscv_depthwise_conv_fast_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_fast_s16(&ctx,
+    riscv_ennl_status result = riscv_depthwise_conv_fast_s16(&ctx,
                                                              &dw_conv_params,
                                                              &quant_params,
                                                              &input_dims,
@@ -711,16 +711,16 @@ void dw_int16xint8_fast_test_bias_riscv_depthwise_conv_fast_s16(void)
 
 void dw_int16xint8_fast_multiple_batches_uneven_buffers_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_MULTIPLE_BATCHES_UNEVEN_BUFFERS_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int64_t *bias_data = get_bias_s64_address(dw_int16xint8_fast_multiple_batches_uneven_buffers_biases,
                                                     DW_INT16XINT8_FAST_MULTIPLE_BATCHES_UNEVEN_BUFFERS_OUT_CH);
@@ -758,7 +758,7 @@ void dw_int16xint8_fast_multiple_batches_uneven_buffers_riscv_depthwise_conv_fas
     int buf_size = riscv_depthwise_conv_fast_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_fast_s16(&ctx,
+    riscv_ennl_status result = riscv_depthwise_conv_fast_s16(&ctx,
                                                              &dw_conv_params,
                                                              &quant_params,
                                                              &input_dims,
@@ -808,16 +808,16 @@ void dw_int16xint8_fast_multiple_batches_uneven_buffers_riscv_depthwise_conv_fas
 
 void dw_int16xint8_fast_multiple_batches_uneven_buffers_null_bias_riscv_depthwise_conv_fast_s16(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_FAST_MULTIPLE_BATCHES_UNEVEN_BUFFERS_NULL_BIAS_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_dw_conv_params dw_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int64_t *bias_data =
         get_bias_s64_address(dw_int16xint8_fast_multiple_batches_uneven_buffers_null_bias_biases,
@@ -856,7 +856,7 @@ void dw_int16xint8_fast_multiple_batches_uneven_buffers_null_bias_riscv_depthwis
     int buf_size = riscv_depthwise_conv_fast_s16_get_buffer_size(&input_dims, &filter_dims);
     ctx.buf = malloc(buf_size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_fast_s16(&ctx,
+    riscv_ennl_status result = riscv_depthwise_conv_fast_s16(&ctx,
                                                              &dw_conv_params,
                                                              &quant_params,
                                                              &input_dims,
@@ -906,10 +906,10 @@ void dw_int16xint8_fast_multiple_batches_uneven_buffers_null_bias_riscv_depthwis
 
 void buffer_size_riscv_depthwise_conv_fast_s16(void)
 {
-    cmsis_nn_dw_conv_params conv_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_dw_conv_params conv_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     input_dims.n = DW_INT16XINT8_FAST_MULTIPLE_BATCHES_UNEVEN_BUFFERS_NULL_BIAS_INPUT_BATCHES;
     input_dims.w = DW_INT16XINT8_FAST_MULTIPLE_BATCHES_UNEVEN_BUFFERS_NULL_BIAS_INPUT_W;
@@ -944,10 +944,10 @@ void buffer_size_riscv_depthwise_conv_fast_s16(void)
 void buffer_size_dsp_riscv_depthwise_conv_fast_s16(void)
 {
 #if defined(RISCV_MATH_DSP)
-    cmsis_nn_dw_conv_params conv_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_dw_conv_params conv_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     input_dims.n = DW_INT16XINT8_FAST_MULTIPLE_BATCHES_UNEVEN_BUFFERS_NULL_BIAS_INPUT_BATCHES;
     input_dims.w = DW_INT16XINT8_FAST_MULTIPLE_BATCHES_UNEVEN_BUFFERS_NULL_BIAS_INPUT_W;

@@ -34,17 +34,17 @@
 #define DEFINE_SVDF_BENCH(suffix, prefix)                                                                              \
     static void bench_svdf_s8_##suffix(void)                                                                           \
     {                                                                                                                  \
-        cmsis_nn_context input_ctx;                                                                                    \
-        cmsis_nn_context output_ctx;                                                                                   \
-        cmsis_nn_svdf_params params;                                                                                   \
-        cmsis_nn_dims input_dims;                                                                                      \
-        cmsis_nn_dims weights_feature_dims;                                                                            \
-        cmsis_nn_dims weights_time_dims;                                                                               \
-        cmsis_nn_dims state_dims;                                                                                      \
-        cmsis_nn_dims output_dims;                                                                                     \
-        cmsis_nn_dims bias_dims;                                                                                       \
-        cmsis_nn_per_tensor_quant_params input_quant_params;                                                           \
-        cmsis_nn_per_tensor_quant_params output_quant_params;                                                          \
+        ennl_context input_ctx;                                                                                    \
+        ennl_context output_ctx;                                                                                   \
+        ennl_svdf_params params;                                                                                   \
+        ennl_dims input_dims;                                                                                      \
+        ennl_dims weights_feature_dims;                                                                            \
+        ennl_dims weights_time_dims;                                                                               \
+        ennl_dims state_dims;                                                                                      \
+        ennl_dims output_dims;                                                                                     \
+        ennl_dims bias_dims;                                                                                       \
+        ennl_per_tensor_quant_params input_quant_params;                                                           \
+        ennl_per_tensor_quant_params output_quant_params;                                                          \
         int8_t output_data[prefix##_DST_SIZE];                                                                         \
                                                                                                                        \
         input_dims.n = prefix##_INPUT_BATCHES;                                                                         \
@@ -72,7 +72,7 @@
         const int scratch_size_out = prefix##_INPUT_BATCHES * number_units * sizeof(int32_t);                          \
         const int state_data_size = sizeof(suffix##_state);                                                            \
                                                                                                                        \
-        cmsis_nn_context ctx;                                                                                          \
+        ennl_context ctx;                                                                                          \
         const int32_t buf_size = riscv_svdf_s8_get_buffer_size(&weights_feature_dims);                                 \
         ctx.buf = malloc(buf_size);                                                                                    \
         ctx.size = buf_size;                                                                                           \
@@ -149,11 +149,11 @@ static void bench_svdf_s8_typical(void)
     for (int i = 0; i < (int)sizeof(typical_svdf_input_seq); i++)
         typical_svdf_input_seq[i] = (int8_t)(i % 9 - 4);
 
-    cmsis_nn_context ctx, input_ctx, output_ctx;
-    cmsis_nn_svdf_params params;
-    cmsis_nn_dims input_dims, weights_feature_dims, weights_time_dims;
-    cmsis_nn_dims state_dims, output_dims, bias_dims;
-    cmsis_nn_per_tensor_quant_params input_quant_params, output_quant_params;
+    ennl_context ctx, input_ctx, output_ctx;
+    ennl_svdf_params params;
+    ennl_dims input_dims, weights_feature_dims, weights_time_dims;
+    ennl_dims state_dims, output_dims, bias_dims;
+    ennl_per_tensor_quant_params input_quant_params, output_quant_params;
     int8_t output_data[TYPICAL_SVDF_NUM_UNITS];
 
     input_dims.n = TYPICAL_SVDF_INPUT_BATCHES;

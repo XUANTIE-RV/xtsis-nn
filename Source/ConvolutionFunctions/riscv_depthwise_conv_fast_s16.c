@@ -49,16 +49,16 @@
  *
  */
 
-riscv_cmsis_nn_status riscv_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
-                                                const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                const cmsis_nn_per_channel_quant_params *quant_params,
-                                                const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_depthwise_conv_fast_s16(const ennl_context *ctx,
+                                                const ennl_dw_conv_params *dw_conv_params,
+                                                const ennl_per_channel_quant_params *quant_params,
+                                                const ennl_dims *input_dims,
                                                 const int16_t *input,
-                                                const cmsis_nn_dims *filter_dims,
+                                                const ennl_dims *filter_dims,
                                                 const int8_t *kernel,
-                                                const cmsis_nn_dims *bias_dims,
+                                                const ennl_dims *bias_dims,
                                                 const int64_t *bias,
-                                                const cmsis_nn_dims *output_dims,
+                                                const ennl_dims *output_dims,
                                                 int16_t *output)
 {
     const int32_t input_ch = input_dims->c;

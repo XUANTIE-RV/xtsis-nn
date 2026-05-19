@@ -48,16 +48,16 @@
  *
  */
 
-riscv_cmsis_nn_status riscv_fully_connected_s8(const cmsis_nn_context *ctx,
-                                           const cmsis_nn_fc_params *fc_params,
-                                           const cmsis_nn_per_tensor_quant_params *quant_params,
-                                           const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_fully_connected_s8(const ennl_context *ctx,
+                                           const ennl_fc_params *fc_params,
+                                           const ennl_per_tensor_quant_params *quant_params,
+                                           const ennl_dims *input_dims,
                                            const int8_t *input,
-                                           const cmsis_nn_dims *filter_dims,
+                                           const ennl_dims *filter_dims,
                                            const int8_t *kernel,
-                                           const cmsis_nn_dims *bias_dims,
+                                           const ennl_dims *bias_dims,
                                            const int32_t *bias,
-                                           const cmsis_nn_dims *output_dims,
+                                           const ennl_dims *output_dims,
                                            int8_t *output)
 {
     (void)bias_dims;

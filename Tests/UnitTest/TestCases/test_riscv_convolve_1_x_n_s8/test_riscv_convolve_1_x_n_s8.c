@@ -35,16 +35,16 @@
 
 void conv_1_x_n_1_riscv_convolve_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[CONV_1_X_N_1_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = conv_1_x_n_1_biases;
     const int8_t *kernel_data = conv_1_x_n_1_weights;
@@ -81,7 +81,7 @@ void conv_1_x_n_1_riscv_convolve_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_convolve_1_x_n_s8(&ctx,
+    riscv_ennl_status result = riscv_convolve_1_x_n_s8(&ctx,
                                                        &conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -128,16 +128,16 @@ void conv_1_x_n_1_riscv_convolve_s8(void)
 
 void conv_1_x_n_2_riscv_convolve_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[CONV_1_X_N_2_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = conv_1_x_n_2_biases;
     const int8_t *kernel_data = conv_1_x_n_2_weights;
@@ -174,7 +174,7 @@ void conv_1_x_n_2_riscv_convolve_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_convolve_1_x_n_s8(&ctx,
+    riscv_ennl_status result = riscv_convolve_1_x_n_s8(&ctx,
                                                        &conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -221,13 +221,13 @@ void conv_1_x_n_3_riscv_convolve_s8(void)
 {
     int8_t output[CONV_1_X_N_3_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = conv_1_x_n_3_biases;
     const int8_t *kernel_data = conv_1_x_n_3_weights;
@@ -264,7 +264,7 @@ void conv_1_x_n_3_riscv_convolve_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_convolve_1_x_n_s8(&ctx,
+    riscv_ennl_status result = riscv_convolve_1_x_n_s8(&ctx,
                                                        &conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -310,16 +310,16 @@ void conv_1_x_n_3_riscv_convolve_s8(void)
 
 void conv_1_x_n_4_riscv_convolve_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[CONV_1_X_N_4_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = conv_1_x_n_4_biases;
     const int8_t *kernel_data = conv_1_x_n_4_weights;
@@ -356,7 +356,7 @@ void conv_1_x_n_4_riscv_convolve_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_convolve_1_x_n_s8(&ctx,
+    riscv_ennl_status result = riscv_convolve_1_x_n_s8(&ctx,
                                                        &conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -402,16 +402,16 @@ void conv_1_x_n_4_riscv_convolve_s8(void)
 
 void conv_1_x_n_5_riscv_convolve_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[CONV_1_X_N_5_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = conv_1_x_n_5_biases;
     const int8_t *kernel_data = conv_1_x_n_5_weights;
@@ -448,7 +448,7 @@ void conv_1_x_n_5_riscv_convolve_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_convolve_1_x_n_s8(&ctx,
+    riscv_ennl_status result = riscv_convolve_1_x_n_s8(&ctx,
                                                        &conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -496,13 +496,13 @@ void conv_1_x_n_6_riscv_convolve_s8(void)
 {
     int8_t output[CONV_1_X_N_3_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = conv_1_x_n_3_biases;
     const int8_t *kernel_data = conv_1_x_n_3_weights;
@@ -537,7 +537,7 @@ void conv_1_x_n_6_riscv_convolve_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_convolve_1_x_n_s8(&ctx,
+    riscv_ennl_status result = riscv_convolve_1_x_n_s8(&ctx,
                                                        &conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -594,16 +594,16 @@ void conv_1_x_n_6_riscv_convolve_s8(void)
 
 void conv_1_x_n_7_riscv_convolve_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[CONV_1_X_N_7_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = conv_1_x_n_7_biases;
     const int8_t *kernel_data = conv_1_x_n_7_weights;
@@ -640,7 +640,7 @@ void conv_1_x_n_7_riscv_convolve_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_convolve_1_x_n_s8(&ctx,
+    riscv_ennl_status result = riscv_convolve_1_x_n_s8(&ctx,
                                                        &conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -665,16 +665,16 @@ void conv_1_x_n_7_riscv_convolve_s8(void)
 
 void conv_1_x_n_6_generic_riscv_convolve_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[CONV_1_X_N_6_GENERIC_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = conv_1_x_n_6_generic_biases;
     const int8_t *kernel_data = conv_1_x_n_6_generic_weights;
@@ -711,7 +711,7 @@ void conv_1_x_n_6_generic_riscv_convolve_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_convolve_1_x_n_s8(&ctx,
+    riscv_ennl_status result = riscv_convolve_1_x_n_s8(&ctx,
                                                        &conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -757,16 +757,16 @@ void conv_1_x_n_6_generic_riscv_convolve_s8(void)
 
 void conv_1_x_n_8_riscv_convolve_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[CONV_1_X_N_8_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_conv_params conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims;
+    ennl_dims output_dims;
 
     const int32_t *bias_data = conv_1_x_n_8_biases;
     const int8_t *kernel_data = conv_1_x_n_8_weights;
@@ -803,7 +803,7 @@ void conv_1_x_n_8_riscv_convolve_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_convolve_1_x_n_s8(&ctx,
+    riscv_ennl_status result = riscv_convolve_1_x_n_s8(&ctx,
                                                        &conv_params,
                                                        &quant_params,
                                                        &input_dims,

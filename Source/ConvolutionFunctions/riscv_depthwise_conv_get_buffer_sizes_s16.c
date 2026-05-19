@@ -40,23 +40,23 @@
  * @addtogroup GetBufferSizeNNConv
  * @{
  */
-__STATIC_INLINE int32_t riscv_depthwise_conv_fast_s16_get_buffer_size_dsp(const cmsis_nn_dims *input_dims,
-                                                                        const cmsis_nn_dims *filter_dims)
+__STATIC_INLINE int32_t riscv_depthwise_conv_fast_s16_get_buffer_size_dsp(const ennl_dims *input_dims,
+                                                                        const ennl_dims *filter_dims)
 {
     return input_dims->c * filter_dims->w * filter_dims->h * sizeof(int16_t);
 }
 
 __STATIC_INLINE int32_t
-riscv_depthwise_conv_s16_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                             const cmsis_nn_dims *input_dims,
-                                             const cmsis_nn_dims *filter_dims)
+riscv_depthwise_conv_s16_get_buffer_size_dsp(const ennl_dw_conv_params *dw_conv_params,
+                                             const ennl_dims *input_dims,
+                                             const ennl_dims *filter_dims)
 {
     /* Expanded output-channel-major im2col:
      *   kernel_y * kernel_x * (input_ch * ch_mult) * sizeof(int16_t) */
     return input_dims->c * dw_conv_params->ch_mult * filter_dims->w * filter_dims->h * (int32_t)sizeof(int16_t);
 }
 
-int32_t riscv_depthwise_conv_fast_s16_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
+int32_t riscv_depthwise_conv_fast_s16_get_buffer_size(const ennl_dims *input_dims, const ennl_dims *filter_dims)
 {
 #if defined(RISCV_MATH_DSP)
     return riscv_depthwise_conv_fast_s16_get_buffer_size_dsp(input_dims, filter_dims);
@@ -67,10 +67,10 @@ int32_t riscv_depthwise_conv_fast_s16_get_buffer_size(const cmsis_nn_dims *input
 #endif
 }
 
-int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                       const cmsis_nn_dims *input_dims,
-                                                       const cmsis_nn_dims *filter_dims,
-                                                       const cmsis_nn_dims *output_dims)
+int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size(const ennl_dw_conv_params *dw_conv_params,
+                                                       const ennl_dims *input_dims,
+                                                       const ennl_dims *filter_dims,
+                                                       const ennl_dims *output_dims)
 {
     (void)output_dims;
 
@@ -88,10 +88,10 @@ int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size(const cmsis_nn_dw_conv_
 #endif
 }
 
-int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                           const cmsis_nn_dims *input_dims,
-                                                           const cmsis_nn_dims *filter_dims,
-                                                           const cmsis_nn_dims *output_dims)
+int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp(const ennl_dw_conv_params *dw_conv_params,
+                                                           const ennl_dims *input_dims,
+                                                           const ennl_dims *filter_dims,
+                                                           const ennl_dims *output_dims)
 {
     (void)output_dims;
 

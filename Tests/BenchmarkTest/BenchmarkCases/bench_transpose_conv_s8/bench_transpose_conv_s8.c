@@ -35,14 +35,14 @@
     {                                                                                                                  \
         int8_t output[prefix##_DST_SIZE];                                                                              \
                                                                                                                        \
-        cmsis_nn_context ctx;                                                                                          \
-        cmsis_nn_context reverse_conv_ctx;                                                                             \
-        cmsis_nn_transpose_conv_params transpose_conv_params;                                                          \
-        cmsis_nn_per_channel_quant_params quant_params;                                                                \
-        cmsis_nn_dims input_dims;                                                                                      \
-        cmsis_nn_dims filter_dims;                                                                                     \
-        cmsis_nn_dims bias_dims = {0};                                                                                 \
-        cmsis_nn_dims output_dims;                                                                                     \
+        ennl_context ctx;                                                                                          \
+        ennl_context reverse_conv_ctx;                                                                             \
+        ennl_transpose_conv_params transpose_conv_params;                                                          \
+        ennl_per_channel_quant_params quant_params;                                                                \
+        ennl_dims input_dims;                                                                                      \
+        ennl_dims filter_dims;                                                                                     \
+        ennl_dims bias_dims = {0};                                                                                 \
+        ennl_dims output_dims;                                                                                     \
                                                                                                                        \
         input_dims.n = prefix##_INPUT_BATCHES;                                                                         \
         input_dims.w = prefix##_INPUT_W;                                                                               \
@@ -126,14 +126,14 @@ static void bench_transpose_conv_s8_typical(void)
 {
     int8_t output[TRANSPOSE_CONV_2_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_context reverse_conv_ctx;
-    cmsis_nn_transpose_conv_params transpose_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {0};
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_context reverse_conv_ctx;
+    ennl_transpose_conv_params transpose_conv_params;
+    ennl_per_channel_quant_params quant_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims bias_dims = {0};
+    ennl_dims output_dims;
 
     input_dims.n = TRANSPOSE_CONV_2_INPUT_BATCHES;
     input_dims.w = TRANSPOSE_CONV_2_INPUT_W;

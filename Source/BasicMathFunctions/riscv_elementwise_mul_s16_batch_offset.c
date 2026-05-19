@@ -47,7 +47,7 @@
  * @note   Refer header file for details.
  *
  */
-riscv_cmsis_nn_status riscv_elementwise_mul_s16_batch_offset(const int16_t *input_1_vect,
+riscv_ennl_status riscv_elementwise_mul_s16_batch_offset(const int16_t *input_1_vect,
                                                          const int16_t *input_2_vect,
                                                          int16_t *output,
                                                          const int32_t out_offset,

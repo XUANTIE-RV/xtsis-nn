@@ -34,14 +34,14 @@
 
 void maxpooling_riscv_max_pool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[MAXPOOLING_OUTPUT_W * MAXPOOLING_OUTPUT_H * MAXPOOLING_INPUT_C * MAXPOOLING_BATCH_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = maxpooling_input_tensor;
 
@@ -65,7 +65,7 @@ void maxpooling_riscv_max_pool_s8(void)
 
     for (int i = 0; i < REPEAT_NUM; i++)
     {
-        riscv_cmsis_nn_status result =
+        riscv_ennl_status result =
             riscv_max_pool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
         TEST_ASSERT_EQUAL(expected, result);
@@ -78,14 +78,14 @@ void maxpooling_riscv_max_pool_s8(void)
 
 void maxpooling_1_riscv_max_pool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[MAXPOOLING_1_OUTPUT_W * MAXPOOLING_1_OUTPUT_H * MAXPOOLING_1_INPUT_C * MAXPOOLING_1_BATCH_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = maxpooling_1_input_tensor;
 
@@ -109,7 +109,7 @@ void maxpooling_1_riscv_max_pool_s8(void)
 
     for (int i = 0; i < REPEAT_NUM; i++)
     {
-        riscv_cmsis_nn_status result =
+        riscv_ennl_status result =
             riscv_max_pool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
         TEST_ASSERT_EQUAL(expected, result);
@@ -122,14 +122,14 @@ void maxpooling_1_riscv_max_pool_s8(void)
 
 void maxpooling_2_riscv_max_pool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[MAXPOOLING_2_OUTPUT_W * MAXPOOLING_2_OUTPUT_H * MAXPOOLING_2_INPUT_C * MAXPOOLING_2_BATCH_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = maxpooling_2_input_tensor;
 
@@ -153,7 +153,7 @@ void maxpooling_2_riscv_max_pool_s8(void)
 
     for (int i = 0; i < REPEAT_NUM; i++)
     {
-        riscv_cmsis_nn_status result =
+        riscv_ennl_status result =
             riscv_max_pool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
         TEST_ASSERT_EQUAL(expected, result);
@@ -166,14 +166,14 @@ void maxpooling_2_riscv_max_pool_s8(void)
 
 void maxpooling_3_riscv_max_pool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[MAXPOOLING_3_OUTPUT_W * MAXPOOLING_3_OUTPUT_H * MAXPOOLING_3_INPUT_C * MAXPOOLING_3_BATCH_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = maxpooling_3_input_tensor;
 
@@ -197,7 +197,7 @@ void maxpooling_3_riscv_max_pool_s8(void)
 
     for (int i = 0; i < REPEAT_NUM; i++)
     {
-        riscv_cmsis_nn_status result =
+        riscv_ennl_status result =
             riscv_max_pool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
         TEST_ASSERT_EQUAL(expected, result);
@@ -210,14 +210,14 @@ void maxpooling_3_riscv_max_pool_s8(void)
 
 void maxpooling_4_riscv_max_pool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[MAXPOOLING_4_OUTPUT_W * MAXPOOLING_4_OUTPUT_H * MAXPOOLING_4_INPUT_C * MAXPOOLING_4_BATCH_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = maxpooling_4_input_tensor;
 
@@ -241,7 +241,7 @@ void maxpooling_4_riscv_max_pool_s8(void)
 
     for (int i = 0; i < REPEAT_NUM; i++)
     {
-        riscv_cmsis_nn_status result =
+        riscv_ennl_status result =
             riscv_max_pool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
         TEST_ASSERT_EQUAL(expected, result);
@@ -254,14 +254,14 @@ void maxpooling_4_riscv_max_pool_s8(void)
 
 void maxpooling_5_riscv_max_pool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[MAXPOOLING_5_OUTPUT_W * MAXPOOLING_5_OUTPUT_H * MAXPOOLING_5_INPUT_C * MAXPOOLING_5_BATCH_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = maxpooling_5_input_tensor;
 
@@ -285,7 +285,7 @@ void maxpooling_5_riscv_max_pool_s8(void)
 
     for (int i = 0; i < REPEAT_NUM; i++)
     {
-        riscv_cmsis_nn_status result =
+        riscv_ennl_status result =
             riscv_max_pool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
         TEST_ASSERT_EQUAL(expected, result);
@@ -298,14 +298,14 @@ void maxpooling_5_riscv_max_pool_s8(void)
 
 void maxpooling_6_riscv_max_pool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[MAXPOOLING_6_OUTPUT_W * MAXPOOLING_6_OUTPUT_H * MAXPOOLING_6_INPUT_C * MAXPOOLING_6_BATCH_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = maxpooling_6_input_tensor;
 
@@ -329,7 +329,7 @@ void maxpooling_6_riscv_max_pool_s8(void)
 
     for (int i = 0; i < REPEAT_NUM; i++)
     {
-        riscv_cmsis_nn_status result =
+        riscv_ennl_status result =
             riscv_max_pool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
         TEST_ASSERT_EQUAL(expected, result);
@@ -342,14 +342,14 @@ void maxpooling_6_riscv_max_pool_s8(void)
 
 void maxpooling_7_riscv_max_pool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_SUCCESS;
     int8_t output[MAXPOOLING_7_OUTPUT_W * MAXPOOLING_7_OUTPUT_H * MAXPOOLING_7_INPUT_C * MAXPOOLING_7_BATCH_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx;
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = maxpooling_7_input_tensor;
 
@@ -373,7 +373,7 @@ void maxpooling_7_riscv_max_pool_s8(void)
 
     for (int i = 0; i < REPEAT_NUM; i++)
     {
-        riscv_cmsis_nn_status result =
+        riscv_ennl_status result =
             riscv_max_pool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
         TEST_ASSERT_EQUAL(expected, result);
@@ -386,14 +386,14 @@ void maxpooling_7_riscv_max_pool_s8(void)
 
 void maxpooling_param_fail_riscv_max_pool_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_ARG_ERROR;
+    const riscv_ennl_status expected = RISCV_CMSIS_NN_ARG_ERROR;
     int8_t output[MAXPOOLING_7_OUTPUT_W * MAXPOOLING_7_OUTPUT_H * MAXPOOLING_7_INPUT_C * MAXPOOLING_7_BATCH_SIZE] = {0};
 
-    cmsis_nn_context ctx = {};
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    ennl_context ctx = {};
+    ennl_pool_params pool_params;
+    ennl_dims input_dims;
+    ennl_dims filter_dims;
+    ennl_dims output_dims;
 
     const int8_t *input_data = maxpooling_7_input_tensor;
 
@@ -415,7 +415,7 @@ void maxpooling_param_fail_riscv_max_pool_s8(void)
     pool_params.activation.min = MAXPOOLING_7_ACTIVATION_MIN;
     pool_params.activation.max = MAXPOOLING_7_ACTIVATION_MAX;
 
-    riscv_cmsis_nn_status result =
+    riscv_ennl_status result =
         riscv_max_pool_s8(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     TEST_ASSERT_EQUAL(expected, result);

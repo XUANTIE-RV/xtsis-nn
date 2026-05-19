@@ -49,15 +49,15 @@
  *
  */
 
-riscv_cmsis_nn_status riscv_pad_s8(const int8_t *input,
+riscv_ennl_status riscv_pad_s8(const int8_t *input,
                                int8_t *output,
                                const int8_t pad_value,
-                               const cmsis_nn_dims *input_size,
-                               const cmsis_nn_dims *pre_pad,
-                               const cmsis_nn_dims *post_pad)
+                               const ennl_dims *input_size,
+                               const ennl_dims *pre_pad,
+                               const ennl_dims *post_pad)
 {
 
-    const cmsis_nn_dims output_size = {pre_pad->n + input_size->n + post_pad->n,
+    const ennl_dims output_size = {pre_pad->n + input_size->n + post_pad->n,
                                        pre_pad->h + input_size->h + post_pad->h,
                                        pre_pad->w + input_size->w + post_pad->w,
                                        pre_pad->c + input_size->c + post_pad->c};

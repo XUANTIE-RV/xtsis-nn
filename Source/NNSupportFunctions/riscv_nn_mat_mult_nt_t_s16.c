@@ -46,9 +46,9 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s16(const int16_t *lhs,
+riscv_ennl_status riscv_nn_mat_mult_nt_t_s16(const int16_t *lhs,
                                              const int8_t *rhs,
-                                             const cmsis_nn_bias_data *bias_data,
+                                             const ennl_bias_data *bias_data,
                                              int16_t *dst,
                                              const int32_t *dst_multipliers,
                                              const int32_t *dst_shifts,

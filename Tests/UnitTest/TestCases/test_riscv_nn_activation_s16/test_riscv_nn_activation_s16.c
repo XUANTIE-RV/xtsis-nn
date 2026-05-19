@@ -27,7 +27,7 @@ void sigmoid_l0_riscv_nn_activation_s16(void)
     const int16_t expected[] = {11, 1534, 14346, 16382, 16384, 16386, 18422, 31234, 32757};
     int16_t output[sizeof(input) / sizeof(input[0])] = {0};
 
-    const riscv_cmsis_nn_status result = riscv_nn_activation_s16(
+    const riscv_ennl_status result = riscv_nn_activation_s16(
         input, output, (int32_t)(sizeof(input) / sizeof(input[0])), 0, RISCV_SIGMOID);
 
     TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
@@ -40,7 +40,7 @@ void sigmoid_l1_riscv_nn_activation_s16(void)
     const int16_t expected[] = {1, 3906, 15361, 16384, 17407, 28862, 32767};
     int16_t output[sizeof(input) / sizeof(input[0])] = {0};
 
-    const riscv_cmsis_nn_status result = riscv_nn_activation_s16(
+    const riscv_ennl_status result = riscv_nn_activation_s16(
         input, output, (int32_t)(sizeof(input) / sizeof(input[0])), 1, RISCV_SIGMOID);
 
     TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
@@ -53,7 +53,7 @@ void tanh_l0_riscv_nn_activation_s16(void)
     const int16_t expected[] = {-32764, -31589, -4075, -56, 0, 56, 4075, 31589, 32764};
     int16_t output[sizeof(input) / sizeof(input[0])] = {0};
 
-    const riscv_cmsis_nn_status result =
+    const riscv_ennl_status result =
         riscv_nn_activation_s16(input, output, (int32_t)(sizeof(input) / sizeof(input[0])), 0, RISCV_TANH);
 
     TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
@@ -66,7 +66,7 @@ void tanh_lm1_riscv_nn_activation_s16(void)
     const int16_t expected[] = {-31589, -8026, -512, 0, 512, 8026, 31589};
     int16_t output[sizeof(input) / sizeof(input[0])] = {0};
 
-    const riscv_cmsis_nn_status result =
+    const riscv_ennl_status result =
         riscv_nn_activation_s16(input, output, (int32_t)(sizeof(input) / sizeof(input[0])), -1, RISCV_TANH);
 
     TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
@@ -78,7 +78,7 @@ void zero_length_riscv_nn_activation_s16(void)
     const int16_t input[] = {1234};
     int16_t output[] = {5678};
 
-    const riscv_cmsis_nn_status result = riscv_nn_activation_s16(input, output, 0, 0, RISCV_SIGMOID);
+    const riscv_ennl_status result = riscv_nn_activation_s16(input, output, 0, 0, RISCV_SIGMOID);
 
     TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_SUCCESS, result);
     TEST_ASSERT_EQUAL_INT16(5678, output[0]);

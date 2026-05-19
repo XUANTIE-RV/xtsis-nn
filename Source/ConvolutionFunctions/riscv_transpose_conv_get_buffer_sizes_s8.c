@@ -49,10 +49,10 @@
  * Refer to header file for details.
  *
  */
-int32_t riscv_transpose_conv_s8_get_buffer_size(const cmsis_nn_transpose_conv_params *transpose_conv_params,
-                                              const cmsis_nn_dims *input_dims,
-                                              const cmsis_nn_dims *filter_dims,
-                                              const cmsis_nn_dims *out_dims)
+int32_t riscv_transpose_conv_s8_get_buffer_size(const ennl_transpose_conv_params *transpose_conv_params,
+                                              const ennl_dims *input_dims,
+                                              const ennl_dims *filter_dims,
+                                              const ennl_dims *out_dims)
 {
 
     const bool reverse_conv_possible =
@@ -61,7 +61,7 @@ int32_t riscv_transpose_conv_s8_get_buffer_size(const cmsis_nn_transpose_conv_pa
 
     if (reverse_conv_possible && reverse_conv_efficient)
     {
-        const cmsis_nn_dims reverse_conv_input_dims = {input_dims->n,
+        const ennl_dims reverse_conv_input_dims = {input_dims->n,
                                                        input_dims->h * transpose_conv_params->stride.h,
                                                        input_dims->w * transpose_conv_params->stride.w,
                                                        input_dims->c};
@@ -77,9 +77,9 @@ int32_t riscv_transpose_conv_s8_get_buffer_size(const cmsis_nn_transpose_conv_pa
     }
 }
 
-int32_t riscv_transpose_conv_s8_get_reverse_conv_buffer_size(const cmsis_nn_transpose_conv_params *transpose_conv_params,
-                                                           const cmsis_nn_dims *input_dims,
-                                                           const cmsis_nn_dims *filter_dims)
+int32_t riscv_transpose_conv_s8_get_reverse_conv_buffer_size(const ennl_transpose_conv_params *transpose_conv_params,
+                                                           const ennl_dims *input_dims,
+                                                           const ennl_dims *filter_dims)
 {
     const bool reverse_conv_possible =
         ((transpose_conv_params->stride.w <= 2) && (transpose_conv_params->stride.h <= 2));

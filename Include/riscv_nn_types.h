@@ -56,28 +56,28 @@ typedef enum
     RISCV_CMSIS_NN_ARG_ERROR = -1,     /**< One or more arguments are incorrect */
     RISCV_CMSIS_NN_NO_IMPL_ERROR = -2, /**<  No implementation available */
     RISCV_CMSIS_NN_FAILURE = -3,       /**<  Logical error */
-} riscv_cmsis_nn_status;
+} riscv_ennl_status;
 
 /** ennl object to contain the width and height of a tile */
 typedef struct
 {
     int32_t w; /**< Width */
     int32_t h; /**< Height */
-} cmsis_nn_tile;
+} ennl_tile;
 
 /** ennl object used for the function context. */
 typedef struct
 {
     void *buf;    /**< Pointer to a buffer needed for the optimization */
     int32_t size; /**< Buffer size */
-} cmsis_nn_context;
+} ennl_context;
 
 /** ennl object used to hold bias data for int16 variants. */
 typedef struct
 {
     const void *data;         /**< Pointer to bias data */
     const bool is_int32_bias; /**< Indicate type of bias data. True means int32 else int64 */
-} cmsis_nn_bias_data;
+} ennl_bias_data;
 
 /** ennl object to contain the dimensions of the tensors */
 typedef struct
@@ -87,7 +87,7 @@ typedef struct
     int32_t h; /**< Height */
     int32_t w; /**< Width */
     int32_t c; /**< Input channels */
-} cmsis_nn_dims;
+} ennl_dims;
 
 /** ennl object to contain LSTM specific input parameters related to dimensions */
 typedef struct
@@ -96,21 +96,21 @@ typedef struct
     int32_t num_inputs;
     int32_t num_batches;
     int32_t num_outputs;
-} cmsis_nn_lstm_dims;
+} ennl_lstm_dims;
 
 /** ennl object for the per-channel quantization parameters */
 typedef struct
 {
     int32_t *multiplier; /**< Multiplier values */
     int32_t *shift;      /**< Shift values */
-} cmsis_nn_per_channel_quant_params;
+} ennl_per_channel_quant_params;
 
 /** ennl object for the per-tensor quantization parameters */
 typedef struct
 {
     int32_t multiplier; /**< Multiplier value */
     int32_t shift;      /**< Shift value */
-} cmsis_nn_per_tensor_quant_params;
+} ennl_per_tensor_quant_params;
 
 /** ennl object for quantization parameters.
  *  This struct supports both per-tensor and per-channels requantization
@@ -121,37 +121,37 @@ typedef struct
     int32_t *multiplier;    /**< Multiplier values */
     int32_t *shift;         /**< Shift values */
     int32_t is_per_channel; /** Indicating if per channel or per tensor quantization */
-} cmsis_nn_quant_params;
+} ennl_quant_params;
 
 /** ennl object for the quantized Relu activation */
 typedef struct
 {
     int32_t min; /**< Min value used to clamp the result */
     int32_t max; /**< Max value used to clamp the result */
-} cmsis_nn_activation;
+} ennl_activation;
 
 /** ennl object for the convolution layer parameters */
 typedef struct
 {
     int32_t input_offset;  /**< The negative of the zero value for the input tensor */
     int32_t output_offset; /**< The negative of the zero value for the output tensor */
-    cmsis_nn_tile stride;
-    cmsis_nn_tile padding;
-    cmsis_nn_tile dilation;
-    cmsis_nn_activation activation;
-} cmsis_nn_conv_params;
+    ennl_tile stride;
+    ennl_tile padding;
+    ennl_tile dilation;
+    ennl_activation activation;
+} ennl_conv_params;
 
 /** ennl object for the transpose convolution layer parameters */
 typedef struct
 {
     int32_t input_offset;  /**< The negative of the zero value for the input tensor */
     int32_t output_offset; /**< The negative of the zero value for the output tensor */
-    cmsis_nn_tile stride;
-    cmsis_nn_tile padding;
-    cmsis_nn_tile padding_offsets;
-    cmsis_nn_tile dilation;
-    cmsis_nn_activation activation;
-} cmsis_nn_transpose_conv_params;
+    ennl_tile stride;
+    ennl_tile padding;
+    ennl_tile padding_offsets;
+    ennl_tile dilation;
+    ennl_activation activation;
+} ennl_transpose_conv_params;
 
 /** ennl object for the depthwise convolution layer parameters */
 typedef struct
@@ -159,19 +159,19 @@ typedef struct
     int32_t input_offset;  /**< The negative of the zero value for the input tensor */
     int32_t output_offset; /**< The negative of the zero value for the output tensor */
     int32_t ch_mult;       /**< Channel Multiplier. ch_mult * in_ch = out_ch */
-    cmsis_nn_tile stride;
-    cmsis_nn_tile padding;
-    cmsis_nn_tile dilation;
-    cmsis_nn_activation activation;
-} cmsis_nn_dw_conv_params;
+    ennl_tile stride;
+    ennl_tile padding;
+    ennl_tile dilation;
+    ennl_activation activation;
+} ennl_dw_conv_params;
 
 /** ennl object for pooling layer parameters */
 typedef struct
 {
-    cmsis_nn_tile stride;
-    cmsis_nn_tile padding;
-    cmsis_nn_activation activation;
-} cmsis_nn_pool_params;
+    ennl_tile stride;
+    ennl_tile padding;
+    ennl_activation activation;
+} ennl_pool_params;
 
 /** ennl object for Fully Connected layer parameters */
 typedef struct
@@ -179,23 +179,23 @@ typedef struct
     int32_t input_offset;  /**< The negative of the zero value for the input tensor */
     int32_t filter_offset; /**< The negative of the zero value for the filter tensor */
     int32_t output_offset; /**< The negative of the zero value for the output tensor */
-    cmsis_nn_activation activation;
-} cmsis_nn_fc_params;
+    ennl_activation activation;
+} ennl_fc_params;
 
 /** ennl object for Batch Matmul layer parameters */
 typedef struct
 {
     const bool adj_x;
     const bool adj_y;
-    cmsis_nn_fc_params fc_params;
-} cmsis_nn_bmm_params;
+    ennl_fc_params fc_params;
+} ennl_bmm_params;
 
 /** ennl object for Transpose layer parameters */
 typedef struct
 {
     const int32_t num_dims;
     const uint32_t *permutations; /**< The dimensions applied to the input dimensions */
-} cmsis_nn_transpose_params;
+} ennl_transpose_params;
 
 /** ennl object for SVDF layer parameters */
 typedef struct
@@ -203,23 +203,23 @@ typedef struct
     int32_t rank;
     int32_t input_offset;  /**< The negative of the zero value for the input tensor */
     int32_t output_offset; /**< The negative of the zero value for the output tensor */
-    cmsis_nn_activation input_activation;
-    cmsis_nn_activation output_activation;
-} cmsis_nn_svdf_params;
+    ennl_activation input_activation;
+    ennl_activation output_activation;
+} ennl_svdf_params;
 
 /** ennl object for Softmax s16 layer parameters */
 typedef struct
 {
     const int16_t *exp_lut;
     const int16_t *one_by_one_lut;
-} cmsis_nn_softmax_lut_s16;
+} ennl_softmax_lut_s16;
 
 /** ennl object for quantization parameters */
 typedef struct
 {
     int32_t multiplier; /**< Multiplier value */
     int32_t shift;      /**< Shift value */
-} cmsis_nn_scaling;
+} ennl_scaling;
 
 /** ennl object for LSTM gate parameters*/
 typedef struct
@@ -236,7 +236,7 @@ typedef struct
 
     const void *bias;
     riscv_nn_activation_type activation_type;
-} cmsis_nn_lstm_gate;
+} ennl_lstm_gate;
 
 /** ennl object for LSTM parameters*/
 typedef struct
@@ -261,11 +261,11 @@ typedef struct
     int32_t output_shift;
     int32_t output_offset;
 
-    cmsis_nn_lstm_gate forget_gate;
-    cmsis_nn_lstm_gate input_gate;
-    cmsis_nn_lstm_gate cell_gate;
-    cmsis_nn_lstm_gate output_gate;
-} cmsis_nn_lstm_params;
+    ennl_lstm_gate forget_gate;
+    ennl_lstm_gate input_gate;
+    ennl_lstm_gate cell_gate;
+    ennl_lstm_gate output_gate;
+} ennl_lstm_params;
 
 /** ennl object for LSTM scratch buffers*/
 typedef struct
@@ -273,7 +273,7 @@ typedef struct
     void *temp1;
     void *temp2;
     void *cell_state;
-} cmsis_nn_lstm_context;
+} ennl_lstm_context;
 
 /**
  * @} // end group genPubTypes

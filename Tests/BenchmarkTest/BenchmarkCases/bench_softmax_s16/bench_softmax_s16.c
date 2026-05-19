@@ -33,7 +33,7 @@
 static void bench_softmax_s16_softmax_s16(void)
 {
     int16_t output[SOFTMAX_S16_DST_SIZE];
-    const cmsis_nn_softmax_lut_s16 lut = {.exp_lut = softmax_s16_exp_lut,
+    const ennl_softmax_lut_s16 lut = {.exp_lut = softmax_s16_exp_lut,
                                           .one_by_one_lut = softmax_s16_one_by_one_lut};
 
     BENCH_RUN_SHAPE("softmax_s16",
@@ -83,7 +83,7 @@ static void bench_softmax_s16_typical(void)
     for (int i = 0; i < TYPICAL_SOFTMAX_S16_ROWS * TYPICAL_SOFTMAX_S16_COLS; i++)
         typical_softmax_s16_input[i] = (int16_t)(i % 65536 - 32768);
 
-    const cmsis_nn_softmax_lut_s16 lut = {.exp_lut = softmax_s16_exp_lut,
+    const ennl_softmax_lut_s16 lut = {.exp_lut = softmax_s16_exp_lut,
                                           .one_by_one_lut = softmax_s16_one_by_one_lut};
 
     BENCH_RUN_SHAPE("softmax_s16_typical",

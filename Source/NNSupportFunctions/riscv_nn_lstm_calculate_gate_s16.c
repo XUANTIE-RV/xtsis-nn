@@ -45,10 +45,10 @@
  * Calculates a single LSTM gate, int16x8_16 version.
  * Refer to header file for details
  */
-riscv_cmsis_nn_status riscv_nn_lstm_calculate_gate_s16(const int16_t *data_in,
+riscv_ennl_status riscv_nn_lstm_calculate_gate_s16(const int16_t *data_in,
                                                    const int16_t *hidden_in,
-                                                   const cmsis_nn_lstm_gate *gate,
-                                                   const cmsis_nn_lstm_params *params,
+                                                   const ennl_lstm_gate *gate,
+                                                   const ennl_lstm_params *params,
                                                    int16_t *output,
                                                    const int32_t batch_offset)
 {

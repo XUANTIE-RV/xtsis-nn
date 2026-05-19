@@ -72,12 +72,12 @@ static void scale_s16_to_s8_and_clamp(const int16_t *buffer,
  *
  */
 
-riscv_cmsis_nn_status riscv_avgpool_s8(const cmsis_nn_context *ctx,
-                                   const cmsis_nn_pool_params *pool_params,
-                                   const cmsis_nn_dims *input_dims,
+riscv_ennl_status riscv_avgpool_s8(const ennl_context *ctx,
+                                   const ennl_pool_params *pool_params,
+                                   const ennl_dims *input_dims,
                                    const int8_t *src,
-                                   const cmsis_nn_dims *filter_dims,
-                                   const cmsis_nn_dims *output_dims,
+                                   const ennl_dims *filter_dims,
+                                   const ennl_dims *output_dims,
                                    int8_t *dst)
 {
     const int32_t input_y = input_dims->h;
