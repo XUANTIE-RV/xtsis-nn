@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_convolve_s8.c
  * Description:  s8 version of convolution using symmetric quantization.
  *

@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_relu_q7.c
  * Description:  Q7 version of ReLU
  *

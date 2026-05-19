@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_nn_vec_mat_mult_t_s4.c
  * Description:  s4 vector by matrix (transposed) multiplication
  *

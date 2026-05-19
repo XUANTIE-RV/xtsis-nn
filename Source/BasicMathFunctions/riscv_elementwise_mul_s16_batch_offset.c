@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_elementwise_mul_s16_batch_offset
  * Description:  Element wise multiplication
  *

@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_depthwise_conv_s4_opt.c
  * Description:  Optimized s4 depthwise separable convolution function for
  *               channel multiplier of 1.

@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_concatenation_s8_x.c
  * Description:  s8 version of concatenation along the X axis
  *

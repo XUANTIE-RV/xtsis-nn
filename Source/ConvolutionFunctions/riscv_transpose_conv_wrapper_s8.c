@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_transpose_conv_wrapper_s8.c
  * Description:  Wrapper API to select appropriate transpose conv API based
  *               on dimensions.

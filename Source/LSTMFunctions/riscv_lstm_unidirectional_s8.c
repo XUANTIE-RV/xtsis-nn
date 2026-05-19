@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_lstm_unidirectional_s8.c
  * Description:  S8 LSTM function with S16 gate output
  *

@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_elementwise_mul_acc_s16
  * Description:  Accumulative element wise multiplication
  *

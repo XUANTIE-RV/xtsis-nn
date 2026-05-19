@@ -19,7 +19,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_nn_activation_s16.c
  * Description:  Q15 neural network activation function using direct table look-up
  *

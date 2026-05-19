@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_fully_connected_s4.c
  * Description:  Fully connected function compatible with TF Lite.
  *

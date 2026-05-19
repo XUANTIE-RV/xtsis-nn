@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_nn_lstm_step_s16.c
  * Description:  Update LSTM function for a single iteration step.
  *

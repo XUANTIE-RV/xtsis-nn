@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_softmax_s8_s16.c
  * Description:  S8 to s16 softmax function
  *

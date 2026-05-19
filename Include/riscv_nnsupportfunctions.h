@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_nnsupportfunctions.h
  * Description:  Public header file of support functions for CMSIS NN Library
  *

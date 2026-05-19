@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_nn_vec_mat_mult_t_s16.c
  * Description:  s16 vector by s8 matrix (transposed) multiplication
  *

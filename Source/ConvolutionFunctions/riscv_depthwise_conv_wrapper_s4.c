@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_depthwise_conv_wrapper_s4.c
  * Description:  Wrapper API to select appropriate depthwise conv s4 API based
  *               on dimensions.

@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_nn_softmax_common_s8.c
  * Description:  Softmax with s8 input and output of s8 or s16.
  *

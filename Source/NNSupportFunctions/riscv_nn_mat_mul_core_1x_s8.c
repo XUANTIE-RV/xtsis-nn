@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_nn_mat_mul_core_1x_s8.c
  * Description:  General Matrix-multiplication function
  *

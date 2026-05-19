@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_convolve_wrapper_s4.c
  * Description:  s4 convolution layer wrapper function with the main purpose to call the optimal kernel available in
  *               cmsis-nn to perform the convolution. See header files for details.

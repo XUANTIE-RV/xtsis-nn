@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_vector_sum_s8.c
  * Description:  Generic function for calculating vector sums
  *

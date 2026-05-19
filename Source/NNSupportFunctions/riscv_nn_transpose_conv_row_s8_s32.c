@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_nn_transpose_conv_row_s8_s32.c
  * Description:  Transpose convolution help function.
  *

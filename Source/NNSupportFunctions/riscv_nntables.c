@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      ennl
  * Title:        riscv_nntables.c
  * Description:  Converts the elements of the Q7 vector to Q15 vector without left-shift
  *
