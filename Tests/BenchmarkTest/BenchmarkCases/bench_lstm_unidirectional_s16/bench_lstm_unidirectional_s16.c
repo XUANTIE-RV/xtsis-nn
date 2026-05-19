@@ -291,7 +291,7 @@ static void bench_lstm_unidirectional_s16_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: lstm_unidirectional_s16\n");
+    printf("ennl Benchmark: lstm_unidirectional_s16\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

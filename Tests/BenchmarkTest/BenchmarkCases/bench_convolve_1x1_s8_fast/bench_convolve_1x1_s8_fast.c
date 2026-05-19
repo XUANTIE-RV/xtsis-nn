@@ -280,7 +280,7 @@ static void bench_convolve_1x1_s8_fast_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: convolve_1x1_s8_fast\n");
+    printf("ennl Benchmark: convolve_1x1_s8_fast\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

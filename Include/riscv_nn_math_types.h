@@ -42,7 +42,7 @@ extern "C" {
 
 /**
  *
- * @brief Translate architecture feature flags to CMSIS-NN defines
+ * @brief Translate architecture feature flags to ennl defines
  *
  */
 

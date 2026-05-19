@@ -119,7 +119,7 @@ static void bench_concatenation_s8_z_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: concatenation_s8 (w/x/y/z)\n");
+    printf("ennl Benchmark: concatenation_s8 (w/x/y/z)\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

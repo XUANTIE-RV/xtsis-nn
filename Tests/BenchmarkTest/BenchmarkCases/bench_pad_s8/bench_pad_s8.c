@@ -99,7 +99,7 @@ static void bench_pad_s8_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: pad_s8\n");
+    printf("ennl Benchmark: pad_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

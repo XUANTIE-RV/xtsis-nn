@@ -291,7 +291,7 @@ static void bench_fully_connected_s8_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: fully_connected_s8\n");
+    printf("ennl Benchmark: fully_connected_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

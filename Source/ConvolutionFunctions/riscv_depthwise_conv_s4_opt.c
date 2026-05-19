@@ -339,7 +339,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s4_opt(const cmsis_nn_context *ctx,
         }
     }
 
-#else /* !RISCV_MATH_DSP -- scalar fallback (original CMSIS-NN logic, unchanged) */
+#else
 
     int16_t *const col_buffer_start = (int16_t *)ctx->buf;
     int16_t *col_buffer = col_buffer_start;

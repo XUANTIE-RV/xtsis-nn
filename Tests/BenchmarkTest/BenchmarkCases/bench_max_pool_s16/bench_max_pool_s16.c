@@ -140,7 +140,7 @@ static void bench_max_pool_s16_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: max_pool_s16\n");
+    printf("ennl Benchmark: max_pool_s16\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

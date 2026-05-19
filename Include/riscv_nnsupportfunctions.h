@@ -20,7 +20,7 @@
 /* ----------------------------------------------------------------------
  * Project:      ennl
  * Title:        riscv_nnsupportfunctions.h
- * Description:  Public header file of support functions for CMSIS NN Library
+ * Description:  Public header file of support functions for ennl
  *
  * $Date:        3 April 2026
  * $Revision:    V.22.9.0
@@ -66,7 +66,7 @@ extern "C" {
 // to not loose precision.
 #define MAX_COL_COUNT (512)
 
-// CMSIS-NN has two implementations of the transpose conv operator, selected depending on the number of input
+// ennl has two implementations of the transpose conv operator, selected depending on the number of input
 // channels. This is based on heuristics and may be finetuned depending on other parameters of the operator
 #define REVERSE_TCOL_EFFICIENT_THRESHOLD (16)
 
@@ -95,7 +95,7 @@ extern "C" {
 /**
  * @defgroup groupSupport Private
  *
- * Internal Support functions. Not intended to be called direclty by a CMSIS-NN user.
+ * Internal Support functions. Not intended to be called direclty by an ennl user.
  *
  */
 
@@ -1531,7 +1531,7 @@ __STATIC_FORCEINLINE int32_t riscv_nn_doubling_high_mult_no_sat(const int32_t m1
     /* Single-instruction equivalent: kwmmul.u computes
      *   sat32(((int64_t)m1 * m2 + (1 << 30)) >> 31)
      * which matches the C body below modulo saturation at |m1 * m2| ≥ 2^61.
-     * CMSIS-NN inputs do not reach that magnitude in practice. */
+     * ennl inputs do not reach that magnitude in practice. */
     return KWMMUL_U(m1, m2);
 #else
     int32_t result = 0;

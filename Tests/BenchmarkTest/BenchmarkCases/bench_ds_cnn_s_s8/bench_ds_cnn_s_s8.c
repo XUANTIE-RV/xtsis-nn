@@ -509,7 +509,7 @@ static void bench_ds_cnn_s_s8_inference(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: ds_cnn_s_s8\n");
+    printf("ennl Benchmark: ds_cnn_s_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

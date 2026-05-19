@@ -20,7 +20,7 @@
 /* ----------------------------------------------------------------------
  * Project:      ennl
  * Title:        riscv_nnfunctions.h
- * Description:  Public header file for CMSIS NN Library
+ * Description:  Public header file for ennl
  *
  * $Date:        3 April 2026
  * $Revision:    V.18.1.0

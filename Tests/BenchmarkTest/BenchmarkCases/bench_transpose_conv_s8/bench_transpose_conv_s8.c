@@ -209,7 +209,7 @@ static void bench_transpose_conv_s8_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: transpose_conv_s8\n");
+    printf("ennl Benchmark: transpose_conv_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

@@ -412,7 +412,7 @@ static void bench_depthwise_conv_s4_opt_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: depthwise_conv_s4 (and _opt)\n");
+    printf("ennl Benchmark: depthwise_conv_s4 (and _opt)\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

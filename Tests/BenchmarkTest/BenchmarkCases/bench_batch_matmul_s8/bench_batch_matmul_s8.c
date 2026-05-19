@@ -260,7 +260,7 @@ static void bench_batch_matmul_s16_2(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: batch_matmul_s8 and s16\n");
+    printf("ennl Benchmark: batch_matmul_s8 and s16\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

@@ -134,7 +134,7 @@ static void bench_relu6_s8_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: relu_q7, relu_q15, relu6_s8\n");
+    printf("ennl Benchmark: relu_q7, relu_q15, relu6_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

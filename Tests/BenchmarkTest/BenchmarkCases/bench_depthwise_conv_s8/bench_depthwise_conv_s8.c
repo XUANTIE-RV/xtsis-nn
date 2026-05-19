@@ -533,7 +533,7 @@ static void bench_depthwise_conv_s8_null_bias_1(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: depthwise_conv_s8\n");
+    printf("ennl Benchmark: depthwise_conv_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

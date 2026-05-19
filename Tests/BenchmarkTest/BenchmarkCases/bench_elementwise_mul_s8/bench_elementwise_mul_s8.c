@@ -82,7 +82,7 @@ static void bench_elementwise_mul_s8_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: elementwise_mul_s8\n");
+    printf("ennl Benchmark: elementwise_mul_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

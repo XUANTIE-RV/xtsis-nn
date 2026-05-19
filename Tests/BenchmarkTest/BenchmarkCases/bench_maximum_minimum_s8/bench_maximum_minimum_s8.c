@@ -118,7 +118,7 @@ static void bench_minimum_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: maximum_s8 and minimum_s8\n");
+    printf("ennl Benchmark: maximum_s8 and minimum_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else
