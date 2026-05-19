@@ -1,4 +1,4 @@
-# CMSIS-NN for RISC-V API 接口文档
+# ennl API 接口文档
 
 > 版本: V.18.2.0 | 日期: 2026-05-09 | 目标架构: RISC-V Cores
 

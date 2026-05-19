@@ -1,10 +1,10 @@
-# CMSIS-NN for RISC-V 架构文档
+# ennl 架构文档
 
 > 版本: V.18.1.0 | 日期: 2026-04-09 | 目标架构: RISC-V Cores
 
 ## 1. 项目概述
 
-CMSIS-NN for RISC-V 是 ARM CMSIS-NN 高效神经网络内核库的 RISC-V 移植版本，针对支持 P 扩展 (zpn v0.9.4) DSP 指令集的 RISC-V 处理器进行了优化。已在玄铁 e907 内核上验证通过。
+ennl 是 ARM CMSIS-NN 高效神经网络内核库的 RISC-V 移植版本，针对支持 P 扩展 (zpn v0.9.4) DSP 指令集的 RISC-V 处理器进行了优化。已在玄铁 e907 内核上验证通过。
 
 该库遵循 TensorFlow Lite for Microcontrollers 的 [int8](https://www.tensorflow.org/lite/performance/quantization_spec) 和 int16 量化规范，可直接用作 TFLite Micro 推理引擎的算子后端。
 
@@ -30,7 +30,7 @@ CMSIS-NN for RISC-V 是 ARM CMSIS-NN 高效神经网络内核库的 RISC-V 移�
 ## 2. 目录结构
 
 ```
-CMSIS-NN/
+ennl/
 ├── CMakeLists.txt              # 顶层 CMake 配置，生成 libcmsis-nn.a
 ├── README.md                   # 项目说明与使用指南
 ├── LICENSE                     # Apache 2.0 许可证
@@ -453,7 +453,7 @@ riscv_<operation>_<datatype>_get_buffer_size[_dsp]()
 
 ### 10.1 算子映射
 
-| TFLite 算子 | CMSIS-NN 函数 (推荐使用 wrapper) |
+| TFLite 算子 | ennl 函数 (推荐使用 wrapper) |
 |------------|--------------------------------|
 | CONV_2D | `riscv_convolve_wrapper_s8()` / `_s4()` / `_s16()` |
 | DEPTHWISE_CONV_2D | `riscv_depthwise_conv_wrapper_s8()` / `_s4()` / `_s16()` |
