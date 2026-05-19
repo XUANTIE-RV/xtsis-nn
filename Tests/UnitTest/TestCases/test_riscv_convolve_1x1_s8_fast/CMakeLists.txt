@@ -17,7 +17,7 @@
 # limitations under the License.
 #
 
-add_cmsis_nn_unit_test_executable(test_riscv_convolve_1x1_s8_fast)
+add_ennl_unit_test_executable(test_riscv_convolve_1x1_s8_fast)
 
 target_sources(test_riscv_convolve_1x1_s8_fast PRIVATE
     Unity/unity_test_riscv_convolve_1x1_s8_fast.c

@@ -18,15 +18,15 @@
 
 cmake_minimum_required(VERSION 3.15.6)
 
-project(cmsis_nn_benchmarks VERSION 0.0.1 LANGUAGES C ASM)
+project(ennl_benchmarks VERSION 0.0.1 LANGUAGES C ASM)
 
-set(CMSIS_PATH "</path/to/CMSIS>" CACHE PATH "Path to CMSIS.")
+set(ENNL_PATH "</path/to/CMSIS>" CACHE PATH "Path to CMSIS.")
 
 add_compile_options(-fomit-frame-pointer
                     -Wno-redundant-decls)
 
-if (${CMSIS_PATH} STREQUAL "</path/to/CMSIS>")
-  message(FATAL_ERROR "CMSIS_PATH not set. Did you provide -DCMSIS_PATH=<path/to/CMSIS>?")
+if (${ENNL_PATH} STREQUAL "</path/to/CMSIS>")
+  message(FATAL_ERROR "ENNL_PATH not set. Did you provide -DENNL_PATH=<path/to/CMSIS>?")
 endif()
 
 # ---- RTOS/Baremetal build option ----
@@ -45,11 +45,11 @@ set(BENCH_UART_DIVISOR "" CACHE STRING
     "UART baud divisor override (default 20 in retarget.c). divisor = uart_clk / (16 * baud)")
 
 # Build the functions to be benchmarked.
-add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../.. cmsis-nn)
-add_compile_options(${CMSIS_OPTIMIZATION_LEVEL})
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../.. ennl)
+add_compile_options(${ENNL_OPTIMIZATION_LEVEL})
 
 # Target for all benchmarks.
-add_custom_target(cmsis_nn_benchmarks)
+add_custom_target(ennl_benchmarks)
 
 # Save project-level paths before entering functions (CMAKE_CURRENT_SOURCE_DIR
 # inside a function resolves to the caller's directory, not the definer's).
@@ -78,19 +78,19 @@ if(BUILD_RTOS)
 endif()
 
 # This function should be used instead of add_executable for benchmarks.
-set_property(GLOBAL PROPERTY cmsis_nn_benchmark_executables)
-function(add_cmsis_nn_benchmark_executable)
-    get_property(tmp GLOBAL PROPERTY cmsis_nn_benchmark_executables)
+set_property(GLOBAL PROPERTY ennl_benchmark_executables)
+function(add_ennl_benchmark_executable)
+    get_property(tmp GLOBAL PROPERTY ennl_benchmark_executables)
     foreach(target ${ARGV})
         set(tmp "${tmp} ${target}")
         add_executable(${target})
         target_include_directories(${target} PRIVATE
             ${BENCHMARK_TOP_DIR}/BenchmarkCases
             ${UNITTEST_TESTCASES_DIR})
-        add_dependencies(cmsis_nn_benchmarks ${target})
+        add_dependencies(ennl_benchmarks ${target})
     endforeach()
-    set_property(GLOBAL PROPERTY cmsis_nn_benchmark_executables "${tmp}")
-endfunction(add_cmsis_nn_benchmark_executable)
+    set_property(GLOBAL PROPERTY ennl_benchmark_executables "${tmp}")
+endfunction(add_ennl_benchmark_executable)
 
 add_subdirectory(BenchmarkCases/bench_softmax_s8)
 add_subdirectory(BenchmarkCases/bench_avgpool_s8)
@@ -129,10 +129,10 @@ add_subdirectory(BenchmarkCases/bench_reverse_transpose_conv_s8)
 add_subdirectory(BenchmarkCases/bench_svdf_state_s16_s8)
 
 # Link common dependencies.
-get_property(executables GLOBAL PROPERTY cmsis_nn_benchmark_executables)
-string(REPLACE " " ";" cmsis_nn_benchmark_list_of_executables ${executables})
-foreach(target ${cmsis_nn_benchmark_list_of_executables})
-    target_link_libraries(${target} LINK_PUBLIC cmsis-nn)
+get_property(executables GLOBAL PROPERTY ennl_benchmark_executables)
+string(REPLACE " " ";" ennl_benchmark_list_of_executables ${executables})
+foreach(target ${ennl_benchmark_list_of_executables})
+    target_link_libraries(${target} LINK_PUBLIC ennl)
 
     if(BUILD_RTOS)
         # -nostdlib: drop newlib entirely; retarget.c provides printf/malloc/memset

@@ -73,7 +73,7 @@ cmake -S . -B build \
 cmake --build build
 ```
 
-The output `libcmsis-nn.a` can be linked into your RTOS project.
+The output `libennl.a` can be linked into your RTOS project.
 
 ## Testing
 
@@ -98,8 +98,8 @@ The output `libcmsis-nn.a` can be linked into your RTOS project.
 ```sh
 # 1. Configure
 cmake -S Tests/UnitTest -B build-test \
-  -DBUILD_CMSIS_NN_UNIT=ON \
-  -DCMSIS_PATH=$(pwd) \
+  -DBUILD_ENNL_UNIT=ON \
+  -DENNL_PATH=$(pwd) \
   -DCMAKE_SYSTEM_NAME=Generic \
   -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
   -DCMAKE_C_COMPILER=riscv64-unknown-elf-gcc \
@@ -112,7 +112,7 @@ cmake -S Tests/UnitTest -B build-test \
 
 ```sh
 # 2. Build all tests
-cmake --build build-test --target cmsis_nn_unit_tests
+cmake --build build-test --target ennl_unit_tests
 ```
 
 ```sh

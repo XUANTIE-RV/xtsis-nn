@@ -1,2 +1,2 @@
-add_cmsis_nn_benchmark_executable(bench_avgpool_s8)
+add_ennl_benchmark_executable(bench_avgpool_s8)
 target_sources(bench_avgpool_s8 PRIVATE bench_avgpool_s8.c)

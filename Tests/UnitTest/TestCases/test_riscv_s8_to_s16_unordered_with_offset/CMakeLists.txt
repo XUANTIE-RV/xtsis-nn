@@ -17,7 +17,7 @@
 # limitations under the License.
 #
 
-add_cmsis_nn_unit_test_executable(test_riscv_s8_to_s16_unordered_with_offset)
+add_ennl_unit_test_executable(test_riscv_s8_to_s16_unordered_with_offset)
 
 target_sources(test_riscv_s8_to_s16_unordered_with_offset PRIVATE
     Unity/unity_test_riscv_s8_to_s16_unordered_with_offset.c

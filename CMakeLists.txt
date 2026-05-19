@@ -18,14 +18,14 @@
 #
 
 cmake_minimum_required(VERSION 3.15.6)
-set(CMSIS_OPTIMIZATION_LEVEL "-Ofast" CACHE STRING "Compiler optimization level.")
+set(ENNL_OPTIMIZATION_LEVEL "-Ofast" CACHE STRING "Compiler optimization level.")
 
-project(CMSISNN)
+project(ennl)
 
-add_library(cmsis-nn STATIC)
+add_library(ennl STATIC)
 
-target_compile_options(cmsis-nn PRIVATE ${CMSIS_OPTIMIZATION_LEVEL})
+target_compile_options(ennl PRIVATE ${ENNL_OPTIMIZATION_LEVEL})
 
-target_include_directories(cmsis-nn PUBLIC "Include")
+target_include_directories(ennl PUBLIC "Include")
 
 add_subdirectory(Source)

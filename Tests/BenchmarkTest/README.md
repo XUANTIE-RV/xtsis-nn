@@ -110,7 +110,7 @@ The two variants differ only in the `-mcpu` flag and produce separate build dire
 D133CBS 示例：
 ```bash
 cmake -S . -B build-rtos-dsp \
-    -DCMSIS_PATH=../../ \
+    -DENNL_PATH=../../ \
     -DCMAKE_TOOLCHAIN_FILE=toolchain-riscv-gcc.cmake \
     -DBUILD_RTOS=ON \
     -DCPU=e907fdp \
@@ -121,7 +121,7 @@ cmake -S . -B build-rtos-dsp \
 R1S3P5 示例：
 ```bash
 cmake -S . -B build-fpga-dsp \
-    -DCMSIS_PATH=../../ \
+    -DENNL_PATH=../../ \
     -DCMAKE_TOOLCHAIN_FILE=toolchain-riscv-gcc.cmake \
     -DBUILD_RTOS=ON \
     -DCPU=e907fdp \
@@ -131,7 +131,7 @@ cmake -S . -B build-fpga-dsp \
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `CMSIS_PATH` | (required) | Path to ennl repository root |
+| `ENNL_PATH` | (required) | Path to ennl repository root |
 | `BUILD_RTOS` | OFF | ON = baremetal ELF (links startup + retarget); OFF = static linking |
 | `CPU` | e907fdp | Passed to `-mcpu=`, controls P extension enablement |
 | `PLATFORM_DIR` | Platform/D133CBS | Board support directory (startup.S, linker.ld, retarget.c) |

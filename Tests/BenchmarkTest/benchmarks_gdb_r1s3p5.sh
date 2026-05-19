@@ -34,7 +34,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CMSIS_PATH="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+ENNL_PATH="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
 # ---- Defaults tuned for Xuantie FPGA (smartl) ----
 GDB_TARGET="${GDB_TARGET:-}"
@@ -149,7 +149,7 @@ build_variant() {
     echo "------------------------------------------------------------"
 
     cmake -S "${SCRIPT_DIR}" -B "${build_dir}" \
-        -DCMSIS_PATH="${CMSIS_PATH}" \
+        -DENNL_PATH="${ENNL_PATH}" \
         -DCMAKE_TOOLCHAIN_FILE="${SCRIPT_DIR}/toolchain-riscv-gcc.cmake" \
         -DCROSS_COMPILE="${CROSS_COMPILE}" \
         -DCPU="${cpu}" \

@@ -1,2 +1,2 @@
-add_cmsis_nn_benchmark_executable(bench_fully_connected_s4)
+add_ennl_benchmark_executable(bench_fully_connected_s4)
 target_sources(bench_fully_connected_s4 PRIVATE bench_fully_connected_s4.c)

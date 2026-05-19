@@ -22,4 +22,4 @@ file(GLOB SRC_S8 "./*_s8.c")
 file(GLOB SRC_S16 "./*_s16*.c")
 file(GLOB SRC_S64 "./*_s64.c")
 
-target_sources(cmsis-nn PRIVATE ${SRC_S4} ${SRC_S8} ${SRC_S16} ${SRC_S64})
+target_sources(ennl PRIVATE ${SRC_S4} ${SRC_S8} ${SRC_S16} ${SRC_S64})

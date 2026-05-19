@@ -31,7 +31,7 @@ ennl 是 ARM CMSIS-NN 高效神经网络内核库的 RISC-V 移植版本，针�
 
 ```
 ennl/
-├── CMakeLists.txt              # 顶层 CMake 配置，生成 libcmsis-nn.a
+├── CMakeLists.txt              # 顶层 CMake 配置，生成 libennl.a
 ├── README.md                   # 项目说明与使用指南
 ├── LICENSE                     # Apache 2.0 许可证
 ├── .clang-format               # 代码格式化规则
@@ -157,7 +157,7 @@ ennl/
 
 ```
 CMakeLists.txt (顶层)
-├── 定义 cmsis-nn 静态库目标
+├── 定义 ennl 静态库目标
 ├── 设置编译优化级别 (-Ofast)
 ├── 导出 Include/ 为公共头文件路径
 └── Source/CMakeLists.txt (模块层)
@@ -201,7 +201,7 @@ cmake -S . -B build \
 
 | 产物 | 说明 |
 |------|------|
-| `libcmsis-nn.a` | 静态库，链接到 RTOS 或裸机项目 |
+| `libennl.a` | 静态库，链接到 RTOS 或裸机项目 |
 | `Include/` | 公共头文件目录，使用 `target_include_directories(... PUBLIC)` 导出 |
 
 ### 4.4 典型编译命令

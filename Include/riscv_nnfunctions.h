@@ -65,7 +65,7 @@ extern "C" {
 
 /**
  * @brief s4 convolution layer wrapper function with the main purpose to call the optimal kernel available in
- *        cmsis-nn  to perform the convolution.
+ *        ennl  to perform the convolution.
  *
  * @param[in, out] ctx            Function context that contains the additional buffer if required by the function.
  *                                riscv_convolve_wrapper_s4_get_buffer_size will return the buffer_size if required.
@@ -137,7 +137,7 @@ int32_t riscv_convolve_wrapper_s4_get_buffer_size_dsp(const ennl_conv_params *co
 
 /**
  * @brief s8 convolution layer wrapper function with the main purpose to call the optimal kernel available in
- *        cmsis-nn  to perform the convolution.
+ *        ennl  to perform the convolution.
  *
  * @param[in, out] ctx            Function context that contains the additional buffer if required by the function.
  *                                riscv_convolve_wrapper_s8_get_buffer_size will return the buffer_size if required.
@@ -209,7 +209,7 @@ int32_t riscv_convolve_wrapper_s8_get_buffer_size_dsp(const ennl_conv_params *co
 
 /**
  * @brief s16 convolution layer wrapper function with the main purpose to call the optimal kernel available in
- *        cmsis-nn to perform the convolution.
+ *        ennl to perform the convolution.
  *
  * @param[in, out] ctx            Function context that contains the additional buffer if required by the function.
  *                                riscv_convolve_wrapper_s8_get_buffer_size will return the buffer_size if required
