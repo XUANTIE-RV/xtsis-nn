@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_depthwise_conv_s4.c
  * Description:  s4 version of depthwise convolution.
  *

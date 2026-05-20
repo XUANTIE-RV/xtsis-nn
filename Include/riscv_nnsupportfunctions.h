@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_nnsupportfunctions.h
  * Description:  Public header file of support functions for ennl
  *

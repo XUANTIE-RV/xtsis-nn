@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_depthwise_conv_wrapper_s4.c
  * Description:  Wrapper API to select appropriate depthwise conv s4 API based
  *               on dimensions.

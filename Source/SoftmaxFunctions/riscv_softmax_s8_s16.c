@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_softmax_s8_s16.c
  * Description:  S8 to s16 softmax function
  *

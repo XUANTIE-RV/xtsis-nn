@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_fully_connected_get_buffer_sizes_s16.c
  * Description:  Collection of get buffer size functions for fully connected s16 layer function.
  *

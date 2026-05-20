@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_fully_connected_s16.c
  * Description:  Fully connected function compatible with TF Lite.
  *

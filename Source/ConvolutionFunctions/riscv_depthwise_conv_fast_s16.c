@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_depthwise_conv_fast_s16.c
  * Description:  Optimized s16 depthwise separable convolution function for
  *               channel multiplier of 1.

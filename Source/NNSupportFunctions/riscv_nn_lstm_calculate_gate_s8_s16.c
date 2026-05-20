@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_nn_lstm_calculate_gate_s8_s16.c
  * Description:  Update single gate for an incremental step of LSTM function.
  *

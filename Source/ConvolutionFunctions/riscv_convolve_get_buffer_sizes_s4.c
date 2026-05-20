@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_convolve_get_buffer_sizes_s4.c
  * Description:  Collection of get buffer size functions for the various s4 convolution layer functions.
  *

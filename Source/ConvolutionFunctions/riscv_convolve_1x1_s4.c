@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_convolve_1x1_s4.c
  * Description:  Generic s4 version of 1x1 convolution
  *

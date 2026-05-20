@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_batch_matmul_s16.c
  * Description:  Batch matrix multiplication. Does not perform transposes, see header file for details.
  *

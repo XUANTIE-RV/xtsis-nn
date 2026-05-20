@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_nn_vec_mat_mul_result_acc_s16.c
  * Description:  s16 vector by matrix (transposed) multiplication
  *

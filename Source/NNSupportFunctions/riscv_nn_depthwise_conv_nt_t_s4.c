@@ -19,7 +19,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_nn_depthwise_conv_nt_t_s4.c
  * Description:  Depthwise convolution on matrices with no padding and packed int4 weights.
  *

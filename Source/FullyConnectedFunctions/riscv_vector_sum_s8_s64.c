@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_vector_sum_s8_s64.c
  * Description:  Generic function for calculating vector sums
  *

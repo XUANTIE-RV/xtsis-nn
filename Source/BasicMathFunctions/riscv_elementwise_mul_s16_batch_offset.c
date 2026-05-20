@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_elementwise_mul_s16_batch_offset
  * Description:  Element wise multiplication
  *

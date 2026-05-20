@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_concatenation_s8_z.c
  * Description:  s8 version of concatenation along the Z axis
  *

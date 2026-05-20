@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_avgpool_get_buffer_sizes_s16.c
  * Description:  Collection of get buffer size functions for avgpool s16 layer function.
  *

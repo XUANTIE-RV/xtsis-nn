@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_convolve_wrapper_s16.c
  * Description:  s16 convolution layer wrapper function with the main purpose to call the optimal kernel available in
  * ennl to perform the convolution.

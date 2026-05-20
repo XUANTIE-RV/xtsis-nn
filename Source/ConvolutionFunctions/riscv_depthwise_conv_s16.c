@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_depthwise_conv_s16.c
  * Description:  s16 version of depthwise convolution.
  *

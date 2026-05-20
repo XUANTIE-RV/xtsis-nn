@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_nn_transpose_conv_row_s8_s32.c
  * Description:  Transpose convolution help function.
  *

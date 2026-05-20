@@ -1,8 +1,8 @@
 # ennl
 
-ennl is a RISC-V port of the ARM CMSIS-NN efficient neural network kernel library,
-optimized for RISC-V processors with P extension (zpn v0.9.4) DSP instructions.
-Verified on Xuantie e907 core.
+**ennl** (Embedded Neural Network Library) is a RISC-V port of the ARM CMSIS-NN
+efficient neural network kernel library, optimized for RISC-V processors with
+P extension (zpn v0.9.4) DSP instructions. Verified on Xuantie e907 core.
 
 ## Documentation
 

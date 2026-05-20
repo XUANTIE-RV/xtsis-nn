@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_nn_mat_mult_nt_t_s8_s32.c
  * Description:  Matrix multiplication support function with the right-hand-side (rhs) matrix transposed
  *

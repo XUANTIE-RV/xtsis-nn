@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_transpose_conv_s8.c
  * Description:  s8 version of transposed convolution using symmetric quantization.
  *

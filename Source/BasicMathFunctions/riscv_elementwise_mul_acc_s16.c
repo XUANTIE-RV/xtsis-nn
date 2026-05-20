@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_elementwise_mul_acc_s16
  * Description:  Accumulative element wise multiplication
  *

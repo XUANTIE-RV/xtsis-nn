@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_nn_types.h
  * Description:  Public header file to contain the ennl structs for the
  *               TensorFlowLite micro compliant functions

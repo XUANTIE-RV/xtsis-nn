@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_nn_mat_mul_core_4x_s8.c
  * Description:  General matrix multiplication function
  *

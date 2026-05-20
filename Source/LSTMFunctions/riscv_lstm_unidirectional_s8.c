@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_lstm_unidirectional_s8.c
  * Description:  S8 LSTM function with S16 gate output
  *

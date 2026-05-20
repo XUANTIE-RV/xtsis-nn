@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      ennl
+ * Project:      Embedded Neural Network Library
  * Title:        riscv_nn_lstm_step_s8.c
  * Description:  Update LSTM function for a single iteration step.
  *
