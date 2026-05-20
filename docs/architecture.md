@@ -260,18 +260,31 @@ The library wraps RISC-V P extension instructions as C macros via inline assembl
 | Wrapper macro | RISC-V P-ext instruction | Function |
 |--------|-------------------|------|
 | `SMLAD(a, b, c)` | `kmada` | Dual 16-bit multiply-accumulate |
-| `SMULBB(a, b)` | `smbb16` | Low-half multiplication |
-| `SMULTT(a, b)` | `smtt16` | High-half multiplication |
-| `SMLABB(a, b, c)` | `kmabb` | Low-half multiply-accumulate |
-| `SMLATT(a, b, c)` | `kmatt` | High-half multiply-accumulate |
+| `SMULBB(a, b)` | `smbb16` | Low-half 16-bit multiplication |
+| `SMULTT(a, b)` | `smtt16` | High-half 16-bit multiplication |
+| `SMLABB(a, b, c)` | `kmabb` | Low-half 16-bit multiply-accumulate |
+| `SMLATT(a, b, c)` | `kmatt` | High-half 16-bit multiply-accumulate |
+| `SMAQA(acc, a, b)` | `smaqa` | Signed int8×4 multiply-accumulate quad add (4 MACs / instr) |
+| `SMAQA_SU(acc, a, b)` | `smaqa.su` | Signed × unsigned int8×4 multiply-accumulate quad add |
+| `KWMMUL_U(a, b)` | `kwmmul.u` | Rounded doubling-high multiply (saturating) for requantization |
 | `SXTB16(a)` | `sunpkd820` | Sign-extend bytes to halfwords (byte0, byte2) |
-| `ZUNPKD810(a)` | `zunpkd810` | Zero-extend bytes to halfwords |
-| `SADD16(a, b)` | `add16` | Parallel 16-bit addition |
-| `QADD(a, b)` | `kaddw` | Saturating addition |
+| `SUNPKD810(a)` | `sunpkd810` | Sign-extend bytes to halfwords (byte0, byte1) |
+| `SUNPKD832(a)` | `sunpkd832` | Sign-extend bytes to halfwords (byte2, byte3) |
+| `ZUNPKD810(a)` | `zunpkd810` | Zero-extend bytes to halfwords (byte0, byte1) |
+| `SADD16(a, b)` | `add16` | Parallel 16-bit (2-half) addition |
+| `ADD8(a, b)` | `add8` | Parallel 8-bit (4-byte SIMD) addition |
+| `QADD(a, b)` | `kaddw` | Saturating word addition |
+| `SRAI8_4(a)` | `srai8` | Parallel 4×int8 arithmetic shift-right (used for nibble sign-extension) |
 | `PKHBT(a, b)` | `pkbb16` | Halfword pack (low-low) |
+| `PKBT16(a, b)` | `pkbt16` | Halfword pack (low-high) |
+| `PKTB16(a, b)` | `pktb16` | Halfword pack (high-low) |
 | `PKHTB(a, b)` | `pktt16` | Halfword pack (high-high) |
-| `SMAX8(a, b)` | `smax8` | Parallel byte-level maximum |
-| `SMIN16(a, b)` | `smin16` | Parallel 16-bit minimum |
+| `SMAX8(a, b)` | `smax8` | Parallel signed 8-bit maximum |
+| `SMIN8(a, b)` | `smin8` | Parallel signed 8-bit minimum |
+| `SMAX16(a, b)` | `smax16` | Parallel signed 16-bit maximum |
+| `SMIN16(a, b)` | `smin16` | Parallel signed 16-bit minimum |
+| `UMIN8(a, b)` | `umin8` | Parallel unsigned 8-bit minimum |
+| `UCLIP8(a, n)` | `uclip8` | Saturating unsigned clip of each byte to N bits |
 
 ### 5.4 DSP Optimization Coverage
 
