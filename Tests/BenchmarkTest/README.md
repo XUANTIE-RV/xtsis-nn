@@ -107,7 +107,7 @@ The two variants differ only in the `-mcpu` flag and produce separate build dire
 
 ### CMake Options
 
-D133CBS 示例：
+D133CBS example:
 ```bash
 cmake -S . -B build-rtos-dsp \
     -DENNL_PATH=../../ \
@@ -118,7 +118,7 @@ cmake -S . -B build-rtos-dsp \
     -DBENCH_UART_BASE=0x18710000
 ```
 
-R1S3P5 示例：
+R1S3P5 example:
 ```bash
 cmake -S . -B build-fpga-dsp \
     -DENNL_PATH=../../ \
