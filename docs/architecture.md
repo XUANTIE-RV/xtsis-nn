@@ -1,7 +1,5 @@
 # ennl Architecture Documentation
 
-> Version: V.18.1.0 | Date: 2026-04-09 | Target Architecture: RISC-V Cores
-
 ## 1. Project Overview
 
 ennl (Embedded Neural Network Library) is a RISC-V port of the ARM CMSIS-NN efficient neural network kernel library, optimized for RISC-V processors with P extension (zpn v0.9.4) DSP instructions. Verified on the Xuantie e907 core.

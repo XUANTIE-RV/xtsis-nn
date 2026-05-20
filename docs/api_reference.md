@@ -1,8 +1,6 @@
-# ennl API 接口文档
+# ennl API Reference
 
-> 版本: V.18.2.0 | 日期: 2026-05-09 | 目标架构: RISC-V Cores
-
-## 目录
+## Table of Contents
 
 - [1. 头文件概览](#1-头文件概览)
 - [2. 枚举类型](#2-枚举类型)
