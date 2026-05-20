@@ -2,36 +2,36 @@
 
 ## Table of Contents
 
-- [1. 头文件概览](#1-头文件概览)
-- [2. 枚举类型](#2-枚举类型)
-- [3. 数据结构体](#3-数据结构体)
-- [4. 卷积函数](#4-卷积函数)
-- [5. 深度卷积函数](#5-深度卷积函数)
-- [6. 转置卷积函数](#6-转置卷积函数)
-- [7. 全连接函数](#7-全连接函数)
-- [8. 逐元素运算函数](#8-逐元素运算函数)
-- [9. 激活函数](#9-激活函数)
-- [10. 池化函数](#10-池化函数)
-- [11. Softmax 函数](#11-softmax-函数)
-- [12. LSTM 函数](#12-lstm-函数)
-- [13. SVDF 函数](#13-svdf-函数)
-- [14. 批量矩阵乘法函数](#14-批量矩阵乘法函数)
-- [15. 张量操作函数](#15-张量操作函数)
-- [16. 最小/最大值函数](#16-最小最大值函数)
+- [1. Header Files Overview](#1-header-files-overview)
+- [2. Enumerations](#2-enumerations)
+- [3. Data Structures](#3-data-structures)
+- [4. Convolution Functions](#4-convolution-functions)
+- [5. Depthwise Convolution Functions](#5-depthwise-convolution-functions)
+- [6. Transpose Convolution Functions](#6-transpose-convolution-functions)
+- [7. Fully Connected Functions](#7-fully-connected-functions)
+- [8. Element-wise Operations](#8-element-wise-operations)
+- [9. Activation Functions](#9-activation-functions)
+- [10. Pooling Functions](#10-pooling-functions)
+- [11. Softmax Functions](#11-softmax-functions)
+- [12. LSTM Functions](#12-lstm-functions)
+- [13. SVDF Functions](#13-svdf-functions)
+- [14. Batch Matrix Multiplication Functions](#14-batch-matrix-multiplication-functions)
+- [15. Tensor Operation Functions](#15-tensor-operation-functions)
+- [16. Minimum / Maximum Functions](#16-minimum--maximum-functions)
 
 ---
 
-## 1. 头文件概览
+## 1. Header Files Overview
 
-| 头文件 | 用途 | 使用场景 |
+| Header | Purpose | Usage |
 |--------|------|----------|
-| `riscv_nnfunctions.h` | 所有公共 API 函数声明 | 调用任何算子时必须包含 |
-| `riscv_nn_types.h` | 结构体与枚举定义 | 已被 `riscv_nnfunctions.h` 自动包含 |
-| `riscv_nn_math_types.h` | 数学类型与数值上下限 | 已被 `riscv_nnfunctions.h` 自动包含 |
-| `riscv_nnsupportfunctions.h` | 内部支持函数声明 | 仅在扩展库或自定义算子时需要 |
-| `riscv_nn_tables.h` | 预计算查找表 | 仅在自定义 Sigmoid/Tanh 实现时需要 |
+| `riscv_nnfunctions.h` | All public API function declarations | Required when calling any operator |
+| `riscv_nn_types.h` | Struct and enum definitions | Auto-included by `riscv_nnfunctions.h` |
+| `riscv_nn_math_types.h` | Math types and numerical limits | Auto-included by `riscv_nnfunctions.h` |
+| `riscv_nnsupportfunctions.h` | Internal support function declarations | Only needed when extending the library or implementing custom operators |
+| `riscv_nn_tables.h` | Pre-computed lookup tables | Only needed when implementing custom Sigmoid/Tanh |
 
-**基本使用只需包含一个头文件:**
+**Basic usage requires only one header:**
 
 ```c
 #include "riscv_nnfunctions.h"
@@ -39,138 +39,138 @@
 
 ---
 
-## 2. 枚举类型
+## 2. Enumerations
 
 ### 2.1 riscv_ennl_status
 
-函数返回状态码。
+Function return status codes.
 
 ```c
 typedef enum {
-    RISCV_ENNL_SUCCESS        =  0,  // 成功
-    RISCV_ENNL_ARG_ERROR      = -1,  // 参数错误
-    RISCV_ENNL_NO_IMPL_ERROR  = -2,  // 无可用实现
-    RISCV_ENNL_FAILURE        = -3,  // 逻辑错误
+    RISCV_ENNL_SUCCESS        =  0,  // Success
+    RISCV_ENNL_ARG_ERROR      = -1,  // Argument error
+    RISCV_ENNL_NO_IMPL_ERROR  = -2,  // No implementation available
+    RISCV_ENNL_FAILURE        = -3,  // Logical error
 } riscv_ennl_status;
 ```
 
 ### 2.2 riscv_nn_activation_type
 
-激活函数类型（用于 LSTM 门控）。
+Activation function type (used for LSTM gating).
 
 ```c
 typedef enum {
-    RISCV_SIGMOID = 0,  // Sigmoid 激活
-    RISCV_TANH    = 1,  // Tanh 激活
+    RISCV_SIGMOID = 0,  // Sigmoid activation
+    RISCV_TANH    = 1,  // Tanh activation
 } riscv_nn_activation_type;
 ```
 
 ---
 
-## 3. 数据结构体
+## 3. Data Structures
 
-所有结构体定义在 `riscv_nn_types.h` 中。
+All structs are defined in `riscv_nn_types.h`.
 
-### 3.1 基础结构体
+### 3.1 Basic Structs
 
 #### ennl_tile
 
-二维尺寸（宽度和高度）。
+2D dimensions (width and height).
 
 ```c
 typedef struct {
-    int32_t w;  // 宽度
-    int32_t h;  // 高度
+    int32_t w;  // Width
+    int32_t h;  // Height
 } ennl_tile;
 ```
 
 #### ennl_context
 
-函数上下文，传递优化所需的临时缓冲区。
+Function context, used to pass scratch buffers required by optimizations.
 
 ```c
 typedef struct {
-    void    *buf;   // 临时缓冲区指针
-    int32_t  size;  // 缓冲区大小 (字节)
+    void    *buf;   // Pointer to scratch buffer
+    int32_t  size;  // Buffer size (in bytes)
 } ennl_context;
 ```
 
-**使用方式:** 调用 `*_get_buffer_size()` 获取所需大小，由调用者分配后传入。无需缓冲区时设 `buf=NULL, size=0`。
+**Usage:** Call `*_get_buffer_size()` to obtain the required size, then the caller allocates and passes it in. When no buffer is needed, set `buf=NULL, size=0`.
 
 #### ennl_dims
 
-张量维度，格式为 NHWC。
+Tensor dimensions, in NHWC layout.
 
 ```c
 typedef struct {
-    int32_t n;  // 批次大小或输出通道数 (视具体函数而定)
-    int32_t h;  // 高度
-    int32_t w;  // 宽度
-    int32_t c;  // 输入通道数
+    int32_t n;  // Batch size or output channel count (depending on the function)
+    int32_t h;  // Height
+    int32_t w;  // Width
+    int32_t c;  // Input channel count
 } ennl_dims;
 ```
 
 #### ennl_activation
 
-量化 ReLU 激活裁剪范围。
+Quantized ReLU activation clipping range.
 
 ```c
 typedef struct {
-    int32_t min;  // 下界裁剪值
-    int32_t max;  // 上界裁剪值
+    int32_t min;  // Lower clipping bound
+    int32_t max;  // Upper clipping bound
 } ennl_activation;
 ```
 
 #### ennl_bias_data
 
-偏置数据（支持 int32 或 int64 类型）。
+Bias data (supports int32 or int64).
 
 ```c
 typedef struct {
-    const void *data;            // 偏置数据指针
-    const bool  is_int32_bias;   // true=int32, false=int64
+    const void *data;            // Pointer to bias data
+    const bool  is_int32_bias;   // true = int32, false = int64
 } ennl_bias_data;
 ```
 
-### 3.2 量化参数结构体
+### 3.2 Quantization Parameter Structs
 
 #### ennl_per_channel_quant_params
 
-逐通道量化参数。
+Per-channel quantization parameters.
 
 ```c
 typedef struct {
-    int32_t *multiplier;  // 每通道乘法器数组
-    int32_t *shift;       // 每通道移位数组
+    int32_t *multiplier;  // Per-channel multiplier array
+    int32_t *shift;       // Per-channel shift array
 } ennl_per_channel_quant_params;
 ```
 
 #### ennl_per_tensor_quant_params
 
-逐张量量化参数。
+Per-tensor quantization parameters.
 
 ```c
 typedef struct {
-    int32_t multiplier;  // 全张量乘法器
-    int32_t shift;       // 全张量移位
+    int32_t multiplier;  // Whole-tensor multiplier
+    int32_t shift;       // Whole-tensor shift
 } ennl_per_tensor_quant_params;
 ```
 
 #### ennl_quant_params
 
-通用量化参数（支持逐通道和逐张量，推荐用于新算子）。
+Generic quantization parameters (supports both per-channel and per-tensor; recommended for new operators).
 
 ```c
 typedef struct {
-    int32_t *multiplier;    // 乘法器数组
-    int32_t *shift;         // 移位数组
-    int32_t is_per_channel; // 0=逐张量, 1=逐通道
+    int32_t *multiplier;    // Multiplier array
+    int32_t *shift;         // Shift array
+    int32_t is_per_channel; // 0 = per-tensor, 1 = per-channel
 } ennl_quant_params;
 ```
 
 #### ennl_scaling
 
-量化缩放参数。
+Quantization scaling parameters.
 
 ```c
 typedef struct {
@@ -179,30 +179,30 @@ typedef struct {
 } ennl_scaling;
 ```
 
-### 3.3 层参数结构体
+### 3.3 Layer Parameter Structs
 
 #### ennl_conv_params
 
-卷积层参数。
+Convolution layer parameters.
 
 ```c
 typedef struct {
-    int32_t          input_offset;   // 输入零点的负值
-    int32_t          output_offset;  // 输出零点的负值
-    ennl_tile    stride;         // 步幅 (w, h)
-    ennl_tile    padding;        // 填充 (w, h)
-    ennl_tile    dilation;       // 扩张 (w, h)
-    ennl_activation activation;  // 激活裁剪范围
+    int32_t          input_offset;   // Negated input zero-point
+    int32_t          output_offset;  // Negated output zero-point
+    ennl_tile    stride;         // Stride (w, h)
+    ennl_tile    padding;        // Padding (w, h)
+    ennl_tile    dilation;       // Dilation (w, h)
+    ennl_activation activation;  // Activation clipping range
 } ennl_conv_params;
 ```
 
-**offset 取值范围:**
+**Offset value ranges:**
 - s8: `input_offset` ∈ [-127, 128], `output_offset` ∈ [-128, 127]
-- s16: `input_offset` = 0, `output_offset` = 0 (对称量化)
+- s16: `input_offset` = 0, `output_offset` = 0 (symmetric quantization)
 
 #### ennl_transpose_conv_params
 
-转置卷积层参数。
+Transpose convolution layer parameters.
 
 ```c
 typedef struct {
@@ -210,7 +210,7 @@ typedef struct {
     int32_t          output_offset;
     ennl_tile    stride;
     ennl_tile    padding;
-    ennl_tile    padding_offsets;  // 填充偏移
+    ennl_tile    padding_offsets;  // Padding offsets
     ennl_tile    dilation;
     ennl_activation activation;
 } ennl_transpose_conv_params;
@@ -218,13 +218,13 @@ typedef struct {
 
 #### ennl_dw_conv_params
 
-深度卷积层参数。
+Depthwise convolution layer parameters.
 
 ```c
 typedef struct {
     int32_t          input_offset;
     int32_t          output_offset;
-    int32_t          ch_mult;       // 通道乘数: ch_mult * in_ch = out_ch
+    int32_t          ch_mult;       // Channel multiplier: ch_mult * in_ch = out_ch
     ennl_tile    stride;
     ennl_tile    padding;
     ennl_tile    dilation;
@@ -234,7 +234,7 @@ typedef struct {
 
 #### ennl_pool_params
 
-池化层参数。
+Pooling layer parameters.
 
 ```c
 typedef struct {
@@ -246,7 +246,7 @@ typedef struct {
 
 #### ennl_fc_params
 
-全连接层参数。
+Fully connected layer parameters.
 
 ```c
 typedef struct {
@@ -259,19 +259,19 @@ typedef struct {
 
 #### ennl_bmm_params
 
-批量矩阵乘法参数。
+Batch matrix multiplication parameters.
 
 ```c
 typedef struct {
-    const bool       adj_x;      // 是否转置输入 X
-    const bool       adj_y;      // 是否转置输入 Y
-    ennl_fc_params fc_params; // 全连接层参数
+    const bool       adj_x;      // Whether to transpose input X
+    const bool       adj_y;      // Whether to transpose input Y
+    ennl_fc_params fc_params; // Fully connected layer parameters
 } ennl_bmm_params;
 ```
 
 #### ennl_svdf_params
 
-SVDF 层参数。
+SVDF layer parameters.
 
 ```c
 typedef struct {
@@ -285,27 +285,27 @@ typedef struct {
 
 #### ennl_transpose_params
 
-转置层参数。
+Transpose layer parameters.
 
 ```c
 typedef struct {
-    const int32_t    num_dims;       // 维度数量
-    const uint32_t  *permutations;   // 维度置换数组
+    const int32_t    num_dims;       // Number of dimensions
+    const uint32_t  *permutations;   // Dimension permutation array
 } ennl_transpose_params;
 ```
 
-### 3.4 Softmax 查找表
+### 3.4 Softmax Lookup Tables
 
 #### ennl_softmax_lut_s16
 
 ```c
 typedef struct {
-    const int16_t *exp_lut;         // 指数查找表
-    const int16_t *one_by_one_lut;  // 1/(1+x) 查找表
+    const int16_t *exp_lut;         // Exponential lookup table
+    const int16_t *one_by_one_lut;  // 1/(1+x) lookup table
 } ennl_softmax_lut_s16;
 ```
 
-### 3.5 LSTM 结构体
+### 3.5 LSTM Structs
 
 #### ennl_lstm_dims
 
@@ -325,7 +325,7 @@ typedef struct {
     int32_t    input_multiplier;
     int32_t    input_shift;
     const void *input_weights;
-    const void *input_effective_bias;   // bias + 预计算的 kernel_sum * lhs_offset
+    const void *input_effective_bias;   // bias + pre-computed kernel_sum * lhs_offset
 
     int32_t    hidden_multiplier;
     int32_t    hidden_shift;
@@ -341,7 +341,7 @@ typedef struct {
 
 ```c
 typedef struct {
-    int32_t time_major;                // 0=batch first, 1=time first
+    int32_t time_major;                // 0 = batch first, 1 = time first
     int32_t batch_size;
     int32_t time_steps;
     int32_t input_size;
@@ -378,11 +378,11 @@ typedef struct {
 
 ---
 
-## 4. 卷积函数
+## 4. Convolution Functions
 
-### 4.1 Wrapper 函数 (推荐使用)
+### 4.1 Wrapper Functions (recommended)
 
-Wrapper 函数自动选择最优内核（1x1 fast、1xN 或通用卷积）。
+Wrapper functions automatically select the optimal kernel (1x1 fast, 1xN, or generic convolution).
 
 ```c
 riscv_ennl_status riscv_convolve_wrapper_s4(
@@ -390,9 +390,9 @@ riscv_ennl_status riscv_convolve_wrapper_s4(
     const ennl_conv_params *conv_params,
     const ennl_per_channel_quant_params *quant_params,
     const ennl_dims *input_dims,       // [N, H, W, C_IN]
-    const int8_t *input_data,              // int8 激活值
+    const int8_t *input_data,              // int8 activations
     const ennl_dims *filter_dims,      // [C_OUT, HK, WK, C_IN]
-    const int8_t *filter_data,             // int4 权重 (2 个 int4 打包在 1 个 int8)
+    const int8_t *filter_data,             // int4 weights (two int4 packed into one int8)
     const ennl_dims *bias_dims,        // [C_OUT]
     const int32_t *bias_data,
     const ennl_dims *output_dims,      // [N, H, W, C_OUT]
@@ -416,16 +416,16 @@ riscv_ennl_status riscv_convolve_wrapper_s16(
     const ennl_conv_params *conv_params,
     const ennl_per_channel_quant_params *quant_params,
     const ennl_dims *input_dims,
-    const int16_t *input_data,             // int16 激活值
+    const int16_t *input_data,             // int16 activations
     const ennl_dims *filter_dims,
-    const int8_t *filter_data,             // int8 权重
+    const int8_t *filter_data,             // int8 weights
     const ennl_dims *bias_dims,
-    const ennl_bias_data *bias_data,   // int32 或 int64 偏置
+    const ennl_bias_data *bias_data,   // int32 or int64 bias
     const ennl_dims *output_dims,
     int16_t *output_data);
 ```
 
-### 4.2 基础卷积函数
+### 4.2 Basic Convolution Functions
 
 ```c
 riscv_ennl_status riscv_convolve_s4(
@@ -435,14 +435,14 @@ riscv_ennl_status riscv_convolve_s4(
     const ennl_dims *input_dims,
     const int8_t *input_data,
     const ennl_dims *filter_dims,
-    const int8_t *filter_data,             // int4 打包权重
+    const int8_t *filter_data,             // int4 packed weights
     const ennl_dims *bias_dims,
     const int32_t *bias_data,
     const ennl_dims *output_dims,
     int8_t *output_data);
 
 riscv_ennl_status riscv_convolve_even_s4(
-    ...);  // 偶数输入通道优化版本，参数同 riscv_convolve_s4
+    ...);  // Optimized variant for even input channels; same parameters as riscv_convolve_s4
 
 riscv_ennl_status riscv_convolve_s8(
     const ennl_context *ctx,
@@ -454,7 +454,7 @@ riscv_ennl_status riscv_convolve_s8(
     const int8_t *filter_data,
     const ennl_dims *bias_dims,
     const int32_t *bias_data,
-    const ennl_dims *upscale_dims,     // 上采样维度 (设为 2 时在 h/w 方向插零)
+    const ennl_dims *upscale_dims,     // Upscale dims (set to 2 to insert zeros along h/w)
     const ennl_dims *output_dims,
     int8_t *output_data);
 
@@ -472,9 +472,9 @@ riscv_ennl_status riscv_convolve_s16(
     int16_t *output_data);
 ```
 
-### 4.3 1x1 卷积 (快速版)
+### 4.3 1x1 Convolution (Fast Variant)
 
-当卷积核为 1x1 且 stride=1 时可使用，跳过 im2col 直接做矩阵乘法。
+Used when the kernel is 1x1 with stride=1; skips im2col and runs matrix multiplication directly.
 
 ```c
 riscv_ennl_status riscv_convolve_1x1_s4_fast(
@@ -491,18 +491,18 @@ riscv_ennl_status riscv_convolve_1x1_s4_fast(
     int8_t *output_data);
 
 riscv_ennl_status riscv_convolve_1x1_s4(
-    ...);  // 参数同上
+    ...);  // Parameters as above
 
 riscv_ennl_status riscv_convolve_1x1_s8_fast(
-    ...);  // 参数同上 (filter_data 为 int8)
+    ...);  // Parameters as above (filter_data is int8)
 
 riscv_ennl_status riscv_convolve_1x1_s8(
-    ...);  // 参数同上
+    ...);  // Parameters as above
 ```
 
-### 4.4 1xN 卷积
+### 4.4 1xN Convolution
 
-针对一维卷积核优化的实现。
+Optimized implementation for 1D convolution kernels.
 
 ```c
 riscv_ennl_status riscv_convolve_1_x_n_s8(
@@ -519,13 +519,13 @@ riscv_ennl_status riscv_convolve_1_x_n_s8(
     int8_t *output_data);
 
 riscv_ennl_status riscv_convolve_1_x_n_s4(
-    ...);  // 参数同上 (filter_data 为 int4 打包)
+    ...);  // Parameters as above (filter_data is int4 packed)
 ```
 
-### 4.5 卷积缓冲区大小查询
+### 4.5 Convolution Buffer Size Queries
 
 ```c
-// 基础卷积
+// Basic convolution
 int32_t riscv_convolve_s4_get_buffer_size(
     const ennl_dims *input_dims, const ennl_dims *filter_dims);
 int32_t riscv_convolve_s8_get_buffer_size(
@@ -533,19 +533,19 @@ int32_t riscv_convolve_s8_get_buffer_size(
 int32_t riscv_convolve_s16_get_buffer_size(
     const ennl_dims *input_dims, const ennl_dims *filter_dims);
 
-// Wrapper (自动选择内核)
+// Wrapper (auto kernel selection)
 int32_t riscv_convolve_wrapper_s4_get_buffer_size(
     const ennl_conv_params *conv_params,
     const ennl_dims *input_dims,
     const ennl_dims *filter_dims,
     const ennl_dims *output_dims);
-int32_t riscv_convolve_wrapper_s4_get_buffer_size_dsp(...);  // DSP 版
+int32_t riscv_convolve_wrapper_s4_get_buffer_size_dsp(...);  // DSP variant
 int32_t riscv_convolve_wrapper_s8_get_buffer_size(...);
 int32_t riscv_convolve_wrapper_s8_get_buffer_size_dsp(...);
 int32_t riscv_convolve_wrapper_s16_get_buffer_size(...);
 int32_t riscv_convolve_wrapper_s16_get_buffer_size_dsp(...);
 
-// 1x1 快速版
+// 1x1 fast variant
 int32_t riscv_convolve_1x1_s4_fast_get_buffer_size(const ennl_dims *input_dims);
 int32_t riscv_convolve_1x1_s8_fast_get_buffer_size(const ennl_dims *input_dims);
 
@@ -564,9 +564,9 @@ int32_t riscv_convolve_1_x_n_s4_get_buffer_size(
 
 ---
 
-## 5. 深度卷积函数
+## 5. Depthwise Convolution Functions
 
-### 5.1 Wrapper 函数 (推荐使用)
+### 5.1 Wrapper Functions (recommended)
 
 ```c
 riscv_ennl_status riscv_depthwise_conv_wrapper_s8(
@@ -583,7 +583,7 @@ riscv_ennl_status riscv_depthwise_conv_wrapper_s8(
     int8_t *output_data);
 
 riscv_ennl_status riscv_depthwise_conv_wrapper_s4(
-    ...);  // 参数同上 (filter_data 为 int4 打包)
+    ...);  // Parameters as above (filter_data is int4 packed)
 
 riscv_ennl_status riscv_depthwise_conv_wrapper_s16(
     const ennl_context *ctx,
@@ -599,7 +599,7 @@ riscv_ennl_status riscv_depthwise_conv_wrapper_s16(
     int16_t *output_data);
 ```
 
-### 5.2 基础深度卷积函数
+### 5.2 Basic Depthwise Convolution Functions
 
 ```c
 riscv_ennl_status riscv_depthwise_conv_s8(
@@ -611,7 +611,7 @@ riscv_ennl_status riscv_depthwise_conv_s8(
     const ennl_dims *bias_dims, const int32_t *bias_data,
     const ennl_dims *output_dims, int8_t *output_data);
 
-riscv_ennl_status riscv_depthwise_conv_s4(...);   // int4 打包权重
+riscv_ennl_status riscv_depthwise_conv_s4(...);   // int4 packed weights
 
 riscv_ennl_status riscv_depthwise_conv_s16(
     const ennl_context *ctx,
@@ -623,10 +623,10 @@ riscv_ennl_status riscv_depthwise_conv_s16(
     const ennl_dims *output_dims, int16_t *output_data);
 ```
 
-### 5.3 优化变体
+### 5.3 Optimized Variants
 
 ```c
-// 3x3 核特化版本
+// 3x3 kernel specialized variant
 riscv_ennl_status riscv_depthwise_conv_3x3_s8(
     const ennl_context *ctx,
     const ennl_dw_conv_params *dw_conv_params,
@@ -636,11 +636,11 @@ riscv_ennl_status riscv_depthwise_conv_3x3_s8(
     const ennl_dims *bias_dims, const int32_t *bias_data,
     const ennl_dims *output_dims, int8_t *output_data);
 
-// 针对特定 depth_multiplier 优化
+// Optimized for specific depth_multiplier values
 riscv_ennl_status riscv_depthwise_conv_s8_opt(...);
 riscv_ennl_status riscv_depthwise_conv_s4_opt(...);
 
-// 快速 int16 版本
+// Fast int16 variant
 riscv_ennl_status riscv_depthwise_conv_fast_s16(
     const ennl_context *ctx,
     const ennl_dw_conv_params *dw_conv_params,
@@ -651,7 +651,7 @@ riscv_ennl_status riscv_depthwise_conv_fast_s16(
     const ennl_dims *output_dims, int16_t *output_data);
 ```
 
-### 5.4 深度卷积缓冲区大小查询
+### 5.4 Depthwise Convolution Buffer Size Queries
 
 ```c
 int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size(
@@ -672,13 +672,13 @@ int32_t riscv_depthwise_conv_s4_opt_get_buffer_size(
 
 ---
 
-## 6. 转置卷积函数
+## 6. Transpose Convolution Functions
 
 ```c
-// Wrapper (推荐)
+// Wrapper (recommended)
 riscv_ennl_status riscv_transpose_conv_wrapper_s8(
     const ennl_context *ctx,
-    const ennl_context *output_ctx,    // 额外的输出缓冲区上下文
+    const ennl_context *output_ctx,    // Additional output buffer context
     const ennl_transpose_conv_params *transpose_conv_params,
     const ennl_per_channel_quant_params *quant_params,
     const ennl_dims *input_dims, const int8_t *input_data,
@@ -686,7 +686,7 @@ riscv_ennl_status riscv_transpose_conv_wrapper_s8(
     const ennl_dims *bias_dims, const int32_t *bias_data,
     const ennl_dims *output_dims, int8_t *output_data);
 
-// 基础实现
+// Basic implementation
 riscv_ennl_status riscv_transpose_conv_s8(
     const ennl_context *ctx,
     const ennl_context *output_ctx,
@@ -697,7 +697,7 @@ riscv_ennl_status riscv_transpose_conv_s8(
     const ennl_dims *bias_dims, const int32_t *bias_data,
     const ennl_dims *output_dims, int8_t *output_data);
 
-// 缓冲区大小查询
+// Buffer size queries
 int32_t riscv_transpose_conv_s8_get_buffer_size(
     const ennl_transpose_conv_params *transposed_conv_params,
     const ennl_dims *input_dims, const ennl_dims *filter_dims,
@@ -712,9 +712,9 @@ int32_t riscv_transpose_conv_s8_get_buffer_size_dsp(
 
 ---
 
-## 7. 全连接函数
+## 7. Fully Connected Functions
 
-### 7.1 基础全连接
+### 7.1 Basic Fully Connected
 
 ```c
 riscv_ennl_status riscv_fully_connected_s4(
@@ -724,7 +724,7 @@ riscv_ennl_status riscv_fully_connected_s4(
     const ennl_dims *input_dims,       // [1, 1, 1, C_IN]
     const int8_t *input_data,
     const ennl_dims *filter_dims,      // [C_OUT, 1, 1, C_IN]
-    const int8_t *filter_data,             // int4 打包权重
+    const int8_t *filter_data,             // int4 packed weights
     const ennl_dims *bias_dims,        // [C_OUT]
     const int32_t *bias_data,
     const ennl_dims *output_dims,      // [1, 1, 1, C_OUT]
@@ -757,13 +757,13 @@ riscv_ennl_status riscv_fully_connected_s16(
     int16_t *output_data);
 ```
 
-### 7.2 逐通道量化全连接
+### 7.2 Per-Channel Quantized Fully Connected
 
 ```c
 riscv_ennl_status riscv_fully_connected_per_channel_s8(
     const ennl_context *ctx,
     const ennl_fc_params *fc_params,
-    const ennl_per_channel_quant_params *quant_params,  // 逐通道量化
+    const ennl_per_channel_quant_params *quant_params,  // Per-channel quantization
     const ennl_dims *input_dims,
     const int8_t *input_data,
     const ennl_dims *filter_dims,
@@ -774,7 +774,7 @@ riscv_ennl_status riscv_fully_connected_per_channel_s8(
     int8_t *output_data);
 ```
 
-### 7.3 Wrapper 函数
+### 7.3 Wrapper Function
 
 ```c
 riscv_ennl_status riscv_fully_connected_wrapper_s8(
@@ -791,7 +791,7 @@ riscv_ennl_status riscv_fully_connected_wrapper_s8(
     int8_t *output_data);
 ```
 
-### 7.4 向量求和辅助
+### 7.4 Vector Sum Helpers
 
 ```c
 riscv_ennl_status riscv_vector_sum_s8(
@@ -812,7 +812,7 @@ riscv_ennl_status riscv_vector_sum_s8_s64(
     const int64_t *bias_data);
 ```
 
-### 7.5 全连接缓冲区大小查询
+### 7.5 Fully Connected Buffer Size Queries
 
 ```c
 int32_t riscv_fully_connected_s8_get_buffer_size(const ennl_dims *filter_dims);
@@ -823,9 +823,9 @@ int32_t riscv_fully_connected_s16_get_buffer_size_dsp(const ennl_dims *filter_di
 
 ---
 
-## 8. 逐元素运算函数
+## 8. Element-wise Operations
 
-### 8.1 逐元素加法
+### 8.1 Element-wise Addition
 
 ```c
 riscv_ennl_status riscv_elementwise_add_s8(
@@ -865,7 +865,7 @@ riscv_ennl_status riscv_elementwise_add_s16(
     const int32_t block_size);
 ```
 
-### 8.2 逐元素乘法
+### 8.2 Element-wise Multiplication
 
 ```c
 riscv_ennl_status riscv_elementwise_mul_s8(
@@ -897,33 +897,33 @@ riscv_ennl_status riscv_elementwise_mul_s16(
 
 ---
 
-## 9. 激活函数
+## 9. Activation Functions
 
 ```c
-// ReLU (就地操作)
+// ReLU (in-place)
 void riscv_relu_q7(int8_t *data, uint16_t size);
 void riscv_relu_q15(int16_t *data, uint16_t size);
 void riscv_relu6_s8(int8_t *data, uint16_t size);
 
-// 通用激活 (Sigmoid / Tanh，基于查找表)
+// Generic activation (Sigmoid / Tanh, lookup-table based)
 riscv_ennl_status riscv_nn_activation_s16(
     const int16_t *input,
     int16_t *output,
     const int32_t size,
     const int32_t left_shift,
-    const riscv_nn_activation_type type);  // RISCV_SIGMOID 或 RISCV_TANH
+    const riscv_nn_activation_type type);  // RISCV_SIGMOID or RISCV_TANH
 ```
 
-**说明:**
-- `riscv_relu_q7()` / `riscv_relu_q15()`: 就地 ReLU，将负值置零
-- `riscv_relu6_s8()`: 就地 ReLU6，裁剪到 [0, 6] 量化范围
-- `riscv_nn_activation_s16()`: 通过激活类型枚举实现 Sigmoid 或 Tanh
+**Notes:**
+- `riscv_relu_q7()` / `riscv_relu_q15()`: in-place ReLU; sets negative values to zero
+- `riscv_relu6_s8()`: in-place ReLU6; clips to the [0, 6] quantized range
+- `riscv_nn_activation_s16()`: implements Sigmoid or Tanh selected by the activation type enum
 
 ---
 
-## 10. 池化函数
+## 10. Pooling Functions
 
-### 10.1 平均池化
+### 10.1 Average Pooling
 
 ```c
 riscv_ennl_status riscv_avgpool_s8(
@@ -931,7 +931,7 @@ riscv_ennl_status riscv_avgpool_s8(
     const ennl_pool_params *pool_params,
     const ennl_dims *input_dims,
     const int8_t *input_data,
-    const ennl_dims *filter_dims,      // 池化窗口大小
+    const ennl_dims *filter_dims,      // Pooling window size
     const ennl_dims *output_dims,
     int8_t *output_data);
 
@@ -944,14 +944,14 @@ riscv_ennl_status riscv_avgpool_s16(
     const ennl_dims *output_dims,
     int16_t *output_data);
 
-// 缓冲区大小查询
+// Buffer size queries
 int32_t riscv_avgpool_s8_get_buffer_size(const int dim_dst_width, const int ch_src);
 int32_t riscv_avgpool_s8_get_buffer_size_dsp(const int dim_dst_width, const int ch_src);
 int32_t riscv_avgpool_s16_get_buffer_size(const int dim_dst_width, const int ch_src);
 int32_t riscv_avgpool_s16_get_buffer_size_dsp(const int dim_dst_width, const int ch_src);
 ```
 
-### 10.2 最大池化
+### 10.2 Max Pooling
 
 ```c
 riscv_ennl_status riscv_max_pool_s8(
@@ -973,11 +973,11 @@ riscv_ennl_status riscv_max_pool_s16(
     int16_t *output_data);
 ```
 
-**说明:** 最大池化无需额外缓冲区，`ctx.buf` 设为 `NULL`。
+**Note:** Max pooling does not require an additional buffer; `ctx.buf` may be set to `NULL`.
 
 ---
 
-## 11. Softmax 函数
+## 11. Softmax Functions
 
 ```c
 // int8 → int8
@@ -1000,7 +1000,7 @@ void riscv_softmax_s8_s16(
     const int32_t diff_min,
     int16_t *output);
 
-// int16 → int16 (基于查找表)
+// int16 → int16 (lookup-table based)
 riscv_ennl_status riscv_softmax_s16(
     const int16_t *input,
     const int32_t num_rows,
@@ -1023,7 +1023,7 @@ void riscv_softmax_u8(
 
 ---
 
-## 12. LSTM 函数
+## 12. LSTM Functions
 
 ```c
 riscv_ennl_status riscv_lstm_unidirectional_s8(
@@ -1039,14 +1039,14 @@ riscv_ennl_status riscv_lstm_unidirectional_s16(
     ennl_lstm_context *buffers);
 ```
 
-**使用要点:**
-- `params` 中需完整填充 4 个门 (forget/input/cell/output) 的权重、偏置和量化参数
-- `buffers` 由调用者预分配，包含 `temp1`、`temp2` 和 `cell_state` 缓冲区
-- `params->time_major` 控制输入维度顺序
+**Usage notes:**
+- `params` must fully populate the weights, biases, and quantization parameters of all 4 gates (forget / input / cell / output)
+- `buffers` are pre-allocated by the caller and contain the `temp1`, `temp2`, and `cell_state` buffers
+- `params->time_major` controls the input dimension order
 
 ---
 
-## 13. SVDF 函数
+## 13. SVDF Functions
 
 ```c
 riscv_ennl_status riscv_svdf_s8(
@@ -1088,14 +1088,14 @@ riscv_ennl_status riscv_svdf_state_s16_s8(
     const ennl_dims *output_dims,
     int8_t *output_data);
 
-// 缓冲区大小查询
+// Buffer size queries
 int32_t riscv_svdf_s8_get_buffer_size(const ennl_dims *filter_dims);
 int32_t riscv_svdf_s8_get_buffer_size_dsp(const ennl_dims *filter_dims);
 ```
 
 ---
 
-## 14. 批量矩阵乘法函数
+## 14. Batch Matrix Multiplication Functions
 
 ```c
 riscv_ennl_status riscv_batch_matmul_s8(
@@ -1123,17 +1123,17 @@ riscv_ennl_status riscv_batch_matmul_s16(
 
 ---
 
-## 15. 张量操作函数
+## 15. Tensor Operation Functions
 
-### 15.1 重塑
+### 15.1 Reshape
 
 ```c
 void riscv_reshape_s8(const int8_t *input, int8_t *output, const uint32_t total_size);
 ```
 
-**说明:** 纯数据拷贝，不改变内存中的数据顺序。
+**Note:** Pure data copy; the in-memory data order is not changed.
 
-### 15.2 转置
+### 15.2 Transpose
 
 ```c
 riscv_ennl_status riscv_transpose_s8(
@@ -1141,10 +1141,10 @@ riscv_ennl_status riscv_transpose_s8(
     int8_t *output_data,
     const ennl_dims *input_dims,
     const ennl_dims *output_dims,
-    const ennl_transpose_params *params);  // 维度置换参数
+    const ennl_transpose_params *params);  // Dimension permutation parameters
 ```
 
-### 15.3 填充
+### 15.3 Padding
 
 ```c
 riscv_ennl_status riscv_pad_s8(
@@ -1152,16 +1152,16 @@ riscv_ennl_status riscv_pad_s8(
     int8_t *output,
     const int8_t pad_value,
     const ennl_dims *input_size,
-    const ennl_dims *pre_pad,          // 各维度前端填充量
-    const ennl_dims *post_pad);        // 各维度后端填充量
+    const ennl_dims *pre_pad,          // Front-side padding for each dimension
+    const ennl_dims *post_pad);        // Back-side padding for each dimension
 ```
 
-### 15.4 拼接
+### 15.4 Concatenation
 
-沿不同维度拼接张量：
+Concatenate tensors along different dimensions:
 
 ```c
-// 沿宽度 (W) 方向拼接
+// Concatenation along the width (W) dimension
 void riscv_concatenation_s8_x(
     const int8_t *input,
     const uint16_t input_x,
@@ -1172,7 +1172,7 @@ void riscv_concatenation_s8_x(
     const uint16_t output_x,
     const uint32_t offset_x);
 
-// 沿高度 (H) 方向拼接
+// Concatenation along the height (H) dimension
 void riscv_concatenation_s8_y(
     const int8_t *input,
     const uint16_t input_x,
@@ -1183,7 +1183,7 @@ void riscv_concatenation_s8_y(
     const uint16_t output_y,
     const uint32_t offset_y);
 
-// 沿通道 (C) 方向拼接
+// Concatenation along the channel (C) dimension
 void riscv_concatenation_s8_z(
     const int8_t *input,
     const uint16_t input_x,
@@ -1194,7 +1194,7 @@ void riscv_concatenation_s8_z(
     const uint16_t output_z,
     const uint32_t offset_z);
 
-// 沿批次 (N) 方向拼接
+// Concatenation along the batch (N) dimension
 void riscv_concatenation_s8_w(
     const int8_t *input,
     const uint16_t input_x,
@@ -1207,7 +1207,7 @@ void riscv_concatenation_s8_w(
 
 ---
 
-## 16. 最小/最大值函数
+## 16. Minimum / Maximum Functions
 
 ```c
 riscv_ennl_status riscv_minimum_s8(
@@ -1231,16 +1231,16 @@ riscv_ennl_status riscv_maximum_s8(
 
 ---
 
-## 附录 A: 使用示例
+## Appendix A: Usage Examples
 
-### A.1 int8 卷积完整示例
+### A.1 Complete int8 Convolution Example
 
 ```c
 #include "riscv_nnfunctions.h"
 
 void conv2d_example(void)
 {
-    // 1. 定义参数
+    // 1. Define parameters
     ennl_conv_params conv_params = {
         .input_offset  = 128,  // -zero_point
         .output_offset = -128,
@@ -1250,26 +1250,26 @@ void conv2d_example(void)
         .activation = { .min = -128, .max = 127 },
     };
 
-    // 2. 定义维度
+    // 2. Define dimensions
     ennl_dims input_dims  = { .n = 1, .h = 32, .w = 32, .c = 3 };
     ennl_dims filter_dims = { .n = 16, .h = 3, .w = 3, .c = 3 };
     ennl_dims bias_dims   = { .n = 16 };
     ennl_dims output_dims = { .n = 1, .h = 32, .w = 32, .c = 16 };
 
-    // 3. 量化参数 (逐通道)
+    // 3. Quantization parameters (per-channel)
     int32_t multipliers[16] = { /* ... */ };
     int32_t shifts[16]      = { /* ... */ };
     ennl_per_channel_quant_params quant = {
         .multiplier = multipliers, .shift = shifts
     };
 
-    // 4. 查询并分配缓冲区
+    // 4. Query and allocate the buffer
     int32_t buf_size = riscv_convolve_wrapper_s8_get_buffer_size(
         &conv_params, &input_dims, &filter_dims, &output_dims);
     uint8_t buffer[buf_size];
     ennl_context ctx = { .buf = buffer, .size = buf_size };
 
-    // 5. 执行推理
+    // 5. Run inference
     riscv_ennl_status status = riscv_convolve_wrapper_s8(
         &ctx, &conv_params, &quant,
         &input_dims, input_data,
@@ -1278,115 +1278,116 @@ void conv2d_example(void)
         &output_dims, output_data);
 
     if (status != RISCV_ENNL_SUCCESS) {
-        // 错误处理
+        // Error handling
     }
 }
 ```
 
-### A.2 _dsp 缓冲区函数使用场景
+### A.2 When to Use the _dsp Buffer Functions
 
 ```c
-// 在宿主机上交叉编译时，编译器无法检测目标是否支持 DSP，
-// 使用 _dsp 后缀版本强制返回 DSP 路径所需的缓冲区大小：
+// When cross-compiling on a host machine, the compiler cannot detect whether
+// the target supports DSP, so use the _dsp-suffixed version to force the
+// DSP-path buffer size:
 int32_t buf_size = riscv_convolve_wrapper_s8_get_buffer_size_dsp(
     &conv_params, &input_dims, &filter_dims, &output_dims);
 
-// 在目标 RISC-V 上直接编译时，使用标准版本即可，
-// 库会根据 RISCV_MATH_DSP 宏自动选择：
+// When compiling directly on a target RISC-V, simply use the standard
+// version; the library auto-selects based on the RISCV_MATH_DSP macro:
 int32_t buf_size = riscv_convolve_wrapper_s8_get_buffer_size(
     &conv_params, &input_dims, &filter_dims, &output_dims);
 ```
 
 ---
 
-## 附录 B: 函数索引
+## Appendix B: Function Index
 
-按字母顺序列出所有公共函数：
+All public functions listed in alphabetical order:
 
-| 函数名 | 类别 | 返回类型 |
+| Function | Category | Return type |
 |--------|------|----------|
-| `riscv_avgpool_s16` | 池化 | `riscv_ennl_status` |
-| `riscv_avgpool_s16_get_buffer_size` | 池化 | `int32_t` |
-| `riscv_avgpool_s16_get_buffer_size_dsp` | 池化 | `int32_t` |
-| `riscv_avgpool_s8` | 池化 | `riscv_ennl_status` |
-| `riscv_avgpool_s8_get_buffer_size` | 池化 | `int32_t` |
-| `riscv_avgpool_s8_get_buffer_size_dsp` | 池化 | `int32_t` |
-| `riscv_batch_matmul_s16` | 批量矩阵乘法 | `riscv_ennl_status` |
-| `riscv_batch_matmul_s8` | 批量矩阵乘法 | `riscv_ennl_status` |
-| `riscv_concatenation_s8_w` | 拼接 | `void` |
-| `riscv_concatenation_s8_x` | 拼接 | `void` |
-| `riscv_concatenation_s8_y` | 拼接 | `void` |
-| `riscv_concatenation_s8_z` | 拼接 | `void` |
-| `riscv_convolve_1_x_n_s4` | 卷积 | `riscv_ennl_status` |
-| `riscv_convolve_1_x_n_s4_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_1_x_n_s8` | 卷积 | `riscv_ennl_status` |
-| `riscv_convolve_1_x_n_s8_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_1x1_s4` | 卷积 | `riscv_ennl_status` |
-| `riscv_convolve_1x1_s4_fast` | 卷积 | `riscv_ennl_status` |
-| `riscv_convolve_1x1_s4_fast_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_1x1_s8` | 卷积 | `riscv_ennl_status` |
-| `riscv_convolve_1x1_s8_fast` | 卷积 | `riscv_ennl_status` |
-| `riscv_convolve_1x1_s8_fast_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_even_s4` | 卷积 | `riscv_ennl_status` |
-| `riscv_convolve_s16` | 卷积 | `riscv_ennl_status` |
-| `riscv_convolve_s16_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_s4` | 卷积 | `riscv_ennl_status` |
-| `riscv_convolve_s4_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_s8` | 卷积 | `riscv_ennl_status` |
-| `riscv_convolve_s8_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_wrapper_s16` | 卷积 | `riscv_ennl_status` |
-| `riscv_convolve_wrapper_s16_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_wrapper_s16_get_buffer_size_dsp` | 卷积 | `int32_t` |
-| `riscv_convolve_wrapper_s4` | 卷积 | `riscv_ennl_status` |
-| `riscv_convolve_wrapper_s4_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_wrapper_s4_get_buffer_size_dsp` | 卷积 | `int32_t` |
-| `riscv_convolve_wrapper_s8` | 卷积 | `riscv_ennl_status` |
-| `riscv_convolve_wrapper_s8_get_buffer_size` | 卷积 | `int32_t` |
-| `riscv_convolve_wrapper_s8_get_buffer_size_dsp` | 卷积 | `int32_t` |
-| `riscv_depthwise_conv_3x3_s8` | 深度卷积 | `riscv_ennl_status` |
-| `riscv_depthwise_conv_fast_s16` | 深度卷积 | `riscv_ennl_status` |
-| `riscv_depthwise_conv_fast_s16_get_buffer_size` | 深度卷积 | `int32_t` |
-| `riscv_depthwise_conv_s16` | 深度卷积 | `riscv_ennl_status` |
-| `riscv_depthwise_conv_s4` | 深度卷积 | `riscv_ennl_status` |
-| `riscv_depthwise_conv_s4_opt` | 深度卷积 | `riscv_ennl_status` |
-| `riscv_depthwise_conv_s4_opt_get_buffer_size` | 深度卷积 | `int32_t` |
-| `riscv_depthwise_conv_s8` | 深度卷积 | `riscv_ennl_status` |
-| `riscv_depthwise_conv_s8_opt` | 深度卷积 | `riscv_ennl_status` |
-| `riscv_depthwise_conv_s8_opt_get_buffer_size` | 深度卷积 | `int32_t` |
-| `riscv_depthwise_conv_wrapper_s16` | 深度卷积 | `riscv_ennl_status` |
-| `riscv_depthwise_conv_wrapper_s16_get_buffer_size` | 深度卷积 | `int32_t` |
-| `riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp` | 深度卷积 | `int32_t` |
-| `riscv_depthwise_conv_wrapper_s4` | 深度卷积 | `riscv_ennl_status` |
-| `riscv_depthwise_conv_wrapper_s4_get_buffer_size` | 深度卷积 | `int32_t` |
-| `riscv_depthwise_conv_wrapper_s4_get_buffer_size_dsp` | 深度卷积 | `int32_t` |
-| `riscv_depthwise_conv_wrapper_s8` | 深度卷积 | `riscv_ennl_status` |
-| `riscv_depthwise_conv_wrapper_s8_get_buffer_size` | 深度卷积 | `int32_t` |
-| `riscv_depthwise_conv_wrapper_s8_get_buffer_size_dsp` | 深度卷积 | `int32_t` |
-| `riscv_elementwise_add_s16` | 逐元素运算 | `riscv_ennl_status` |
-| `riscv_elementwise_add_s8` | 逐元素运算 | `riscv_ennl_status` |
-| `riscv_elementwise_mul_s16` | 逐元素运算 | `riscv_ennl_status` |
-| `riscv_elementwise_mul_s8` | 逐元素运算 | `riscv_ennl_status` |
-| `riscv_fully_connected_per_channel_s8` | 全连接 | `riscv_ennl_status` |
-| `riscv_fully_connected_s16` | 全连接 | `riscv_ennl_status` |
-| `riscv_fully_connected_s16_get_buffer_size` | 全连接 | `int32_t` |
-| `riscv_fully_connected_s16_get_buffer_size_dsp` | 全连接 | `int32_t` |
-| `riscv_fully_connected_s4` | 全连接 | `riscv_ennl_status` |
-| `riscv_fully_connected_s8` | 全连接 | `riscv_ennl_status` |
-| `riscv_fully_connected_s8_get_buffer_size` | 全连接 | `int32_t` |
-| `riscv_fully_connected_s8_get_buffer_size_dsp` | 全连接 | `int32_t` |
-| `riscv_fully_connected_wrapper_s8` | 全连接 | `riscv_ennl_status` |
+| `riscv_avgpool_s16` | Pooling | `riscv_ennl_status` |
+| `riscv_avgpool_s16_get_buffer_size` | Pooling | `int32_t` |
+| `riscv_avgpool_s16_get_buffer_size_dsp` | Pooling | `int32_t` |
+| `riscv_avgpool_s8` | Pooling | `riscv_ennl_status` |
+| `riscv_avgpool_s8_get_buffer_size` | Pooling | `int32_t` |
+| `riscv_avgpool_s8_get_buffer_size_dsp` | Pooling | `int32_t` |
+| `riscv_batch_matmul_s16` | Batch MatMul | `riscv_ennl_status` |
+| `riscv_batch_matmul_s8` | Batch MatMul | `riscv_ennl_status` |
+| `riscv_concatenation_s8_w` | Concatenation | `void` |
+| `riscv_concatenation_s8_x` | Concatenation | `void` |
+| `riscv_concatenation_s8_y` | Concatenation | `void` |
+| `riscv_concatenation_s8_z` | Concatenation | `void` |
+| `riscv_convolve_1_x_n_s4` | Convolution | `riscv_ennl_status` |
+| `riscv_convolve_1_x_n_s4_get_buffer_size` | Convolution | `int32_t` |
+| `riscv_convolve_1_x_n_s8` | Convolution | `riscv_ennl_status` |
+| `riscv_convolve_1_x_n_s8_get_buffer_size` | Convolution | `int32_t` |
+| `riscv_convolve_1x1_s4` | Convolution | `riscv_ennl_status` |
+| `riscv_convolve_1x1_s4_fast` | Convolution | `riscv_ennl_status` |
+| `riscv_convolve_1x1_s4_fast_get_buffer_size` | Convolution | `int32_t` |
+| `riscv_convolve_1x1_s8` | Convolution | `riscv_ennl_status` |
+| `riscv_convolve_1x1_s8_fast` | Convolution | `riscv_ennl_status` |
+| `riscv_convolve_1x1_s8_fast_get_buffer_size` | Convolution | `int32_t` |
+| `riscv_convolve_even_s4` | Convolution | `riscv_ennl_status` |
+| `riscv_convolve_s16` | Convolution | `riscv_ennl_status` |
+| `riscv_convolve_s16_get_buffer_size` | Convolution | `int32_t` |
+| `riscv_convolve_s4` | Convolution | `riscv_ennl_status` |
+| `riscv_convolve_s4_get_buffer_size` | Convolution | `int32_t` |
+| `riscv_convolve_s8` | Convolution | `riscv_ennl_status` |
+| `riscv_convolve_s8_get_buffer_size` | Convolution | `int32_t` |
+| `riscv_convolve_wrapper_s16` | Convolution | `riscv_ennl_status` |
+| `riscv_convolve_wrapper_s16_get_buffer_size` | Convolution | `int32_t` |
+| `riscv_convolve_wrapper_s16_get_buffer_size_dsp` | Convolution | `int32_t` |
+| `riscv_convolve_wrapper_s4` | Convolution | `riscv_ennl_status` |
+| `riscv_convolve_wrapper_s4_get_buffer_size` | Convolution | `int32_t` |
+| `riscv_convolve_wrapper_s4_get_buffer_size_dsp` | Convolution | `int32_t` |
+| `riscv_convolve_wrapper_s8` | Convolution | `riscv_ennl_status` |
+| `riscv_convolve_wrapper_s8_get_buffer_size` | Convolution | `int32_t` |
+| `riscv_convolve_wrapper_s8_get_buffer_size_dsp` | Convolution | `int32_t` |
+| `riscv_depthwise_conv_3x3_s8` | Depthwise Conv | `riscv_ennl_status` |
+| `riscv_depthwise_conv_fast_s16` | Depthwise Conv | `riscv_ennl_status` |
+| `riscv_depthwise_conv_fast_s16_get_buffer_size` | Depthwise Conv | `int32_t` |
+| `riscv_depthwise_conv_s16` | Depthwise Conv | `riscv_ennl_status` |
+| `riscv_depthwise_conv_s4` | Depthwise Conv | `riscv_ennl_status` |
+| `riscv_depthwise_conv_s4_opt` | Depthwise Conv | `riscv_ennl_status` |
+| `riscv_depthwise_conv_s4_opt_get_buffer_size` | Depthwise Conv | `int32_t` |
+| `riscv_depthwise_conv_s8` | Depthwise Conv | `riscv_ennl_status` |
+| `riscv_depthwise_conv_s8_opt` | Depthwise Conv | `riscv_ennl_status` |
+| `riscv_depthwise_conv_s8_opt_get_buffer_size` | Depthwise Conv | `int32_t` |
+| `riscv_depthwise_conv_wrapper_s16` | Depthwise Conv | `riscv_ennl_status` |
+| `riscv_depthwise_conv_wrapper_s16_get_buffer_size` | Depthwise Conv | `int32_t` |
+| `riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp` | Depthwise Conv | `int32_t` |
+| `riscv_depthwise_conv_wrapper_s4` | Depthwise Conv | `riscv_ennl_status` |
+| `riscv_depthwise_conv_wrapper_s4_get_buffer_size` | Depthwise Conv | `int32_t` |
+| `riscv_depthwise_conv_wrapper_s4_get_buffer_size_dsp` | Depthwise Conv | `int32_t` |
+| `riscv_depthwise_conv_wrapper_s8` | Depthwise Conv | `riscv_ennl_status` |
+| `riscv_depthwise_conv_wrapper_s8_get_buffer_size` | Depthwise Conv | `int32_t` |
+| `riscv_depthwise_conv_wrapper_s8_get_buffer_size_dsp` | Depthwise Conv | `int32_t` |
+| `riscv_elementwise_add_s16` | Element-wise | `riscv_ennl_status` |
+| `riscv_elementwise_add_s8` | Element-wise | `riscv_ennl_status` |
+| `riscv_elementwise_mul_s16` | Element-wise | `riscv_ennl_status` |
+| `riscv_elementwise_mul_s8` | Element-wise | `riscv_ennl_status` |
+| `riscv_fully_connected_per_channel_s8` | Fully Connected | `riscv_ennl_status` |
+| `riscv_fully_connected_s16` | Fully Connected | `riscv_ennl_status` |
+| `riscv_fully_connected_s16_get_buffer_size` | Fully Connected | `int32_t` |
+| `riscv_fully_connected_s16_get_buffer_size_dsp` | Fully Connected | `int32_t` |
+| `riscv_fully_connected_s4` | Fully Connected | `riscv_ennl_status` |
+| `riscv_fully_connected_s8` | Fully Connected | `riscv_ennl_status` |
+| `riscv_fully_connected_s8_get_buffer_size` | Fully Connected | `int32_t` |
+| `riscv_fully_connected_s8_get_buffer_size_dsp` | Fully Connected | `int32_t` |
+| `riscv_fully_connected_wrapper_s8` | Fully Connected | `riscv_ennl_status` |
 | `riscv_lstm_unidirectional_s16` | LSTM | `riscv_ennl_status` |
 | `riscv_lstm_unidirectional_s8` | LSTM | `riscv_ennl_status` |
-| `riscv_max_pool_s16` | 池化 | `riscv_ennl_status` |
-| `riscv_max_pool_s8` | 池化 | `riscv_ennl_status` |
-| `riscv_maximum_s8` | 最大值 | `riscv_ennl_status` |
-| `riscv_minimum_s8` | 最小值 | `riscv_ennl_status` |
-| `riscv_nn_activation_s16` | 激活 | `riscv_ennl_status` |
-| `riscv_pad_s8` | 填充 | `riscv_ennl_status` |
-| `riscv_relu6_s8` | 激活 | `void` |
-| `riscv_relu_q15` | 激活 | `void` |
-| `riscv_relu_q7` | 激活 | `void` |
-| `riscv_reshape_s8` | 重塑 | `void` |
+| `riscv_max_pool_s16` | Pooling | `riscv_ennl_status` |
+| `riscv_max_pool_s8` | Pooling | `riscv_ennl_status` |
+| `riscv_maximum_s8` | Maximum | `riscv_ennl_status` |
+| `riscv_minimum_s8` | Minimum | `riscv_ennl_status` |
+| `riscv_nn_activation_s16` | Activation | `riscv_ennl_status` |
+| `riscv_pad_s8` | Padding | `riscv_ennl_status` |
+| `riscv_relu6_s8` | Activation | `void` |
+| `riscv_relu_q15` | Activation | `void` |
+| `riscv_relu_q7` | Activation | `void` |
+| `riscv_reshape_s8` | Reshape | `void` |
 | `riscv_softmax_s16` | Softmax | `riscv_ennl_status` |
 | `riscv_softmax_s8` | Softmax | `void` |
 | `riscv_softmax_s8_s16` | Softmax | `void` |
@@ -1395,11 +1396,11 @@ int32_t buf_size = riscv_convolve_wrapper_s8_get_buffer_size(
 | `riscv_svdf_s8_get_buffer_size` | SVDF | `int32_t` |
 | `riscv_svdf_s8_get_buffer_size_dsp` | SVDF | `int32_t` |
 | `riscv_svdf_state_s16_s8` | SVDF | `riscv_ennl_status` |
-| `riscv_transpose_conv_s8` | 转置卷积 | `riscv_ennl_status` |
-| `riscv_transpose_conv_s8_get_buffer_size` | 转置卷积 | `int32_t` |
-| `riscv_transpose_conv_s8_get_buffer_size_dsp` | 转置卷积 | `int32_t` |
-| `riscv_transpose_conv_s8_get_reverse_conv_buffer_size` | 转置卷积 | `int32_t` |
-| `riscv_transpose_conv_wrapper_s8` | 转置卷积 | `riscv_ennl_status` |
-| `riscv_transpose_s8` | 转置 | `riscv_ennl_status` |
-| `riscv_vector_sum_s8` | 全连接 | `riscv_ennl_status` |
-| `riscv_vector_sum_s8_s64` | 全连接 | `riscv_ennl_status` |
+| `riscv_transpose_conv_s8` | Transpose Conv | `riscv_ennl_status` |
+| `riscv_transpose_conv_s8_get_buffer_size` | Transpose Conv | `int32_t` |
+| `riscv_transpose_conv_s8_get_buffer_size_dsp` | Transpose Conv | `int32_t` |
+| `riscv_transpose_conv_s8_get_reverse_conv_buffer_size` | Transpose Conv | `int32_t` |
+| `riscv_transpose_conv_wrapper_s8` | Transpose Conv | `riscv_ennl_status` |
+| `riscv_transpose_s8` | Transpose | `riscv_ennl_status` |
+| `riscv_vector_sum_s8` | Fully Connected | `riscv_ennl_status` |
+| `riscv_vector_sum_s8_s64` | Fully Connected | `riscv_ennl_status` |
