@@ -408,4 +408,4 @@ One section per operator. Each case occupies a separate row with DSP and No-DSP 
 - Average speedup of accelerated cases: **1.72x**
 - Max speedup: `relu6_s8_typical` **5.32x**
 - Worst regression: `concatenation_s8_w_tail` **0.88x**
-- End-to-end (`ds_cnn_s_s8_inference`）：**2.21x**
+- End-to-end (`ds_cnn_s_s8_inference`): **2.21x**

@@ -409,7 +409,7 @@ One section per operator. Each case occupies a separate row with DSP and No-DSP 
 - Average speedup of accelerated cases: **1.74x**
 - Max speedup: `relu6_s8_typical` **5.32x**
 - Min speedup: `svdf_state_s16_s8_svdf_1` **0.93x**
-- End-to-end (`ds_cnn_s_s8_inference`）：**2.22x**
+- End-to-end (`ds_cnn_s_s8_inference`): **2.22x**
 
 ---
 

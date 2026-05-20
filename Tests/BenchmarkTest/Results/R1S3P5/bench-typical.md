@@ -317,4 +317,4 @@ One section per operator, showing only the operator's `_typical` case. DSP and N
 - Non-accelerated (≤1.0x): **5**
 - Average speedup of accelerated cases: **2.17x**
 - Max speedup: `relu6_s8_typical` **5.32x**
-- End-to-end (`ds_cnn_s_s8_inference`）：**2.22x**
+- End-to-end (`ds_cnn_s_s8_inference`): **2.22x**
