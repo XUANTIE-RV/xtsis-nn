@@ -4,7 +4,7 @@
 
 ## 1. 项目概述
 
-ennl 是 ARM CMSIS-NN 高效神经网络内核库的 RISC-V 移植版本，针对支持 P 扩展 (zpn v0.9.4) DSP 指令集的 RISC-V 处理器进行了优化。已在玄铁 e907 内核上验证通过。
+ennl（Embedded Neural Network Library）是 ARM CMSIS-NN 高效神经网络内核库的 RISC-V 移植版本，针对支持 P 扩展 (zpn v0.9.4) DSP 指令集的 RISC-V 处理器进行了优化。已在玄铁 e907 内核上验证通过。
 
 该库遵循 TensorFlow Lite for Microcontrollers 的 [int8](https://www.tensorflow.org/lite/performance/quantization_spec) 和 int16 量化规范，可直接用作 TFLite Micro 推理引擎的算子后端。
 
