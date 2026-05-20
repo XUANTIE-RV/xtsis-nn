@@ -6,8 +6,8 @@ P extension (zpn v0.9.4) DSP instructions. Verified on Xuantie e907 core.
 
 ## Documentation
 
-- [Architecture](docs/architecture.md) — 架构设计、模块组织、DSP 优化策略、构建系统与测试框架
-- [API Reference](docs/api_reference.md) — 完整的公共类型定义与函数接口说明
+- [Architecture](docs/architecture.md) — Architecture, module organization, DSP optimization strategy, build system, and test framework
+- [API Reference](docs/api_reference.md) — Complete public type definitions and function API reference
 
 ## Supported Framework
 
