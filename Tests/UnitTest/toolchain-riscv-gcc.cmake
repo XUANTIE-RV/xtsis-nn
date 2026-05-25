@@ -1,0 +1,1 @@
+../BenchmarkTest/toolchain-riscv-gcc.cmake
