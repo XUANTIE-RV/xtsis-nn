@@ -415,7 +415,7 @@ riscv_ennl_status riscv_depthwise_conv_s4_opt(const ennl_context *ctx,
                         sum_4 = *bias++;
                     }
 
-                    uint16_t col_count = num_cols;
+                    uint16_t col_count = num_cols / 2;
                     int16_t *col_pos = col_buffer_start + col_shift;
                     const int8_t *row_pos = kernel + row_shift;
 
@@ -430,6 +430,43 @@ riscv_ennl_status riscv_depthwise_conv_s4_opt(const ennl_context *ctx,
                         ker11 = row_pos[1];
                         ker0 = (int8_t)(ker00 << 4) >> 4;
                         ker1 = ker00 >> 4;
+                        ker2 = (int8_t)(ker11 << 4) >> 4;
+                        ker3 = ker11 >> 4;
+
+                        sum += ker0 * col_pos[0];
+                        sum_2 += ker1 * col_pos[1];
+                        sum_3 += ker2 * col_pos[2];
+                        sum_4 += ker3 * col_pos[3];
+
+                        ker11 = row_pos[1 + (input_ch >> 1)];
+                        ker0 = row_pos[0 + (input_ch >> 1)] >> 4;
+                        ker1 = (int8_t)(ker11 << 4) >> 4;
+                        ker2 = ker11 >> 4;
+                        ker3 = (int8_t)(row_pos[2 + (input_ch >> 1)] << 4) >> 4;
+
+                        sum += ker0 * col_pos[0 + input_ch];
+                        sum_2 += ker1 * col_pos[1 + input_ch];
+                        sum_3 += ker2 * col_pos[2 + input_ch];
+                        sum_4 += ker3 * col_pos[3 + input_ch];
+
+                        row_pos += (input_ch);
+                        col_pos += input_ch << 1;
+
+                        col_count--;
+                    }
+
+                    col_count = num_cols & 0x1;
+
+                    while (col_count)
+                    {
+                        int8_t ker0, ker1, ker2, ker3, ker00, ker11;
+
+                        ker00 = row_pos[0];
+                        ker11 = row_pos[1];
+
+                        ker0 = (int8_t)(ker00 << 4) >> 4;
+                        ker1 = ker00 >> 4;
+
                         ker2 = (int8_t)(ker11 << 4) >> 4;
                         ker3 = ker11 >> 4;
 

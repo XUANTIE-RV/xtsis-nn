@@ -41,6 +41,7 @@ static void copy_row_offset_column_with_padding_s16(const int16_t *src,
     }
 }
 
+#if defined(RISCV_MATH_DSP)
 static void copy_row_offset_column_unordered_s16(const int16_t *src,
                                                  int32_t num_col_a,
                                                  int32_t aligned_num_col_a,
@@ -67,6 +68,7 @@ static void copy_row_offset_column_unordered_s16(const int16_t *src,
         dst[dst_idx] = 0;
     }
 }
+#endif
 
 static int8_t reference_row_offset_value(int32_t sum,
                                          int32_t out_mult,
@@ -149,8 +151,13 @@ void mat_mult_kernel_row_offset_stride_riscv(void)
 
     copy_row_offset_column_with_padding_s16(ordered_col_0, 5, 8, reference_input_b);
     copy_row_offset_column_with_padding_s16(ordered_col_1, 5, 8, reference_input_b + 8);
+#if defined(RISCV_MATH_DSP)
     copy_row_offset_column_unordered_s16(ordered_col_0, 5, 8, kernel_input_b);
     copy_row_offset_column_unordered_s16(ordered_col_1, 5, 8, kernel_input_b + 8);
+#else
+    copy_row_offset_column_with_padding_s16(ordered_col_0, 5, 8, kernel_input_b);
+    copy_row_offset_column_with_padding_s16(ordered_col_1, 5, 8, kernel_input_b + 8);
+#endif
 
     reference_mat_mult_kernel_row_offset_s8_s16(
         input_a, reference_input_b, 3, out_shift, out_mult, 3, -64, 63, 5, 8, output_bias, 5, expected);
@@ -182,8 +189,13 @@ void mat_mult_kernel_row_offset_no_bias_riscv(void)
 
     copy_row_offset_column_with_padding_s16(ordered_col_0, 4, 4, reference_input_b);
     copy_row_offset_column_with_padding_s16(ordered_col_1, 4, 4, reference_input_b + 4);
+#if defined(RISCV_MATH_DSP)
     copy_row_offset_column_unordered_s16(ordered_col_0, 4, 4, kernel_input_b);
     copy_row_offset_column_unordered_s16(ordered_col_1, 4, 4, kernel_input_b + 4);
+#else
+    copy_row_offset_column_with_padding_s16(ordered_col_0, 4, 4, kernel_input_b);
+    copy_row_offset_column_with_padding_s16(ordered_col_1, 4, 4, kernel_input_b + 4);
+#endif
 
     reference_mat_mult_kernel_row_offset_s8_s16(
         input_a, reference_input_b, 2, out_shift, out_mult, 0, -128, 127, 4, 4, NULL, 4, expected);
