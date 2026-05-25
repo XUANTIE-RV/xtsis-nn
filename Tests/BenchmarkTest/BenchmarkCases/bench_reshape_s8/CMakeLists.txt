@@ -1,0 +1,2 @@
+add_ennl_benchmark_executable(bench_reshape_s8)
+target_sources(bench_reshape_s8 PRIVATE bench_reshape_s8.c)
