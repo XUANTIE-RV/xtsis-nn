@@ -17,9 +17,9 @@
 # limitations under the License.
 #
 
-SET(ROOT ${ENNL_PATH})
+SET(ROOT ${XTSIS_NN_PATH})
 
-# Select which parts of the ennl must be compiled.
+# Select which parts of the xtsis-nn must be compiled.
 # There are some dependencies between the parts but they are not tracked
 # by this cmake. So, enabling some functions may require to enable some
 # other ones.

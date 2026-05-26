@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_math_types.h
  * Description:  Compiler include and basic types
  *
@@ -42,7 +42,7 @@ extern "C" {
 
 /**
  *
- * @brief Translate architecture feature flags to ennl defines
+ * @brief Translate architecture feature flags to xtsis-nn defines
  *
  */
 

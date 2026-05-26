@@ -1,8 +1,8 @@
-# ennl Architecture Documentation
+# xtsis-nn Architecture Documentation
 
 ## 1. Project Overview
 
-ennl (Embedded Neural Network Library) is a RISC-V port of the ARM CMSIS-NN efficient neural network kernel library, optimized for RISC-V processors with P extension (zpn v0.9.4) DSP instructions. Verified on the Xuantie e907 core.
+xtsis-nn (xtsis nn library) is a RISC-V port of the ARM CMSIS-NN efficient neural network kernel library, optimized for RISC-V processors with P extension (zpn v0.9.4) DSP instructions. Verified on the Xuantie e907 core.
 
 The library follows the [int8](https://www.tensorflow.org/lite/performance/quantization_spec) and int16 quantization specifications of TensorFlow Lite for Microcontrollers, and can be used directly as the operator backend of the TFLite Micro inference engine.
 
@@ -28,8 +28,8 @@ The library follows the [int8](https://www.tensorflow.org/lite/performance/quant
 ## 2. Directory Structure
 
 ```
-ennl/
-├── CMakeLists.txt              # Top-level CMake configuration, produces libennl.a
+xtsis-nn/
+├── CMakeLists.txt              # Top-level CMake configuration, produces libxtsis-nn.a
 ├── README.md                   # Project description and usage guide
 ├── LICENSE                     # Apache 2.0 license
 ├── .clang-format               # Code formatting rules
@@ -156,7 +156,7 @@ The build system is based on CMake 3.15+, with a layered modular design:
 
 ```
 CMakeLists.txt (top-level)
-├── Defines the ennl static library target
+├── Defines the xtsis-nn static library target
 ├── Sets the compiler optimization level (-Ofast)
 ├── Exports Include/ as the public header path
 └── Source/CMakeLists.txt (module layer)
@@ -199,7 +199,7 @@ cmake -S . -B build \
 
 | Artifact | Description |
 |------|------|
-| `libennl.a` | Static library, linked into RTOS or bare-metal projects |
+| `libxtsis-nn.a` | Static library, linked into RTOS or bare-metal projects |
 | `Include/` | Public header directory, exported via `target_include_directories(... PUBLIC)` |
 
 ### 4.4 Typical Build Commands
@@ -349,7 +349,7 @@ To reduce memory footprint, im2col uses a **block strategy** — only a few colu
 
 ### 7.1 Zero Dynamic Allocation
 
-The library performs **no dynamic memory allocation** (`malloc`/`free`). All scratch buffers are pre-allocated by the caller and passed in via `ennl_context`:
+The library performs **no dynamic memory allocation** (`malloc`/`free`). All scratch buffers are pre-allocated by the caller and passed in via `xtsis-nn_context`:
 
 ```c
 // 1. Query the required buffer size
@@ -359,7 +359,7 @@ int32_t buf_size = riscv_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
 uint8_t buf[buf_size];  // stack-allocated or statically allocated
 
 // 3. Pass the context in
-ennl_context ctx = { .buf = buf, .size = buf_size };
+xtsis-nn_context ctx = { .buf = buf, .size = buf_size };
 riscv_convolve_s8(&ctx, &conv_params, ...);
 ```
 
@@ -464,7 +464,7 @@ Support functions use the `riscv_nn_` prefix:
 
 ### 10.1 Operator Mapping
 
-| TFLite operator | ennl function (wrapper recommended) |
+| TFLite operator | xtsis-nn function (wrapper recommended) |
 |------------|--------------------------------|
 | CONV_2D | `riscv_convolve_wrapper_s8()` / `_s4()` / `_s16()` |
 | DEPTHWISE_CONV_2D | `riscv_depthwise_conv_wrapper_s8()` / `_s4()` / `_s16()` |

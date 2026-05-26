@@ -19,4 +19,4 @@
 
 file(GLOB SRC_S8 "./*_s8.c")
 file(GLOB SRC_S16 "./*_s16.c")
-target_sources(ennl PRIVATE ${SRC_S8} ${SRC_S16})
+target_sources(xtsis-nn PRIVATE ${SRC_S8} ${SRC_S16})

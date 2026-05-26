@@ -18,4 +18,4 @@
 #
 
 file(GLOB SRC "./*_s8*.c")
-target_sources(ennl PRIVATE ${SRC})
+target_sources(xtsis-nn PRIVATE ${SRC})

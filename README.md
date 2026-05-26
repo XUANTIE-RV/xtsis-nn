@@ -1,6 +1,6 @@
-# ennl
+# xtsis-nn
 
-**ennl** (Embedded Neural Network Library) is a RISC-V port of the ARM CMSIS-NN
+**xtsis-nn** (xtsis nn library) is a RISC-V port of the ARM CMSIS-NN
 efficient neural network kernel library, optimized for RISC-V processors with
 P extension (zpn v0.9.4) DSP instructions. Verified on Xuantie e907 core.
 
@@ -73,7 +73,7 @@ cmake -S . -B build \
 cmake --build build
 ```
 
-The output `libennl.a` can be linked into your RTOS project.
+The output `libxtsis-nn.a` can be linked into your RTOS project.
 
 ## Testing
 
@@ -85,7 +85,7 @@ The output `libennl.a` can be linked into your RTOS project.
 > avoids the need for linker scripts, startup code, and UART drivers, making it easy
 > to verify operator correctness in any development environment. The test binaries are
 > not RTOS-style bare-metal ELFs — they behave like Linux executables solely for the
-> purpose of functional verification. The ennl library itself has no OS dependency
+> purpose of functional verification. The xtsis-nn library itself has no OS dependency
 > and can be linked into any RTOS or bare-metal project.
 ### Additional Prerequisites for Testing
 
@@ -98,8 +98,8 @@ The output `libennl.a` can be linked into your RTOS project.
 ```sh
 # 1. Configure
 cmake -S Tests/UnitTest -B build-test \
-  -DBUILD_ENNL_UNIT=ON \
-  -DENNL_PATH=$(pwd) \
+  -DBUILD_XTSIS-NN_UNIT=ON \
+  -DXTSIS-NN_PATH=$(pwd) \
   -DCMAKE_SYSTEM_NAME=Generic \
   -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
   -DCMAKE_C_COMPILER=riscv64-unknown-elf-gcc \
@@ -112,7 +112,7 @@ cmake -S Tests/UnitTest -B build-test \
 
 ```sh
 # 2. Build all tests
-cmake --build build-test --target ennl_unit_tests
+cmake --build build-test --target xtsis-nn_unit_tests
 ```
 
 ```sh
