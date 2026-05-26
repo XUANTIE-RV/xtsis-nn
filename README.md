@@ -1,8 +1,6 @@
 # xtsis-nn
 
-**xtsis-nn** (xtsis nn library) is a RISC-V port of the ARM CMSIS-NN
-efficient neural network kernel library, optimized for RISC-V processors with
-P extension (zpn v0.9.4) DSP instructions. Verified on Xuantie e907 core.
+**xtsis-nn** software library is a collection of efficient neural network kernels developed to maximize the performance and minimize the memory footprint of neural networks on XuanTie processors.
 
 ## Documentation
 
@@ -98,8 +96,8 @@ The output `libxtsis-nn.a` can be linked into your RTOS project.
 ```sh
 # 1. Configure
 cmake -S Tests/UnitTest -B build-test \
-  -DBUILD_XTSIS-NN_UNIT=ON \
-  -DXTSIS-NN_PATH=$(pwd) \
+  -DBUILD_XTSIS_NN_UNIT=ON \
+  -DXTSIS_NN_PATH=$(pwd) \
   -DCMAKE_SYSTEM_NAME=Generic \
   -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
   -DCMAKE_C_COMPILER=riscv64-unknown-elf-gcc \
@@ -112,7 +110,7 @@ cmake -S Tests/UnitTest -B build-test \
 
 ```sh
 # 2. Build all tests
-cmake --build build-test --target xtsis-nn_unit_tests
+cmake --build build-test --target xtsis_nn_unit_tests
 ```
 
 ```sh

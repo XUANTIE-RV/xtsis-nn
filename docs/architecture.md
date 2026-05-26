@@ -349,7 +349,7 @@ To reduce memory footprint, im2col uses a **block strategy** — only a few colu
 
 ### 7.1 Zero Dynamic Allocation
 
-The library performs **no dynamic memory allocation** (`malloc`/`free`). All scratch buffers are pre-allocated by the caller and passed in via `xtsis-nn_context`:
+The library performs **no dynamic memory allocation** (`malloc`/`free`). All scratch buffers are pre-allocated by the caller and passed in via `xtsis_nn_context`:
 
 ```c
 // 1. Query the required buffer size
@@ -359,7 +359,7 @@ int32_t buf_size = riscv_convolve_s8_get_buffer_size(&input_dims, &filter_dims);
 uint8_t buf[buf_size];  // stack-allocated or statically allocated
 
 // 3. Pass the context in
-xtsis-nn_context ctx = { .buf = buf, .size = buf_size };
+xtsis_nn_context ctx = { .buf = buf, .size = buf_size };
 riscv_convolve_s8(&ctx, &conv_params, ...);
 ```
 
