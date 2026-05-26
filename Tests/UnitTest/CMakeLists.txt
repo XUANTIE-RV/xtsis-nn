@@ -39,7 +39,7 @@ platform dependencies need to be provided externally." OFF)
 # ---- RTOS/Baremetal build option ----
 option(BUILD_RTOS "Build for RTOS/baremetal target (e.g., FPGA)" OFF)
 
-set(PLATFORM_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../BenchmarkTest/Platform/R1S3P5" CACHE PATH
+set(PLATFORM_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Platform/R1S3P5" CACHE PATH
     "Platform support directory (contains startup.S, linker.ld, retarget.c)")
 
 set(BENCH_UART_BASE "0x40015000" CACHE STRING
@@ -120,11 +120,8 @@ add_subdirectory(TestCases/test_riscv_depthwise_conv_s4)
 add_subdirectory(TestCases/test_riscv_depthwise_conv_s4_opt)
 add_subdirectory(TestCases/test_riscv_depthwise_conv_s8)
 add_subdirectory(TestCases/test_riscv_depthwise_conv_s8_opt)
-if(NOT BUILD_RTOS)
-    # These tests exceed R1S3P5 SRAM capacity (192KB ISRAM / 768KB DSRAM).
-    add_subdirectory(TestCases/test_riscv_ds_cnn_l_s8)
-    add_subdirectory(TestCases/test_riscv_batch_matmul_s16)
-endif()
+add_subdirectory(TestCases/test_riscv_batch_matmul_s16)
+add_subdirectory(TestCases/test_riscv_ds_cnn_l_s8)
 add_subdirectory(TestCases/test_riscv_ds_cnn_s_s8)
 add_subdirectory(TestCases/test_riscv_concatenation_s8_x)
 add_subdirectory(TestCases/test_riscv_concatenation_s8_y)

@@ -27,7 +27,7 @@ XTSIS_NN_PATH="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 GDB_TARGET="${GDB_TARGET:-}"
 CROSS_COMPILE="${CROSS_COMPILE:-riscv64-unknown-elf-}"
 GDB="${GDB:-${CROSS_COMPILE}gdb}"
-PLATFORM="${PLATFORM:-${SCRIPT_DIR}/../BenchmarkTest/Platform/R1S3P5}"
+PLATFORM="${PLATFORM:-${SCRIPT_DIR}/Platform/R1S3P5}"
 UART="${UART:-0x40015000}"
 UART_DIVISOR=""
 WAIT_SEC=7
@@ -75,7 +75,7 @@ Common options:
 
 Advanced options:
   --gdb=PATH            GDB binary path (default: ${CROSS_COMPILE}gdb)
-  --platform=DIR        Platform directory (default: ../BenchmarkTest/Platform/R1S3P5)
+  --platform=DIR        Platform directory (default: Platform/R1S3P5)
   --uart=ADDR           UART base address (default: 0x40015000, smartl)
   --divisor=N           UART baud divisor override (default 11, see retarget.c)
   --help, -h            Show this help
