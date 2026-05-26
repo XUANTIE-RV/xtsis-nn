@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_softmax_s8.c
  * Description:  S8 softmax function
  *

@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_concatenation_s8_w.c
  * Description:  s8 version of concatenation along the W axis
  *

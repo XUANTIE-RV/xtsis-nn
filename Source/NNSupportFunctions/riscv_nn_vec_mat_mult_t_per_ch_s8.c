@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_vec_mat_mult_t_per_ch_s8.c
  * Description:  s8 vector by matrix (transposed) multiplication
  *
@@ -56,7 +56,7 @@
 #if defined(RISCV_MATH_DSP)
     #pragma GCC optimize("unroll-loops")
 #endif
-riscv_ennl_status riscv_nn_vec_mat_mult_t_per_ch_s8(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_vec_mat_mult_t_per_ch_s8(const int8_t *lhs,
                                                     const int8_t *rhs,
                                                     const int32_t *kernel_sum,
                                                     const int32_t *bias,
@@ -524,7 +524,7 @@ riscv_ennl_status riscv_nn_vec_mat_mult_t_per_ch_s8(const int8_t *lhs,
         }
 #endif
     }
-    return RISCV_ENNL_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

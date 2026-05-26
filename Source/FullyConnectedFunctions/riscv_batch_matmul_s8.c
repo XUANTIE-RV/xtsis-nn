@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_batch_matmul_s8.c
  * Description:  Batch matrix multiplication. Does not perform transposes, see header file for details.
  *
@@ -44,14 +44,14 @@
  * s8 batchmatrix multiplication
  * Refer to header file for details.
  */
-riscv_ennl_status riscv_batch_matmul_s8(const ennl_context *ctx,
-                                        const ennl_bmm_params *bmm_params,
-                                        const ennl_per_tensor_quant_params *quant_params,
-                                        const ennl_dims *input_lhs_dims,
+riscv_xtsis_nn_status riscv_batch_matmul_s8(const xtsis_nn_context *ctx,
+                                        const xtsis_nn_bmm_params *bmm_params,
+                                        const xtsis_nn_per_tensor_quant_params *quant_params,
+                                        const xtsis_nn_dims *input_lhs_dims,
                                         const int8_t *input_lhs,
-                                        const ennl_dims *input_rhs_dims,
+                                        const xtsis_nn_dims *input_rhs_dims,
                                         const int8_t *input_rhs,
-                                        const ennl_dims *output_dims,
+                                        const xtsis_nn_dims *output_dims,
                                         int8_t *output)
 {
     (void)ctx;
@@ -102,7 +102,7 @@ riscv_ennl_status riscv_batch_matmul_s8(const ennl_context *ctx,
         input_rhs += outer_rhs_diff;
     }
 
-    return RISCV_ENNL_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

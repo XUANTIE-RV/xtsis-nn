@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_convolve_1_x_n_s4.c
  * Description:  s4 version of 1xN convolution using symmetric quantization.
  *
@@ -47,25 +47,25 @@
  *
  */
 
-riscv_ennl_status riscv_convolve_1_x_n_s4(const ennl_context *ctx,
-                                          const ennl_conv_params *conv_params,
-                                          const ennl_per_channel_quant_params *quant_params,
-                                          const ennl_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_1_x_n_s4(const xtsis_nn_context *ctx,
+                                          const xtsis_nn_conv_params *conv_params,
+                                          const xtsis_nn_per_channel_quant_params *quant_params,
+                                          const xtsis_nn_dims *input_dims,
                                           const int8_t *input_data,
-                                          const ennl_dims *filter_dims,
+                                          const xtsis_nn_dims *filter_dims,
                                           const int8_t *filter_data,
-                                          const ennl_dims *bias_dims,
+                                          const xtsis_nn_dims *bias_dims,
                                           const int32_t *bias_data,
-                                          const ennl_dims *output_dims,
+                                          const xtsis_nn_dims *output_dims,
                                           int8_t *output_data)
 {
-    riscv_ennl_status status = RISCV_ENNL_SUCCESS;
+    riscv_xtsis_nn_status status = RISCV_XTSIS_NN_SUCCESS;
     int32_t buffer_size = riscv_convolve_1_x_n_s4_get_buffer_size(conv_params, input_dims, filter_dims, output_dims);
     /* The wrapper API is the ultimate reference for argument check */
     if ((input_dims->h != 1) || conv_params->dilation.w != 1 || (buffer_size != 0 && ctx->buf == NULL) ||
         conv_params->stride.w == 0 || (conv_params->stride.w * input_dims->c % 4 != 0))
     {
-        status = RISCV_ENNL_ARG_ERROR;
+        status = RISCV_XTSIS_NN_ARG_ERROR;
         goto out;
     }
 

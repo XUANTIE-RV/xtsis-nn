@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_softmax_s16.c
  * Description:  S16 softmax function
  *
@@ -37,12 +37,12 @@
  * @{
  */
 
-riscv_ennl_status riscv_softmax_s16(const int16_t *input,
+riscv_xtsis_nn_status riscv_softmax_s16(const int16_t *input,
                                     const int32_t num_rows,
                                     const int32_t row_size,
                                     const int32_t mult,
                                     const int32_t shift,
-                                    const ennl_softmax_lut_s16 *softmax_params,
+                                    const xtsis_nn_softmax_lut_s16 *softmax_params,
                                     int16_t *output)
 {
     int32_t col = 0;
@@ -50,7 +50,7 @@ riscv_ennl_status riscv_softmax_s16(const int16_t *input,
 
     if (softmax_params->exp_lut == NULL || softmax_params->one_by_one_lut == NULL)
     {
-        return RISCV_ENNL_ARG_ERROR;
+        return RISCV_XTSIS_NN_ARG_ERROR;
     }
 
     for (row_idx = 0; row_idx < num_rows; ++row_idx)
@@ -115,7 +115,7 @@ riscv_ennl_status riscv_softmax_s16(const int16_t *input,
         input += row_size;
     }
 
-    return RISCV_ENNL_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

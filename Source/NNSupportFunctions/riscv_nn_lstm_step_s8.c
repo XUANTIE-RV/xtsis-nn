@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_lstm_step_s8.c
  * Description:  Update LSTM function for a single iteration step.
  *
@@ -43,11 +43,11 @@
  * Calculate the output state tensor of an LSTM step, s8 input/output/weights and s16 internal buffers version.
  * Refer to header file for details.
  */
-riscv_ennl_status riscv_nn_lstm_step_s8(const int8_t *data_in,
+riscv_xtsis_nn_status riscv_nn_lstm_step_s8(const int8_t *data_in,
                                         const int8_t *hidden_in,
                                         int8_t *hidden_out,
-                                        const ennl_lstm_params *params,
-                                        ennl_lstm_context *buffers,
+                                        const xtsis_nn_lstm_params *params,
+                                        xtsis_nn_lstm_context *buffers,
                                         const int32_t batch_offset)
 {
     int16_t *forget_gate = buffers->temp1;
@@ -107,7 +107,7 @@ riscv_ennl_status riscv_nn_lstm_step_s8(const int8_t *data_in,
                                params->batch_size,
                                batch_offset);
 
-    return RISCV_ENNL_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 /**
  * @} end of supportLSTM group

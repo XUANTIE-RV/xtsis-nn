@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_svdf_get_buffer_sizes_s8.c
  * Description:  Collection of get buffer size functions for svdf s8 layer function.
  *
@@ -40,13 +40,13 @@
  * @{
  */
 
-int32_t riscv_svdf_s8_get_buffer_size_dsp(const ennl_dims *weights_feature_dims)
+int32_t riscv_svdf_s8_get_buffer_size_dsp(const xtsis_nn_dims *weights_feature_dims)
 {
     (void)weights_feature_dims;
     return 0;
 }
 
-int32_t riscv_svdf_s8_get_buffer_size(const ennl_dims *weights_feature_dims)
+int32_t riscv_svdf_s8_get_buffer_size(const xtsis_nn_dims *weights_feature_dims)
 {
     return riscv_svdf_s8_get_buffer_size_dsp(weights_feature_dims);
 }

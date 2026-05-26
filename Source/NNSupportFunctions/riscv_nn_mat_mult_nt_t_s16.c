@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_mat_mult_nt_t_s16.c
  * Description:  Matrix multiplication support function with the right-hand-side (rhs) matrix transposed
  *
@@ -46,9 +46,9 @@
  * Refer header file for details.
  *
  */
-riscv_ennl_status riscv_nn_mat_mult_nt_t_s16(const int16_t *lhs,
+riscv_xtsis_nn_status riscv_nn_mat_mult_nt_t_s16(const int16_t *lhs,
                                              const int8_t *rhs,
-                                             const ennl_bias_data *bias_data,
+                                             const xtsis_nn_bias_data *bias_data,
                                              int16_t *dst,
                                              const int32_t *dst_multipliers,
                                              const int32_t *dst_shifts,
@@ -71,8 +71,8 @@ riscv_ennl_status riscv_nn_mat_mult_nt_t_s16(const int16_t *lhs,
     (void)rhs_rows;
     (void)rhs_cols;
 
-    return RISCV_ENNL_NO_IMPL_ERROR;
-    return RISCV_ENNL_SUCCESS;
+    return RISCV_XTSIS_NN_NO_IMPL_ERROR;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

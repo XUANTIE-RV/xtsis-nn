@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_depthwise_conv_s16.c
  * Description:  s16 version of depthwise convolution.
  *
@@ -239,16 +239,16 @@ static void depthwise_conv_s16_generic_s16(const int16_t *input,
  *  Refer header file for details.
  *
  */
-riscv_ennl_status riscv_depthwise_conv_s16(const ennl_context *ctx,
-                                           const ennl_dw_conv_params *dw_conv_params,
-                                           const ennl_per_channel_quant_params *quant_params,
-                                           const ennl_dims *input_dims,
+riscv_xtsis_nn_status riscv_depthwise_conv_s16(const xtsis_nn_context *ctx,
+                                           const xtsis_nn_dw_conv_params *dw_conv_params,
+                                           const xtsis_nn_per_channel_quant_params *quant_params,
+                                           const xtsis_nn_dims *input_dims,
                                            const int16_t *input,
-                                           const ennl_dims *filter_dims,
+                                           const xtsis_nn_dims *filter_dims,
                                            const int8_t *kernel,
-                                           const ennl_dims *bias_dims,
+                                           const xtsis_nn_dims *bias_dims,
                                            const int64_t *bias,
-                                           const ennl_dims *output_dims,
+                                           const xtsis_nn_dims *output_dims,
                                            int16_t *output)
 {
     const uint16_t dilation_x = dw_conv_params->dilation.w;
@@ -517,7 +517,7 @@ riscv_ennl_status riscv_depthwise_conv_s16(const ennl_context *ctx,
             input += input_x * input_y * input_ch;
         }
 
-        return RISCV_ENNL_SUCCESS;
+        return RISCV_XTSIS_NN_SUCCESS;
     }
 #else
     (void)ctx;
@@ -548,7 +548,7 @@ riscv_ennl_status riscv_depthwise_conv_s16(const ennl_context *ctx,
                                    dilation_y);
 
     /* Return to application */
-    return RISCV_ENNL_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

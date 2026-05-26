@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_max_pool_s16.c
  * Description:  Pooling function implementations
  *
@@ -133,12 +133,12 @@ static void clamp_output(int16_t *source, int32_t length, const int16_t act_min,
  *
  */
 
-riscv_ennl_status riscv_max_pool_s16(const ennl_context *ctx,
-                                     const ennl_pool_params *pool_params,
-                                     const ennl_dims *input_dims,
+riscv_xtsis_nn_status riscv_max_pool_s16(const xtsis_nn_context *ctx,
+                                     const xtsis_nn_pool_params *pool_params,
+                                     const xtsis_nn_dims *input_dims,
                                      const int16_t *src,
-                                     const ennl_dims *filter_dims,
-                                     const ennl_dims *output_dims,
+                                     const xtsis_nn_dims *filter_dims,
+                                     const xtsis_nn_dims *output_dims,
                                      int16_t *dst)
 {
     (void)ctx;
@@ -160,7 +160,7 @@ riscv_ennl_status riscv_max_pool_s16(const ennl_context *ctx,
 
     if (batch_cnt < 1)
     {
-        return RISCV_ENNL_ARG_ERROR;
+        return RISCV_XTSIS_NN_ARG_ERROR;
     }
 
     while (batch_cnt)
@@ -210,7 +210,7 @@ riscv_ennl_status riscv_max_pool_s16(const ennl_context *ctx,
         batch_cnt--;
     }
 
-    return RISCV_ENNL_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

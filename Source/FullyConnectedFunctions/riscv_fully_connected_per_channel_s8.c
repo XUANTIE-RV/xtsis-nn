@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_fully_connected_per_channel_s8.c
  * Description:  Fully connected function compatible with TF Lite.
  *
@@ -47,16 +47,16 @@
  * Refer header file for details.
  *
  */
-riscv_ennl_status riscv_fully_connected_per_channel_s8(const ennl_context *ctx,
-                                                       const ennl_fc_params *fc_params,
-                                                       const ennl_per_channel_quant_params *quant_params,
-                                                       const ennl_dims *input_dims,
+riscv_xtsis_nn_status riscv_fully_connected_per_channel_s8(const xtsis_nn_context *ctx,
+                                                       const xtsis_nn_fc_params *fc_params,
+                                                       const xtsis_nn_per_channel_quant_params *quant_params,
+                                                       const xtsis_nn_dims *input_dims,
                                                        const int8_t *input_data,
-                                                       const ennl_dims *filter_dims,
+                                                       const xtsis_nn_dims *filter_dims,
                                                        const int8_t *kernel,
-                                                       const ennl_dims *bias_dims,
+                                                       const xtsis_nn_dims *bias_dims,
                                                        const int32_t *bias_data,
-                                                       const ennl_dims *output_dims,
+                                                       const xtsis_nn_dims *output_dims,
                                                        int8_t *output_data)
 {
     (void)bias_dims;
@@ -89,7 +89,7 @@ riscv_ennl_status riscv_fully_connected_per_channel_s8(const ennl_context *ctx,
         output_data += output_dims->c;
         batch_cnt--;
     }
-    return (RISCV_ENNL_SUCCESS);
+    return (RISCV_XTSIS_NN_SUCCESS);
 }
 
 /**

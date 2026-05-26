@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_elementwise_mul_s16_s8.c
  * Description:  Elementwise multiplication of 16 bit input with 8 bit output
  *
@@ -46,7 +46,7 @@
  * Refer header file for details.
  *
  */
-riscv_ennl_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
+riscv_xtsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
                                                const int16_t *input_2_vect,
                                                int8_t *output,
                                                const int32_t out_offset,
@@ -95,7 +95,7 @@ riscv_ennl_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
 
         output += (batch_offset - 1) * block_size;
     }
-    return RISCV_ENNL_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 /**
  * @} end of BasicMath group

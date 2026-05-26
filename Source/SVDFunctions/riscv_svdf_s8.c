@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_svdf_s8.c
  * Description:  S8 basic SVDF layer function
  *
@@ -48,23 +48,23 @@
  *
  */
 
-riscv_ennl_status riscv_svdf_s8(const ennl_context *ctx,
-                                const ennl_context *input_ctx,
-                                const ennl_context *output_ctx,
-                                const ennl_svdf_params *svdf_params,
-                                const ennl_per_tensor_quant_params *input_quant_params,
-                                const ennl_per_tensor_quant_params *output_quant_params,
-                                const ennl_dims *input_dims,
+riscv_xtsis_nn_status riscv_svdf_s8(const xtsis_nn_context *ctx,
+                                const xtsis_nn_context *input_ctx,
+                                const xtsis_nn_context *output_ctx,
+                                const xtsis_nn_svdf_params *svdf_params,
+                                const xtsis_nn_per_tensor_quant_params *input_quant_params,
+                                const xtsis_nn_per_tensor_quant_params *output_quant_params,
+                                const xtsis_nn_dims *input_dims,
                                 const int8_t *input_data,
-                                const ennl_dims *state_dims,
+                                const xtsis_nn_dims *state_dims,
                                 int8_t *state_data,
-                                const ennl_dims *weights_feature_dims,
+                                const xtsis_nn_dims *weights_feature_dims,
                                 const int8_t *weights_feature_data,
-                                const ennl_dims *weights_time_dims,
+                                const xtsis_nn_dims *weights_time_dims,
                                 const int8_t *weights_time_data,
-                                const ennl_dims *bias_dims,
+                                const xtsis_nn_dims *bias_dims,
                                 const int32_t *bias_data,
-                                const ennl_dims *output_dims,
+                                const xtsis_nn_dims *output_dims,
                                 int8_t *output_data)
 {
     (void)bias_dims;
@@ -92,13 +92,13 @@ riscv_ennl_status riscv_svdf_s8(const ennl_context *ctx,
 
     if (input_ctx->buf == NULL)
     {
-        return RISCV_ENNL_ARG_ERROR;
+        return RISCV_XTSIS_NN_ARG_ERROR;
     }
     int32_t *buffer_a = (int32_t *)input_ctx->buf;
 
     if (output_ctx->buf == NULL)
     {
-        return RISCV_ENNL_ARG_ERROR;
+        return RISCV_XTSIS_NN_ARG_ERROR;
     }
     int32_t *buffer_b = (int32_t *)output_ctx->buf;
 
@@ -117,7 +117,7 @@ riscv_ennl_status riscv_svdf_s8(const ennl_context *ctx,
         int8_t *res_ptr = state_data + (time_batches * i_batch * feature_batches) + (time_batches - 1);
         const int8_t *input = input_data + i_batch * input_height;
 
-        riscv_ennl_status res = riscv_nn_vec_mat_mult_t_s8(input,
+        riscv_xtsis_nn_status res = riscv_nn_vec_mat_mult_t_s8(input,
                                                            weights_feature_data,
                                                            kernel_sum_data,
                                                            NULL,
@@ -133,7 +133,7 @@ riscv_ennl_status riscv_svdf_s8(const ennl_context *ctx,
                                                            time_batches,
                                                            0);
 
-        if (res != RISCV_ENNL_SUCCESS)
+        if (res != RISCV_XTSIS_NN_SUCCESS)
         {
             return res;
         }
@@ -226,7 +226,7 @@ riscv_ennl_status riscv_svdf_s8(const ennl_context *ctx,
             riscv_nn_requantize(buffer_b[i], multiplier_out, shift_2) + zp_out, out_activation_max, out_activation_min);
     }
 
-    return (RISCV_ENNL_SUCCESS);
+    return (RISCV_XTSIS_NN_SUCCESS);
 }
 
 /**

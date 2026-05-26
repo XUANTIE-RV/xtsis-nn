@@ -18,10 +18,10 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_convolve_wrapper_s16.c
  * Description:  s16 convolution layer wrapper function with the main purpose to call the optimal kernel available in
- * ennl to perform the convolution.
+ * xtsis-nn to perform the convolution.
  *
  * $Date:               31 March 2026
  * $Revision:    V.3.0.0
@@ -48,16 +48,16 @@
  *
  */
 
-riscv_ennl_status riscv_convolve_wrapper_s16(const ennl_context *ctx,
-                                             const ennl_conv_params *conv_params,
-                                             const ennl_per_channel_quant_params *quant_params,
-                                             const ennl_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_wrapper_s16(const xtsis_nn_context *ctx,
+                                             const xtsis_nn_conv_params *conv_params,
+                                             const xtsis_nn_per_channel_quant_params *quant_params,
+                                             const xtsis_nn_dims *input_dims,
                                              const int16_t *input_data,
-                                             const ennl_dims *filter_dims,
+                                             const xtsis_nn_dims *filter_dims,
                                              const int8_t *filter_data,
-                                             const ennl_dims *bias_dims,
-                                             const ennl_bias_data *bias_data,
-                                             const ennl_dims *output_dims,
+                                             const xtsis_nn_dims *bias_dims,
+                                             const xtsis_nn_bias_data *bias_data,
+                                             const xtsis_nn_dims *output_dims,
                                              int16_t *output_data)
 {
     return riscv_convolve_s16(ctx,

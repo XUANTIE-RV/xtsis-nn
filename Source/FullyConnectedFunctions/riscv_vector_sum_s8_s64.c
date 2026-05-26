@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_vector_sum_s8_s64.c
  * Description:  Generic function for calculating vector sums
  *
@@ -46,7 +46,7 @@
  * Refer header file for details.
  *
  */
-riscv_ennl_status riscv_vector_sum_s8_s64(int64_t *vector_sum_buf,
+riscv_xtsis_nn_status riscv_vector_sum_s8_s64(int64_t *vector_sum_buf,
                                           const int32_t vector_cols,
                                           const int32_t vector_rows,
                                           const int8_t *vector_data,
@@ -75,7 +75,7 @@ riscv_ennl_status riscv_vector_sum_s8_s64(int64_t *vector_sum_buf,
         }
     }
 
-    return (RISCV_ENNL_SUCCESS);
+    return (RISCV_XTSIS_NN_SUCCESS);
 }
 
 /**

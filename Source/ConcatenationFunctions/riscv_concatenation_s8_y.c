@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_concatenation_s8_y.c
  * Description:  s8 version of concatenation along the Y axis
  *

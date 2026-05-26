@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_vec_mat_mul_result_acc_s16.c
  * Description:  s16 vector by matrix (transposed) multiplication
  *
@@ -46,7 +46,7 @@
  * Refer header file for details.
  *
  */
-riscv_ennl_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
+riscv_xtsis_nn_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
                                                       const int8_t *rhs,
                                                       const int64_t *effective_bias,
                                                       int16_t *dst,
@@ -215,7 +215,7 @@ riscv_ennl_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
         lhs += rhs_cols * batch_offset;
     }
 
-    return RISCV_ENNL_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

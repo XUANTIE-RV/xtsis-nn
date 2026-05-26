@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_mat_mult_nt_t_s8_s32.c
  * Description:  Matrix multiplication support function with the right-hand-side (rhs) matrix transposed
  *
@@ -46,7 +46,7 @@
  * Refer header file for details.
  *
  */
-riscv_ennl_status riscv_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
                                                 const int8_t *rhs,
                                                 int32_t *dst,
                                                 const int32_t lhs_rows,
@@ -323,7 +323,7 @@ riscv_ennl_status riscv_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
         }
     }
 
-    return RISCV_ENNL_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

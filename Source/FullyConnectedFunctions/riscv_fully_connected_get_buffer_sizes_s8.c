@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_fully_connected_get_buffer_sizes_s8.c
  * Description:  Collection of get buffer size functions for fully connected s8 layer function.
  *
@@ -40,13 +40,13 @@
  * @{
  */
 
-int32_t riscv_fully_connected_s8_get_buffer_size_dsp(const ennl_dims *filter_dims)
+int32_t riscv_fully_connected_s8_get_buffer_size_dsp(const xtsis_nn_dims *filter_dims)
 {
     (void)filter_dims;
     return 0;
 }
 
-int32_t riscv_fully_connected_s8_get_buffer_size(const ennl_dims *filter_dims)
+int32_t riscv_fully_connected_s8_get_buffer_size(const xtsis_nn_dims *filter_dims)
 {
     return riscv_fully_connected_s8_get_buffer_size_dsp(filter_dims);
 }

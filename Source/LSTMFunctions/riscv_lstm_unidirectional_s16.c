@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_lstm_unidirectional_s16.c
  * Description:  S16 LSTM function with S16 gate output
  *
@@ -47,10 +47,10 @@
  *
  */
 
-riscv_ennl_status riscv_lstm_unidirectional_s16(const int16_t *input,
+riscv_xtsis_nn_status riscv_lstm_unidirectional_s16(const int16_t *input,
                                                 int16_t *output,
-                                                const ennl_lstm_params *params,
-                                                ennl_lstm_context *buffers)
+                                                const xtsis_nn_lstm_params *params,
+                                                xtsis_nn_lstm_context *buffers)
 {
 
     int16_t *hidden_in = NULL;
@@ -62,8 +62,8 @@ riscv_ennl_status riscv_lstm_unidirectional_s16(const int16_t *input,
         {
             const int16_t *data_in = input + (t * params->batch_size * params->input_size);
             int16_t *hidden_out = output + (t * params->batch_size * params->hidden_size);
-            riscv_ennl_status status = riscv_nn_lstm_step_s16(data_in, hidden_in, hidden_out, params, buffers, 1);
-            if (status != RISCV_ENNL_SUCCESS)
+            riscv_xtsis_nn_status status = riscv_nn_lstm_step_s16(data_in, hidden_in, hidden_out, params, buffers, 1);
+            if (status != RISCV_XTSIS_NN_SUCCESS)
             {
                 return status;
             }
@@ -78,9 +78,9 @@ riscv_ennl_status riscv_lstm_unidirectional_s16(const int16_t *input,
         {
             const int16_t *data_in = input + (t * params->input_size);
             int16_t *hidden_out = output + (t * params->hidden_size);
-            riscv_ennl_status status =
+            riscv_xtsis_nn_status status =
                 riscv_nn_lstm_step_s16(data_in, hidden_in, hidden_out, params, buffers, params->time_steps);
-            if (status != RISCV_ENNL_SUCCESS)
+            if (status != RISCV_XTSIS_NN_SUCCESS)
             {
                 return status;
             }
@@ -88,7 +88,7 @@ riscv_ennl_status riscv_lstm_unidirectional_s16(const int16_t *input,
             hidden_in = &hidden_out[0];
         }
     }
-    return RISCV_ENNL_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

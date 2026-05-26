@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_depthwise_conv_wrapper_s16.c
  * Description:  Wrapper API to select appropriate depthwise conv API based
  *               on dimensions.
@@ -48,19 +48,19 @@
  *  Refer header file for details.
  *
  */
-riscv_ennl_status riscv_depthwise_conv_wrapper_s16(const ennl_context *ctx,
-                                                   const ennl_dw_conv_params *dw_conv_params,
-                                                   const ennl_per_channel_quant_params *quant_params,
-                                                   const ennl_dims *input_dims,
+riscv_xtsis_nn_status riscv_depthwise_conv_wrapper_s16(const xtsis_nn_context *ctx,
+                                                   const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                   const xtsis_nn_per_channel_quant_params *quant_params,
+                                                   const xtsis_nn_dims *input_dims,
                                                    const int16_t *input,
-                                                   const ennl_dims *filter_dims,
+                                                   const xtsis_nn_dims *filter_dims,
                                                    const int8_t *filter,
-                                                   const ennl_dims *bias_dims,
+                                                   const xtsis_nn_dims *bias_dims,
                                                    const int64_t *bias,
-                                                   const ennl_dims *output_dims,
+                                                   const xtsis_nn_dims *output_dims,
                                                    int16_t *output)
 {
-    riscv_ennl_status status = RISCV_ENNL_SUCCESS;
+    riscv_xtsis_nn_status status = RISCV_XTSIS_NN_SUCCESS;
 
     if (USE_FAST_DW_CONV_S16_FUNCTION(dw_conv_params, filter_dims, input_dims))
     {

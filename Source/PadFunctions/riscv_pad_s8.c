@@ -19,7 +19,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_pad_s8.c
  * Description:  Pad a s8 vector
  *
@@ -49,15 +49,15 @@
  *
  */
 
-riscv_ennl_status riscv_pad_s8(const int8_t *input,
+riscv_xtsis_nn_status riscv_pad_s8(const int8_t *input,
                                int8_t *output,
                                const int8_t pad_value,
-                               const ennl_dims *input_size,
-                               const ennl_dims *pre_pad,
-                               const ennl_dims *post_pad)
+                               const xtsis_nn_dims *input_size,
+                               const xtsis_nn_dims *pre_pad,
+                               const xtsis_nn_dims *post_pad)
 {
 
-    const ennl_dims output_size = {pre_pad->n + input_size->n + post_pad->n,
+    const xtsis_nn_dims output_size = {pre_pad->n + input_size->n + post_pad->n,
                                        pre_pad->h + input_size->h + post_pad->h,
                                        pre_pad->w + input_size->w + post_pad->w,
                                        pre_pad->c + input_size->c + post_pad->c};
@@ -110,7 +110,7 @@ riscv_ennl_status riscv_pad_s8(const int8_t *input,
     }
     riscv_memset_s8(output, pad_value, batch_block_size * post_pad->n);
 
-    return RISCV_ENNL_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

@@ -19,7 +19,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_activation_s16.c
  * Description:  Q15 neural network activation function using direct table look-up
  *
@@ -49,7 +49,7 @@
  *
  */
 
-riscv_ennl_status riscv_nn_activation_s16(const int16_t *input,
+riscv_xtsis_nn_status riscv_nn_activation_s16(const int16_t *input,
                                             int16_t *output,
                                             const int32_t size,
                                             const int32_t left_shift,
@@ -114,7 +114,7 @@ riscv_ennl_status riscv_nn_activation_s16(const int16_t *input,
         *output = (int16_t)result;
     }
 
-    return RISCV_ENNL_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

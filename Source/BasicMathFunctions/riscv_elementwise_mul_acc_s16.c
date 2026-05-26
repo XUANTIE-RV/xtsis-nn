@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_elementwise_mul_acc_s16
  * Description:  Accumulative element wise multiplication
  *
@@ -47,7 +47,7 @@
  * @note   Refer header file for details.
  *
  */
-riscv_ennl_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
+riscv_xtsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
                                                 const int16_t *input_2_vect,
                                                 const int32_t input_1_offset,
                                                 const int32_t input_2_offset,
@@ -130,7 +130,7 @@ riscv_ennl_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
 
         loop_count--;
     }
-    return RISCV_ENNL_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

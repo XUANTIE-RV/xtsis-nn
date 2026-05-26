@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      Embedded Neural Network Library
+ * Project:      xtsis nn library
  * Title:        riscv_s8_to_s16_unordered_with_offset.c
  * Description:  Converts the elements of the S8 vector to S16 vector with an added offset
  *
