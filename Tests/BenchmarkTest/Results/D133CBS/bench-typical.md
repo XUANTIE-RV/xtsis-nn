@@ -1,4 +1,4 @@
-# ennl Benchmark — Typical-Shape Data
+# xtsis-nn Benchmark — Typical-Shape Data
 
 ## 1. Test Environment
 

@@ -40,10 +40,10 @@
     static void bench_transpose_s8_##label(void)                                               \
     {                                                                                          \
         int8_t output[UP##_SIZE];                                                              \
-        const ennl_dims input_dims = UP##_IN_DIM;                                         \
-        const ennl_dims output_dims = UP##_OUT_DIM;                                       \
+        const xtsis_nn_dims input_dims = UP##_IN_DIM;                                         \
+        const xtsis_nn_dims output_dims = UP##_OUT_DIM;                                       \
         const uint32_t perm[UP##_PERM_SIZE] = UP##_PERM;                                      \
-        const ennl_transpose_params tp = {UP##_PERM_SIZE, perm};                          \
+        const xtsis_nn_transpose_params tp = {UP##_PERM_SIZE, perm};                          \
         BENCH_RUN_SHAPE(#label,                                                                    \
                   "size=" STR(UP##_SIZE) " ndim=" STR(UP##_PERM_SIZE),                             \
                   { (void)0; },                                                                \
@@ -73,10 +73,10 @@ static void bench_transpose_s8_typical(void)
     for (int i = 0; i < TYPICAL_TRANSPOSE_SIZE; i++)
         typical_transpose_input[i] = (int8_t)(i % 9 - 4);
 
-    const ennl_dims input_dims  = {1, 5, 25, 64};
-    const ennl_dims output_dims = {1, 64, 5, 25};
+    const xtsis_nn_dims input_dims  = {1, 5, 25, 64};
+    const xtsis_nn_dims output_dims = {1, 64, 5, 25};
     const uint32_t perm[4] = {0, 3, 1, 2};
-    const ennl_transpose_params tp = {4, perm};
+    const xtsis_nn_transpose_params tp = {4, perm};
 
     BENCH_RUN_SHAPE("transpose_s8_typical",
                     "size=" STR(TYPICAL_TRANSPOSE_SIZE) " NHWC->NCHW 1x5x25x64",
@@ -88,7 +88,7 @@ static void bench_transpose_s8_typical(void)
 
 int main(void)
 {
-    printf("ennl Benchmark: transpose_s8\n");
+    printf("xtsis-nn Benchmark: transpose_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

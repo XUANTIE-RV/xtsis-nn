@@ -1,2 +1,2 @@
-add_ennl_benchmark_executable(bench_convolve_s16)
+add_xtsis_nn_benchmark_executable(bench_convolve_s16)
 target_sources(bench_convolve_s16 PRIVATE bench_convolve_s16.c)

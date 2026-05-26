@@ -30,10 +30,10 @@ static void bench_pad_s8_1(void)
 {
     int8_t output[PAD_INT8_1_OUTPUT_SIZE];
 
-    const ennl_dims input_size = {PAD_INT8_1_INPUT_N, PAD_INT8_1_INPUT_H, PAD_INT8_1_INPUT_W, PAD_INT8_1_INPUT_C};
-    const ennl_dims pre_pad = {PAD_INT8_1_PRE_PAD_N, PAD_INT8_1_PRE_PAD_H,
+    const xtsis_nn_dims input_size = {PAD_INT8_1_INPUT_N, PAD_INT8_1_INPUT_H, PAD_INT8_1_INPUT_W, PAD_INT8_1_INPUT_C};
+    const xtsis_nn_dims pre_pad = {PAD_INT8_1_PRE_PAD_N, PAD_INT8_1_PRE_PAD_H,
                                    PAD_INT8_1_PRE_PAD_W, PAD_INT8_1_PRE_PAD_C};
-    const ennl_dims post_pad = {PAD_INT8_1_POST_PAD_N, PAD_INT8_1_POST_PAD_H,
+    const xtsis_nn_dims post_pad = {PAD_INT8_1_POST_PAD_N, PAD_INT8_1_POST_PAD_H,
                                     PAD_INT8_1_POST_PAD_W, PAD_INT8_1_POST_PAD_C};
 
     BENCH_RUN_SHAPE("pad_s8_1",
@@ -50,10 +50,10 @@ static void bench_pad_s8_2(void)
 {
     int8_t output[PAD_INT8_2_OUTPUT_SIZE];
 
-    const ennl_dims input_size = {PAD_INT8_2_INPUT_N, PAD_INT8_2_INPUT_H, PAD_INT8_2_INPUT_W, PAD_INT8_2_INPUT_C};
-    const ennl_dims pre_pad = {PAD_INT8_2_PRE_PAD_N, PAD_INT8_2_PRE_PAD_H,
+    const xtsis_nn_dims input_size = {PAD_INT8_2_INPUT_N, PAD_INT8_2_INPUT_H, PAD_INT8_2_INPUT_W, PAD_INT8_2_INPUT_C};
+    const xtsis_nn_dims pre_pad = {PAD_INT8_2_PRE_PAD_N, PAD_INT8_2_PRE_PAD_H,
                                    PAD_INT8_2_PRE_PAD_W, PAD_INT8_2_PRE_PAD_C};
-    const ennl_dims post_pad = {PAD_INT8_2_POST_PAD_N, PAD_INT8_2_POST_PAD_H,
+    const xtsis_nn_dims post_pad = {PAD_INT8_2_POST_PAD_N, PAD_INT8_2_POST_PAD_H,
                                     PAD_INT8_2_POST_PAD_W, PAD_INT8_2_POST_PAD_C};
 
     BENCH_RUN_SHAPE("pad_s8_2",
@@ -82,9 +82,9 @@ static void bench_pad_s8_typical(void)
     for (int i = 0; i < in_size; i++)
         typical_pad_input[i] = (int8_t)(i % 9 - 4);
 
-    const ennl_dims input_size = {1, TYPICAL_PAD_INPUT_H, TYPICAL_PAD_INPUT_W, TYPICAL_PAD_INPUT_C};
-    const ennl_dims pre_pad  = {0, 1, 1, 0};
-    const ennl_dims post_pad = {0, 1, 1, 0};
+    const xtsis_nn_dims input_size = {1, TYPICAL_PAD_INPUT_H, TYPICAL_PAD_INPUT_W, TYPICAL_PAD_INPUT_C};
+    const xtsis_nn_dims pre_pad  = {0, 1, 1, 0};
+    const xtsis_nn_dims post_pad = {0, 1, 1, 0};
 
     BENCH_RUN_SHAPE("pad_s8_typical",
                     "in=" STR(TYPICAL_PAD_INPUT_W) "x" STR(TYPICAL_PAD_INPUT_H) "x" STR(TYPICAL_PAD_INPUT_C)
@@ -99,7 +99,7 @@ static void bench_pad_s8_typical(void)
 
 int main(void)
 {
-    printf("ennl Benchmark: pad_s8\n");
+    printf("xtsis-nn Benchmark: pad_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

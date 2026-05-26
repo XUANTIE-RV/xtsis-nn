@@ -31,7 +31,7 @@ UNITY_PATH = "Unity/"
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Download Unity and generate test runners for ennl unit tests.")
+    parser = argparse.ArgumentParser(description="Download Unity and generate test runners for xtsis-nn unit tests.")
     parser.add_argument('--download-and-generate-test-runners',
                         dest='download_and_generate',
                         action='store_true',

@@ -33,13 +33,13 @@ static void bench_convolve_s4_basic(void)
 {
     int8_t output[BASIC_INT4_DST_SIZE];
 
-    ennl_context ctx;
-    ennl_conv_params conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims;
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = basic_int4_biases;
     const int8_t *kernel_data = basic_int4_weights;
@@ -105,13 +105,13 @@ static void bench_convolve_s4_stride2pad1(void)
 {
     int8_t output[STRIDE2PAD1_INT4_DST_SIZE];
 
-    ennl_context ctx;
-    ennl_conv_params conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims;
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = stride2pad1_int4_biases;
     const int8_t *kernel_data = stride2pad1_int4_weights;
@@ -177,13 +177,13 @@ static void bench_convolve_s4_conv_2(void)
 {
     int8_t output[CONV_2_INT4_DST_SIZE];
 
-    ennl_context ctx;
-    ennl_conv_params conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims;
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = conv_2_int4_biases;
     const int8_t *kernel_data = conv_2_int4_weights;
@@ -249,13 +249,13 @@ static void bench_convolve_s4_conv_3(void)
 {
     int8_t output[CONV_3_INT4_DST_SIZE];
 
-    ennl_context ctx;
-    ennl_conv_params conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims;
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = conv_3_int4_biases;
     const int8_t *kernel_data = conv_3_int4_weights;
@@ -321,13 +321,13 @@ static void bench_convolve_1x1_s4_fast_kernel1x1(void)
 {
     int8_t output[KERNEL1X1_INT4_DST_SIZE];
 
-    ennl_context ctx;
-    ennl_conv_params conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims;
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = kernel1x1_int4_biases;
     const int8_t *kernel_data = kernel1x1_int4_weights;
@@ -433,13 +433,13 @@ static void bench_convolve_s4_typical(void)
         typical_s4_shift[i] = -8;
     }
 
-    ennl_context ctx;
-    ennl_conv_params conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {0};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {0};
+    xtsis_nn_dims output_dims;
 
     input_dims.n  = 1;
     input_dims.w  = TYPICAL_S4_INPUT_W;
@@ -498,7 +498,7 @@ static void bench_convolve_s4_typical(void)
 
 int main(void)
 {
-    printf("ennl Benchmark: convolve_s4 (and 1x1_s4_fast)\n");
+    printf("xtsis-nn Benchmark: convolve_s4 (and 1x1_s4_fast)\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

@@ -1,2 +1,2 @@
-add_ennl_benchmark_executable(bench_elementwise_mul_s16)
+add_xtsis_nn_benchmark_executable(bench_elementwise_mul_s16)
 target_sources(bench_elementwise_mul_s16 PRIVATE bench_elementwise_mul_s16.c)

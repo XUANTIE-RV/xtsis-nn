@@ -35,10 +35,10 @@
     {                                                                                                                  \
         int16_t output[prefix##_DST_SIZE];                                                                             \
                                                                                                                        \
-        ennl_context ctx;                                                                                          \
-        ennl_fc_params fc_params;                                                                                  \
-        ennl_per_tensor_quant_params quant_params;                                                                 \
-        ennl_dims input_dims, filter_dims, bias_dims, output_dims;                                                 \
+        xtsis_nn_context ctx;                                                                                          \
+        xtsis_nn_fc_params fc_params;                                                                                  \
+        xtsis_nn_per_tensor_quant_params quant_params;                                                                 \
+        xtsis_nn_dims input_dims, filter_dims, bias_dims, output_dims;                                                 \
                                                                                                                        \
         input_dims.n = prefix##_INPUT_BATCHES;                                                                         \
         input_dims.w = prefix##_INPUT_W;                                                                               \
@@ -111,10 +111,10 @@ static void bench_fully_connected_s16_typical(void)
     for (int i = 0; i < TYPICAL_FC_S16_OUT_CH; i++)
         typical_fc_s16_bias[i] = 0;
 
-    ennl_context ctx;
-    ennl_fc_params fc_params;
-    ennl_per_tensor_quant_params quant_params;
-    ennl_dims input_dims, filter_dims, bias_dims = {0}, output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_fc_params fc_params;
+    xtsis_nn_per_tensor_quant_params quant_params;
+    xtsis_nn_dims input_dims, filter_dims, bias_dims = {0}, output_dims;
 
     input_dims.n = 1;
     input_dims.w = 1;
@@ -166,7 +166,7 @@ static void bench_fully_connected_s16_typical(void)
 
 int main(void)
 {
-    printf("ennl Benchmark: fully_connected_s16\n");
+    printf("xtsis-nn Benchmark: fully_connected_s16\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

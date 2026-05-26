@@ -39,25 +39,25 @@
 // Adj_x = 0, Adj_y=0
 void batch_matmul_1_s8(void)
 {
-    ennl_context ctx;
-    ennl_bmm_params bmm_params = {0, // adj_x
+    xtsis_nn_context ctx;
+    xtsis_nn_bmm_params bmm_params = {0, // adj_x
                                       0, // adj_y
                                       {BATCH_MATMUL_1_S8_LHS_OFFSET,
                                        BATCH_MATMUL_1_S8_RHS_OFFSET,
                                        BATCH_MATMUL_1_S8_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_1_S8_ACTIVATION_MIN, BATCH_MATMUL_1_S8_ACTIVATION_MAX}}};
-    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_1_S8_OUTPUT_MULTIPLIER,
+    xtsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_1_S8_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_1_S8_OUTPUT_SHIFT};
-    ennl_dims lhs_shape_nt = {BATCH_MATMUL_1_S8_LHS_BATCH,
+    xtsis_nn_dims lhs_shape_nt = {BATCH_MATMUL_1_S8_LHS_BATCH,
                                   BATCH_MATMUL_1_S8_LHS_HEIGHT,
                                   BATCH_MATMUL_1_S8_LHS_ROWS,
                                   BATCH_MATMUL_1_S8_LHS_COLS};
     // Adj_y = 0, but we actually want to transpose rhs.
-    ennl_dims rhs_shape_t = {BATCH_MATMUL_1_S8_RHS_BATCH,
+    xtsis_nn_dims rhs_shape_t = {BATCH_MATMUL_1_S8_RHS_BATCH,
                                  BATCH_MATMUL_1_S8_RHS_HEIGHT,
                                  BATCH_MATMUL_1_S8_RHS_COLS,
                                  BATCH_MATMUL_1_S8_RHS_ROWS};
-    ennl_dims output_shape = {BATCH_MATMUL_1_S8_OUTPUT_BATCH,
+    xtsis_nn_dims output_shape = {BATCH_MATMUL_1_S8_OUTPUT_BATCH,
                                   BATCH_MATMUL_1_S8_OUTPUT_HEIGHT,
                                   BATCH_MATMUL_1_S8_OUTPUT_ROWS,
                                   BATCH_MATMUL_1_S8_OUTPUT_COLS};
@@ -71,7 +71,7 @@ void batch_matmul_1_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_ennl_status result = riscv_batch_matmul_s8(
+    riscv_xtsis_nn_status result = riscv_batch_matmul_s8(
         &ctx, &bmm_params, &quant_params, &lhs_shape_nt, lhs_input, &rhs_shape_t, rhs_input, &output_shape, output);
 
     if (ctx.buf)
@@ -80,32 +80,32 @@ void batch_matmul_1_s8(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, batch_matmul_1_s8_output, output_size));
 }
 
 // Adj_x = 0, Adj_y=1
 void batch_matmul_2_s8(void)
 {
-    ennl_context ctx;
-    ennl_bmm_params bmm_params = {0, // adj_x
+    xtsis_nn_context ctx;
+    xtsis_nn_bmm_params bmm_params = {0, // adj_x
                                       1, // adj_y
                                       {BATCH_MATMUL_2_S8_LHS_OFFSET,
                                        BATCH_MATMUL_2_S8_RHS_OFFSET,
                                        BATCH_MATMUL_2_S8_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_2_S8_ACTIVATION_MIN, BATCH_MATMUL_2_S8_ACTIVATION_MAX}}};
-    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_2_S8_OUTPUT_MULTIPLIER,
+    xtsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_2_S8_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_2_S8_OUTPUT_SHIFT};
-    ennl_dims lhs_shape_nt = {BATCH_MATMUL_2_S8_LHS_BATCH,
+    xtsis_nn_dims lhs_shape_nt = {BATCH_MATMUL_2_S8_LHS_BATCH,
                                   BATCH_MATMUL_2_S8_LHS_HEIGHT,
                                   BATCH_MATMUL_2_S8_LHS_ROWS,
                                   BATCH_MATMUL_2_S8_LHS_COLS};
     // Adj_y = 1, but we do not want to transpose rhs.
-    ennl_dims rhs_shape_nt = {BATCH_MATMUL_2_S8_RHS_BATCH,
+    xtsis_nn_dims rhs_shape_nt = {BATCH_MATMUL_2_S8_RHS_BATCH,
                                   BATCH_MATMUL_2_S8_RHS_HEIGHT,
                                   BATCH_MATMUL_2_S8_RHS_ROWS,
                                   BATCH_MATMUL_2_S8_RHS_COLS};
-    ennl_dims output_shape = {BATCH_MATMUL_2_S8_OUTPUT_BATCH,
+    xtsis_nn_dims output_shape = {BATCH_MATMUL_2_S8_OUTPUT_BATCH,
                                   BATCH_MATMUL_2_S8_OUTPUT_HEIGHT,
                                   BATCH_MATMUL_2_S8_OUTPUT_ROWS,
                                   BATCH_MATMUL_2_S8_OUTPUT_COLS};
@@ -119,7 +119,7 @@ void batch_matmul_2_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_ennl_status result = riscv_batch_matmul_s8(
+    riscv_xtsis_nn_status result = riscv_batch_matmul_s8(
         &ctx, &bmm_params, &quant_params, &lhs_shape_nt, lhs_input, &rhs_shape_nt, rhs_input, &output_shape, output);
 
     if (ctx.buf)
@@ -128,33 +128,33 @@ void batch_matmul_2_s8(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, batch_matmul_2_s8_output, output_size));
 }
 
 // Adj_x = 1, Adj_y=0
 void batch_matmul_3_s8(void)
 {
-    ennl_context ctx;
-    ennl_bmm_params bmm_params = {1, // adj_x
+    xtsis_nn_context ctx;
+    xtsis_nn_bmm_params bmm_params = {1, // adj_x
                                       0, // adj_y
                                       {BATCH_MATMUL_3_S8_LHS_OFFSET,
                                        BATCH_MATMUL_3_S8_RHS_OFFSET,
                                        BATCH_MATMUL_3_S8_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_3_S8_ACTIVATION_MIN, BATCH_MATMUL_3_S8_ACTIVATION_MAX}}};
-    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_3_S8_OUTPUT_MULTIPLIER,
+    xtsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_3_S8_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_3_S8_OUTPUT_SHIFT};
     // Adj_x = 1, so we transpose lhs
-    ennl_dims lhs_shape_t = {BATCH_MATMUL_3_S8_LHS_BATCH,
+    xtsis_nn_dims lhs_shape_t = {BATCH_MATMUL_3_S8_LHS_BATCH,
                                  BATCH_MATMUL_3_S8_LHS_HEIGHT,
                                  BATCH_MATMUL_3_S8_LHS_COLS,
                                  BATCH_MATMUL_3_S8_LHS_ROWS};
     // Adj_y = 0, but we want to transpose rhs
-    ennl_dims rhs_shape_t = {BATCH_MATMUL_3_S8_RHS_BATCH,
+    xtsis_nn_dims rhs_shape_t = {BATCH_MATMUL_3_S8_RHS_BATCH,
                                  BATCH_MATMUL_3_S8_RHS_HEIGHT,
                                  BATCH_MATMUL_3_S8_RHS_COLS,
                                  BATCH_MATMUL_3_S8_RHS_ROWS};
-    ennl_dims output_shape = {BATCH_MATMUL_3_S8_OUTPUT_BATCH,
+    xtsis_nn_dims output_shape = {BATCH_MATMUL_3_S8_OUTPUT_BATCH,
                                   BATCH_MATMUL_3_S8_OUTPUT_HEIGHT,
                                   BATCH_MATMUL_3_S8_OUTPUT_ROWS,
                                   BATCH_MATMUL_3_S8_OUTPUT_COLS};
@@ -168,7 +168,7 @@ void batch_matmul_3_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_ennl_status result = riscv_batch_matmul_s8(
+    riscv_xtsis_nn_status result = riscv_batch_matmul_s8(
         &ctx, &bmm_params, &quant_params, &lhs_shape_t, lhs_input, &rhs_shape_t, rhs_input, &output_shape, output);
 
     if (ctx.buf)
@@ -177,33 +177,33 @@ void batch_matmul_3_s8(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, batch_matmul_3_s8_output, output_size));
 }
 
 // Adj_x = 1, Adj_y=1
 void batch_matmul_4_s8(void)
 {
-    ennl_context ctx;
-    ennl_bmm_params bmm_params = {1, // adj_x
+    xtsis_nn_context ctx;
+    xtsis_nn_bmm_params bmm_params = {1, // adj_x
                                       1, // adj_y
                                       {BATCH_MATMUL_4_S8_LHS_OFFSET,
                                        BATCH_MATMUL_4_S8_RHS_OFFSET,
                                        BATCH_MATMUL_4_S8_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_4_S8_ACTIVATION_MIN, BATCH_MATMUL_4_S8_ACTIVATION_MAX}}};
-    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_4_S8_OUTPUT_MULTIPLIER,
+    xtsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_4_S8_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_4_S8_OUTPUT_SHIFT};
     // Adj_x = 1, so we transpose lhs
-    ennl_dims lhs_shape_t = {BATCH_MATMUL_4_S8_LHS_BATCH,
+    xtsis_nn_dims lhs_shape_t = {BATCH_MATMUL_4_S8_LHS_BATCH,
                                  BATCH_MATMUL_4_S8_LHS_HEIGHT,
                                  BATCH_MATMUL_4_S8_LHS_COLS,
                                  BATCH_MATMUL_4_S8_LHS_ROWS};
     // Adj_y = 1, but we do not want to transpose rhs
-    ennl_dims rhs_shape_nt = {BATCH_MATMUL_4_S8_RHS_BATCH,
+    xtsis_nn_dims rhs_shape_nt = {BATCH_MATMUL_4_S8_RHS_BATCH,
                                   BATCH_MATMUL_4_S8_RHS_HEIGHT,
                                   BATCH_MATMUL_4_S8_RHS_ROWS,
                                   BATCH_MATMUL_4_S8_RHS_COLS};
-    ennl_dims output_shape = {BATCH_MATMUL_4_S8_OUTPUT_BATCH,
+    xtsis_nn_dims output_shape = {BATCH_MATMUL_4_S8_OUTPUT_BATCH,
                                   BATCH_MATMUL_4_S8_OUTPUT_HEIGHT,
                                   BATCH_MATMUL_4_S8_OUTPUT_ROWS,
                                   BATCH_MATMUL_4_S8_OUTPUT_COLS};
@@ -217,7 +217,7 @@ void batch_matmul_4_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_ennl_status result = riscv_batch_matmul_s8(
+    riscv_xtsis_nn_status result = riscv_batch_matmul_s8(
         &ctx, &bmm_params, &quant_params, &lhs_shape_t, lhs_input, &rhs_shape_nt, rhs_input, &output_shape, output);
 
     if (ctx.buf)
@@ -226,32 +226,32 @@ void batch_matmul_4_s8(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, batch_matmul_4_s8_output, output_size));
 }
 
 // Adj_x = 0, Adj_y=1
 void batch_matmul_5_s8(void)
 {
-    ennl_context ctx;
-    ennl_bmm_params bmm_params = {0, // adj_x
+    xtsis_nn_context ctx;
+    xtsis_nn_bmm_params bmm_params = {0, // adj_x
                                       1, // adj_y
                                       {BATCH_MATMUL_5_S8_LHS_OFFSET,
                                        BATCH_MATMUL_5_S8_RHS_OFFSET,
                                        BATCH_MATMUL_5_S8_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_5_S8_ACTIVATION_MIN, BATCH_MATMUL_5_S8_ACTIVATION_MAX}}};
-    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_5_S8_OUTPUT_MULTIPLIER,
+    xtsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_5_S8_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_5_S8_OUTPUT_SHIFT};
-    ennl_dims lhs_shape_nt = {BATCH_MATMUL_5_S8_LHS_BATCH,
+    xtsis_nn_dims lhs_shape_nt = {BATCH_MATMUL_5_S8_LHS_BATCH,
                                   BATCH_MATMUL_5_S8_LHS_HEIGHT,
                                   BATCH_MATMUL_5_S8_LHS_ROWS,
                                   BATCH_MATMUL_5_S8_LHS_COLS};
     // Adj_y = 1, but we do not want to transpose rhs.
-    ennl_dims rhs_shape_nt = {BATCH_MATMUL_5_S8_RHS_BATCH,
+    xtsis_nn_dims rhs_shape_nt = {BATCH_MATMUL_5_S8_RHS_BATCH,
                                   BATCH_MATMUL_5_S8_RHS_HEIGHT,
                                   BATCH_MATMUL_5_S8_RHS_ROWS,
                                   BATCH_MATMUL_5_S8_RHS_COLS};
-    ennl_dims output_shape = {BATCH_MATMUL_5_S8_OUTPUT_BATCH,
+    xtsis_nn_dims output_shape = {BATCH_MATMUL_5_S8_OUTPUT_BATCH,
                                   BATCH_MATMUL_5_S8_OUTPUT_HEIGHT,
                                   BATCH_MATMUL_5_S8_OUTPUT_ROWS,
                                   BATCH_MATMUL_5_S8_OUTPUT_COLS};
@@ -265,7 +265,7 @@ void batch_matmul_5_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_ennl_status result = riscv_batch_matmul_s8(
+    riscv_xtsis_nn_status result = riscv_batch_matmul_s8(
         &ctx, &bmm_params, &quant_params, &lhs_shape_nt, lhs_input, &rhs_shape_nt, rhs_input, &output_shape, output);
 
     if (ctx.buf)
@@ -274,6 +274,6 @@ void batch_matmul_5_s8(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, batch_matmul_5_s8_output, output_size));
 }

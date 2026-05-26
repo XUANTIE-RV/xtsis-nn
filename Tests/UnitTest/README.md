@@ -1,6 +1,6 @@
-# Unit Tests for ennl (RISC-V)
+# Unit Tests for xtsis-nn (RISC-V)
 
-Unit test ennl functions using QEMU user-mode emulation on RISC-V.
+Unit test xtsis-nn functions using QEMU user-mode emulation on RISC-V.
 
 The [Unity test framework](http://www.throwtheswitch.org/unity) is used for running the actual unit tests.
 

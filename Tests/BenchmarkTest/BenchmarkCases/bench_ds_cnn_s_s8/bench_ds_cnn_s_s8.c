@@ -87,10 +87,10 @@ static int32_t in_out_buf_main[MAX_NUM_WORDS_IN_OUT];
 static int ds_cnn_s_s8_get_buffer_size(void)
 {
     int max_buffer = 0;
-    ennl_conv_params conv_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims output_dims;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims output_dims;
 
     /* Layer 0 - Conv */
     conv_params.padding.h = CONV_2D_1_PAD_H;
@@ -118,7 +118,7 @@ static int ds_cnn_s_s8_get_buffer_size(void)
     max_buffer = size > max_buffer ? size : max_buffer;
 
     /* Layer 0 - DW Conv */
-    ennl_dw_conv_params dw_conv_params;
+    xtsis_nn_dw_conv_params dw_conv_params;
     dw_conv_params.activation.min = DEPTHWISE_CONV_2D_2_OUT_ACTIVATION_MIN;
     dw_conv_params.activation.max = DEPTHWISE_CONV_2D_2_OUT_ACTIVATION_MAX;
     dw_conv_params.ch_mult = 1;
@@ -158,15 +158,15 @@ static int ds_cnn_s_s8_get_buffer_size(void)
 }
 
 /* Run a single forward pass of DS_CNN_S. Layout mirrors test_riscv_ds_cnn_s_s8. */
-static void ds_cnn_s_inference(ennl_context *ctx, int8_t *in_out_buf_0, int8_t *in_out_buf_1)
+static void ds_cnn_s_inference(xtsis_nn_context *ctx, int8_t *in_out_buf_0, int8_t *in_out_buf_1)
 {
-    ennl_conv_params conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims in_out_dim_0;
-    ennl_dims conv_filter_dims;
-    ennl_dims dw_conv_filter_dims;
-    ennl_dims in_out_dim_1;
-    ennl_dims bias_dims;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims in_out_dim_0;
+    xtsis_nn_dims conv_filter_dims;
+    xtsis_nn_dims dw_conv_filter_dims;
+    xtsis_nn_dims in_out_dim_1;
+    xtsis_nn_dims bias_dims;
 
     /* Layer 1 - Conv */
     conv_params.padding.h = CONV_2D_1_PAD_H;
@@ -211,7 +211,7 @@ static void ds_cnn_s_inference(ennl_context *ctx, int8_t *in_out_buf_0, int8_t *
                               in_out_buf_0);
 
     /***************** Depthwise Separable Block 1 *****************/
-    ennl_dw_conv_params dw_conv_params;
+    xtsis_nn_dw_conv_params dw_conv_params;
     dw_conv_params.activation.min = DEPTHWISE_CONV_2D_2_OUT_ACTIVATION_MIN;
     dw_conv_params.activation.max = DEPTHWISE_CONV_2D_2_OUT_ACTIVATION_MAX;
     dw_conv_params.ch_mult = 1;
@@ -383,7 +383,7 @@ static void ds_cnn_s_inference(ennl_context *ctx, int8_t *in_out_buf_0, int8_t *
                               in_out_buf_0);
 
     /***************** Average Pool *****************/
-    ennl_pool_params pool_params;
+    xtsis_nn_pool_params pool_params;
     pool_params.activation.max = AVERAGE_POOL_2D_10_OUT_ACTIVATION_MAX;
     pool_params.activation.min = AVERAGE_POOL_2D_10_OUT_ACTIVATION_MIN;
     pool_params.padding.h = AVERAGE_POOL_2D_10_PAD_H;
@@ -402,14 +402,14 @@ static void ds_cnn_s_inference(ennl_context *ctx, int8_t *in_out_buf_0, int8_t *
     riscv_avgpool_s8(ctx, &pool_params, &in_out_dim_1, in_out_buf_0, &conv_filter_dims, &in_out_dim_0, in_out_buf_1);
 
     /***************** Fully Connected *****************/
-    ennl_fc_params fc_params;
+    xtsis_nn_fc_params fc_params;
     fc_params.activation.max = FULLY_CONNECTED_12_OUT_ACTIVATION_MAX;
     fc_params.activation.min = FULLY_CONNECTED_12_OUT_ACTIVATION_MIN;
     fc_params.filter_offset = 0;
     fc_params.input_offset = FULLY_CONNECTED_12_INPUT_OFFSET;
     fc_params.output_offset = FULLY_CONNECTED_12_OUTPUT_OFFSET;
 
-    ennl_per_tensor_quant_params per_tensor_quant_params;
+    xtsis_nn_per_tensor_quant_params per_tensor_quant_params;
     per_tensor_quant_params.multiplier = FULLY_CONNECTED_12_OUTPUT_MULTIPLIER;
     per_tensor_quant_params.shift = FULLY_CONNECTED_12_OUTPUT_SHIFT;
 
@@ -452,7 +452,7 @@ static void ds_cnn_s_inference(ennl_context *ctx, int8_t *in_out_buf_0, int8_t *
 
 static void bench_ds_cnn_s_s8_inference(void)
 {
-    ennl_context ctx;
+    xtsis_nn_context ctx;
     int8_t *in_out_buf_0 = (int8_t *)&in_out_buf_main[IN_OUT_BUFER_0_BYTE_OFFSET >> 2];
     int8_t *in_out_buf_1 = (int8_t *)&in_out_buf_main[IN_OUT_BUFER_1_BYTE_OFFSET >> 2];
 
@@ -509,7 +509,7 @@ static void bench_ds_cnn_s_s8_inference(void)
 
 int main(void)
 {
-    printf("ennl Benchmark: ds_cnn_s_s8\n");
+    printf("xtsis-nn Benchmark: ds_cnn_s_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

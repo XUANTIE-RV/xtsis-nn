@@ -27,7 +27,7 @@
 
 void riscv_elementwise_mul_acc_s16_test(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     // 添加大小检查以防止栈溢出
     #define MAX_STACK_BUFFER_SIZE 4096
     #if MUL_ACC_S16_DST_SIZE > MAX_STACK_BUFFER_SIZE
@@ -40,7 +40,7 @@ void riscv_elementwise_mul_acc_s16_test(void)
         output[i] = mul_acc_s16_output_init[i];
     }
 
-    riscv_ennl_status result = riscv_elementwise_mul_acc_s16(mul_acc_s16_input1,
+    riscv_xtsis_nn_status result = riscv_elementwise_mul_acc_s16(mul_acc_s16_input1,
                                                                  mul_acc_s16_input2,
                                                                  MUL_ACC_S16_INPUT1_OFFSET,
                                                                  MUL_ACC_S16_INPUT2_OFFSET,
@@ -58,7 +58,7 @@ void riscv_elementwise_mul_acc_s16_test(void)
 
 void riscv_elementwise_mul_acc_s16_spill_test(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int16_t output[MUL_ACC_S16_SPILL_DST_SIZE];
 
     for (int i = 0; i < MUL_ACC_S16_SPILL_DST_SIZE; i++)
@@ -66,7 +66,7 @@ void riscv_elementwise_mul_acc_s16_spill_test(void)
         output[i] = mul_acc_s16_spill_output_init[i];
     }
 
-    riscv_ennl_status result = riscv_elementwise_mul_acc_s16(mul_acc_s16_spill_input1,
+    riscv_xtsis_nn_status result = riscv_elementwise_mul_acc_s16(mul_acc_s16_spill_input1,
                                                                  mul_acc_s16_spill_input2,
                                                                  MUL_ACC_S16_SPILL_INPUT1_OFFSET,
                                                                  MUL_ACC_S16_SPILL_INPUT2_OFFSET,

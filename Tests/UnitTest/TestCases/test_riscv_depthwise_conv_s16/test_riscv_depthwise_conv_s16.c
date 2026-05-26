@@ -27,16 +27,16 @@
 
 void dw_int16xint8_riscv_depthwise_conv_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_DST_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_dw_conv_params dw_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int64_t *bias_data = dw_int16xint8_biases;
     const int16_t *input_data = dw_int16xint8_input;
@@ -73,7 +73,7 @@ void dw_int16xint8_riscv_depthwise_conv_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_ennl_status result = riscv_depthwise_conv_s16(&ctx,
+    riscv_xtsis_nn_status result = riscv_depthwise_conv_s16(&ctx,
                                                         &dw_conv_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -129,16 +129,16 @@ void dw_int16xint8_riscv_depthwise_conv_s16(void)
 
 void dw_int16xint8_dilation_riscv_depthwise_conv_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_DILATION_DST_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_dw_conv_params dw_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int64_t *bias_data = dw_int16xint8_dilation_biases;
     const int16_t *input_data = dw_int16xint8_dilation_input;
@@ -175,7 +175,7 @@ void dw_int16xint8_dilation_riscv_depthwise_conv_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_ennl_status result = riscv_depthwise_conv_s16(&ctx,
+    riscv_xtsis_nn_status result = riscv_depthwise_conv_s16(&ctx,
                                                         &dw_conv_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -231,16 +231,16 @@ void dw_int16xint8_dilation_riscv_depthwise_conv_s16(void)
 
 void dw_int16xint8_mult4_riscv_depthwise_conv_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int16_t output[DW_INT16XINT8_MULT4_DST_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_dw_conv_params dw_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int64_t *bias_data = dw_int16xint8_mult4_biases;
     const int16_t *input_data = dw_int16xint8_mult4_input;
@@ -277,7 +277,7 @@ void dw_int16xint8_mult4_riscv_depthwise_conv_s16(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_ennl_status result = riscv_depthwise_conv_s16(&ctx,
+    riscv_xtsis_nn_status result = riscv_depthwise_conv_s16(&ctx,
                                                         &dw_conv_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -333,11 +333,11 @@ void dw_int16xint8_mult4_riscv_depthwise_conv_s16(void)
 
 void riscv_depthwise_conv_wrapper_s16_buffer(void)
 {
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims output_dims;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims output_dims;
 
-    ennl_dw_conv_params dw_conv_params;
+    xtsis_nn_dw_conv_params dw_conv_params;
     input_dims.n = DW_INT16XINT8_MULT4_INPUT_BATCHES;
     input_dims.w = DW_INT16XINT8_MULT4_INPUT_W;
     input_dims.h = DW_INT16XINT8_MULT4_INPUT_H;
@@ -381,10 +381,10 @@ void riscv_depthwise_conv_wrapper_s16_buffer(void)
 void buffer_size_dsp_riscv_depthwise_conv_s16(void)
 {
 #if defined(RISCV_MATH_DSP)
-    ennl_dw_conv_params conv_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims output_dims;
+    xtsis_nn_dw_conv_params conv_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims output_dims;
 
     input_dims.n = DW_INT16XINT8_MULT4_INPUT_BATCHES;
     input_dims.w = DW_INT16XINT8_MULT4_INPUT_W;

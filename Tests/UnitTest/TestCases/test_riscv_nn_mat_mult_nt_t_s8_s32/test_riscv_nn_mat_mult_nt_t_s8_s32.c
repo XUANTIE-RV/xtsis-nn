@@ -70,10 +70,10 @@ void mat_mult_nt_t_s8_s32_basic_riscv(void)
 
     reference_mat_mult_nt_t_s8_s32(lhs, rhs, expected, lhs_rows, rhs_rows, rhs_cols, lhs_offset, dst_idx_offset);
 
-    riscv_ennl_status result =
+    riscv_xtsis_nn_status result =
         riscv_nn_mat_mult_nt_t_s8_s32(lhs, rhs, output, lhs_rows, rhs_rows, rhs_cols, lhs_offset, dst_idx_offset);
 
-    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_SUCCESS, result);
     TEST_ASSERT_EQUAL_INT32_ARRAY(expected, output, 6);
 }
 
@@ -99,10 +99,10 @@ void mat_mult_nt_t_s8_s32_with_offset_riscv(void)
 
     reference_mat_mult_nt_t_s8_s32(lhs, rhs, expected, lhs_rows, rhs_rows, rhs_cols, lhs_offset, dst_idx_offset);
 
-    riscv_ennl_status result =
+    riscv_xtsis_nn_status result =
         riscv_nn_mat_mult_nt_t_s8_s32(lhs, rhs, output, lhs_rows, rhs_rows, rhs_cols, lhs_offset, dst_idx_offset);
 
-    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_SUCCESS, result);
     TEST_ASSERT_EQUAL_INT32_ARRAY(expected, output, 4);
 }
 
@@ -129,9 +129,9 @@ void mat_mult_nt_t_s8_s32_odd_rows_riscv(void)
 
     reference_mat_mult_nt_t_s8_s32(lhs, rhs, expected, lhs_rows, rhs_rows, rhs_cols, lhs_offset, dst_idx_offset);
 
-    riscv_ennl_status result =
+    riscv_xtsis_nn_status result =
         riscv_nn_mat_mult_nt_t_s8_s32(lhs, rhs, output, lhs_rows, rhs_rows, rhs_cols, lhs_offset, dst_idx_offset);
 
-    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_SUCCESS, result);
     TEST_ASSERT_EQUAL_INT32_ARRAY(expected, output, 6);
 }

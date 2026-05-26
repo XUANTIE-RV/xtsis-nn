@@ -29,17 +29,17 @@
 
 void reverse_transpose_conv_1_riscv_transpose_conv_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[REVERSE_TRANSPOSE_CONV_1_DST_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_context reverse_conv_ctx;
-    ennl_transpose_conv_params transpose_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {0};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_context reverse_conv_ctx;
+    xtsis_nn_transpose_conv_params transpose_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {0};
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = reverse_transpose_conv_1_biases;
     const int8_t *kernel_data = reverse_transpose_conv_1_weights;
@@ -87,7 +87,7 @@ void reverse_transpose_conv_1_riscv_transpose_conv_s8(void)
     reverse_conv_ctx.buf = malloc(reverse_conv_buf_size);
     reverse_conv_ctx.size = reverse_conv_buf_size;
 
-    riscv_ennl_status result = riscv_transpose_conv_wrapper_s8(&ctx,
+    riscv_xtsis_nn_status result = riscv_transpose_conv_wrapper_s8(&ctx,
                                                                &reverse_conv_ctx,
                                                                &transpose_conv_params,
                                                                &quant_params,
@@ -120,17 +120,17 @@ void reverse_transpose_conv_1_riscv_transpose_conv_s8(void)
 
 void reverse_transpose_conv_2_riscv_transpose_conv_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[REVERSE_TRANSPOSE_CONV_2_DST_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_context reverse_conv_ctx;
-    ennl_transpose_conv_params transpose_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {0};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_context reverse_conv_ctx;
+    xtsis_nn_transpose_conv_params transpose_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {0};
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = reverse_transpose_conv_2_biases;
     const int8_t *kernel_data = reverse_transpose_conv_2_weights;
@@ -178,7 +178,7 @@ void reverse_transpose_conv_2_riscv_transpose_conv_s8(void)
     reverse_conv_ctx.buf = malloc(reverse_conv_buf_size);
     reverse_conv_ctx.size = reverse_conv_buf_size;
 
-    riscv_ennl_status result = riscv_transpose_conv_wrapper_s8(&ctx,
+    riscv_xtsis_nn_status result = riscv_transpose_conv_wrapper_s8(&ctx,
                                                                &reverse_conv_ctx,
                                                                &transpose_conv_params,
                                                                &quant_params,
@@ -210,17 +210,17 @@ void reverse_transpose_conv_2_riscv_transpose_conv_s8(void)
 
 void reverse_transpose_conv_3_riscv_transpose_conv_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[REVERSE_TRANSPOSE_CONV_3_DST_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_context reverse_conv_ctx;
-    ennl_transpose_conv_params transpose_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {0};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_context reverse_conv_ctx;
+    xtsis_nn_transpose_conv_params transpose_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {0};
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = reverse_transpose_conv_3_biases;
     const int8_t *kernel_data = reverse_transpose_conv_3_weights;
@@ -268,7 +268,7 @@ void reverse_transpose_conv_3_riscv_transpose_conv_s8(void)
     reverse_conv_ctx.buf = malloc(reverse_conv_buf_size);
     reverse_conv_ctx.size = reverse_conv_buf_size;
 
-    riscv_ennl_status result = riscv_transpose_conv_wrapper_s8(&ctx,
+    riscv_xtsis_nn_status result = riscv_transpose_conv_wrapper_s8(&ctx,
                                                                &reverse_conv_ctx,
                                                                &transpose_conv_params,
                                                                &quant_params,
@@ -300,17 +300,17 @@ void reverse_transpose_conv_3_riscv_transpose_conv_s8(void)
 
 void reverse_transpose_conv_4_riscv_transpose_conv_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[REVERSE_TRANSPOSE_CONV_4_DST_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_context reverse_conv_ctx;
-    ennl_transpose_conv_params transpose_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {0};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_context reverse_conv_ctx;
+    xtsis_nn_transpose_conv_params transpose_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {0};
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = reverse_transpose_conv_4_biases;
     const int8_t *kernel_data = reverse_transpose_conv_4_weights;
@@ -358,7 +358,7 @@ void reverse_transpose_conv_4_riscv_transpose_conv_s8(void)
     reverse_conv_ctx.buf = malloc(reverse_conv_buf_size);
     reverse_conv_ctx.size = reverse_conv_buf_size;
 
-    riscv_ennl_status result = riscv_transpose_conv_wrapper_s8(&ctx,
+    riscv_xtsis_nn_status result = riscv_transpose_conv_wrapper_s8(&ctx,
                                                                &reverse_conv_ctx,
                                                                &transpose_conv_params,
                                                                &quant_params,

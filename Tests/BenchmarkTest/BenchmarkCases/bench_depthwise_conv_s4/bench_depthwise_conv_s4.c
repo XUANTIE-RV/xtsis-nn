@@ -32,13 +32,13 @@ static void bench_depthwise_conv_s4_generic(void)
 {
     int8_t output[DEPTHWISE_INT4_GENERIC_DST_SIZE];
 
-    ennl_context ctx;
-    ennl_dw_conv_params dw_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = depthwise_int4_generic_biases;
     const int8_t *kernel_data = depthwise_int4_generic_weights;
@@ -103,13 +103,13 @@ static void bench_depthwise_conv_s4_generic_2(void)
 {
     int8_t output[DEPTHWISE_INT4_GENERIC_2_DST_SIZE];
 
-    ennl_context ctx;
-    ennl_dw_conv_params dw_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = depthwise_int4_generic_2_biases;
     const int8_t *kernel_data = depthwise_int4_generic_2_weights;
@@ -174,13 +174,13 @@ static void bench_depthwise_conv_s4_opt_1(void)
 {
     int8_t output[DEPTHWISE_INT4_1_DST_SIZE];
 
-    ennl_context ctx;
-    ennl_dw_conv_params dw_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = depthwise_int4_1_biases;
     const int8_t *kernel_data = depthwise_int4_1_weights;
@@ -245,13 +245,13 @@ static void bench_depthwise_conv_s4_opt_2(void)
 {
     int8_t output[DEPTHWISE_INT4_2_DST_SIZE];
 
-    ennl_context ctx;
-    ennl_dw_conv_params dw_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = depthwise_int4_2_biases;
     const int8_t *kernel_data = depthwise_int4_2_weights;
@@ -348,13 +348,13 @@ static void bench_depthwise_conv_s4_opt_typical(void)
         typical_dws4_shift[i] = -8;
     }
 
-    ennl_context ctx;
-    ennl_dw_conv_params dw_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {0};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {0};
+    xtsis_nn_dims output_dims;
 
     input_dims.n  = 1;
     input_dims.w  = TYPICAL_DWS4_INPUT_W;
@@ -412,7 +412,7 @@ static void bench_depthwise_conv_s4_opt_typical(void)
 
 int main(void)
 {
-    printf("ennl Benchmark: depthwise_conv_s4 (and _opt)\n");
+    printf("xtsis-nn Benchmark: depthwise_conv_s4 (and _opt)\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

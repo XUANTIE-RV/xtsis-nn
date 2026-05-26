@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Build and run ENNL unit tests on Xuantie FPGA (smartl bitstream)
+# Build and run xtsis-nn unit tests on Xuantie FPGA (smartl bitstream)
 # via T-Head DebugServer GDB-remote.
 #
 # Boot/load sequence mirrors rtos_sdk/solutions/bare_helloworld/gdbinit.e907fdp.
@@ -21,7 +21,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ENNL_PATH="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+XTSIS_NN_PATH="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
 # ---- Defaults tuned for Xuantie FPGA (smartl) ----
 GDB_TARGET="${GDB_TARGET:-}"
@@ -58,7 +58,7 @@ for arg in "$@"; do
             cat <<'EOF'
 Usage: unittests_gdb_r1s3p5.sh [options]
 
-Build and run ENNL unit tests on Xuantie FPGA (smartl) via GDB remote.
+Build and run xtsis-nn unit tests on Xuantie FPGA (smartl) via GDB remote.
 Boot/load sequence mirrors rtos_sdk/solutions/bare_helloworld/gdbinit.e907fdp.
 
 Required (one of):
@@ -114,7 +114,7 @@ fi
 
 # ---- Banner ----
 echo "============================================================"
-echo "  ENNL Unit Tests — Xuantie FPGA (smartl) Runner"
+echo "  xtsis-nn Unit Tests — Xuantie FPGA (smartl) Runner"
 echo "  Platform : ${PLATFORM}"
 echo "  UART     : ${UART}${UART_DIVISOR:+ (divisor=${UART_DIVISOR})}"
 echo "  GDB      : ${GDB}"
@@ -136,12 +136,12 @@ build_variant() {
     echo "------------------------------------------------------------"
 
     cmake -S "${SCRIPT_DIR}" -B "${build_dir}" \
-        -DENNL_PATH="${ENNL_PATH}" \
+        -DXTSIS_NN_PATH="${XTSIS_NN_PATH}" \
         -DCMAKE_TOOLCHAIN_FILE="${SCRIPT_DIR}/toolchain-riscv-gcc.cmake" \
         -DCROSS_COMPILE="${CROSS_COMPILE}" \
         -DCPU="${cpu}" \
         -DBUILD_RTOS=ON \
-        -DBUILD_ENNL_UNIT=ON \
+        -DBUILD_XTSIS_NN_UNIT=ON \
         -DPLATFORM_DIR="${PLATFORM}" \
         -DBENCH_UART_BASE="${UART}" \
         ${UART_DIVISOR:+-DBENCH_UART_DIVISOR="${UART_DIVISOR}"} \
@@ -176,7 +176,7 @@ if [ "$DO_BUILD" -eq 1 ]; then
 fi
 
 # ---- Generate per-run gdbinit (verbatim from rtos_sdk gdbinit.e907fdp) ----
-GDBINIT_FILE=$(mktemp -t ennl-unittest-gdbinit.XXXXXX)
+GDBINIT_FILE=$(mktemp -t xtsis-nn-unittest-gdbinit.XXXXXX)
 trap 'rm -f "${GDBINIT_FILE}"' EXIT
 
 cat > "${GDBINIT_FILE}" <<EOF

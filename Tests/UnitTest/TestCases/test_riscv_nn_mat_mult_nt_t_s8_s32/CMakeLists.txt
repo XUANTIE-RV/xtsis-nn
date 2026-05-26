@@ -16,7 +16,7 @@
 # limitations under the License.
 #
 
-add_ennl_unit_test_executable(test_riscv_nn_mat_mult_nt_t_s8_s32)
+add_xtsis_nn_unit_test_executable(test_riscv_nn_mat_mult_nt_t_s8_s32)
 
 target_sources(test_riscv_nn_mat_mult_nt_t_s8_s32 PRIVATE
     Unity/unity_test_riscv_nn_mat_mult_nt_t_s8_s32.c

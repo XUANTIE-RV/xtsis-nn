@@ -1,2 +1,2 @@
-add_ennl_benchmark_executable(bench_depthwise_conv_s4)
+add_xtsis_nn_benchmark_executable(bench_depthwise_conv_s4)
 target_sources(bench_depthwise_conv_s4 PRIVATE bench_depthwise_conv_s4.c)

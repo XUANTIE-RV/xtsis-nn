@@ -76,7 +76,7 @@ static void bench_reshape_s8_typical(void)
 
 int main(void)
 {
-    printf("ennl Benchmark: reshape_s8\n");
+    printf("xtsis-nn Benchmark: reshape_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

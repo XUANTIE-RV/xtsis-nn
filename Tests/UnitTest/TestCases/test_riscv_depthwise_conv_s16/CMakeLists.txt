@@ -17,7 +17,7 @@
 # limitations under the License.
 #
 
-add_ennl_unit_test_executable(test_riscv_depthwise_conv_s16)
+add_xtsis_nn_unit_test_executable(test_riscv_depthwise_conv_s16)
 
 target_sources(test_riscv_depthwise_conv_s16 PRIVATE
     Unity/unity_test_riscv_depthwise_conv_s16.c

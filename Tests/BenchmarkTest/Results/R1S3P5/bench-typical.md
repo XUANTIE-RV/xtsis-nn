@@ -1,4 +1,4 @@
-# ennl Benchmark — R1S3P5 FPGA Typical-Shape Data
+# xtsis-nn Benchmark — R1S3P5 FPGA Typical-Shape Data
 
 
 ## 1. Test Environment

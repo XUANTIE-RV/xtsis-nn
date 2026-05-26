@@ -29,15 +29,15 @@
 
 void maxpool_int16_riscv_max_pool_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int16_t output[MAXPOOL_INT16_OUTPUT_W * MAXPOOL_INT16_OUTPUT_H * MAXPOOL_INT16_INPUT_C * MAXPOOL_INT16_BATCH_SIZE] =
         {0};
 
-    ennl_context ctx;
-    ennl_pool_params pool_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_pool_params pool_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims output_dims;
 
     const int16_t *input_data = maxpool_int16_input_tensor;
 
@@ -61,7 +61,7 @@ void maxpool_int16_riscv_max_pool_s16(void)
 
     for (int i = 0; i < REPEAT_NUM; i++)
     {
-        riscv_ennl_status result =
+        riscv_xtsis_nn_status result =
             riscv_max_pool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
         TEST_ASSERT_EQUAL(expected, result);
@@ -74,15 +74,15 @@ void maxpool_int16_riscv_max_pool_s16(void)
 
 void maxpool_int16_1_riscv_max_pool_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int16_t output[MAXPOOL_INT16_1_OUTPUT_W * MAXPOOL_INT16_1_OUTPUT_H * MAXPOOL_INT16_1_INPUT_C *
                    MAXPOOL_INT16_1_BATCH_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_pool_params pool_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_pool_params pool_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims output_dims;
 
     const int16_t *input_data = maxpool_int16_1_input_tensor;
 
@@ -106,7 +106,7 @@ void maxpool_int16_1_riscv_max_pool_s16(void)
 
     for (int i = 0; i < REPEAT_NUM; i++)
     {
-        riscv_ennl_status result =
+        riscv_xtsis_nn_status result =
             riscv_max_pool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
         TEST_ASSERT_EQUAL(expected, result);
@@ -119,15 +119,15 @@ void maxpool_int16_1_riscv_max_pool_s16(void)
 
 void maxpool_int16_2_riscv_max_pool_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int16_t output[MAXPOOL_INT16_2_OUTPUT_W * MAXPOOL_INT16_2_OUTPUT_H * MAXPOOL_INT16_2_INPUT_C *
                    MAXPOOL_INT16_2_BATCH_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_pool_params pool_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_pool_params pool_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims output_dims;
 
     const int16_t *input_data = maxpool_int16_2_input_tensor;
 
@@ -151,7 +151,7 @@ void maxpool_int16_2_riscv_max_pool_s16(void)
 
     for (int i = 0; i < REPEAT_NUM; i++)
     {
-        riscv_ennl_status result =
+        riscv_xtsis_nn_status result =
             riscv_max_pool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
         TEST_ASSERT_EQUAL(expected, result);
@@ -164,15 +164,15 @@ void maxpool_int16_2_riscv_max_pool_s16(void)
 
 void maxpool_int16_param_fail_riscv_max_pool_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_ARG_ERROR;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_ARG_ERROR;
     int16_t output[MAXPOOL_INT16_2_OUTPUT_W * MAXPOOL_INT16_2_OUTPUT_H * MAXPOOL_INT16_2_INPUT_C *
                    MAXPOOL_INT16_2_BATCH_SIZE] = {0};
 
-    ennl_context ctx = {};
-    ennl_pool_params pool_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims output_dims;
+    xtsis_nn_context ctx = {};
+    xtsis_nn_pool_params pool_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims output_dims;
 
     const int16_t *input_data = maxpool_int16_2_input_tensor;
 
@@ -194,7 +194,7 @@ void maxpool_int16_param_fail_riscv_max_pool_s16(void)
     pool_params.activation.min = MAXPOOL_INT16_2_ACTIVATION_MIN;
     pool_params.activation.max = MAXPOOL_INT16_2_ACTIVATION_MAX;
 
-    riscv_ennl_status result =
+    riscv_xtsis_nn_status result =
         riscv_max_pool_s16(&ctx, &pool_params, &input_dims, input_data, &filter_dims, &output_dims, output);
 
     TEST_ASSERT_EQUAL(expected, result);

@@ -35,14 +35,14 @@
     {                                                                                                                  \
         int8_t output[prefix##_DST_SIZE];                                                                              \
                                                                                                                        \
-        ennl_context ctx;                                                                                          \
-        ennl_context reverse_conv_ctx;                                                                             \
-        ennl_transpose_conv_params transpose_conv_params;                                                          \
-        ennl_per_channel_quant_params quant_params;                                                                \
-        ennl_dims input_dims;                                                                                      \
-        ennl_dims filter_dims;                                                                                     \
-        ennl_dims bias_dims = {0};                                                                                 \
-        ennl_dims output_dims;                                                                                     \
+        xtsis_nn_context ctx;                                                                                          \
+        xtsis_nn_context reverse_conv_ctx;                                                                             \
+        xtsis_nn_transpose_conv_params transpose_conv_params;                                                          \
+        xtsis_nn_per_channel_quant_params quant_params;                                                                \
+        xtsis_nn_dims input_dims;                                                                                      \
+        xtsis_nn_dims filter_dims;                                                                                     \
+        xtsis_nn_dims bias_dims = {0};                                                                                 \
+        xtsis_nn_dims output_dims;                                                                                     \
                                                                                                                        \
         input_dims.n = prefix##_INPUT_BATCHES;                                                                         \
         input_dims.w = prefix##_INPUT_W;                                                                               \
@@ -126,14 +126,14 @@ static void bench_transpose_conv_s8_typical(void)
 {
     int8_t output[TRANSPOSE_CONV_2_DST_SIZE];
 
-    ennl_context ctx;
-    ennl_context reverse_conv_ctx;
-    ennl_transpose_conv_params transpose_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {0};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_context reverse_conv_ctx;
+    xtsis_nn_transpose_conv_params transpose_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {0};
+    xtsis_nn_dims output_dims;
 
     input_dims.n = TRANSPOSE_CONV_2_INPUT_BATCHES;
     input_dims.w = TRANSPOSE_CONV_2_INPUT_W;
@@ -209,7 +209,7 @@ static void bench_transpose_conv_s8_typical(void)
 
 int main(void)
 {
-    printf("ennl Benchmark: transpose_conv_s8\n");
+    printf("xtsis-nn Benchmark: transpose_conv_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

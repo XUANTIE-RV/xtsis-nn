@@ -30,18 +30,18 @@ void svdf_int8_riscv_svdf_s8(void)
 {
     const int32_t output_ref_size = SVDF_INT8_DST_SIZE;
     const int8_t *output_ref = svdf_int8_output_ref;
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
-    ennl_context input_ctx;
-    ennl_context output_ctx;
-    ennl_svdf_params svdf_int8_params;
-    ennl_dims input_dims;
-    ennl_dims weights_feature_dims;
-    ennl_dims weights_time_dims;
-    ennl_dims state_dims;
-    ennl_dims output_dims;
-    ennl_dims bias_dims;
-    ennl_per_tensor_quant_params input_quant_params;
-    ennl_per_tensor_quant_params output_quant_params;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
+    xtsis_nn_context input_ctx;
+    xtsis_nn_context output_ctx;
+    xtsis_nn_svdf_params svdf_int8_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims weights_feature_dims;
+    xtsis_nn_dims weights_time_dims;
+    xtsis_nn_dims state_dims;
+    xtsis_nn_dims output_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_per_tensor_quant_params input_quant_params;
+    xtsis_nn_per_tensor_quant_params output_quant_params;
     int8_t output_data[SVDF_INT8_DST_SIZE] = {1};
     const int8_t *weights_feature_data = svdf_int8_weights_feature;
     const int8_t *weights_time_data = svdf_int8_weights_time;
@@ -70,7 +70,7 @@ void svdf_int8_riscv_svdf_s8(void)
     const int scratch_size = SVDF_INT8_INPUT_BATCHES * SVDF_INT8_FEATURE_BATCHES * sizeof(int32_t);
     const int scratch_size_out = SVDF_INT8_INPUT_BATCHES * number_units * sizeof(int32_t);
 
-    ennl_context ctx;
+    xtsis_nn_context ctx;
     const int32_t buf_size = riscv_svdf_s8_get_buffer_size(&weights_feature_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
@@ -94,7 +94,7 @@ void svdf_int8_riscv_svdf_s8(void)
         for (int j = 0; j < number_inputs; j++)
         {
             memcpy(input_data, svdf_int8_input_sequence + j * input_round_size, input_round_size);
-            riscv_ennl_status result = riscv_svdf_s8(&ctx,
+            riscv_xtsis_nn_status result = riscv_svdf_s8(&ctx,
                                                      &input_ctx,
                                                      &output_ctx,
                                                      &svdf_int8_params,
@@ -141,18 +141,18 @@ void svdf_int8_2_riscv_svdf_s8(void)
 {
     const int32_t output_ref_size = SVDF_INT8_2_DST_SIZE;
     const int8_t *output_ref = svdf_int8_2_output_ref;
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
-    ennl_context input_ctx;
-    ennl_context output_ctx;
-    ennl_svdf_params svdf_int8_2_params;
-    ennl_dims input_dims;
-    ennl_dims weights_feature_dims;
-    ennl_dims weights_time_dims;
-    ennl_dims state_dims;
-    ennl_dims output_dims;
-    ennl_dims bias_dims;
-    ennl_per_tensor_quant_params input_quant_params;
-    ennl_per_tensor_quant_params output_quant_params;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
+    xtsis_nn_context input_ctx;
+    xtsis_nn_context output_ctx;
+    xtsis_nn_svdf_params svdf_int8_2_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims weights_feature_dims;
+    xtsis_nn_dims weights_time_dims;
+    xtsis_nn_dims state_dims;
+    xtsis_nn_dims output_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_per_tensor_quant_params input_quant_params;
+    xtsis_nn_per_tensor_quant_params output_quant_params;
     int8_t output_data[SVDF_INT8_2_DST_SIZE] = {1};
     const int8_t *weights_feature_data = svdf_int8_2_weights_feature;
     const int8_t *weights_time_data = svdf_int8_2_weights_time;
@@ -181,7 +181,7 @@ void svdf_int8_2_riscv_svdf_s8(void)
     const int scratch_size = SVDF_INT8_2_INPUT_BATCHES * SVDF_INT8_2_FEATURE_BATCHES * sizeof(int32_t);
     const int scratch_size_out = SVDF_INT8_2_INPUT_BATCHES * number_units * sizeof(int32_t);
 
-    ennl_context ctx;
+    xtsis_nn_context ctx;
     const int32_t buf_size = riscv_svdf_s8_get_buffer_size(&weights_feature_dims);
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
@@ -201,7 +201,7 @@ void svdf_int8_2_riscv_svdf_s8(void)
         for (int j = 0; j < number_inputs; j++)
         {
             memcpy(input_data, svdf_int8_2_input_sequence + j * input_round_size, input_round_size);
-            riscv_ennl_status result = riscv_svdf_s8(&ctx,
+            riscv_xtsis_nn_status result = riscv_svdf_s8(&ctx,
                                                      &input_ctx,
                                                      &output_ctx,
                                                      &svdf_int8_2_params,

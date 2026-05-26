@@ -28,16 +28,16 @@
 
 void fully_connected_int16_riscv_fully_connected_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int16_t output[FULLY_CONNECTED_INT16_DST_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_fc_params fc_params;
-    ennl_per_tensor_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims;
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_fc_params fc_params;
+    xtsis_nn_per_tensor_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int64_t *bias_data = fully_connected_int16_biases;
     const int8_t *kernel_data = fully_connected_int16_weights;
@@ -69,7 +69,7 @@ void fully_connected_int16_riscv_fully_connected_s16(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    riscv_ennl_status result = riscv_fully_connected_s16(&ctx,
+    riscv_xtsis_nn_status result = riscv_fully_connected_s16(&ctx,
                                                          &fc_params,
                                                          &quant_params,
                                                          &input_dims,
@@ -93,16 +93,16 @@ void fully_connected_int16_riscv_fully_connected_s16(void)
 
 void fully_connected_int16_big_riscv_fully_connected_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int16_t output[FULLY_CONNECTED_INT16_BIG_DST_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_fc_params fc_params;
-    ennl_per_tensor_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims;
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_fc_params fc_params;
+    xtsis_nn_per_tensor_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int64_t *bias_data = fully_connected_int16_big_biases;
     const int8_t *kernel_data = fully_connected_int16_big_weights;
@@ -134,7 +134,7 @@ void fully_connected_int16_big_riscv_fully_connected_s16(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    riscv_ennl_status result = riscv_fully_connected_s16(&ctx,
+    riscv_xtsis_nn_status result = riscv_fully_connected_s16(&ctx,
                                                          &fc_params,
                                                          &quant_params,
                                                          &input_dims,
@@ -157,16 +157,16 @@ void fully_connected_int16_big_riscv_fully_connected_s16(void)
 
 void fc_int16_slow_riscv_fully_connected_s16(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int16_t output[FC_INT16_SLOW_DST_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_fc_params fc_params;
-    ennl_per_tensor_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims;
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_fc_params fc_params;
+    xtsis_nn_per_tensor_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int64_t *bias_data = fc_int16_slow_biases;
     const int8_t *kernel_data = fc_int16_slow_weights;
@@ -198,7 +198,7 @@ void fc_int16_slow_riscv_fully_connected_s16(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    riscv_ennl_status result = riscv_fully_connected_s16(&ctx,
+    riscv_xtsis_nn_status result = riscv_fully_connected_s16(&ctx,
                                                          &fc_params,
                                                          &quant_params,
                                                          &input_dims,

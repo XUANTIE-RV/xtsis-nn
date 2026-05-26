@@ -25,7 +25,7 @@
 
 void add_riscv_elementwise_add_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[ADD_DST_SIZE] = {0};
 
     const int8_t *input_data1 = add_input1;
@@ -47,7 +47,7 @@ void add_riscv_elementwise_add_s8(void)
     const int32_t out_activation_min = ADD_OUT_ACTIVATION_MIN;
     const int32_t out_activation_max = ADD_OUT_ACTIVATION_MAX;
 
-    riscv_ennl_status result = riscv_elementwise_add_s8(input_data1,
+    riscv_xtsis_nn_status result = riscv_elementwise_add_s8(input_data1,
                                                         input_data2,
                                                         input_1_offset,
                                                         input_1_mult,

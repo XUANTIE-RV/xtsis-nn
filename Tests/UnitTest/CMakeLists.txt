@@ -19,11 +19,11 @@
 
 cmake_minimum_required(VERSION 3.15.6)
 
-project(ennl_unit_tests VERSION 0.0.1 LANGUAGES C ASM)
+project(xtsis_nn_unit_tests VERSION 0.0.1 LANGUAGES C ASM)
 
-set(ENNL_PATH "</path/to/ennl>" CACHE PATH "Path to ennl repository root.")
+set(XTSIS_NN_PATH "</path/to/xtsis-nn>" CACHE PATH "Path to xtsis-nn repository root.")
 
-set(ENNL_OPTIMIZATION_LEVEL "-Ofast" CACHE STRING "Compiler optimization level.")
+set(XTSIS_NN_OPTIMIZATION_LEVEL "-Ofast" CACHE STRING "Compiler optimization level.")
 
 add_compile_options(-fomit-frame-pointer
                     -Werror
@@ -33,7 +33,7 @@ add_compile_options(-fomit-frame-pointer
                     -Wno-redundant-decls
                     -Wvla)
 
-option(BUILD_ENNL_UNIT "If building the unit tests from another project, i.e. \
+option(BUILD_XTSIS_NN_UNIT "If building the unit tests from another project, i.e. \
 platform dependencies need to be provided externally." OFF)
 
 # ---- RTOS/Baremetal build option ----
@@ -48,17 +48,17 @@ set(BENCH_UART_BASE "0x40015000" CACHE STRING
 set(BENCH_UART_DIVISOR "" CACHE STRING
     "UART baud divisor override (default 11 in retarget.c)")
 
-if (${ENNL_PATH} STREQUAL "</path/to/ennl>")
-  message(FATAL_ERROR "ENNL_PATH not set. Did you provide -DENNL_PATH=<path/to/ennl>?")
+if (${XTSIS_NN_PATH} STREQUAL "</path/to/xtsis-nn>")
+  message(FATAL_ERROR "XTSIS_NN_PATH not set. Did you provide -DXTSIS_NN_PATH=<path/to/xtsis-nn>?")
 endif()
 
-if(NOT BUILD_ENNL_UNIT)
-    message(FATAL_ERROR "BUILD_ENNL_UNIT is not set. Did you provide -DBUILD_ENNL_UNIT=ON?")
+if(NOT BUILD_XTSIS_NN_UNIT)
+    message(FATAL_ERROR "BUILD_XTSIS_NN_UNIT is not set. Did you provide -DBUILD_XTSIS_NN_UNIT=ON?")
 endif()
 
 # Build the functions to be tested.
-add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../.. ennl)
-add_compile_options(${ENNL_OPTIMIZATION_LEVEL})
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../.. xtsis-nn)
+add_compile_options(${XTSIS_NN_OPTIMIZATION_LEVEL})
 
 # ---- Platform support library (RTOS mode only) ----
 if(BUILD_RTOS)
@@ -86,23 +86,23 @@ if(BUILD_RTOS)
 endif()
 
 # Target for all unit tests.
-add_custom_target(ennl_unit_tests)
+add_custom_target(xtsis_nn_unit_tests)
 
 # Enable CTest for running all tests via 'ctest'
 enable_testing()
 
 # This function should be used instead of add_executable.
-set_property(GLOBAL PROPERTY ennl_unit_test_executables)
-function(add_ennl_unit_test_executable)
-    get_property(tmp GLOBAL PROPERTY ennl_unit_test_executables)
+set_property(GLOBAL PROPERTY xtsis_nn_unit_test_executables)
+function(add_xtsis_nn_unit_test_executable)
+    get_property(tmp GLOBAL PROPERTY xtsis_nn_unit_test_executables)
     foreach(target ${ARGV})
         set(tmp "${tmp} ${target}")
         add_executable(${target})
-        add_dependencies(ennl_unit_tests ${target})
+        add_dependencies(xtsis_nn_unit_tests ${target})
         add_test(NAME ${target} COMMAND ${target})
     endforeach()
-    set_property(GLOBAL PROPERTY ennl_unit_test_executables "${tmp}")
-endfunction(add_ennl_unit_test_executable)
+    set_property(GLOBAL PROPERTY xtsis_nn_unit_test_executables "${tmp}")
+endfunction(add_xtsis_nn_unit_test_executable)
 
 add_subdirectory(TestCases/test_riscv_avgpool_s16)
 add_subdirectory(TestCases/test_riscv_avgpool_s8)
@@ -170,17 +170,17 @@ add_subdirectory(TestCases/test_riscv_transpose_s8)
 set(MAKE_CMD "python3")
 set(MAKE_CMD_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/unittest_targets.py")
 set(MAKE_CMD_SCRIPT_OPTION "--download-and-generate-test-runners")
-MESSAGE(STATUS "Downloading Unity and generating test runners for ennl unit tests if needed..")
+MESSAGE(STATUS "Downloading Unity and generating test runners for xtsis-nn unit tests if needed..")
 execute_process(COMMAND ${MAKE_CMD} ${MAKE_CMD_SCRIPT} ${MAKE_CMD_SCRIPT_OPTION}
                         WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 add_subdirectory(Unity)
 
 # Link common dependencies.
-get_property(executables GLOBAL PROPERTY ennl_unit_test_executables)
-string(REPLACE " " ";" ennl_unit_test_list_of_executables ${executables})
-foreach(target ${ennl_unit_test_list_of_executables})
+get_property(executables GLOBAL PROPERTY xtsis_nn_unit_test_executables)
+string(REPLACE " " ";" xtsis_nn_unit_test_list_of_executables ${executables})
+foreach(target ${xtsis_nn_unit_test_list_of_executables})
     target_link_libraries(${target} LINK_PUBLIC unity)
-    target_link_libraries(${target} LINK_PUBLIC ennl)
+    target_link_libraries(${target} LINK_PUBLIC xtsis-nn)
 
     if(BUILD_RTOS)
         target_link_libraries(${target} LINK_PUBLIC platform_support gcc)

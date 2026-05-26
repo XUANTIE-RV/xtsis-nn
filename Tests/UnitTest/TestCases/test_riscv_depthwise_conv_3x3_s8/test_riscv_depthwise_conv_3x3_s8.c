@@ -29,16 +29,16 @@
 
 void depthwise_kernel_3x3_riscv_depthwise_conv_3x3_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_KERNEL_3X3_DST_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_dw_conv_params dw_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int32_t output_ref_size = DEPTHWISE_KERNEL_3X3_DST_SIZE;
     const int32_t *bias_data = depthwise_kernel_3x3_biases;
@@ -74,7 +74,7 @@ void depthwise_kernel_3x3_riscv_depthwise_conv_3x3_s8(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_ennl_status result = riscv_depthwise_conv_3x3_s8(&ctx,
+    riscv_xtsis_nn_status result = riscv_depthwise_conv_3x3_s8(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -128,16 +128,16 @@ void depthwise_kernel_3x3_riscv_depthwise_conv_3x3_s8(void)
 // Negative check to see non 3x3 dimensions return an error
 void depthwise_kernel_3x3_riscv_depthwise_conv_3x3_1_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_ARG_ERROR;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_ARG_ERROR;
     int8_t output[DEPTHWISE_KERNEL_3X3_DST_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_dw_conv_params dw_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = depthwise_kernel_3x3_biases;
     const int8_t *kernel_data = depthwise_kernel_3x3_weights;
@@ -172,7 +172,7 @@ void depthwise_kernel_3x3_riscv_depthwise_conv_3x3_1_s8(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_ennl_status result = riscv_depthwise_conv_3x3_s8(&ctx,
+    riscv_xtsis_nn_status result = riscv_depthwise_conv_3x3_s8(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -191,7 +191,7 @@ void depthwise_kernel_3x3_riscv_depthwise_conv_3x3_1_s8(void)
     }
     TEST_ASSERT_EQUAL(expected, result);
 
-    const riscv_ennl_status expected_wrapper = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected_wrapper = RISCV_XTSIS_NN_SUCCESS;
     const int32_t buf_size =
         riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
@@ -227,16 +227,16 @@ void depthwise_kernel_3x3_riscv_depthwise_conv_3x3_1_s8(void)
 
 void depthwise_kernel_3x3_null_bias_riscv_depthwise_conv_3x3_null_bias_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_KERNEL_3X3_NULL_BIAS_DST_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_dw_conv_params dw_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int32_t output_ref_size = DEPTHWISE_KERNEL_3X3_NULL_BIAS_DST_SIZE;
     const int32_t *bias_data = depthwise_kernel_3x3_null_bias_biases;
@@ -273,7 +273,7 @@ void depthwise_kernel_3x3_null_bias_riscv_depthwise_conv_3x3_null_bias_s8(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_ennl_status result = riscv_depthwise_conv_3x3_s8(&ctx,
+    riscv_xtsis_nn_status result = riscv_depthwise_conv_3x3_s8(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -294,7 +294,7 @@ void depthwise_kernel_3x3_null_bias_riscv_depthwise_conv_3x3_null_bias_s8(void)
     TEST_ASSERT_TRUE(validate(output, depthwise_kernel_3x3_null_bias_output_ref, output_ref_size));
     memset(output, 0, sizeof(output));
 
-    const riscv_ennl_status expected_wrapper = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected_wrapper = RISCV_XTSIS_NN_SUCCESS;
     const int32_t buf_size =
         riscv_depthwise_conv_wrapper_s8_get_buffer_size(&dw_conv_params, &input_dims, &filter_dims, &output_dims);
 
@@ -326,16 +326,16 @@ void depthwise_kernel_3x3_null_bias_riscv_depthwise_conv_3x3_null_bias_s8(void)
 
 void stride2pad1_riscv_depthwise_conv_3x3_s8(void)
 {
-    const riscv_ennl_status expected = RISCV_ENNL_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[STRIDE2PAD1_DST_SIZE] = {0};
 
-    ennl_context ctx;
-    ennl_dw_conv_params dw_conv_params;
-    ennl_per_channel_quant_params quant_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims bias_dims = {};
-    ennl_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int32_t output_ref_size = STRIDE2PAD1_DST_SIZE;
     const int32_t *bias_data = get_bias_address(stride2pad1_biases, STRIDE2PAD1_OUT_CH);
@@ -371,7 +371,7 @@ void stride2pad1_riscv_depthwise_conv_3x3_s8(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_ennl_status result = riscv_depthwise_conv_3x3_s8(&ctx,
+    riscv_xtsis_nn_status result = riscv_depthwise_conv_3x3_s8(&ctx,
                                                            &dw_conv_params,
                                                            &quant_params,
                                                            &input_dims,
@@ -426,10 +426,10 @@ void stride2pad1_riscv_depthwise_conv_3x3_s8(void)
 void buffer_size_dsp_riscv_depthwise_conv_3x3_s8(void)
 {
 #if defined(RISCV_MATH_DSP)
-    ennl_dw_conv_params conv_params;
-    ennl_dims input_dims;
-    ennl_dims filter_dims;
-    ennl_dims output_dims;
+    xtsis_nn_dw_conv_params conv_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims output_dims;
 
     input_dims.n = DEPTHWISE_KERNEL_3X3_NULL_BIAS_INPUT_BATCHES;
     input_dims.w = DEPTHWISE_KERNEL_3X3_NULL_BIAS_INPUT_W;

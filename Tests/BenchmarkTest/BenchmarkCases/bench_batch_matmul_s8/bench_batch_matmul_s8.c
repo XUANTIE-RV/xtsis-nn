@@ -35,19 +35,19 @@ static void bench_batch_matmul_s8_typical(void)
 {
     int8_t output[BATCH_MATMUL_1_S8_DST_SIZE];
 
-    ennl_context ctx;
-    ennl_bmm_params bmm_params = {0, 0,
+    xtsis_nn_context ctx;
+    xtsis_nn_bmm_params bmm_params = {0, 0,
                                       {BATCH_MATMUL_1_S8_LHS_OFFSET,
                                        BATCH_MATMUL_1_S8_RHS_OFFSET,
                                        BATCH_MATMUL_1_S8_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_1_S8_ACTIVATION_MIN, BATCH_MATMUL_1_S8_ACTIVATION_MAX}}};
-    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_1_S8_OUTPUT_MULTIPLIER,
+    xtsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_1_S8_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_1_S8_OUTPUT_SHIFT};
-    ennl_dims lhs_shape = {BATCH_MATMUL_1_S8_LHS_BATCH, BATCH_MATMUL_1_S8_LHS_HEIGHT,
+    xtsis_nn_dims lhs_shape = {BATCH_MATMUL_1_S8_LHS_BATCH, BATCH_MATMUL_1_S8_LHS_HEIGHT,
                                 BATCH_MATMUL_1_S8_LHS_ROWS,  BATCH_MATMUL_1_S8_LHS_COLS};
-    ennl_dims rhs_shape = {BATCH_MATMUL_1_S8_RHS_BATCH, BATCH_MATMUL_1_S8_RHS_HEIGHT,
+    xtsis_nn_dims rhs_shape = {BATCH_MATMUL_1_S8_RHS_BATCH, BATCH_MATMUL_1_S8_RHS_HEIGHT,
                                 BATCH_MATMUL_1_S8_RHS_COLS,  BATCH_MATMUL_1_S8_RHS_ROWS};
-    ennl_dims output_shape = {BATCH_MATMUL_1_S8_OUTPUT_BATCH, BATCH_MATMUL_1_S8_OUTPUT_HEIGHT,
+    xtsis_nn_dims output_shape = {BATCH_MATMUL_1_S8_OUTPUT_BATCH, BATCH_MATMUL_1_S8_OUTPUT_HEIGHT,
                                    BATCH_MATMUL_1_S8_OUTPUT_ROWS,  BATCH_MATMUL_1_S8_OUTPUT_COLS};
 
     int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&output_shape);
@@ -75,19 +75,19 @@ static void bench_batch_matmul_s8_2(void)
 {
     int8_t output[BATCH_MATMUL_2_S8_DST_SIZE];
 
-    ennl_context ctx;
-    ennl_bmm_params bmm_params = {0, 1,
+    xtsis_nn_context ctx;
+    xtsis_nn_bmm_params bmm_params = {0, 1,
                                       {BATCH_MATMUL_2_S8_LHS_OFFSET,
                                        BATCH_MATMUL_2_S8_RHS_OFFSET,
                                        BATCH_MATMUL_2_S8_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_2_S8_ACTIVATION_MIN, BATCH_MATMUL_2_S8_ACTIVATION_MAX}}};
-    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_2_S8_OUTPUT_MULTIPLIER,
+    xtsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_2_S8_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_2_S8_OUTPUT_SHIFT};
-    ennl_dims lhs_shape = {BATCH_MATMUL_2_S8_LHS_BATCH, BATCH_MATMUL_2_S8_LHS_HEIGHT,
+    xtsis_nn_dims lhs_shape = {BATCH_MATMUL_2_S8_LHS_BATCH, BATCH_MATMUL_2_S8_LHS_HEIGHT,
                                 BATCH_MATMUL_2_S8_LHS_ROWS,  BATCH_MATMUL_2_S8_LHS_COLS};
-    ennl_dims rhs_shape = {BATCH_MATMUL_2_S8_RHS_BATCH, BATCH_MATMUL_2_S8_RHS_HEIGHT,
+    xtsis_nn_dims rhs_shape = {BATCH_MATMUL_2_S8_RHS_BATCH, BATCH_MATMUL_2_S8_RHS_HEIGHT,
                                 BATCH_MATMUL_2_S8_RHS_ROWS,  BATCH_MATMUL_2_S8_RHS_COLS};
-    ennl_dims output_shape = {BATCH_MATMUL_2_S8_OUTPUT_BATCH, BATCH_MATMUL_2_S8_OUTPUT_HEIGHT,
+    xtsis_nn_dims output_shape = {BATCH_MATMUL_2_S8_OUTPUT_BATCH, BATCH_MATMUL_2_S8_OUTPUT_HEIGHT,
                                    BATCH_MATMUL_2_S8_OUTPUT_ROWS,  BATCH_MATMUL_2_S8_OUTPUT_COLS};
 
     int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&output_shape);
@@ -115,19 +115,19 @@ static void bench_batch_matmul_s8_3(void)
 {
     int8_t output[BATCH_MATMUL_3_S8_DST_SIZE];
 
-    ennl_context ctx;
-    ennl_bmm_params bmm_params = {1, 0,
+    xtsis_nn_context ctx;
+    xtsis_nn_bmm_params bmm_params = {1, 0,
                                       {BATCH_MATMUL_3_S8_LHS_OFFSET,
                                        BATCH_MATMUL_3_S8_RHS_OFFSET,
                                        BATCH_MATMUL_3_S8_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_3_S8_ACTIVATION_MIN, BATCH_MATMUL_3_S8_ACTIVATION_MAX}}};
-    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_3_S8_OUTPUT_MULTIPLIER,
+    xtsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_3_S8_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_3_S8_OUTPUT_SHIFT};
-    ennl_dims lhs_shape = {BATCH_MATMUL_3_S8_LHS_BATCH, BATCH_MATMUL_3_S8_LHS_HEIGHT,
+    xtsis_nn_dims lhs_shape = {BATCH_MATMUL_3_S8_LHS_BATCH, BATCH_MATMUL_3_S8_LHS_HEIGHT,
                                 BATCH_MATMUL_3_S8_LHS_COLS,  BATCH_MATMUL_3_S8_LHS_ROWS};
-    ennl_dims rhs_shape = {BATCH_MATMUL_3_S8_RHS_BATCH, BATCH_MATMUL_3_S8_RHS_HEIGHT,
+    xtsis_nn_dims rhs_shape = {BATCH_MATMUL_3_S8_RHS_BATCH, BATCH_MATMUL_3_S8_RHS_HEIGHT,
                                 BATCH_MATMUL_3_S8_RHS_COLS,  BATCH_MATMUL_3_S8_RHS_ROWS};
-    ennl_dims output_shape = {BATCH_MATMUL_3_S8_OUTPUT_BATCH, BATCH_MATMUL_3_S8_OUTPUT_HEIGHT,
+    xtsis_nn_dims output_shape = {BATCH_MATMUL_3_S8_OUTPUT_BATCH, BATCH_MATMUL_3_S8_OUTPUT_HEIGHT,
                                    BATCH_MATMUL_3_S8_OUTPUT_ROWS,  BATCH_MATMUL_3_S8_OUTPUT_COLS};
 
     int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&output_shape);
@@ -155,19 +155,19 @@ static void bench_batch_matmul_s8_4(void)
 {
     int8_t output[BATCH_MATMUL_4_S8_DST_SIZE];
 
-    ennl_context ctx;
-    ennl_bmm_params bmm_params = {1, 1,
+    xtsis_nn_context ctx;
+    xtsis_nn_bmm_params bmm_params = {1, 1,
                                       {BATCH_MATMUL_4_S8_LHS_OFFSET,
                                        BATCH_MATMUL_4_S8_RHS_OFFSET,
                                        BATCH_MATMUL_4_S8_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_4_S8_ACTIVATION_MIN, BATCH_MATMUL_4_S8_ACTIVATION_MAX}}};
-    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_4_S8_OUTPUT_MULTIPLIER,
+    xtsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_4_S8_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_4_S8_OUTPUT_SHIFT};
-    ennl_dims lhs_shape = {BATCH_MATMUL_4_S8_LHS_BATCH, BATCH_MATMUL_4_S8_LHS_HEIGHT,
+    xtsis_nn_dims lhs_shape = {BATCH_MATMUL_4_S8_LHS_BATCH, BATCH_MATMUL_4_S8_LHS_HEIGHT,
                                 BATCH_MATMUL_4_S8_LHS_COLS,  BATCH_MATMUL_4_S8_LHS_ROWS};
-    ennl_dims rhs_shape = {BATCH_MATMUL_4_S8_RHS_BATCH, BATCH_MATMUL_4_S8_RHS_HEIGHT,
+    xtsis_nn_dims rhs_shape = {BATCH_MATMUL_4_S8_RHS_BATCH, BATCH_MATMUL_4_S8_RHS_HEIGHT,
                                 BATCH_MATMUL_4_S8_RHS_ROWS,  BATCH_MATMUL_4_S8_RHS_COLS};
-    ennl_dims output_shape = {BATCH_MATMUL_4_S8_OUTPUT_BATCH, BATCH_MATMUL_4_S8_OUTPUT_HEIGHT,
+    xtsis_nn_dims output_shape = {BATCH_MATMUL_4_S8_OUTPUT_BATCH, BATCH_MATMUL_4_S8_OUTPUT_HEIGHT,
                                    BATCH_MATMUL_4_S8_OUTPUT_ROWS,  BATCH_MATMUL_4_S8_OUTPUT_COLS};
 
     int32_t buf_size = riscv_fully_connected_s8_get_buffer_size(&output_shape);
@@ -195,19 +195,19 @@ static void bench_batch_matmul_s16_1(void)
 {
     int16_t output[BATCH_MATMUL_1_S16_DST_SIZE];
 
-    ennl_context ctx = {.buf = NULL, .size = 0};
-    ennl_bmm_params bmm_params = {0, 0,
+    xtsis_nn_context ctx = {.buf = NULL, .size = 0};
+    xtsis_nn_bmm_params bmm_params = {0, 0,
                                       {BATCH_MATMUL_1_S16_LHS_OFFSET,
                                        BATCH_MATMUL_1_S16_RHS_OFFSET,
                                        BATCH_MATMUL_1_S16_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_1_S16_ACTIVATION_MIN, BATCH_MATMUL_1_S16_ACTIVATION_MAX}}};
-    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_1_S16_OUTPUT_MULTIPLIER,
+    xtsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_1_S16_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_1_S16_OUTPUT_SHIFT};
-    ennl_dims lhs_shape = {BATCH_MATMUL_1_S16_LHS_BATCH, BATCH_MATMUL_1_S16_LHS_HEIGHT,
+    xtsis_nn_dims lhs_shape = {BATCH_MATMUL_1_S16_LHS_BATCH, BATCH_MATMUL_1_S16_LHS_HEIGHT,
                                 BATCH_MATMUL_1_S16_LHS_ROWS,  BATCH_MATMUL_1_S16_LHS_COLS};
-    ennl_dims rhs_shape = {BATCH_MATMUL_1_S16_RHS_BATCH, BATCH_MATMUL_1_S16_RHS_HEIGHT,
+    xtsis_nn_dims rhs_shape = {BATCH_MATMUL_1_S16_RHS_BATCH, BATCH_MATMUL_1_S16_RHS_HEIGHT,
                                 BATCH_MATMUL_1_S16_RHS_COLS,  BATCH_MATMUL_1_S16_RHS_ROWS};
-    ennl_dims output_shape = {BATCH_MATMUL_1_S16_OUTPUT_BATCH, BATCH_MATMUL_1_S16_OUTPUT_HEIGHT,
+    xtsis_nn_dims output_shape = {BATCH_MATMUL_1_S16_OUTPUT_BATCH, BATCH_MATMUL_1_S16_OUTPUT_HEIGHT,
                                    BATCH_MATMUL_1_S16_OUTPUT_ROWS,  BATCH_MATMUL_1_S16_OUTPUT_COLS};
 
     BENCH_RUN_SHAPE("batch_matmul_s16_1_adj00",
@@ -229,19 +229,19 @@ static void bench_batch_matmul_s16_2(void)
 {
     int16_t output[BATCH_MATMUL_2_S16_DST_SIZE];
 
-    ennl_context ctx = {.buf = NULL, .size = 0};
-    ennl_bmm_params bmm_params = {0, 1,
+    xtsis_nn_context ctx = {.buf = NULL, .size = 0};
+    xtsis_nn_bmm_params bmm_params = {0, 1,
                                       {BATCH_MATMUL_2_S16_LHS_OFFSET,
                                        BATCH_MATMUL_2_S16_RHS_OFFSET,
                                        BATCH_MATMUL_2_S16_OUTPUT_OFFSET,
                                        {BATCH_MATMUL_2_S16_ACTIVATION_MIN, BATCH_MATMUL_2_S16_ACTIVATION_MAX}}};
-    ennl_per_tensor_quant_params quant_params = {BATCH_MATMUL_2_S16_OUTPUT_MULTIPLIER,
+    xtsis_nn_per_tensor_quant_params quant_params = {BATCH_MATMUL_2_S16_OUTPUT_MULTIPLIER,
                                                      BATCH_MATMUL_2_S16_OUTPUT_SHIFT};
-    ennl_dims lhs_shape = {BATCH_MATMUL_2_S16_LHS_BATCH, BATCH_MATMUL_2_S16_LHS_HEIGHT,
+    xtsis_nn_dims lhs_shape = {BATCH_MATMUL_2_S16_LHS_BATCH, BATCH_MATMUL_2_S16_LHS_HEIGHT,
                                 BATCH_MATMUL_2_S16_LHS_ROWS,  BATCH_MATMUL_2_S16_LHS_COLS};
-    ennl_dims rhs_shape = {BATCH_MATMUL_2_S16_RHS_BATCH, BATCH_MATMUL_2_S16_RHS_HEIGHT,
+    xtsis_nn_dims rhs_shape = {BATCH_MATMUL_2_S16_RHS_BATCH, BATCH_MATMUL_2_S16_RHS_HEIGHT,
                                 BATCH_MATMUL_2_S16_RHS_ROWS,  BATCH_MATMUL_2_S16_RHS_COLS};
-    ennl_dims output_shape = {BATCH_MATMUL_2_S16_OUTPUT_BATCH, BATCH_MATMUL_2_S16_OUTPUT_HEIGHT,
+    xtsis_nn_dims output_shape = {BATCH_MATMUL_2_S16_OUTPUT_BATCH, BATCH_MATMUL_2_S16_OUTPUT_HEIGHT,
                                    BATCH_MATMUL_2_S16_OUTPUT_ROWS,  BATCH_MATMUL_2_S16_OUTPUT_COLS};
 
     BENCH_RUN_SHAPE("batch_matmul_s16_2_adj01",
@@ -260,7 +260,7 @@ static void bench_batch_matmul_s16_2(void)
 
 int main(void)
 {
-    printf("ennl Benchmark: batch_matmul_s8 and s16\n");
+    printf("xtsis-nn Benchmark: batch_matmul_s8 and s16\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

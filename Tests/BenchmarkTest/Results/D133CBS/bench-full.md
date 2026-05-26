@@ -1,4 +1,4 @@
-# ennl Benchmark — Full Data
+# xtsis-nn Benchmark — Full Data
 
 ## 1. Test Environment
 

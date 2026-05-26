@@ -34,7 +34,7 @@
 
 void maximum_scalar_1_int8(void)
 {
-    ennl_context ctx;
+    xtsis_nn_context ctx;
 
     int8_t output[MAXIMUM_SCALAR_1_INT8_DST_SIZE] = {0};
 
@@ -42,9 +42,9 @@ void maximum_scalar_1_int8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    ennl_dims input_1_dims;
-    ennl_dims input_2_dims;
-    ennl_dims output_dims;
+    xtsis_nn_dims input_1_dims;
+    xtsis_nn_dims input_2_dims;
+    xtsis_nn_dims output_dims;
 
     const int8_t *input_1_data = maximum_scalar_1_int8_input_tensor_1;
     const int8_t *input_2_data = maximum_scalar_1_int8_input_tensor_2;
@@ -65,7 +65,7 @@ void maximum_scalar_1_int8(void)
     output_dims.w = MAXIMUM_SCALAR_1_INT8_OUTPUT_WIDTH;
     output_dims.c = MAXIMUM_SCALAR_1_INT8_OUTPUT_CHANNEL;
 
-    riscv_ennl_status result =
+    riscv_xtsis_nn_status result =
         riscv_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
 
     if (ctx.buf)
@@ -76,13 +76,13 @@ void maximum_scalar_1_int8(void)
     }
 
     int dst_size = MAXIMUM_SCALAR_1_INT8_DST_SIZE;
-    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, output_ref_data, dst_size));
 }
 
 void maximum_scalar_2_int8(void)
 {
-    ennl_context ctx;
+    xtsis_nn_context ctx;
 
     int8_t output[MAXIMUM_SCALAR_2_INT8_DST_SIZE] = {0};
 
@@ -90,9 +90,9 @@ void maximum_scalar_2_int8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    ennl_dims input_1_dims;
-    ennl_dims input_2_dims;
-    ennl_dims output_dims;
+    xtsis_nn_dims input_1_dims;
+    xtsis_nn_dims input_2_dims;
+    xtsis_nn_dims output_dims;
 
     const int8_t *input_1_data = maximum_scalar_2_int8_input_tensor_1;
     const int8_t *input_2_data = maximum_scalar_2_int8_input_tensor_2;
@@ -113,7 +113,7 @@ void maximum_scalar_2_int8(void)
     output_dims.w = MAXIMUM_SCALAR_2_INT8_OUTPUT_WIDTH;
     output_dims.c = MAXIMUM_SCALAR_2_INT8_OUTPUT_CHANNEL;
 
-    riscv_ennl_status result =
+    riscv_xtsis_nn_status result =
         riscv_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
 
     if (ctx.buf)
@@ -124,22 +124,22 @@ void maximum_scalar_2_int8(void)
     }
 
     int dst_size = MAXIMUM_SCALAR_2_INT8_DST_SIZE;
-    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, output_ref_data, dst_size));
 }
 
 void maximum_no_broadcast_int8(void)
 {
-    ennl_context ctx;
+    xtsis_nn_context ctx;
     int8_t output[MAXIMUM_NO_BROADCAST_INT8_DST_SIZE] = {0};
 
     int buf_size = 0;
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    ennl_dims input_1_dims;
-    ennl_dims input_2_dims;
-    ennl_dims output_dims;
+    xtsis_nn_dims input_1_dims;
+    xtsis_nn_dims input_2_dims;
+    xtsis_nn_dims output_dims;
 
     const int8_t *input_1_data = maximum_no_broadcast_int8_input_tensor_1;
     const int8_t *input_2_data = maximum_no_broadcast_int8_input_tensor_2;
@@ -160,7 +160,7 @@ void maximum_no_broadcast_int8(void)
     output_dims.w = MAXIMUM_NO_BROADCAST_INT8_OUTPUT_WIDTH;
     output_dims.c = MAXIMUM_NO_BROADCAST_INT8_OUTPUT_CHANNEL;
 
-    riscv_ennl_status result =
+    riscv_xtsis_nn_status result =
         riscv_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
 
     if (ctx.buf)
@@ -171,22 +171,22 @@ void maximum_no_broadcast_int8(void)
     }
 
     int dst_size = MAXIMUM_NO_BROADCAST_INT8_DST_SIZE;
-    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, output_ref_data, dst_size));
 }
 
 void maximum_broadcast_batch_int8(void)
 {
-    ennl_context ctx;
+    xtsis_nn_context ctx;
     int8_t output[MAXIMUM_BROADCAST_BATCH_INT8_DST_SIZE] = {0};
 
     int buf_size = 0;
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    ennl_dims input_1_dims;
-    ennl_dims input_2_dims;
-    ennl_dims output_dims;
+    xtsis_nn_dims input_1_dims;
+    xtsis_nn_dims input_2_dims;
+    xtsis_nn_dims output_dims;
 
     const int8_t *input_1_data = maximum_broadcast_batch_int8_input_tensor_1;
     const int8_t *input_2_data = maximum_broadcast_batch_int8_input_tensor_2;
@@ -207,7 +207,7 @@ void maximum_broadcast_batch_int8(void)
     output_dims.w = MAXIMUM_BROADCAST_BATCH_INT8_OUTPUT_WIDTH;
     output_dims.c = MAXIMUM_BROADCAST_BATCH_INT8_OUTPUT_CHANNEL;
 
-    riscv_ennl_status result =
+    riscv_xtsis_nn_status result =
         riscv_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
 
     if (ctx.buf)
@@ -218,22 +218,22 @@ void maximum_broadcast_batch_int8(void)
     }
 
     int dst_size = MAXIMUM_BROADCAST_BATCH_INT8_DST_SIZE;
-    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, output_ref_data, dst_size));
 }
 
 void maximum_broadcast_height_int8(void)
 {
-    ennl_context ctx;
+    xtsis_nn_context ctx;
     int8_t output[MAXIMUM_BROADCAST_HEIGHT_INT8_DST_SIZE] = {0};
 
     int buf_size = 0;
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    ennl_dims input_1_dims;
-    ennl_dims input_2_dims;
-    ennl_dims output_dims;
+    xtsis_nn_dims input_1_dims;
+    xtsis_nn_dims input_2_dims;
+    xtsis_nn_dims output_dims;
 
     const int8_t *input_1_data = maximum_broadcast_height_int8_input_tensor_1;
     const int8_t *input_2_data = maximum_broadcast_height_int8_input_tensor_2;
@@ -254,7 +254,7 @@ void maximum_broadcast_height_int8(void)
     output_dims.w = MAXIMUM_BROADCAST_HEIGHT_INT8_OUTPUT_WIDTH;
     output_dims.c = MAXIMUM_BROADCAST_HEIGHT_INT8_OUTPUT_CHANNEL;
 
-    riscv_ennl_status result =
+    riscv_xtsis_nn_status result =
         riscv_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
 
     if (ctx.buf)
@@ -265,13 +265,13 @@ void maximum_broadcast_height_int8(void)
     }
 
     int dst_size = MAXIMUM_BROADCAST_HEIGHT_INT8_DST_SIZE;
-    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, output_ref_data, dst_size));
 }
 
 void maximum_broadcast_width_int8(void)
 {
-    ennl_context ctx;
+    xtsis_nn_context ctx;
 
     int8_t output[MAXIMUM_BROADCAST_WIDTH_INT8_DST_SIZE] = {0};
 
@@ -279,9 +279,9 @@ void maximum_broadcast_width_int8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    ennl_dims input_1_dims;
-    ennl_dims input_2_dims;
-    ennl_dims output_dims;
+    xtsis_nn_dims input_1_dims;
+    xtsis_nn_dims input_2_dims;
+    xtsis_nn_dims output_dims;
 
     const int8_t *input_1_data = maximum_broadcast_width_int8_input_tensor_1;
     const int8_t *input_2_data = maximum_broadcast_width_int8_input_tensor_2;
@@ -302,7 +302,7 @@ void maximum_broadcast_width_int8(void)
     output_dims.w = MAXIMUM_BROADCAST_WIDTH_INT8_OUTPUT_WIDTH;
     output_dims.c = MAXIMUM_BROADCAST_WIDTH_INT8_OUTPUT_CHANNEL;
 
-    riscv_ennl_status result =
+    riscv_xtsis_nn_status result =
         riscv_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
 
     if (ctx.buf)
@@ -313,13 +313,13 @@ void maximum_broadcast_width_int8(void)
     }
 
     int dst_size = MAXIMUM_BROADCAST_WIDTH_INT8_DST_SIZE;
-    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, output_ref_data, dst_size));
 }
 
 void maximum_broadcast_ch_int8(void)
 {
-    ennl_context ctx;
+    xtsis_nn_context ctx;
 
     int8_t output[MAXIMUM_BROADCAST_CH_INT8_DST_SIZE] = {0};
 
@@ -327,9 +327,9 @@ void maximum_broadcast_ch_int8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    ennl_dims input_1_dims;
-    ennl_dims input_2_dims;
-    ennl_dims output_dims;
+    xtsis_nn_dims input_1_dims;
+    xtsis_nn_dims input_2_dims;
+    xtsis_nn_dims output_dims;
 
     const int8_t *input_1_data = maximum_broadcast_ch_int8_input_tensor_1;
     const int8_t *input_2_data = maximum_broadcast_ch_int8_input_tensor_2;
@@ -350,7 +350,7 @@ void maximum_broadcast_ch_int8(void)
     output_dims.w = MAXIMUM_BROADCAST_CH_INT8_OUTPUT_WIDTH;
     output_dims.c = MAXIMUM_BROADCAST_CH_INT8_OUTPUT_CHANNEL;
 
-    riscv_ennl_status result =
+    riscv_xtsis_nn_status result =
         riscv_maximum_s8(&ctx, input_1_data, &input_1_dims, input_2_data, &input_2_dims, output, &output_dims);
 
     if (ctx.buf)
@@ -361,6 +361,6 @@ void maximum_broadcast_ch_int8(void)
     }
 
     int dst_size = MAXIMUM_BROADCAST_CH_INT8_DST_SIZE;
-    TEST_ASSERT_EQUAL(RISCV_ENNL_SUCCESS, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_SUCCESS, result);
     TEST_ASSERT_TRUE(validate(output, output_ref_data, dst_size));
 }

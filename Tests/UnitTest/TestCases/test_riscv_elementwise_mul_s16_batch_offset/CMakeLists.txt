@@ -17,7 +17,7 @@
 # limitations under the License.
 #
 
-add_ennl_unit_test_executable(test_riscv_elementwise_mul_s16_batch_offset)
+add_xtsis_nn_unit_test_executable(test_riscv_elementwise_mul_s16_batch_offset)
 
 target_sources(test_riscv_elementwise_mul_s16_batch_offset PRIVATE
     Unity/unity_test_riscv_elementwise_mul_s16_batch_offset.c

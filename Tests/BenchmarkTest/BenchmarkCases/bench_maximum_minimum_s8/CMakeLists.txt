@@ -1,2 +1,2 @@
-add_ennl_benchmark_executable(bench_maximum_minimum_s8)
+add_xtsis_nn_benchmark_executable(bench_maximum_minimum_s8)
 target_sources(bench_maximum_minimum_s8 PRIVATE bench_maximum_minimum_s8.c)
