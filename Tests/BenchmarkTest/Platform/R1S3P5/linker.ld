@@ -16,7 +16,7 @@ MEMORY
     DSRAM : ORIGIN = 0x20000000, LENGTH = 0xC0000   /* 768 KB */
 }
 
-__min_heap_size = 0x10000;                      /* 64 KB heap (ennl scratch buffers) */
+__min_heap_size = 0x10000;                      /* 64 KB heap (xtsis-nn scratch buffers) */
 PROVIDE(__ram_end  = 0x200C0000);
 PROVIDE(__heap_end = __ram_end);
 
