@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_batch_matmul_s16.c
  * Description:  Batch matrix multiplication. Does not perform transposes, see header file for details.
  *
@@ -44,14 +44,14 @@
  * s16 batch matrix multiplication
  * Refer to header file for details.
  */
-riscv_cmsis_nn_status riscv_batch_matmul_s16(const cmsis_nn_context *ctx,
-                                         const cmsis_nn_bmm_params *bmm_params,
-                                         const cmsis_nn_per_tensor_quant_params *quant_params,
-                                         const cmsis_nn_dims *input_lhs_dims,
+riscv_xtsis_nn_status riscv_batch_matmul_s16(const xtsis_nn_context *ctx,
+                                         const xtsis_nn_bmm_params *bmm_params,
+                                         const xtsis_nn_per_tensor_quant_params *quant_params,
+                                         const xtsis_nn_dims *input_lhs_dims,
                                          const int16_t *input_lhs,
-                                         const cmsis_nn_dims *input_rhs_dims,
+                                         const xtsis_nn_dims *input_rhs_dims,
                                          const int16_t *input_rhs,
-                                         const cmsis_nn_dims *output_dims,
+                                         const xtsis_nn_dims *output_dims,
                                          int16_t *output)
 {
     (void)ctx;
@@ -98,7 +98,7 @@ riscv_cmsis_nn_status riscv_batch_matmul_s16(const cmsis_nn_context *ctx,
         input_rhs += outer_rhs_diff;
     }
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

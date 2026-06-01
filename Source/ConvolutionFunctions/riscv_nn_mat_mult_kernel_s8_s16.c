@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_mat_mult_kernel_s8_s16.c
  * Description:  Matrix-multiplication function for convolution
  *

@@ -18,9 +18,9 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_types.h
- * Description:  Public header file to contain the CMSIS-NN structs for the
+ * Description:  Public header file to contain the xtsis-nn structs for the
  *               TensorFlowLite micro compliant functions
  *
  * $Date:        3 April 2026
@@ -52,34 +52,34 @@ typedef enum
 /** Function return codes */
 typedef enum
 {
-    RISCV_CMSIS_NN_SUCCESS = 0,        /**< No error */
-    RISCV_CMSIS_NN_ARG_ERROR = -1,     /**< One or more arguments are incorrect */
-    RISCV_CMSIS_NN_NO_IMPL_ERROR = -2, /**<  No implementation available */
-    RISCV_CMSIS_NN_FAILURE = -3,       /**<  Logical error */
-} riscv_cmsis_nn_status;
+    RISCV_XTSIS_NN_SUCCESS = 0,        /**< No error */
+    RISCV_XTSIS_NN_ARG_ERROR = -1,     /**< One or more arguments are incorrect */
+    RISCV_XTSIS_NN_NO_IMPL_ERROR = -2, /**<  No implementation available */
+    RISCV_XTSIS_NN_FAILURE = -3,       /**<  Logical error */
+} riscv_xtsis_nn_status;
 
-/** CMSIS-NN object to contain the width and height of a tile */
+/** xtsis-nn object to contain the width and height of a tile */
 typedef struct
 {
     int32_t w; /**< Width */
     int32_t h; /**< Height */
-} cmsis_nn_tile;
+} xtsis_nn_tile;
 
-/** CMSIS-NN object used for the function context. */
+/** xtsis-nn object used for the function context. */
 typedef struct
 {
     void *buf;    /**< Pointer to a buffer needed for the optimization */
     int32_t size; /**< Buffer size */
-} cmsis_nn_context;
+} xtsis_nn_context;
 
-/** CMSIS-NN object used to hold bias data for int16 variants. */
+/** xtsis-nn object used to hold bias data for int16 variants. */
 typedef struct
 {
     const void *data;         /**< Pointer to bias data */
     const bool is_int32_bias; /**< Indicate type of bias data. True means int32 else int64 */
-} cmsis_nn_bias_data;
+} xtsis_nn_bias_data;
 
-/** CMSIS-NN object to contain the dimensions of the tensors */
+/** xtsis-nn object to contain the dimensions of the tensors */
 typedef struct
 {
     int32_t n; /**< Generic dimension to contain either the batch size or output channels.
@@ -87,32 +87,32 @@ typedef struct
     int32_t h; /**< Height */
     int32_t w; /**< Width */
     int32_t c; /**< Input channels */
-} cmsis_nn_dims;
+} xtsis_nn_dims;
 
-/** CMSIS-NN object to contain LSTM specific input parameters related to dimensions */
+/** xtsis-nn object to contain LSTM specific input parameters related to dimensions */
 typedef struct
 {
     int32_t max_time;
     int32_t num_inputs;
     int32_t num_batches;
     int32_t num_outputs;
-} cmsis_nn_lstm_dims;
+} xtsis_nn_lstm_dims;
 
-/** CMSIS-NN object for the per-channel quantization parameters */
+/** xtsis-nn object for the per-channel quantization parameters */
 typedef struct
 {
     int32_t *multiplier; /**< Multiplier values */
     int32_t *shift;      /**< Shift values */
-} cmsis_nn_per_channel_quant_params;
+} xtsis_nn_per_channel_quant_params;
 
-/** CMSIS-NN object for the per-tensor quantization parameters */
+/** xtsis-nn object for the per-tensor quantization parameters */
 typedef struct
 {
     int32_t multiplier; /**< Multiplier value */
     int32_t shift;      /**< Shift value */
-} cmsis_nn_per_tensor_quant_params;
+} xtsis_nn_per_tensor_quant_params;
 
-/** CMSIS-NN object for quantization parameters.
+/** xtsis-nn object for quantization parameters.
  *  This struct supports both per-tensor and per-channels requantization
  *  and is recommended for new operators.
  */
@@ -121,107 +121,107 @@ typedef struct
     int32_t *multiplier;    /**< Multiplier values */
     int32_t *shift;         /**< Shift values */
     int32_t is_per_channel; /** Indicating if per channel or per tensor quantization */
-} cmsis_nn_quant_params;
+} xtsis_nn_quant_params;
 
-/** CMSIS-NN object for the quantized Relu activation */
+/** xtsis-nn object for the quantized Relu activation */
 typedef struct
 {
     int32_t min; /**< Min value used to clamp the result */
     int32_t max; /**< Max value used to clamp the result */
-} cmsis_nn_activation;
+} xtsis_nn_activation;
 
-/** CMSIS-NN object for the convolution layer parameters */
+/** xtsis-nn object for the convolution layer parameters */
 typedef struct
 {
     int32_t input_offset;  /**< The negative of the zero value for the input tensor */
     int32_t output_offset; /**< The negative of the zero value for the output tensor */
-    cmsis_nn_tile stride;
-    cmsis_nn_tile padding;
-    cmsis_nn_tile dilation;
-    cmsis_nn_activation activation;
-} cmsis_nn_conv_params;
+    xtsis_nn_tile stride;
+    xtsis_nn_tile padding;
+    xtsis_nn_tile dilation;
+    xtsis_nn_activation activation;
+} xtsis_nn_conv_params;
 
-/** CMSIS-NN object for the transpose convolution layer parameters */
+/** xtsis-nn object for the transpose convolution layer parameters */
 typedef struct
 {
     int32_t input_offset;  /**< The negative of the zero value for the input tensor */
     int32_t output_offset; /**< The negative of the zero value for the output tensor */
-    cmsis_nn_tile stride;
-    cmsis_nn_tile padding;
-    cmsis_nn_tile padding_offsets;
-    cmsis_nn_tile dilation;
-    cmsis_nn_activation activation;
-} cmsis_nn_transpose_conv_params;
+    xtsis_nn_tile stride;
+    xtsis_nn_tile padding;
+    xtsis_nn_tile padding_offsets;
+    xtsis_nn_tile dilation;
+    xtsis_nn_activation activation;
+} xtsis_nn_transpose_conv_params;
 
-/** CMSIS-NN object for the depthwise convolution layer parameters */
+/** xtsis-nn object for the depthwise convolution layer parameters */
 typedef struct
 {
     int32_t input_offset;  /**< The negative of the zero value for the input tensor */
     int32_t output_offset; /**< The negative of the zero value for the output tensor */
     int32_t ch_mult;       /**< Channel Multiplier. ch_mult * in_ch = out_ch */
-    cmsis_nn_tile stride;
-    cmsis_nn_tile padding;
-    cmsis_nn_tile dilation;
-    cmsis_nn_activation activation;
-} cmsis_nn_dw_conv_params;
+    xtsis_nn_tile stride;
+    xtsis_nn_tile padding;
+    xtsis_nn_tile dilation;
+    xtsis_nn_activation activation;
+} xtsis_nn_dw_conv_params;
 
-/** CMSIS-NN object for pooling layer parameters */
+/** xtsis-nn object for pooling layer parameters */
 typedef struct
 {
-    cmsis_nn_tile stride;
-    cmsis_nn_tile padding;
-    cmsis_nn_activation activation;
-} cmsis_nn_pool_params;
+    xtsis_nn_tile stride;
+    xtsis_nn_tile padding;
+    xtsis_nn_activation activation;
+} xtsis_nn_pool_params;
 
-/** CMSIS-NN object for Fully Connected layer parameters */
+/** xtsis-nn object for Fully Connected layer parameters */
 typedef struct
 {
     int32_t input_offset;  /**< The negative of the zero value for the input tensor */
     int32_t filter_offset; /**< The negative of the zero value for the filter tensor */
     int32_t output_offset; /**< The negative of the zero value for the output tensor */
-    cmsis_nn_activation activation;
-} cmsis_nn_fc_params;
+    xtsis_nn_activation activation;
+} xtsis_nn_fc_params;
 
-/** CMSIS-NN object for Batch Matmul layer parameters */
+/** xtsis-nn object for Batch Matmul layer parameters */
 typedef struct
 {
     const bool adj_x;
     const bool adj_y;
-    cmsis_nn_fc_params fc_params;
-} cmsis_nn_bmm_params;
+    xtsis_nn_fc_params fc_params;
+} xtsis_nn_bmm_params;
 
-/** CMSIS-NN object for Transpose layer parameters */
+/** xtsis-nn object for Transpose layer parameters */
 typedef struct
 {
     const int32_t num_dims;
     const uint32_t *permutations; /**< The dimensions applied to the input dimensions */
-} cmsis_nn_transpose_params;
+} xtsis_nn_transpose_params;
 
-/** CMSIS-NN object for SVDF layer parameters */
+/** xtsis-nn object for SVDF layer parameters */
 typedef struct
 {
     int32_t rank;
     int32_t input_offset;  /**< The negative of the zero value for the input tensor */
     int32_t output_offset; /**< The negative of the zero value for the output tensor */
-    cmsis_nn_activation input_activation;
-    cmsis_nn_activation output_activation;
-} cmsis_nn_svdf_params;
+    xtsis_nn_activation input_activation;
+    xtsis_nn_activation output_activation;
+} xtsis_nn_svdf_params;
 
-/** CMSIS-NN object for Softmax s16 layer parameters */
+/** xtsis-nn object for Softmax s16 layer parameters */
 typedef struct
 {
     const int16_t *exp_lut;
     const int16_t *one_by_one_lut;
-} cmsis_nn_softmax_lut_s16;
+} xtsis_nn_softmax_lut_s16;
 
-/** CMSIS-NN object for quantization parameters */
+/** xtsis-nn object for quantization parameters */
 typedef struct
 {
     int32_t multiplier; /**< Multiplier value */
     int32_t shift;      /**< Shift value */
-} cmsis_nn_scaling;
+} xtsis_nn_scaling;
 
-/** CMSIS-NN object for LSTM gate parameters*/
+/** xtsis-nn object for LSTM gate parameters*/
 typedef struct
 {
     int32_t input_multiplier;
@@ -236,9 +236,9 @@ typedef struct
 
     const void *bias;
     riscv_nn_activation_type activation_type;
-} cmsis_nn_lstm_gate;
+} xtsis_nn_lstm_gate;
 
-/** CMSIS-NN object for LSTM parameters*/
+/** xtsis-nn object for LSTM parameters*/
 typedef struct
 {
     int32_t time_major; /**< 0 if first dimension is batch, else first dimension is time */
@@ -261,19 +261,19 @@ typedef struct
     int32_t output_shift;
     int32_t output_offset;
 
-    cmsis_nn_lstm_gate forget_gate;
-    cmsis_nn_lstm_gate input_gate;
-    cmsis_nn_lstm_gate cell_gate;
-    cmsis_nn_lstm_gate output_gate;
-} cmsis_nn_lstm_params;
+    xtsis_nn_lstm_gate forget_gate;
+    xtsis_nn_lstm_gate input_gate;
+    xtsis_nn_lstm_gate cell_gate;
+    xtsis_nn_lstm_gate output_gate;
+} xtsis_nn_lstm_params;
 
-/** CMSIS-NN object for LSTM scratch buffers*/
+/** xtsis-nn object for LSTM scratch buffers*/
 typedef struct
 {
     void *temp1;
     void *temp2;
     void *cell_state;
-} cmsis_nn_lstm_context;
+} xtsis_nn_lstm_context;
 
 /**
  * @} // end group genPubTypes

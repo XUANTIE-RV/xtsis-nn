@@ -32,16 +32,16 @@
 
 void depthwise_int4_generic_riscv_depthwise_conv_s4(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = depthwise_int4_generic_biases;
     const int8_t *kernel_data = depthwise_int4_generic_weights;
@@ -78,7 +78,7 @@ void depthwise_int4_generic_riscv_depthwise_conv_s4(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_s4(&ctx,
+    riscv_xtsis_nn_status result = riscv_depthwise_conv_s4(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -125,16 +125,16 @@ void depthwise_int4_generic_riscv_depthwise_conv_s4(void)
 
 void depthwise_int4_generic_2_riscv_depthwise_conv_s4(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_2_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = depthwise_int4_generic_2_biases;
     const int8_t *kernel_data = depthwise_int4_generic_2_weights;
@@ -171,7 +171,7 @@ void depthwise_int4_generic_2_riscv_depthwise_conv_s4(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_s4(&ctx,
+    riscv_xtsis_nn_status result = riscv_depthwise_conv_s4(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -218,16 +218,16 @@ void depthwise_int4_generic_2_riscv_depthwise_conv_s4(void)
 
 void depthwise_int4_generic_3_riscv_depthwise_conv_s4(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_3_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = depthwise_int4_generic_3_biases;
     const int8_t *kernel_data = depthwise_int4_generic_3_weights;
@@ -264,7 +264,7 @@ void depthwise_int4_generic_3_riscv_depthwise_conv_s4(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_s4(&ctx,
+    riscv_xtsis_nn_status result = riscv_depthwise_conv_s4(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -311,16 +311,16 @@ void depthwise_int4_generic_3_riscv_depthwise_conv_s4(void)
 
 void depthwise_int4_generic_4_riscv_depthwise_conv_s4(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_4_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = depthwise_int4_generic_4_biases;
     const int8_t *kernel_data = depthwise_int4_generic_4_weights;
@@ -357,7 +357,7 @@ void depthwise_int4_generic_4_riscv_depthwise_conv_s4(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_s4(&ctx,
+    riscv_xtsis_nn_status result = riscv_depthwise_conv_s4(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -404,16 +404,16 @@ void depthwise_int4_generic_4_riscv_depthwise_conv_s4(void)
 
 void depthwise_int4_generic_5_riscv_depthwise_conv_s4(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_5_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = depthwise_int4_generic_5_biases;
     const int8_t *kernel_data = depthwise_int4_generic_5_weights;
@@ -450,7 +450,7 @@ void depthwise_int4_generic_5_riscv_depthwise_conv_s4(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_s4(&ctx,
+    riscv_xtsis_nn_status result = riscv_depthwise_conv_s4(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,
@@ -497,16 +497,16 @@ void depthwise_int4_generic_5_riscv_depthwise_conv_s4(void)
 
 void depthwise_int4_generic_6_riscv_depthwise_conv_s4(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[DEPTHWISE_INT4_GENERIC_6_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = depthwise_int4_generic_6_biases;
     const int8_t *kernel_data = depthwise_int4_generic_6_weights;
@@ -543,7 +543,7 @@ void depthwise_int4_generic_6_riscv_depthwise_conv_s4(void)
 
     ctx.buf = malloc(ctx.size);
 
-    riscv_cmsis_nn_status result = riscv_depthwise_conv_s4(&ctx,
+    riscv_xtsis_nn_status result = riscv_depthwise_conv_s4(&ctx,
                                                        &dw_conv_params,
                                                        &quant_params,
                                                        &input_dims,

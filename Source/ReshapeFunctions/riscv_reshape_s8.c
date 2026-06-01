@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_reshape_s8.c
  * Description:  Reshape a s8 vector
  *

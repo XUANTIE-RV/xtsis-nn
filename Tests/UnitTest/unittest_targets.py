@@ -31,7 +31,7 @@ UNITY_PATH = "Unity/"
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Download Unity and generate test runners for CMSIS-NN unit tests.")
+    parser = argparse.ArgumentParser(description="Download Unity and generate test runners for xtsis-nn unit tests.")
     parser.add_argument('--download-and-generate-test-runners',
                         dest='download_and_generate',
                         action='store_true',
@@ -98,6 +98,11 @@ def generate_test_runner(test_code, test_runner):
         write_file.write("}\n\n\n")
         write_file.write("/*=======MAIN=====*/\n")
         write_file.write("int main(void)\n{\n")
+        write_file.write('#if defined(__riscv_dsp) || defined(__riscv_p) || defined(__riscv_zpn)\n')
+        write_file.write('  printf("DSP: enabled\\n");\n')
+        write_file.write('#else\n')
+        write_file.write('  printf("DSP: disabled\\n");\n')
+        write_file.write('#endif\n')
         write_file.write(f'  UnityBegin("{test_code}");\n')
         for test_name, line_number in tests:
             write_file.write(f"  RUN_TEST({test_name}, {line_number});\n")

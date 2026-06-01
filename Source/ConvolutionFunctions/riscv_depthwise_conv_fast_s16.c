@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_depthwise_conv_fast_s16.c
  * Description:  Optimized s16 depthwise separable convolution function for
  *               channel multiplier of 1.
@@ -49,16 +49,16 @@
  *
  */
 
-riscv_cmsis_nn_status riscv_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
-                                                const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                const cmsis_nn_per_channel_quant_params *quant_params,
-                                                const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_depthwise_conv_fast_s16(const xtsis_nn_context *ctx,
+                                                const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                const xtsis_nn_per_channel_quant_params *quant_params,
+                                                const xtsis_nn_dims *input_dims,
                                                 const int16_t *input,
-                                                const cmsis_nn_dims *filter_dims,
+                                                const xtsis_nn_dims *filter_dims,
                                                 const int8_t *kernel,
-                                                const cmsis_nn_dims *bias_dims,
+                                                const xtsis_nn_dims *bias_dims,
                                                 const int64_t *bias,
-                                                const cmsis_nn_dims *output_dims,
+                                                const xtsis_nn_dims *output_dims,
                                                 int16_t *output)
 {
     const int32_t input_ch = input_dims->c;
@@ -67,17 +67,17 @@ riscv_cmsis_nn_status riscv_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
     /* Check input constraints input_ch == output_ch */
     if (input_ch != output_ch)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_XTSIS_NN_ARG_ERROR;
     }
 
     if (filter_dims->w * filter_dims->h >= MAX_COL_COUNT)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_XTSIS_NN_ARG_ERROR;
     }
 
     if (ctx->buf == NULL && riscv_depthwise_conv_fast_s16_get_buffer_size(input_dims, filter_dims) > 0)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_XTSIS_NN_ARG_ERROR;
     }
 
 #if defined(RISCV_MATH_DSP)
@@ -326,7 +326,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
 #endif /* RISCV_MATH_DSP */
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

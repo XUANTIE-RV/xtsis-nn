@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_transpose_conv_row_s8_s32.c
  * Description:  Transpose convolution help function.
  *
@@ -46,7 +46,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status riscv_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                                                      const int8_t *rhs,
                                                      int32_t *output_start,
                                                      const int32_t output_index,
@@ -417,7 +417,7 @@ riscv_cmsis_nn_status riscv_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
             rhs_ptr += skip_post_rows;
         }
     }
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

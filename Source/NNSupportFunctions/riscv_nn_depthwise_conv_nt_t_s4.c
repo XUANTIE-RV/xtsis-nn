@@ -19,7 +19,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_depthwise_conv_nt_t_s4.c
  * Description:  Depthwise convolution on matrices with no padding and packed int4 weights.
  *
@@ -47,7 +47,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status riscv_nn_depthwise_conv_nt_t_s4(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_depthwise_conv_nt_t_s4(const int8_t *lhs,
                                                   const int8_t *rhs,
                                                   const int32_t input_offset,
                                                   const int32_t active_ch,
@@ -74,7 +74,7 @@ riscv_cmsis_nn_status riscv_nn_depthwise_conv_nt_t_s4(const int8_t *lhs,
     (void)row_x_col;
     (void)output_bias;
     (void)out;
-    return RISCV_CMSIS_NN_NO_IMPL_ERROR;
+    return RISCV_XTSIS_NN_NO_IMPL_ERROR;
 }
 
 /**

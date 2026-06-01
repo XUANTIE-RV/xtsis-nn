@@ -33,14 +33,14 @@
     {                                                                                                                  \
         int8_t output[prefix##_DST_SIZE];                                                                              \
                                                                                                                        \
-        cmsis_nn_context ctx;                                                                                          \
-        cmsis_nn_context reverse_conv_ctx;                                                                             \
-        cmsis_nn_transpose_conv_params transpose_conv_params;                                                          \
-        cmsis_nn_per_channel_quant_params quant_params;                                                                \
-        cmsis_nn_dims input_dims;                                                                                      \
-        cmsis_nn_dims filter_dims;                                                                                     \
-        cmsis_nn_dims bias_dims = {0};                                                                                 \
-        cmsis_nn_dims output_dims;                                                                                     \
+        xtsis_nn_context ctx;                                                                                          \
+        xtsis_nn_context reverse_conv_ctx;                                                                             \
+        xtsis_nn_transpose_conv_params transpose_conv_params;                                                          \
+        xtsis_nn_per_channel_quant_params quant_params;                                                                \
+        xtsis_nn_dims input_dims;                                                                                      \
+        xtsis_nn_dims filter_dims;                                                                                     \
+        xtsis_nn_dims bias_dims = {0};                                                                                 \
+        xtsis_nn_dims output_dims;                                                                                     \
                                                                                                                        \
         input_dims.n = prefix##_INPUT_BATCHES;                                                                         \
         input_dims.w = prefix##_INPUT_W;                                                                               \
@@ -155,14 +155,14 @@ static void bench_reverse_transpose_conv_s8_typical(void)
 
     int8_t output[TYP_RTC_DST_SIZE];
 
-    cmsis_nn_context ctx;
-    cmsis_nn_context reverse_conv_ctx;
-    cmsis_nn_transpose_conv_params transpose_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims = {1, TYP_RTC_IN_H, TYP_RTC_IN_W, TYP_RTC_IN_CH};
-    cmsis_nn_dims filter_dims = {TYP_RTC_OUT_CH, TYP_RTC_FILTER_Y, TYP_RTC_FILTER_X, TYP_RTC_IN_CH};
-    cmsis_nn_dims bias_dims = {0};
-    cmsis_nn_dims output_dims = {1, TYP_RTC_OUT_H, TYP_RTC_OUT_W, TYP_RTC_OUT_CH};
+    xtsis_nn_context ctx;
+    xtsis_nn_context reverse_conv_ctx;
+    xtsis_nn_transpose_conv_params transpose_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims = {1, TYP_RTC_IN_H, TYP_RTC_IN_W, TYP_RTC_IN_CH};
+    xtsis_nn_dims filter_dims = {TYP_RTC_OUT_CH, TYP_RTC_FILTER_Y, TYP_RTC_FILTER_X, TYP_RTC_IN_CH};
+    xtsis_nn_dims bias_dims = {0};
+    xtsis_nn_dims output_dims = {1, TYP_RTC_OUT_H, TYP_RTC_OUT_W, TYP_RTC_OUT_CH};
 
     transpose_conv_params.padding.w = TYP_RTC_PAD_X;
     transpose_conv_params.padding.h = TYP_RTC_PAD_Y;
@@ -225,7 +225,7 @@ static void bench_reverse_transpose_conv_s8_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: reverse_transpose_conv_s8\n");
+    printf("xtsis-nn Benchmark: reverse_transpose_conv_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

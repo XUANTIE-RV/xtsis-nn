@@ -40,11 +40,11 @@
     {                                                                                                                  \
         int8_t output[prefix##_OUTPUT_W * prefix##_OUTPUT_H * prefix##_INPUT_C * prefix##_BATCH_SIZE];                 \
                                                                                                                        \
-        cmsis_nn_context ctx;                                                                                          \
-        cmsis_nn_pool_params pool_params;                                                                              \
-        cmsis_nn_dims input_dims;                                                                                      \
-        cmsis_nn_dims filter_dims;                                                                                     \
-        cmsis_nn_dims output_dims;                                                                                     \
+        xtsis_nn_context ctx;                                                                                          \
+        xtsis_nn_pool_params pool_params;                                                                              \
+        xtsis_nn_dims input_dims;                                                                                      \
+        xtsis_nn_dims filter_dims;                                                                                     \
+        xtsis_nn_dims output_dims;                                                                                     \
                                                                                                                        \
         const int8_t *input_data = suffix##_input_tensor;                                                              \
                                                                                                                        \
@@ -115,11 +115,11 @@ static void bench_max_pool_s8_typical(void)
     for (int i = 0; i < in_size; i++)
         typical_maxpool_input[i] = (int8_t)(i % 9 - 4);
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_pool_params pool_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims output_dims;
 
     input_dims.n  = 1;
     input_dims.w  = TYPICAL_MAXPOOL_INPUT_W;
@@ -156,7 +156,7 @@ static void bench_max_pool_s8_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: max_pool_s8\n");
+    printf("xtsis-nn Benchmark: max_pool_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

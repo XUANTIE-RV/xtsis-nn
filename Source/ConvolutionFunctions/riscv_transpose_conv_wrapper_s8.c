@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_transpose_conv_wrapper_s8.c
  * Description:  Wrapper API to select appropriate transpose conv API based
  *               on dimensions.
@@ -48,23 +48,23 @@
  *  Refer header file for details.
  *
  */
-riscv_cmsis_nn_status riscv_transpose_conv_wrapper_s8(const cmsis_nn_context *ctx,
-                                                  const cmsis_nn_context *reverse_conv_ctx,
-                                                  const cmsis_nn_transpose_conv_params *transpose_conv_params,
-                                                  const cmsis_nn_per_channel_quant_params *quant_params,
-                                                  const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_transpose_conv_wrapper_s8(const xtsis_nn_context *ctx,
+                                                  const xtsis_nn_context *reverse_conv_ctx,
+                                                  const xtsis_nn_transpose_conv_params *transpose_conv_params,
+                                                  const xtsis_nn_per_channel_quant_params *quant_params,
+                                                  const xtsis_nn_dims *input_dims,
                                                   const int8_t *input_data,
-                                                  const cmsis_nn_dims *filter_dims,
+                                                  const xtsis_nn_dims *filter_dims,
                                                   const int8_t *filter_data,
-                                                  const cmsis_nn_dims *bias_dims,
+                                                  const xtsis_nn_dims *bias_dims,
                                                   const int32_t *bias_data,
-                                                  const cmsis_nn_dims *output_dims,
+                                                  const xtsis_nn_dims *output_dims,
                                                   int8_t *output_data)
 {
 
     if (ctx->buf == NULL)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_XTSIS_NN_ARG_ERROR;
     }
 
     const bool reverse_conv_possible =
@@ -76,7 +76,7 @@ riscv_cmsis_nn_status riscv_transpose_conv_wrapper_s8(const cmsis_nn_context *ct
 
         if (reverse_conv_ctx->buf == NULL)
         {
-            return RISCV_CMSIS_NN_ARG_ERROR;
+            return RISCV_XTSIS_NN_ARG_ERROR;
         }
 
         const int32_t stride_w = transpose_conv_params->stride.w;
@@ -91,7 +91,7 @@ riscv_cmsis_nn_status riscv_transpose_conv_wrapper_s8(const cmsis_nn_context *ct
         const int32_t padding_w = transpose_conv_params->padding.w;
         const int32_t padding_h = transpose_conv_params->padding.h;
 
-        cmsis_nn_conv_params conv_params;
+        xtsis_nn_conv_params conv_params;
         conv_params.padding.h = filter_h - 1 - padding_h;
         conv_params.padding.w = filter_w - 1 - padding_w;
         conv_params.input_offset = transpose_conv_params->input_offset;
@@ -102,8 +102,8 @@ riscv_cmsis_nn_status riscv_transpose_conv_wrapper_s8(const cmsis_nn_context *ct
         conv_params.dilation.w = 1;
         conv_params.activation = transpose_conv_params->activation;
 
-        const cmsis_nn_dims transposed_input_dims = {input_n, input_h * stride_h, input_w * stride_w, input_c};
-        const cmsis_nn_dims upscale_dims = {0, stride_h, stride_w, 0};
+        const xtsis_nn_dims transposed_input_dims = {input_n, input_h * stride_h, input_w * stride_w, input_c};
+        const xtsis_nn_dims upscale_dims = {0, stride_h, stride_w, 0};
 
         // Reverse filter in x and y-dimensions
         int8_t *reversed_filter = reverse_conv_ctx->buf;

@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_mat_mult_nt_t_s8.c
  * Description:  Matrix multiplication support function with the right-hand-side (rhs) matrix transposed
  *
@@ -46,7 +46,7 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
                                             const int8_t *rhs,
                                             const int32_t *bias,
                                             int8_t *dst,
@@ -470,7 +470,7 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
         }
     }
 #endif
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

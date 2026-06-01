@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_convolve_get_buffer_sizes_s16.c
  * Description:  Collection of get buffer size functions for the various s16 convolution layer functions.
  *
@@ -41,7 +41,7 @@
  * @{
  */
 
-int32_t riscv_convolve_s16_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
+int32_t riscv_convolve_s16_get_buffer_size(const xtsis_nn_dims *input_dims, const xtsis_nn_dims *filter_dims)
 {
     return (2 * input_dims->c * filter_dims->w * filter_dims->h) * (int32_t)sizeof(int16_t);
 }
@@ -53,10 +53,10 @@ int32_t riscv_convolve_s16_get_buffer_size(const cmsis_nn_dims *input_dims, cons
  * Refer to header file for details.
  *
  */
-int32_t riscv_convolve_wrapper_s16_get_buffer_size(const cmsis_nn_conv_params *conv_params,
-                                                 const cmsis_nn_dims *input_dims,
-                                                 const cmsis_nn_dims *filter_dims,
-                                                 const cmsis_nn_dims *output_dims)
+int32_t riscv_convolve_wrapper_s16_get_buffer_size(const xtsis_nn_conv_params *conv_params,
+                                                 const xtsis_nn_dims *input_dims,
+                                                 const xtsis_nn_dims *filter_dims,
+                                                 const xtsis_nn_dims *output_dims)
 {
     (void)conv_params;
     (void)output_dims;
@@ -64,10 +64,10 @@ int32_t riscv_convolve_wrapper_s16_get_buffer_size(const cmsis_nn_conv_params *c
     return riscv_convolve_s16_get_buffer_size(input_dims, filter_dims);
 }
 
-int32_t riscv_convolve_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
-                                                     const cmsis_nn_dims *input_dims,
-                                                     const cmsis_nn_dims *filter_dims,
-                                                     const cmsis_nn_dims *output_dims)
+int32_t riscv_convolve_wrapper_s16_get_buffer_size_dsp(const xtsis_nn_conv_params *conv_params,
+                                                     const xtsis_nn_dims *input_dims,
+                                                     const xtsis_nn_dims *filter_dims,
+                                                     const xtsis_nn_dims *output_dims)
 {
     return riscv_convolve_wrapper_s16_get_buffer_size(conv_params, input_dims, filter_dims, output_dims);
 }

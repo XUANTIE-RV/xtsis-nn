@@ -35,9 +35,9 @@
     {                                                                                                                  \
         int16_t output[prefix##_OUTPUT_W * prefix##_OUTPUT_H * prefix##_INPUT_C * prefix##_BATCH_SIZE];                \
                                                                                                                        \
-        cmsis_nn_context ctx;                                                                                          \
-        cmsis_nn_pool_params pool_params;                                                                              \
-        cmsis_nn_dims input_dims, filter_dims, output_dims;                                                            \
+        xtsis_nn_context ctx;                                                                                          \
+        xtsis_nn_pool_params pool_params;                                                                              \
+        xtsis_nn_dims input_dims, filter_dims, output_dims;                                                            \
                                                                                                                        \
         input_dims.n = prefix##_BATCH_SIZE;                                                                            \
         input_dims.w = prefix##_INPUT_W;                                                                               \
@@ -101,9 +101,9 @@ static void bench_max_pool_s16_typical(void)
     for (int i = 0; i < in_size; i++)
         typical_maxpool_s16_input[i] = (int16_t)(i % 9 - 4);
 
-    cmsis_nn_context ctx;
-    cmsis_nn_pool_params pool_params;
-    cmsis_nn_dims input_dims, filter_dims, output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_pool_params pool_params;
+    xtsis_nn_dims input_dims, filter_dims, output_dims;
 
     input_dims.n  = 1;
     input_dims.w  = TYPICAL_MAXPOOL_S16_INPUT_W;
@@ -140,7 +140,7 @@ static void bench_max_pool_s16_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: max_pool_s16\n");
+    printf("xtsis-nn Benchmark: max_pool_s16\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

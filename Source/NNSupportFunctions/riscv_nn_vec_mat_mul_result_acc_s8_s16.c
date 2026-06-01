@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_vec_mat_mul_result_acc_s8_s16.c
  * Description:  Multiplies a matrix by a vector and accumulate with output.
  *
@@ -41,7 +41,7 @@
 /*
  *  Refer to header file for details.
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
                                                          const int8_t *rhs,
                                                          const int32_t *effective_bias,
                                                          int16_t *dst,
@@ -234,7 +234,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
         lhs += rhs_cols * batch_offset;
     }
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

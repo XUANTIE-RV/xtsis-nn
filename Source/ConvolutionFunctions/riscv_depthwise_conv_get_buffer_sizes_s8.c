@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_depthwise_conv_get_buffer_sizes_s8.c
  * Description:  Collection of get buffer size functions for the various s8 convolution layer functions.
  *
@@ -41,12 +41,12 @@
  * @{
  */
 
-int32_t riscv_depthwise_conv_s8_opt_get_buffer_size_dsp(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
+int32_t riscv_depthwise_conv_s8_opt_get_buffer_size_dsp(const xtsis_nn_dims *input_dims, const xtsis_nn_dims *filter_dims)
 {
     return (input_dims->c * filter_dims->w * filter_dims->h) * sizeof(int16_t);
 }
 
-int32_t riscv_depthwise_conv_s8_opt_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
+int32_t riscv_depthwise_conv_s8_opt_get_buffer_size(const xtsis_nn_dims *input_dims, const xtsis_nn_dims *filter_dims)
 {
 #if defined(RISCV_MATH_DSP)
     return riscv_depthwise_conv_s8_opt_get_buffer_size_dsp(input_dims, filter_dims);
@@ -57,10 +57,10 @@ int32_t riscv_depthwise_conv_s8_opt_get_buffer_size(const cmsis_nn_dims *input_d
 #endif
 }
 
-int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                      const cmsis_nn_dims *input_dims,
-                                                      const cmsis_nn_dims *filter_dims,
-                                                      const cmsis_nn_dims *output_dims)
+int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size(const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                      const xtsis_nn_dims *input_dims,
+                                                      const xtsis_nn_dims *filter_dims,
+                                                      const xtsis_nn_dims *output_dims)
 {
     int32_t size = 0;
 
@@ -79,10 +79,10 @@ int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size(const cmsis_nn_dw_conv_p
     return size;
 }
 
-int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                          const cmsis_nn_dims *input_dims,
-                                                          const cmsis_nn_dims *filter_dims,
-                                                          const cmsis_nn_dims *output_dims)
+int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size_dsp(const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                          const xtsis_nn_dims *input_dims,
+                                                          const xtsis_nn_dims *filter_dims,
+                                                          const xtsis_nn_dims *output_dims)
 {
     int32_t size = 0;
 

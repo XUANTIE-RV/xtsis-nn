@@ -42,16 +42,16 @@
     {                                                                                                                  \
         int16_t output[prefix##_DST_SIZE];                                                                             \
                                                                                                                        \
-        cmsis_nn_context ctx;                                                                                          \
-        cmsis_nn_conv_params conv_params;                                                                              \
-        cmsis_nn_per_channel_quant_params quant_params;                                                                \
-        cmsis_nn_dims input_dims;                                                                                      \
-        cmsis_nn_dims filter_dims;                                                                                     \
-        cmsis_nn_dims bias_dims = {0};                                                                                 \
-        cmsis_nn_dims output_dims;                                                                                     \
+        xtsis_nn_context ctx;                                                                                          \
+        xtsis_nn_conv_params conv_params;                                                                              \
+        xtsis_nn_per_channel_quant_params quant_params;                                                                \
+        xtsis_nn_dims input_dims;                                                                                      \
+        xtsis_nn_dims filter_dims;                                                                                     \
+        xtsis_nn_dims bias_dims = {0};                                                                                 \
+        xtsis_nn_dims output_dims;                                                                                     \
                                                                                                                        \
         const bias_t *bias_arr = suffix##_biases;                                                                      \
-        const cmsis_nn_bias_data bias_data = {bias_arr, bias_is_int32};                                                \
+        const xtsis_nn_bias_data bias_data = {bias_arr, bias_is_int32};                                                \
                                                                                                                        \
         input_dims.n = prefix##_INPUT_BATCHES;                                                                         \
         input_dims.w = prefix##_INPUT_W;                                                                               \
@@ -150,15 +150,15 @@ static void bench_convolve_s16_typical(void)
         typical_s16_shift[i] = -8;
     }
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {0};
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {0};
+    xtsis_nn_dims output_dims;
 
-    const cmsis_nn_bias_data bias_data = {typical_s16_bias, true};
+    const xtsis_nn_bias_data bias_data = {typical_s16_bias, true};
 
     input_dims.n  = 1;
     input_dims.w  = TYPICAL_S16_INPUT_W;
@@ -215,7 +215,7 @@ static void bench_convolve_s16_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: convolve_s16\n");
+    printf("xtsis-nn Benchmark: convolve_s16\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

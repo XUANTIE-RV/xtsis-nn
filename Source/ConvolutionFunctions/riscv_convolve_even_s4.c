@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_convolve_even_s4.c
  * Description:  s8 version of convolution using symmetric quantization with 4 bit weights.
  *
@@ -47,16 +47,16 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status riscv_convolve_even_s4(const cmsis_nn_context *ctx,
-                                         const cmsis_nn_conv_params *conv_params,
-                                         const cmsis_nn_per_channel_quant_params *quant_params,
-                                         const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_even_s4(const xtsis_nn_context *ctx,
+                                         const xtsis_nn_conv_params *conv_params,
+                                         const xtsis_nn_per_channel_quant_params *quant_params,
+                                         const xtsis_nn_dims *input_dims,
                                          const int8_t *input_data,
-                                         const cmsis_nn_dims *filter_dims,
+                                         const xtsis_nn_dims *filter_dims,
                                          const int8_t *packed_filter_data,
-                                         const cmsis_nn_dims *bias_dims,
+                                         const xtsis_nn_dims *bias_dims,
                                          const int32_t *bias_data,
-                                         const cmsis_nn_dims *output_dims,
+                                         const xtsis_nn_dims *output_dims,
                                          int8_t *output_data)
 {
     (void)bias_dims;
@@ -72,11 +72,11 @@ riscv_cmsis_nn_status riscv_convolve_even_s4(const cmsis_nn_context *ctx,
     (void)output_dims;
     (void)output_data;
 
-    return RISCV_CMSIS_NN_NO_IMPL_ERROR;
+    return RISCV_XTSIS_NN_NO_IMPL_ERROR;
 
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

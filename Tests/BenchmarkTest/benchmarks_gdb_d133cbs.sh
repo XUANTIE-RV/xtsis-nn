@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Build and run CMSIS-NN benchmarks on D133CBS production silicon
+# Build and run xtsis-nn benchmarks on D133CBS production silicon
 # via T-Head DebugServer GDB-remote.
 #
 # D133CBS is real silicon (E907fdp core); the on-chip ROM bootloader has
@@ -28,7 +28,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CMSIS_PATH="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+XTSIS_NN_PATH="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
 # ---- Defaults tuned for D133CBS production silicon ----
 GDB_TARGET="${GDB_TARGET:-}"
@@ -65,7 +65,7 @@ for arg in "$@"; do
             cat <<'EOF'
 Usage: benchmarks_gdb_d133cbs.sh [options]
 
-Build and run CMSIS-NN benchmarks on D133CBS production silicon via GDB remote.
+Build and run xtsis-nn benchmarks on D133CBS production silicon via GDB remote.
 Per-benchmark GDB session is just `load` + `continue` (ROM already initialized).
 
 Required (one of):
@@ -121,7 +121,7 @@ fi
 
 # ---- Banner ----
 echo "============================================================"
-echo "  CMSIS-NN Benchmark — D133CBS Production Silicon Runner"
+echo "  xtsis-nn Benchmark — D133CBS Production Silicon Runner"
 echo "  Platform : ${PLATFORM}"
 echo "  UART     : ${UART}${UART_DIVISOR:+ (divisor=${UART_DIVISOR})}"
 echo "  GDB      : ${GDB}"
@@ -143,7 +143,7 @@ build_variant() {
     echo "------------------------------------------------------------"
 
     cmake -S "${SCRIPT_DIR}" -B "${build_dir}" \
-        -DCMSIS_PATH="${CMSIS_PATH}" \
+        -DXTSIS_NN_PATH="${XTSIS_NN_PATH}" \
         -DCMAKE_TOOLCHAIN_FILE="${SCRIPT_DIR}/toolchain-riscv-gcc.cmake" \
         -DCROSS_COMPILE="${CROSS_COMPILE}" \
         -DCPU="${cpu}" \
@@ -181,7 +181,7 @@ if [ "$DO_BUILD" -eq 1 ]; then
 fi
 
 # ---- Generate per-run gdbinit ----
-GDBINIT_FILE=$(mktemp -t cmsis-nn-d133cbs-gdbinit.XXXXXX)
+GDBINIT_FILE=$(mktemp -t xtsis-nn-d133cbs-gdbinit.XXXXXX)
 trap 'rm -f "${GDBINIT_FILE}"' EXIT
 
 cat > "${GDBINIT_FILE}" <<EOF

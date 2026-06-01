@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_convolve_get_buffer_sizes_s8.c
  * Description:  Collection of get buffer size functions for the various s8 convolution layer functions.
  *
@@ -41,12 +41,12 @@
  * @addtogroup GetBufferSizeNNConv
  * @{
  */
-__STATIC_INLINE int32_t riscv_convolve_1x1_s8_fast_get_buffer_size_dsp(const cmsis_nn_dims *input_dims)
+__STATIC_INLINE int32_t riscv_convolve_1x1_s8_fast_get_buffer_size_dsp(const xtsis_nn_dims *input_dims)
 {
     return (2 * input_dims->c) * (int32_t)sizeof(int16_t);
 }
 
-int32_t riscv_convolve_s8_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
+int32_t riscv_convolve_s8_get_buffer_size(const xtsis_nn_dims *input_dims, const xtsis_nn_dims *filter_dims)
 {
     const int32_t rhs_cols = filter_dims->w * filter_dims->h * input_dims->c;
     const int32_t remainder = rhs_cols % 4;
@@ -54,10 +54,10 @@ int32_t riscv_convolve_s8_get_buffer_size(const cmsis_nn_dims *input_dims, const
     return (2 * aligned_rhs_cols) * (int32_t)sizeof(int16_t);
 }
 
-int32_t riscv_convolve_1_x_n_s8_get_buffer_size(const cmsis_nn_conv_params *conv_params,
-                                              const cmsis_nn_dims *input_dims,
-                                              const cmsis_nn_dims *filter_dims,
-                                              const cmsis_nn_dims *output_dims)
+int32_t riscv_convolve_1_x_n_s8_get_buffer_size(const xtsis_nn_conv_params *conv_params,
+                                              const xtsis_nn_dims *input_dims,
+                                              const xtsis_nn_dims *filter_dims,
+                                              const xtsis_nn_dims *output_dims)
 {
     (void)conv_params;
     (void)output_dims;
@@ -65,7 +65,7 @@ int32_t riscv_convolve_1_x_n_s8_get_buffer_size(const cmsis_nn_conv_params *conv
     return riscv_convolve_s8_get_buffer_size(input_dims, filter_dims);
 }
 
-int32_t riscv_convolve_1x1_s8_fast_get_buffer_size(const cmsis_nn_dims *input_dims)
+int32_t riscv_convolve_1x1_s8_fast_get_buffer_size(const xtsis_nn_dims *input_dims)
 {
 #if defined(RISCV_MATH_DSP)
     return riscv_convolve_1x1_s8_fast_get_buffer_size_dsp(input_dims);
@@ -82,10 +82,10 @@ int32_t riscv_convolve_1x1_s8_fast_get_buffer_size(const cmsis_nn_dims *input_di
  * Refer to header file for details.
  *
  */
-int32_t riscv_convolve_wrapper_s8_get_buffer_size(const cmsis_nn_conv_params *conv_params,
-                                                const cmsis_nn_dims *input_dims,
-                                                const cmsis_nn_dims *filter_dims,
-                                                const cmsis_nn_dims *output_dims)
+int32_t riscv_convolve_wrapper_s8_get_buffer_size(const xtsis_nn_conv_params *conv_params,
+                                                const xtsis_nn_dims *input_dims,
+                                                const xtsis_nn_dims *filter_dims,
+                                                const xtsis_nn_dims *output_dims)
 {
 #if defined(RISCV_MATH_DSP)
     return riscv_convolve_wrapper_s8_get_buffer_size_dsp(conv_params, input_dims, filter_dims, output_dims);
@@ -115,10 +115,10 @@ int32_t riscv_convolve_wrapper_s8_get_buffer_size(const cmsis_nn_conv_params *co
 #endif
 }
 
-int32_t riscv_convolve_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
-                                                    const cmsis_nn_dims *input_dims,
-                                                    const cmsis_nn_dims *filter_dims,
-                                                    const cmsis_nn_dims *output_dims)
+int32_t riscv_convolve_wrapper_s8_get_buffer_size_dsp(const xtsis_nn_conv_params *conv_params,
+                                                    const xtsis_nn_dims *input_dims,
+                                                    const xtsis_nn_dims *filter_dims,
+                                                    const xtsis_nn_dims *output_dims)
 {
     (void)output_dims;
     if ((conv_params->padding.w == 0) && (conv_params->padding.h == 0) && (filter_dims->w == 1) &&

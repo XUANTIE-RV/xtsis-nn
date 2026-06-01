@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_vec_mat_mult_t_s8.c
  * Description:  s8 vector by matrix (transposed) multiplication
  *
@@ -59,7 +59,7 @@
      * Loop unrolling inflates code 4x (438→1692 instructions) causing I-cache
      * pressure that outweighs any pipeline benefit on e907. */
 #endif
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
                                              const int8_t *rhs,
                                              const int32_t *kernel_sum,
                                              const int32_t *bias,
@@ -643,7 +643,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
         }
 #endif
     }
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

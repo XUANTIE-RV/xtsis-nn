@@ -18,9 +18,9 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_nnsupportfunctions.h
- * Description:  Public header file of support functions for CMSIS NN Library
+ * Description:  Public header file of support functions for xtsis-nn
  *
  * $Date:        3 April 2026
  * $Revision:    V.22.9.0
@@ -66,7 +66,7 @@ extern "C" {
 // to not loose precision.
 #define MAX_COL_COUNT (512)
 
-// CMSIS-NN has two implementations of the transpose conv operator, selected depending on the number of input
+// xtsis-nn has two implementations of the transpose conv operator, selected depending on the number of input
 // channels. This is based on heuristics and may be finetuned depending on other parameters of the operator
 #define REVERSE_TCOL_EFFICIENT_THRESHOLD (16)
 
@@ -95,7 +95,7 @@ extern "C" {
 /**
  * @defgroup groupSupport Private
  *
- * Internal Support functions. Not intended to be called direclty by a CMSIS-NN user.
+ * Internal Support functions. Not intended to be called direclty by a xtsis-nn user.
  *
  */
 
@@ -203,8 +203,8 @@ void riscv_s8_to_s16_unordered_with_offset(const int8_t *src, int16_t *dst, int3
  *        so not recommended to call directly even on Host.
  *
  */
-int32_t riscv_depthwise_conv_s8_opt_get_buffer_size_dsp(const cmsis_nn_dims *input_dims,
-                                                      const cmsis_nn_dims *filter_dims);
+int32_t riscv_depthwise_conv_s8_opt_get_buffer_size_dsp(const xtsis_nn_dims *input_dims,
+                                                      const xtsis_nn_dims *filter_dims);
 
 /**
  * @brief Depthwise conv on an im2col buffer where the input channel equals output channel.
@@ -304,7 +304,7 @@ int16_t *riscv_nn_mat_mult_kernel_s16(const int8_t *input_a,
                                     const int32_t activation_min,
                                     const int32_t activation_max,
                                     const int32_t num_col_a,
-                                    const cmsis_nn_bias_data *const bias_data,
+                                    const xtsis_nn_bias_data *const bias_data,
                                     int16_t *out_0);
 
 /**
@@ -334,13 +334,13 @@ int16_t *riscv_nn_mat_mult_kernel_s16(const int8_t *input_a,
  *
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mul_core_1x_s8(int32_t row_elements,
+riscv_xtsis_nn_status riscv_nn_mat_mul_core_1x_s8(int32_t row_elements,
                                               const int32_t skipped_row_elements,
                                               const int8_t *row_base_ref,
                                               const int8_t *col_base_ref,
                                               const int32_t out_ch,
-                                              const cmsis_nn_conv_params *conv_params,
-                                              const cmsis_nn_per_channel_quant_params *quant_params,
+                                              const xtsis_nn_conv_params *conv_params,
+                                              const xtsis_nn_per_channel_quant_params *quant_params,
                                               const int32_t *bias,
                                               int8_t *output);
 
@@ -372,13 +372,13 @@ riscv_cmsis_nn_status riscv_nn_mat_mul_core_1x_s8(int32_t row_elements,
  *
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mul_core_1x_s4(int32_t row_elements,
+riscv_xtsis_nn_status riscv_nn_mat_mul_core_1x_s4(int32_t row_elements,
                                               const int32_t skipped_row_elements,
                                               const int8_t *row_base_ref,
                                               const int8_t *col_base_ref,
                                               const int32_t out_ch,
-                                              const cmsis_nn_conv_params *conv_params,
-                                              const cmsis_nn_per_channel_quant_params *quant_params,
+                                              const xtsis_nn_conv_params *conv_params,
+                                              const xtsis_nn_per_channel_quant_params *quant_params,
                                               const int32_t *bias,
                                               int8_t *output);
 
@@ -404,8 +404,8 @@ int8_t *riscv_nn_mat_mul_core_4x_s8(const int32_t row_elements,
                                   const int8_t *row_base,
                                   const int8_t *col_base,
                                   const int32_t out_ch,
-                                  const cmsis_nn_conv_params *conv_params,
-                                  const cmsis_nn_per_channel_quant_params *quant_params,
+                                  const xtsis_nn_conv_params *conv_params,
+                                  const xtsis_nn_per_channel_quant_params *quant_params,
                                   const int32_t *bias,
                                   int8_t *output);
 
@@ -438,10 +438,10 @@ int8_t *riscv_nn_mat_mul_core_4x_s8(const int32_t row_elements,
  * @param[in]  activation_max     Maximum value to clamp up the output. Range : int8
  * @param[in]  lhs_cols_offset    Column offset between subsequent lhs_rows
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s4(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_mat_mult_nt_t_s4(const int8_t *lhs,
                                             const int8_t *rhs,
                                             const int32_t *bias,
                                             int8_t *dst,
@@ -487,10 +487,10 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s4(const int8_t *lhs,
  * @param[in]  activation_max     Maximum value to clamp up the output. Range : int8
  * @param[in]  lhs_cols_offset    Column offset between subsequent lhs_rows
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mult_nt_interleaved_t_even_s4(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_mat_mult_nt_interleaved_t_even_s4(const int8_t *lhs,
                                                              const int8_t *rhs,
                                                              const int32_t *bias,
                                                              int8_t *dst,
@@ -533,10 +533,10 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_interleaved_t_even_s4(const int8_t *l
  * @param[in]  row_address_offset Address offset between rows in output.
  * @param[in]  lhs_cols_offset    Column offset between subsequent lhs_rows
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
                                             const int8_t *rhs,
                                             const int32_t *bias,
                                             int8_t *dst,
@@ -578,13 +578,13 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s8(const int8_t *lhs,
  * @param[in]  activation_max     Maximum value to clamp up the output. Range : int16
  *
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code> or
- *                                  <code>RISCV_CMSIS_NN_NO_IMPL_ERROR</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code> or
+ *                                  <code>RISCV_XTSIS_NN_NO_IMPL_ERROR</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s16(const int16_t *lhs,
+riscv_xtsis_nn_status riscv_nn_mat_mult_nt_t_s16(const int16_t *lhs,
                                              const int8_t *rhs,
-                                             const cmsis_nn_bias_data *bias_data,
+                                             const xtsis_nn_bias_data *bias_data,
                                              int16_t *dst,
                                              const int32_t *dst_multipliers,
                                              const int32_t *dst_shifts,
@@ -611,10 +611,10 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s16(const int16_t *lhs,
  * @param[in]  lhs_offset         Offset to be applied to the LHS input value
  * @param[in]  dst_idx_offset     Offset between subsequent output results
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
                                                 const int8_t *rhs,
                                                 int32_t *dst,
                                                 const int32_t lhs_rows,
@@ -640,10 +640,10 @@ riscv_cmsis_nn_status riscv_nn_mat_mult_nt_t_s8_s32(const int8_t *lhs,
  * @param[in]      activation_min  Minimum value to clamp the output to. Range: int8
  * @param[in]      activation_max  Maximum value to clamp the output to. Range: int8
  *
- * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
                                              const int8_t *packed_rhs,
                                              const int32_t *bias,
                                              int8_t *dst,
@@ -678,10 +678,10 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s4(const int8_t *lhs,
  * @param[in]      rhs_offset      Offset to be added to the input values of the right-hand side vector.
  *                                 Range: -127 to 128
  *
- * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
                                              const int8_t *rhs,
                                              const int32_t *kernel_sum,
                                              const int32_t *bias,
@@ -719,10 +719,10 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s8(const int8_t *lhs,
  * @param[in]      rhs_offset      Offset to be added to the input values of the right-hand side vector.
  *                                 Range: -127 to 128
  *
- * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_per_ch_s8(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_vec_mat_mult_t_per_ch_s8(const int8_t *lhs,
                                                     const int8_t *rhs,
                                                     const int32_t *kernel_sum,
                                                     const int32_t *bias,
@@ -752,10 +752,10 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_per_ch_s8(const int8_t *lhs,
  * @param[in]      activation_min  Minimum value to clamp the output to. Range: int16
  * @param[in]      activation_max  Maximum value to clamp the output to. Range: int16
  *
- * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s16(const int16_t *lhs,
+riscv_xtsis_nn_status riscv_nn_vec_mat_mult_t_s16(const int16_t *lhs,
                                               const int8_t *rhs,
                                               const int64_t *bias,
                                               int16_t *dst,
@@ -780,10 +780,10 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s16(const int16_t *lhs,
  * @param[in]      activation_min  Minimum value to clamp the output to. Range: int16
  * @param[in]      activation_max  Maximum value to clamp the output to. Range: int16
  *
- * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
+riscv_xtsis_nn_status riscv_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
                                                   const int16_t *rhs,
                                                   const int64_t *bias,
                                                   int16_t *dst,
@@ -811,10 +811,10 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_s16_s16(const int16_t *lhs,
  * @param[in]      activation_min  Minimum value to clamp the output to. Range: int16
  * @param[in]      activation_max  Maximum value to clamp the output to. Range: int16
  *
- * @return         The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return         The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
                                                   const int8_t *rhs,
                                                   int16_t *dst,
                                                   const int32_t lhs_offset,
@@ -855,7 +855,7 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mult_t_svdf_s8(const int8_t *lhs,
  *                  - Output bias
  *                  - rhs
  */
-riscv_cmsis_nn_status riscv_nn_depthwise_conv_nt_t_padded_s8(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_depthwise_conv_nt_t_padded_s8(const int8_t *lhs,
                                                          const int8_t *rhs,
                                                          const int32_t lhs_offset,
                                                          const int32_t active_ch,
@@ -898,7 +898,7 @@ riscv_cmsis_nn_status riscv_nn_depthwise_conv_nt_t_padded_s8(const int8_t *lhs,
  *                  - Output bias
  *                  - rhs
  */
-riscv_cmsis_nn_status riscv_nn_depthwise_conv_nt_t_s8(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_depthwise_conv_nt_t_s8(const int8_t *lhs,
                                                   const int8_t *rhs,
                                                   const int32_t lhs_offset,
                                                   const int32_t active_ch,
@@ -942,7 +942,7 @@ riscv_cmsis_nn_status riscv_nn_depthwise_conv_nt_t_s8(const int8_t *lhs,
  *                  - Output bias
  *                  - rhs
  */
-riscv_cmsis_nn_status riscv_nn_depthwise_conv_nt_t_s4(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_depthwise_conv_nt_t_s4(const int8_t *lhs,
                                                   const int8_t *rhs,
                                                   const int32_t lhs_offset,
                                                   const int32_t active_ch,
@@ -1013,12 +1013,12 @@ int16_t *riscv_nn_depthwise_conv_nt_t_s16(const int16_t *lhs,
  * @param[in]      skip_row_top    Skip rows on top of the filter, used for padding.
  * @param[in]      skip_row_bottom Skip rows in the bottom of the filter, used for padding.
  *
- * @return         The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return         The function returns RISCV_XTSIS_NN_SUCCESS
  *
  * @note           Rolling buffer refers to how the function wraps around the scratch buffer, e.g. it starts writing at
  * [output_start + output_index], writes to [output_start + output_max] and then continues at [output_start] again.
  */
-riscv_cmsis_nn_status riscv_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_transpose_conv_row_s8_s32(const int8_t *lhs,
                                                      const int8_t *rhs,
                                                      int32_t *output_start,
                                                      const int32_t output_index,
@@ -1079,7 +1079,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x4_ia(const int8_t **in_s8)
 __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x2_ia(const int8_t **in_s8)
 {
     int32_t val;
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    val = (int32_t)*(const nn_alias_int16_t *)(*in_s8);
+#else
     memcpy(&val, *in_s8, 2);
+#endif
     *in_s8 += 2;
 
     return (val);
@@ -1142,7 +1146,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_read_s8x2(const int8_t *in_s8)
  */
 __STATIC_FORCEINLINE void riscv_nn_write_s8x4_ia(int8_t **in, int32_t value)
 {
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    *(nn_alias_int32_t *)(*in) = value;
+#else
     memcpy(*in, &value, 4);
+#endif
     *in += 4;
 }
 
@@ -1523,7 +1531,7 @@ __STATIC_FORCEINLINE int32_t riscv_nn_doubling_high_mult_no_sat(const int32_t m1
     /* Single-instruction equivalent: kwmmul.u computes
      *   sat32(((int64_t)m1 * m2 + (1 << 30)) >> 31)
      * which matches the C body below modulo saturation at |m1 * m2| ≥ 2^61.
-     * CMSIS-NN inputs do not reach that magnitude in practice. */
+     * xtsis-nn inputs do not reach that magnitude in practice. */
     return KWMMUL_U(m1, m2);
 #else
     int32_t result = 0;
@@ -1578,7 +1586,7 @@ __STATIC_FORCEINLINE int32_t riscv_nn_divide_by_power_of_two(const int32_t divid
 /**
  * @brief           Requantize a given value.
  * @details         Essentially returns (val * multiplier)/(2 ^ shift) with different rounding depending if
- *                  CMSIS_NN_USE_SINGLE_ROUNDING is defined or not.
+ *                  XTSIS_NN_USE_SINGLE_ROUNDING is defined or not.
  * @param[in]       val         Value to be requantized
  * @param[in]       multiplier  Multiplier. Range {NN_Q31_MIN + 1, Q32_MAX}
  * @param[in]       shift       Shift. Range: {-31, 30}
@@ -1596,7 +1604,7 @@ __STATIC_FORCEINLINE int32_t riscv_nn_divide_by_power_of_two(const int32_t divid
  */
 __STATIC_FORCEINLINE int32_t riscv_nn_requantize(const int32_t val, const int32_t multiplier, const int32_t shift)
 {
-#ifdef CMSIS_NN_USE_SINGLE_ROUNDING
+#ifdef XTSIS_NN_USE_SINGLE_ROUNDING
     const int64_t total_shift = 31 - shift;
     const int64_t new_val = val * (int64_t)multiplier;
 
@@ -1722,9 +1730,11 @@ __STATIC_FORCEINLINE int32_t riscv_nn_one_over_one_plus_x_for_x_in_0_1(int32_t v
  */
 __STATIC_FORCEINLINE void riscv_nn_write_q15x2_ia(int16_t **dest_q15, int32_t src_q31)
 {
-    int32_t val = src_q31;
-
-    memcpy(*dest_q15, &val, 4);
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    *(nn_alias_int32_t *)(*dest_q15) = src_q31;
+#else
+    memcpy(*dest_q15, &src_q31, 4);
+#endif
     *dest_q15 += 2;
 }
 
@@ -1735,7 +1745,11 @@ __STATIC_FORCEINLINE void riscv_nn_write_q15x2_ia(int16_t **dest_q15, int32_t sr
  */
 __STATIC_FORCEINLINE void riscv_nn_write_s8x2_ia(int8_t **dst, int16_t src)
 {
+#if defined(__riscv_misaligned_fast) || defined(__riscv_misaligned_slow)
+    *(nn_alias_int16_t *)(*dst) = src;
+#else
     memcpy(*dst, &src, 2);
+#endif
     *dst += 2;
 }
 
@@ -1754,14 +1768,14 @@ __STATIC_FORCEINLINE void riscv_nn_write_s8x2_ia(int8_t **dst, int16_t src)
  * E.g for params->timing_major = true, all batches for t=0 are stored sequentially, so batch offset = 1.
  * For params->time major = false, all time steps are stored continously before the next batch, so
  * batch offset = params->time_steps.
- * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return                                      The function returns RISCV_XTSIS_NN_SUCCESS
 
  */
-riscv_cmsis_nn_status riscv_nn_lstm_step_s8(const int8_t *data_in,
+riscv_xtsis_nn_status riscv_nn_lstm_step_s8(const int8_t *data_in,
                                         const int8_t *hidden_in,
                                         int8_t *hidden_out,
-                                        const cmsis_nn_lstm_params *params,
-                                        cmsis_nn_lstm_context *buffers,
+                                        const xtsis_nn_lstm_params *params,
+                                        xtsis_nn_lstm_context *buffers,
                                         const int32_t batch_offset);
 
 /**
@@ -1778,14 +1792,14 @@ riscv_cmsis_nn_status riscv_nn_lstm_step_s8(const int8_t *data_in,
  * E.g for params->timing_major = true, all batches for t=0 are stored sequentially, so batch offset = 1.
  * For params->time major = false, all time steps are stored continously before the next batch, so
  * batch offset = params->time_steps.
- * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return                                      The function returns RISCV_XTSIS_NN_SUCCESS
 
  */
-riscv_cmsis_nn_status riscv_nn_lstm_step_s16(const int16_t *data_in,
+riscv_xtsis_nn_status riscv_nn_lstm_step_s16(const int16_t *data_in,
                                          const int16_t *hidden_in,
                                          int16_t *hidden_out,
-                                         const cmsis_nn_lstm_params *params,
-                                         cmsis_nn_lstm_context *buffers,
+                                         const xtsis_nn_lstm_params *params,
+                                         xtsis_nn_lstm_context *buffers,
                                          const int32_t batch_offset);
 
 /**
@@ -1800,12 +1814,12 @@ riscv_cmsis_nn_status riscv_nn_lstm_step_s16(const int16_t *data_in,
  * @param[out]  output                          Hidden state/ recurrent output pointer
  * @param[in]   batch_offset                    Number of timesteps between consecutive batches, see
  * riscv_nn_lstm_step_s8.
- * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return                                      The function returns RISCV_XTSIS_NN_SUCCESS
  */
-riscv_cmsis_nn_status riscv_nn_lstm_calculate_gate_s8_s16(const int8_t *data_in,
+riscv_xtsis_nn_status riscv_nn_lstm_calculate_gate_s8_s16(const int8_t *data_in,
                                                       const int8_t *hidden_in,
-                                                      const cmsis_nn_lstm_gate *gate_data,
-                                                      const cmsis_nn_lstm_params *params,
+                                                      const xtsis_nn_lstm_gate *gate_data,
+                                                      const xtsis_nn_lstm_params *params,
                                                       int16_t *output,
                                                       const int32_t batch_offset);
 
@@ -1821,12 +1835,12 @@ riscv_cmsis_nn_status riscv_nn_lstm_calculate_gate_s8_s16(const int8_t *data_in,
  * @param[out]  output                          Hidden state/ recurrent output pointer
  * @param[in]   batch_offset                    Number of timesteps between consecutive batches, see
  * riscv_nn_lstm_step_s16.
- * @return                                      The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return                                      The function returns RISCV_XTSIS_NN_SUCCESS
  */
-riscv_cmsis_nn_status riscv_nn_lstm_calculate_gate_s16(const int16_t *data_in,
+riscv_xtsis_nn_status riscv_nn_lstm_calculate_gate_s16(const int16_t *data_in,
                                                    const int16_t *hidden_in,
-                                                   const cmsis_nn_lstm_gate *gate_data,
-                                                   const cmsis_nn_lstm_params *params,
+                                                   const xtsis_nn_lstm_gate *gate_data,
+                                                   const xtsis_nn_lstm_params *params,
                                                    int16_t *output,
                                                    const int32_t batch_offset);
 
@@ -1846,10 +1860,10 @@ riscv_cmsis_nn_status riscv_nn_lstm_calculate_gate_s16(const int16_t *data_in,
  * @param[in]   batches          Batch size
  * @param[in]   batch_offset     Number of timesteps between consecutive batches in input, see riscv_nn_lstm_step_s8. Note
  that the output is always stored with sequential batches.
- * @return                       The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return                       The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
 
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
+riscv_xtsis_nn_status riscv_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
                                                          const int8_t *rhs,
                                                          const int32_t *effective_bias,
                                                          int16_t *dst,
@@ -1876,10 +1890,10 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s8_s16(const int8_t *lhs,
  * @param[in]   batches          Batch size
  * @param[in]   batch_offset     Number of timesteps between consecutive batches in input, see riscv_nn_lstm_step_s16.
  Note that the output is always stored with sequential batches.
- * @return                       The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return                       The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
 
  */
-riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
+riscv_xtsis_nn_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
                                                       const int8_t *rhs,
                                                       const int64_t *effective_bias,
                                                       int16_t *dst,
@@ -1902,11 +1916,11 @@ riscv_cmsis_nn_status riscv_nn_vec_mat_mul_result_acc_s16(const int16_t *lhs,
  * @param[in]       batch_size          number of samples per batch
  * @param[in]       batch_offset        Number of timesteps between consecutive batches in output, see
  * riscv_nn_lstm_step_s8. Note that it is assumed that the input is stored with sequential batches.
- * @return          The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return          The function returns RISCV_XTSIS_NN_SUCCESS
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-riscv_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
+riscv_xtsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
                                                  const int16_t *input_2_vect,
                                                  int8_t *output,
                                                  const int32_t out_offset,
@@ -1928,11 +1942,11 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s16_s8(const int16_t *input_1_vect,
  * @param[in]       batch_size          number of samples per batch
  * @param[in]       batch_offset        Number of timesteps between consecutive batches in output, see
  * riscv_nn_lstm_step_s16. Note that it is assumed that the input is stored with sequential batches.
- * @return          The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return          The function returns RISCV_XTSIS_NN_SUCCESS
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-riscv_cmsis_nn_status riscv_elementwise_mul_s16_batch_offset(const int16_t *input_1_vect,
+riscv_xtsis_nn_status riscv_elementwise_mul_s16_batch_offset(const int16_t *input_1_vect,
                                                            const int16_t *input_2_vect,
                                                            int16_t *output,
                                                            const int32_t out_offset,
@@ -1955,11 +1969,11 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s16_batch_offset(const int16_t *inpu
  * @param[in]       out_activation_min  minimum value to clamp output to. Min: -32768
  * @param[in]       out_activation_max  maximum value to clamp output to. Max: 32767
  * @param[in]       block_size          number of samples
- * @return          The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return          The function returns RISCV_XTSIS_NN_SUCCESS
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-riscv_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
+riscv_xtsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
                                                   const int16_t *input_2_vect,
                                                   const int32_t input_1_offset,
                                                   const int32_t input_2_offset,
@@ -1972,7 +1986,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
                                                   const int32_t block_size);
 
 /**
- * @brief Check if a broadcast is required between 2 cmsis_nn_dims.
+ * @brief Check if a broadcast is required between 2 xtsis_nn_dims.
  * @param[in]       shape_1             pointer to input tensor 1
  * @param[in]       shape_2             pointer to input tensor 2
  * @return          The function returns 1 if a broadcast is required, or 0 if not.
@@ -1980,7 +1994,7 @@ riscv_cmsis_nn_status riscv_elementwise_mul_acc_s16(const int16_t *input_1_vect,
  * @details   Compares each dimension and returns 1 if any dimension does not match.
  *            This function does not check that broadcast rules are met.
  */
-__STATIC_FORCEINLINE int32_t riscv_check_broadcast_required(const cmsis_nn_dims *shape_1, const cmsis_nn_dims *shape_2)
+__STATIC_FORCEINLINE int32_t riscv_check_broadcast_required(const xtsis_nn_dims *shape_1, const xtsis_nn_dims *shape_2)
 {
     if ((shape_1->n != shape_2->n) || (shape_1->h != shape_2->h) || (shape_1->w != shape_2->w) ||
         (shape_1->c != shape_2->c))

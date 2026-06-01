@@ -19,7 +19,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_mat_mult_kernel_s16.c
  * Description:  Matrix-multiplication function for 16 bits convolution
  *
@@ -55,7 +55,7 @@ int16_t *riscv_nn_mat_mult_kernel_s16(const int8_t *input_a,
                                     const int32_t activation_min,
                                     const int32_t activation_max,
                                     const int32_t num_col_a,
-                                    const cmsis_nn_bias_data *const bias_data,
+                                    const xtsis_nn_bias_data *const bias_data,
                                     int16_t *out_0)
 {
     const int64_t *bias_s64 = (const int64_t *)bias_data->data;

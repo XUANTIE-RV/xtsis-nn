@@ -37,7 +37,7 @@ int16_t buffer3[LARGEST_BUFFER_SIZE];
 void lstm_1_s16(void)
 {
     int16_t output[LSTM_1_S16_BATCH_SIZE * LSTM_1_S16_TIME_STEPS * LSTM_1_S16_HIDDEN_SIZE] = {0};
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     const int16_t *output_ref = &lstm_1_s16_output[0];
     const int32_t output_ref_size = LSTM_1_S16_BATCH_SIZE * LSTM_1_S16_TIME_STEPS * LSTM_1_S16_HIDDEN_SIZE;
 
@@ -102,7 +102,7 @@ void lstm_1_s16(void)
                           NULL);
 
     // INPUT GATE
-    const cmsis_nn_lstm_gate gate_input = {LSTM_1_S16_INPUT_GATE_INPUT_MULTIPLIER,
+    const xtsis_nn_lstm_gate gate_input = {LSTM_1_S16_INPUT_GATE_INPUT_MULTIPLIER,
                                            LSTM_1_S16_INPUT_GATE_INPUT_SHIFT,
                                            &lstm_1_s16_input_gate_input_weights[0],
                                            &input_data_kernel_sum[0],
@@ -114,7 +114,7 @@ void lstm_1_s16(void)
                                            RISCV_SIGMOID};
 
     // FORGET GATE
-    const cmsis_nn_lstm_gate gate_forget = {LSTM_1_S16_FORGET_GATE_INPUT_MULTIPLIER,
+    const xtsis_nn_lstm_gate gate_forget = {LSTM_1_S16_FORGET_GATE_INPUT_MULTIPLIER,
                                             LSTM_1_S16_FORGET_GATE_INPUT_SHIFT,
                                             &lstm_1_s16_forget_gate_input_weights[0],
                                             &forget_data_kernel_sum[0],
@@ -126,7 +126,7 @@ void lstm_1_s16(void)
                                             RISCV_SIGMOID};
 
     // CELL GATE
-    const cmsis_nn_lstm_gate gate_cell = {LSTM_1_S16_CELL_GATE_INPUT_MULTIPLIER,
+    const xtsis_nn_lstm_gate gate_cell = {LSTM_1_S16_CELL_GATE_INPUT_MULTIPLIER,
                                           LSTM_1_S16_CELL_GATE_INPUT_SHIFT,
                                           &lstm_1_s16_cell_gate_input_weights[0],
                                           &cell_data_kernel_sum[0],
@@ -138,7 +138,7 @@ void lstm_1_s16(void)
                                           RISCV_TANH};
 
     // OUTPUT GATE
-    const cmsis_nn_lstm_gate gate_output = {LSTM_1_S16_OUTPUT_GATE_INPUT_MULTIPLIER,
+    const xtsis_nn_lstm_gate gate_output = {LSTM_1_S16_OUTPUT_GATE_INPUT_MULTIPLIER,
                                             LSTM_1_S16_OUTPUT_GATE_INPUT_SHIFT,
                                             &lstm_1_s16_output_gate_input_weights[0],
                                             &output_data_kernel_sum[0],
@@ -150,7 +150,7 @@ void lstm_1_s16(void)
                                             RISCV_SIGMOID};
 
     // LSTM DATA
-    const cmsis_nn_lstm_params params = {LSTM_1_S16_TIME_MAJOR,
+    const xtsis_nn_lstm_params params = {LSTM_1_S16_TIME_MAJOR,
                                          LSTM_1_S16_BATCH_SIZE,
                                          LSTM_1_S16_TIME_STEPS,
                                          LSTM_1_S16_INPUT_SIZE,
@@ -170,12 +170,12 @@ void lstm_1_s16(void)
                                          gate_cell,
                                          gate_output};
 
-    cmsis_nn_lstm_context buffers;
+    xtsis_nn_lstm_context buffers;
     buffers.temp1 = buffer1;
     buffers.temp2 = buffer2;
     buffers.cell_state = buffer3;
 
-    riscv_cmsis_nn_status result = riscv_lstm_unidirectional_s16(lstm_1_s16_input_tensor, output, &params, &buffers);
+    riscv_xtsis_nn_status result = riscv_lstm_unidirectional_s16(lstm_1_s16_input_tensor, output, &params, &buffers);
 
     TEST_ASSERT_EQUAL(expected, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
@@ -183,7 +183,7 @@ void lstm_1_s16(void)
 void lstm_2_s16(void)
 {
     int16_t output[LSTM_2_S16_BATCH_SIZE * LSTM_2_S16_TIME_STEPS * LSTM_2_S16_HIDDEN_SIZE] = {0};
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     const int16_t *output_ref = &lstm_2_s16_output[0];
     const int32_t output_ref_size = LSTM_2_S16_BATCH_SIZE * LSTM_2_S16_TIME_STEPS * LSTM_2_S16_HIDDEN_SIZE;
 
@@ -248,7 +248,7 @@ void lstm_2_s16(void)
                           NULL);
 
     // INPUT GATE
-    const cmsis_nn_lstm_gate gate_input = {LSTM_2_S16_INPUT_GATE_INPUT_MULTIPLIER,
+    const xtsis_nn_lstm_gate gate_input = {LSTM_2_S16_INPUT_GATE_INPUT_MULTIPLIER,
                                            LSTM_2_S16_INPUT_GATE_INPUT_SHIFT,
                                            &lstm_2_s16_input_gate_input_weights[0],
                                            &input_data_kernel_sum[0],
@@ -260,7 +260,7 @@ void lstm_2_s16(void)
                                            RISCV_SIGMOID};
 
     // FORGET GATE
-    const cmsis_nn_lstm_gate gate_forget = {LSTM_2_S16_FORGET_GATE_INPUT_MULTIPLIER,
+    const xtsis_nn_lstm_gate gate_forget = {LSTM_2_S16_FORGET_GATE_INPUT_MULTIPLIER,
                                             LSTM_2_S16_FORGET_GATE_INPUT_SHIFT,
                                             &lstm_2_s16_forget_gate_input_weights[0],
                                             &forget_data_kernel_sum[0],
@@ -272,7 +272,7 @@ void lstm_2_s16(void)
                                             RISCV_SIGMOID};
 
     // CELL GATE
-    const cmsis_nn_lstm_gate gate_cell = {LSTM_2_S16_CELL_GATE_INPUT_MULTIPLIER,
+    const xtsis_nn_lstm_gate gate_cell = {LSTM_2_S16_CELL_GATE_INPUT_MULTIPLIER,
                                           LSTM_2_S16_CELL_GATE_INPUT_SHIFT,
                                           &lstm_2_s16_cell_gate_input_weights[0],
                                           &cell_data_kernel_sum[0],
@@ -284,7 +284,7 @@ void lstm_2_s16(void)
                                           RISCV_TANH};
 
     // OUTPUT GATE
-    const cmsis_nn_lstm_gate gate_output = {LSTM_2_S16_OUTPUT_GATE_INPUT_MULTIPLIER,
+    const xtsis_nn_lstm_gate gate_output = {LSTM_2_S16_OUTPUT_GATE_INPUT_MULTIPLIER,
                                             LSTM_2_S16_OUTPUT_GATE_INPUT_SHIFT,
                                             &lstm_2_s16_output_gate_input_weights[0],
                                             &output_data_kernel_sum[0],
@@ -296,7 +296,7 @@ void lstm_2_s16(void)
                                             RISCV_SIGMOID};
 
     // LSTM DATA
-    const cmsis_nn_lstm_params params = {LSTM_2_S16_TIME_MAJOR,
+    const xtsis_nn_lstm_params params = {LSTM_2_S16_TIME_MAJOR,
                                          LSTM_2_S16_BATCH_SIZE,
                                          LSTM_2_S16_TIME_STEPS,
                                          LSTM_2_S16_INPUT_SIZE,
@@ -316,12 +316,12 @@ void lstm_2_s16(void)
                                          gate_cell,
                                          gate_output};
 
-    cmsis_nn_lstm_context buffers;
+    xtsis_nn_lstm_context buffers;
     buffers.temp1 = buffer1;
     buffers.temp2 = buffer2;
     buffers.cell_state = buffer3;
 
-    riscv_cmsis_nn_status result = riscv_lstm_unidirectional_s16(lstm_2_s16_input_tensor, output, &params, &buffers);
+    riscv_xtsis_nn_status result = riscv_lstm_unidirectional_s16(lstm_2_s16_input_tensor, output, &params, &buffers);
 
     TEST_ASSERT_EQUAL(expected, result);
     TEST_ASSERT_TRUE(validate_s16(output, output_ref, output_ref_size));
@@ -330,7 +330,7 @@ void lstm_one_time_step_s16(void)
 {
     int16_t output[LSTM_ONE_TIME_STEP_S16_BATCH_SIZE * LSTM_ONE_TIME_STEP_S16_TIME_STEPS *
                    LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE] = {0};
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     const int16_t *output_ref = &lstm_one_time_step_s16_output[0];
     const int32_t output_ref_size =
         LSTM_ONE_TIME_STEP_S16_BATCH_SIZE * LSTM_ONE_TIME_STEP_S16_TIME_STEPS * LSTM_ONE_TIME_STEP_S16_HIDDEN_SIZE;
@@ -396,7 +396,7 @@ void lstm_one_time_step_s16(void)
                           NULL);
 
     // INPUT GATE
-    const cmsis_nn_lstm_gate gate_input = {LSTM_ONE_TIME_STEP_S16_INPUT_GATE_INPUT_MULTIPLIER,
+    const xtsis_nn_lstm_gate gate_input = {LSTM_ONE_TIME_STEP_S16_INPUT_GATE_INPUT_MULTIPLIER,
                                            LSTM_ONE_TIME_STEP_S16_INPUT_GATE_INPUT_SHIFT,
                                            &lstm_one_time_step_s16_input_gate_input_weights[0],
                                            &input_data_kernel_sum[0],
@@ -408,7 +408,7 @@ void lstm_one_time_step_s16(void)
                                            RISCV_SIGMOID};
 
     // FORGET GATE
-    const cmsis_nn_lstm_gate gate_forget = {LSTM_ONE_TIME_STEP_S16_FORGET_GATE_INPUT_MULTIPLIER,
+    const xtsis_nn_lstm_gate gate_forget = {LSTM_ONE_TIME_STEP_S16_FORGET_GATE_INPUT_MULTIPLIER,
                                             LSTM_ONE_TIME_STEP_S16_FORGET_GATE_INPUT_SHIFT,
                                             &lstm_one_time_step_s16_forget_gate_input_weights[0],
                                             &forget_data_kernel_sum[0],
@@ -420,7 +420,7 @@ void lstm_one_time_step_s16(void)
                                             RISCV_SIGMOID};
 
     // CELL GATE
-    const cmsis_nn_lstm_gate gate_cell = {LSTM_ONE_TIME_STEP_S16_CELL_GATE_INPUT_MULTIPLIER,
+    const xtsis_nn_lstm_gate gate_cell = {LSTM_ONE_TIME_STEP_S16_CELL_GATE_INPUT_MULTIPLIER,
                                           LSTM_ONE_TIME_STEP_S16_CELL_GATE_INPUT_SHIFT,
                                           &lstm_one_time_step_s16_cell_gate_input_weights[0],
                                           &cell_data_kernel_sum[0],
@@ -432,7 +432,7 @@ void lstm_one_time_step_s16(void)
                                           RISCV_TANH};
 
     // OUTPUT GATE
-    const cmsis_nn_lstm_gate gate_output = {LSTM_ONE_TIME_STEP_S16_OUTPUT_GATE_INPUT_MULTIPLIER,
+    const xtsis_nn_lstm_gate gate_output = {LSTM_ONE_TIME_STEP_S16_OUTPUT_GATE_INPUT_MULTIPLIER,
                                             LSTM_ONE_TIME_STEP_S16_OUTPUT_GATE_INPUT_SHIFT,
                                             &lstm_one_time_step_s16_output_gate_input_weights[0],
                                             &output_data_kernel_sum[0],
@@ -444,7 +444,7 @@ void lstm_one_time_step_s16(void)
                                             RISCV_SIGMOID};
 
     // LSTM DATA
-    const cmsis_nn_lstm_params params = {LSTM_ONE_TIME_STEP_S16_TIME_MAJOR,
+    const xtsis_nn_lstm_params params = {LSTM_ONE_TIME_STEP_S16_TIME_MAJOR,
                                          LSTM_ONE_TIME_STEP_S16_BATCH_SIZE,
                                          LSTM_ONE_TIME_STEP_S16_TIME_STEPS,
                                          LSTM_ONE_TIME_STEP_S16_INPUT_SIZE,
@@ -464,12 +464,12 @@ void lstm_one_time_step_s16(void)
                                          gate_cell,
                                          gate_output};
 
-    cmsis_nn_lstm_context buffers;
+    xtsis_nn_lstm_context buffers;
     buffers.temp1 = buffer1;
     buffers.temp2 = buffer2;
     buffers.cell_state = buffer3;
 
-    riscv_cmsis_nn_status result =
+    riscv_xtsis_nn_status result =
         riscv_lstm_unidirectional_s16(lstm_one_time_step_s16_input_tensor, output, &params, &buffers);
 
     TEST_ASSERT_EQUAL(expected, result);

@@ -34,17 +34,17 @@
 #define DEFINE_SVDF_STATE_BENCH(suffix, prefix)                                                                        \
     static void bench_svdf_state_s16_s8_##suffix(void)                                                                \
     {                                                                                                                  \
-        cmsis_nn_context input_ctx;                                                                                    \
-        cmsis_nn_context output_ctx;                                                                                   \
-        cmsis_nn_svdf_params params;                                                                                   \
-        cmsis_nn_dims input_dims;                                                                                      \
-        cmsis_nn_dims weights_feature_dims;                                                                            \
-        cmsis_nn_dims weights_time_dims;                                                                               \
-        cmsis_nn_dims state_dims;                                                                                      \
-        cmsis_nn_dims output_dims;                                                                                     \
-        cmsis_nn_dims bias_dims;                                                                                       \
-        cmsis_nn_per_tensor_quant_params input_quant_params;                                                           \
-        cmsis_nn_per_tensor_quant_params output_quant_params;                                                          \
+        xtsis_nn_context input_ctx;                                                                                    \
+        xtsis_nn_context output_ctx;                                                                                   \
+        xtsis_nn_svdf_params params;                                                                                   \
+        xtsis_nn_dims input_dims;                                                                                      \
+        xtsis_nn_dims weights_feature_dims;                                                                            \
+        xtsis_nn_dims weights_time_dims;                                                                               \
+        xtsis_nn_dims state_dims;                                                                                      \
+        xtsis_nn_dims output_dims;                                                                                     \
+        xtsis_nn_dims bias_dims;                                                                                       \
+        xtsis_nn_per_tensor_quant_params input_quant_params;                                                           \
+        xtsis_nn_per_tensor_quant_params output_quant_params;                                                          \
         int8_t output_data[prefix##_DST_SIZE];                                                                         \
                                                                                                                        \
         input_dims.n = prefix##_INPUT_BATCHES;                                                                         \
@@ -141,11 +141,11 @@ static void bench_svdf_state_s16_s8_typical(void)
     for (int i = 0; i < (int)sizeof(typical_svdf16_input_seq); i++)
         typical_svdf16_input_seq[i] = (int8_t)(i % 9 - 4);
 
-    cmsis_nn_context input_ctx, output_ctx;
-    cmsis_nn_svdf_params params;
-    cmsis_nn_dims input_dims, weights_feature_dims, weights_time_dims;
-    cmsis_nn_dims state_dims, output_dims, bias_dims;
-    cmsis_nn_per_tensor_quant_params input_quant_params, output_quant_params;
+    xtsis_nn_context input_ctx, output_ctx;
+    xtsis_nn_svdf_params params;
+    xtsis_nn_dims input_dims, weights_feature_dims, weights_time_dims;
+    xtsis_nn_dims state_dims, output_dims, bias_dims;
+    xtsis_nn_per_tensor_quant_params input_quant_params, output_quant_params;
     int8_t output_data[TYPICAL_SVDF16_NUM_UNITS];
 
     input_dims.n = TYPICAL_SVDF16_INPUT_BATCHES;
@@ -203,7 +203,7 @@ static void bench_svdf_state_s16_s8_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: svdf_state_s16_s8\n");
+    printf("xtsis-nn Benchmark: svdf_state_s16_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

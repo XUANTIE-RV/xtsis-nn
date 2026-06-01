@@ -63,7 +63,7 @@ static void bench_softmax_s8_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: softmax_s8\n");
+    printf("xtsis-nn Benchmark: softmax_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

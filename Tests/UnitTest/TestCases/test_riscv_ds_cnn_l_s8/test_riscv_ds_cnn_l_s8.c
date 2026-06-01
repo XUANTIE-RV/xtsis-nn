@@ -39,10 +39,10 @@ int ds_cnn_l_s8_get_buffer_size(void)
 {
     /* Custom function based on knowledge that only select layers of DS_CNN_L network require additional buffers. */
     int max_buffer = 0;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims output_dims;
 
     // Layer 0 - Conv
     conv_params.padding.h = CONV_2D_1_PAD_H;
@@ -71,7 +71,7 @@ int ds_cnn_l_s8_get_buffer_size(void)
     max_buffer = size > max_buffer ? size : max_buffer;
 
     // Layer 0 - DW Conv
-    cmsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_dw_conv_params dw_conv_params;
     dw_conv_params.activation.min = DEPTHWISE_CONV_2D_2_OUT_ACTIVATION_MIN;
     dw_conv_params.activation.max = DEPTHWISE_CONV_2D_2_OUT_ACTIVATION_MAX;
     dw_conv_params.ch_mult = 1;
@@ -133,8 +133,8 @@ void ds_cnn_l_s8_inference(void)
 {
     /* Test for a complete int8 DS_CNN_L keyword spotting network from https://github.com/ARM-software/ML-zoo &
      * Tag: 22.02 */
-    cmsis_nn_context ctx;
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    xtsis_nn_context ctx;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
 
     ctx.size = ds_cnn_l_s8_get_buffer_size();
     ctx.buf = malloc(ctx.size);
@@ -146,13 +146,13 @@ void ds_cnn_l_s8_inference(void)
     // 1x490 is interpreted as 49x10
 
     // Layer 1 - Conv
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims in_out_dim_0;
-    cmsis_nn_dims conv_filter_dims;
-    cmsis_nn_dims dw_conv_filter_dims;
-    cmsis_nn_dims in_out_dim_1;
-    cmsis_nn_dims bias_dims;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims in_out_dim_0;
+    xtsis_nn_dims conv_filter_dims;
+    xtsis_nn_dims dw_conv_filter_dims;
+    xtsis_nn_dims in_out_dim_1;
+    xtsis_nn_dims bias_dims;
 
     conv_params.padding.h = CONV_2D_1_PAD_H;
     conv_params.padding.w = CONV_2D_1_PAD_W;
@@ -184,7 +184,7 @@ void ds_cnn_l_s8_inference(void)
     in_out_dim_1.c = CONV_2D_1_OUT_CH;
     bias_dims.c = CONV_2D_1_OUT_CH;
 
-    riscv_cmsis_nn_status status = riscv_convolve_wrapper_s8(&ctx,
+    riscv_xtsis_nn_status status = riscv_convolve_wrapper_s8(&ctx,
                                                          &conv_params,
                                                          &quant_params,
                                                          &in_out_dim_0,
@@ -198,7 +198,7 @@ void ds_cnn_l_s8_inference(void)
 
     /***************************** Depthwise Separable Block 1 *************** */
     // Layer 1 - DW Conv
-    cmsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_dw_conv_params dw_conv_params;
     dw_conv_params.activation.min = DEPTHWISE_CONV_2D_2_OUT_ACTIVATION_MIN;
     dw_conv_params.activation.max = DEPTHWISE_CONV_2D_2_OUT_ACTIVATION_MAX;
     dw_conv_params.ch_mult = 1;
@@ -430,7 +430,7 @@ void ds_cnn_l_s8_inference(void)
 
     /***************************** Average Pool *************** */
 
-    cmsis_nn_pool_params pool_params;
+    xtsis_nn_pool_params pool_params;
     pool_params.activation.max = AVERAGE_POOL_2D_12_OUT_ACTIVATION_MAX;
     pool_params.activation.min = AVERAGE_POOL_2D_12_OUT_ACTIVATION_MIN;
     pool_params.padding.h = AVERAGE_POOL_2D_12_PAD_H;
@@ -450,14 +450,14 @@ void ds_cnn_l_s8_inference(void)
         riscv_avgpool_s8(&ctx, &pool_params, &in_out_dim_1, in_out_buf_0, &conv_filter_dims, &in_out_dim_0, in_out_buf_1);
 
     /***************************** Fully Connected ****************/
-    cmsis_nn_fc_params fc_params;
+    xtsis_nn_fc_params fc_params;
     fc_params.activation.max = FULLY_CONNECTED_14_OUT_ACTIVATION_MAX;
     fc_params.activation.min = FULLY_CONNECTED_14_OUT_ACTIVATION_MIN;
     fc_params.filter_offset = 0;
     fc_params.input_offset = FULLY_CONNECTED_14_INPUT_OFFSET;
     fc_params.output_offset = FULLY_CONNECTED_14_OUTPUT_OFFSET;
 
-    cmsis_nn_per_tensor_quant_params per_tensor_quant_params;
+    xtsis_nn_per_tensor_quant_params per_tensor_quant_params;
     per_tensor_quant_params.multiplier = FULLY_CONNECTED_14_OUTPUT_MULTIPLIER;
     per_tensor_quant_params.shift = FULLY_CONNECTED_14_OUTPUT_SHIFT;
 

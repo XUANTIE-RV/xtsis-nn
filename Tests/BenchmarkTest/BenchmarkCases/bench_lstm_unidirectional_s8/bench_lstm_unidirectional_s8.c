@@ -109,7 +109,7 @@ static int8_t buffer3[LARGEST_BUFFER_SIZE];
                             0,                                                                                         \
                             NULL);                                                                                     \
                                                                                                                        \
-        const cmsis_nn_lstm_gate gate_input = {prefix##_INPUT_GATE_INPUT_MULTIPLIER,                                   \
+        const xtsis_nn_lstm_gate gate_input = {prefix##_INPUT_GATE_INPUT_MULTIPLIER,                                   \
                                                prefix##_INPUT_GATE_INPUT_SHIFT,                                        \
                                                suffix##_input_gate_input_weights,                                      \
                                                input_data_kernel_sum,                                                  \
@@ -119,7 +119,7 @@ static int8_t buffer3[LARGEST_BUFFER_SIZE];
                                                input_hidden_kernel_sum,                                                \
                                                suffix##_input_gate_bias,                                               \
                                                RISCV_SIGMOID};                                                         \
-        const cmsis_nn_lstm_gate gate_forget = {prefix##_FORGET_GATE_INPUT_MULTIPLIER,                                 \
+        const xtsis_nn_lstm_gate gate_forget = {prefix##_FORGET_GATE_INPUT_MULTIPLIER,                                 \
                                                 prefix##_FORGET_GATE_INPUT_SHIFT,                                      \
                                                 suffix##_forget_gate_input_weights,                                    \
                                                 forget_data_kernel_sum,                                                \
@@ -129,7 +129,7 @@ static int8_t buffer3[LARGEST_BUFFER_SIZE];
                                                 forget_hidden_kernel_sum,                                              \
                                                 suffix##_forget_gate_bias,                                             \
                                                 RISCV_SIGMOID};                                                        \
-        const cmsis_nn_lstm_gate gate_cell = {prefix##_CELL_GATE_INPUT_MULTIPLIER,                                     \
+        const xtsis_nn_lstm_gate gate_cell = {prefix##_CELL_GATE_INPUT_MULTIPLIER,                                     \
                                               prefix##_CELL_GATE_INPUT_SHIFT,                                          \
                                               suffix##_cell_gate_input_weights,                                        \
                                               cell_data_kernel_sum,                                                    \
@@ -139,7 +139,7 @@ static int8_t buffer3[LARGEST_BUFFER_SIZE];
                                               cell_hidden_kernel_sum,                                                  \
                                               suffix##_cell_gate_bias,                                                 \
                                               RISCV_TANH};                                                             \
-        const cmsis_nn_lstm_gate gate_output = {prefix##_OUTPUT_GATE_INPUT_MULTIPLIER,                                 \
+        const xtsis_nn_lstm_gate gate_output = {prefix##_OUTPUT_GATE_INPUT_MULTIPLIER,                                 \
                                                 prefix##_OUTPUT_GATE_INPUT_SHIFT,                                      \
                                                 suffix##_output_gate_input_weights,                                    \
                                                 output_data_kernel_sum,                                                \
@@ -150,7 +150,7 @@ static int8_t buffer3[LARGEST_BUFFER_SIZE];
                                                 suffix##_output_gate_bias,                                             \
                                                 RISCV_SIGMOID};                                                        \
                                                                                                                        \
-        const cmsis_nn_lstm_params params = {prefix##_TIME_MAJOR,                                                      \
+        const xtsis_nn_lstm_params params = {prefix##_TIME_MAJOR,                                                      \
                                              prefix##_BATCH_SIZE,                                                      \
                                              prefix##_TIME_STEPS,                                                      \
                                              prefix##_INPUT_SIZE,                                                      \
@@ -170,7 +170,7 @@ static int8_t buffer3[LARGEST_BUFFER_SIZE];
                                              gate_cell,                                                                \
                                              gate_output};                                                             \
                                                                                                                        \
-        cmsis_nn_lstm_context buffers;                                                                                 \
+        xtsis_nn_lstm_context buffers;                                                                                 \
         buffers.temp1 = buffer1;                                                                                       \
         buffers.temp2 = buffer2;                                                                                       \
         buffers.cell_state = buffer3;                                                                                  \
@@ -268,25 +268,25 @@ static void bench_lstm_unidirectional_s8_typical(void)
     riscv_vector_sum_s8(output_hidden_ks, TYP_LSTM_HIDDEN_SIZE, TYP_LSTM_HIDDEN_SIZE,
                         typ_lstm_output_gate_hidden_w, 0, 0, NULL);
 
-    const cmsis_nn_lstm_gate gi = {1073741824, -2, typ_lstm_input_gate_input_w, input_data_ks,
+    const xtsis_nn_lstm_gate gi = {1073741824, -2, typ_lstm_input_gate_input_w, input_data_ks,
                                    1073741824, -2, typ_lstm_input_gate_hidden_w, input_hidden_ks,
                                    typ_lstm_input_gate_bias, RISCV_SIGMOID};
-    const cmsis_nn_lstm_gate gf = {1073741824, -2, typ_lstm_forget_gate_input_w, forget_data_ks,
+    const xtsis_nn_lstm_gate gf = {1073741824, -2, typ_lstm_forget_gate_input_w, forget_data_ks,
                                    1073741824, -2, typ_lstm_forget_gate_hidden_w, forget_hidden_ks,
                                    typ_lstm_forget_gate_bias, RISCV_SIGMOID};
-    const cmsis_nn_lstm_gate gc = {1073741824, -2, typ_lstm_cell_gate_input_w, cell_data_ks,
+    const xtsis_nn_lstm_gate gc = {1073741824, -2, typ_lstm_cell_gate_input_w, cell_data_ks,
                                    1073741824, -2, typ_lstm_cell_gate_hidden_w, cell_hidden_ks,
                                    typ_lstm_cell_gate_bias, RISCV_TANH};
-    const cmsis_nn_lstm_gate go = {1073741824, -2, typ_lstm_output_gate_input_w, output_data_ks,
+    const xtsis_nn_lstm_gate go = {1073741824, -2, typ_lstm_output_gate_input_w, output_data_ks,
                                    1073741824, -2, typ_lstm_output_gate_hidden_w, output_hidden_ks,
                                    typ_lstm_output_gate_bias, RISCV_SIGMOID};
 
-    const cmsis_nn_lstm_params params = {
+    const xtsis_nn_lstm_params params = {
         true, TYP_LSTM_BATCH_SIZE, TYP_LSTM_TIME_STEPS, TYP_LSTM_INPUT_SIZE, TYP_LSTM_HIDDEN_SIZE,
         128, 1073741824, -14, 1073741824, -15, 32767, -14, 1073741824, -8, 0,
         gf, gi, gc, go};
 
-    cmsis_nn_lstm_context buffers = {typ_lstm_buf1, typ_lstm_buf2, typ_lstm_buf3};
+    xtsis_nn_lstm_context buffers = {typ_lstm_buf1, typ_lstm_buf2, typ_lstm_buf3};
 
     BENCH_RUN_SHAPE("lstm_unidirectional_s8_typical",
                     "in=" STR(TYP_LSTM_INPUT_SIZE) " hidden=" STR(TYP_LSTM_HIDDEN_SIZE)
@@ -298,7 +298,7 @@ static void bench_lstm_unidirectional_s8_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: lstm_unidirectional_s8\n");
+    printf("xtsis-nn Benchmark: lstm_unidirectional_s8\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

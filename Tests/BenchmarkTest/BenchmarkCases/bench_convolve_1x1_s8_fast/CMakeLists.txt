@@ -1,2 +1,2 @@
-add_cmsis_nn_benchmark_executable(bench_convolve_1x1_s8_fast)
+add_xtsis_nn_benchmark_executable(bench_convolve_1x1_s8_fast)
 target_sources(bench_convolve_1x1_s8_fast PRIVATE bench_convolve_1x1_s8_fast.c)

@@ -17,7 +17,7 @@
 # limitations under the License.
 #
 
-add_cmsis_nn_unit_test_executable(test_riscv_concatenation_s8_z)
+add_xtsis_nn_unit_test_executable(test_riscv_concatenation_s8_z)
 
 target_sources(test_riscv_concatenation_s8_z PRIVATE
     Unity/unity_test_riscv_concatenation_s8_z.c

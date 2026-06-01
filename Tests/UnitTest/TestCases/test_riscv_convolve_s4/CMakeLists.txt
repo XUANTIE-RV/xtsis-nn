@@ -17,7 +17,7 @@
 # limitations under the License.
 #
 
-add_cmsis_nn_unit_test_executable(test_riscv_convolve_s4)
+add_xtsis_nn_unit_test_executable(test_riscv_convolve_s4)
 
 target_sources(test_riscv_convolve_s4 PRIVATE
     Unity/unity_test_riscv_convolve_s4.c

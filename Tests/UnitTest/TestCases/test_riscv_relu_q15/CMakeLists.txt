@@ -17,7 +17,7 @@
 # limitations under the License.
 #
 
-add_cmsis_nn_unit_test_executable(test_riscv_relu_q15)
+add_xtsis_nn_unit_test_executable(test_riscv_relu_q15)
 
 target_sources(test_riscv_relu_q15 PRIVATE
     Unity/unity_test_riscv_relu_q15.c

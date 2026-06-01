@@ -30,16 +30,16 @@
 
 void grouped_conv_riscv_grouped_convolve_1_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[GROUPED_CONV_1_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = grouped_conv_1_biases;
     const int8_t *kernel_data = grouped_conv_1_weights;
@@ -76,7 +76,7 @@ void grouped_conv_riscv_grouped_convolve_1_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_convolve_s8(&ctx,
+    riscv_xtsis_nn_status result = riscv_convolve_s8(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -102,16 +102,16 @@ void grouped_conv_riscv_grouped_convolve_1_s8(void)
 
 void grouped_conv_riscv_grouped_convolve_2_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[GROUPED_CONV_2_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = grouped_conv_2_biases;
     const int8_t *kernel_data = grouped_conv_2_weights;
@@ -148,7 +148,7 @@ void grouped_conv_riscv_grouped_convolve_2_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_convolve_s8(&ctx,
+    riscv_xtsis_nn_status result = riscv_convolve_s8(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -174,16 +174,16 @@ void grouped_conv_riscv_grouped_convolve_2_s8(void)
 
 void grouped_conv_riscv_grouped_convolve_3_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[GROUPED_CONV_3_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = grouped_conv_3_biases;
     const int8_t *kernel_data = grouped_conv_3_weights;
@@ -220,7 +220,7 @@ void grouped_conv_riscv_grouped_convolve_3_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_convolve_s8(&ctx,
+    riscv_xtsis_nn_status result = riscv_convolve_s8(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,
@@ -246,16 +246,16 @@ void grouped_conv_riscv_grouped_convolve_3_s8(void)
 
 void grouped_conv_riscv_grouped_convolve_4_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[GROUPED_CONV_4_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = grouped_conv_4_biases;
     const int8_t *kernel_data = grouped_conv_4_weights;
@@ -292,7 +292,7 @@ void grouped_conv_riscv_grouped_convolve_4_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_convolve_s8(&ctx,
+    riscv_xtsis_nn_status result = riscv_convolve_s8(&ctx,
                                                  &conv_params,
                                                  &quant_params,
                                                  &input_dims,

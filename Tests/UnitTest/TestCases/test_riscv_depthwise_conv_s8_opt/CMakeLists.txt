@@ -17,7 +17,7 @@
 # limitations under the License.
 #
 
-add_cmsis_nn_unit_test_executable(test_riscv_depthwise_conv_s8_opt)
+add_xtsis_nn_unit_test_executable(test_riscv_depthwise_conv_s8_opt)
 
 target_sources(test_riscv_depthwise_conv_s8_opt PRIVATE
     Unity/unity_test_riscv_depthwise_conv_s8_opt.c

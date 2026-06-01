@@ -18,9 +18,9 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_nnfunctions.h
- * Description:  Public header file for CMSIS NN Library
+ * Description:  Public header file for xtsis-nn
  *
  * $Date:        3 April 2026
  * $Revision:    V.18.1.0
@@ -65,7 +65,7 @@ extern "C" {
 
 /**
  * @brief s4 convolution layer wrapper function with the main purpose to call the optimal kernel available in
- *        cmsis-nn  to perform the convolution.
+ *        xtsis-nn to perform the convolution.
  *
  * @param[in, out] ctx            Function context that contains the additional buffer if required by the function.
  *                                riscv_convolve_wrapper_s4_get_buffer_size will return the buffer_size if required.
@@ -86,20 +86,20 @@ extern "C" {
  * @param[out]     output_data    Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  */
-riscv_cmsis_nn_status riscv_convolve_wrapper_s4(const cmsis_nn_context *ctx,
-                                            const cmsis_nn_conv_params *conv_params,
-                                            const cmsis_nn_per_channel_quant_params *quant_params,
-                                            const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_wrapper_s4(const xtsis_nn_context *ctx,
+                                            const xtsis_nn_conv_params *conv_params,
+                                            const xtsis_nn_per_channel_quant_params *quant_params,
+                                            const xtsis_nn_dims *input_dims,
                                             const int8_t *input_data,
-                                            const cmsis_nn_dims *filter_dims,
+                                            const xtsis_nn_dims *filter_dims,
                                             const int8_t *filter_data,
-                                            const cmsis_nn_dims *bias_dims,
+                                            const xtsis_nn_dims *bias_dims,
                                             const int32_t *bias_data,
-                                            const cmsis_nn_dims *output_dims,
+                                            const xtsis_nn_dims *output_dims,
                                             int8_t *output_data);
 
 /**
@@ -116,10 +116,10 @@ riscv_cmsis_nn_status riscv_convolve_wrapper_s4(const cmsis_nn_context *ctx,
  * @return         The function returns required buffer size(bytes)
  *
  */
-int32_t riscv_convolve_wrapper_s4_get_buffer_size(const cmsis_nn_conv_params *conv_params,
-                                                const cmsis_nn_dims *input_dims,
-                                                const cmsis_nn_dims *filter_dims,
-                                                const cmsis_nn_dims *output_dims);
+int32_t riscv_convolve_wrapper_s4_get_buffer_size(const xtsis_nn_conv_params *conv_params,
+                                                const xtsis_nn_dims *input_dims,
+                                                const xtsis_nn_dims *filter_dims,
+                                                const xtsis_nn_dims *output_dims);
 
 
 /**
@@ -130,14 +130,14 @@ int32_t riscv_convolve_wrapper_s4_get_buffer_size(const cmsis_nn_conv_params *co
  *             riscv_convolve_wrapper_s4_get_buffer_size().
  *
  */
-int32_t riscv_convolve_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
-                                                    const cmsis_nn_dims *input_dims,
-                                                    const cmsis_nn_dims *filter_dims,
-                                                    const cmsis_nn_dims *output_dims);
+int32_t riscv_convolve_wrapper_s4_get_buffer_size_dsp(const xtsis_nn_conv_params *conv_params,
+                                                    const xtsis_nn_dims *input_dims,
+                                                    const xtsis_nn_dims *filter_dims,
+                                                    const xtsis_nn_dims *output_dims);
 
 /**
  * @brief s8 convolution layer wrapper function with the main purpose to call the optimal kernel available in
- *        cmsis-nn  to perform the convolution.
+ *        xtsis-nn to perform the convolution.
  *
  * @param[in, out] ctx            Function context that contains the additional buffer if required by the function.
  *                                riscv_convolve_wrapper_s8_get_buffer_size will return the buffer_size if required.
@@ -158,20 +158,20 @@ int32_t riscv_convolve_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_conv_params
  * @param[out]     output_data    Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  */
-riscv_cmsis_nn_status riscv_convolve_wrapper_s8(const cmsis_nn_context *ctx,
-                                            const cmsis_nn_conv_params *conv_params,
-                                            const cmsis_nn_per_channel_quant_params *quant_params,
-                                            const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_wrapper_s8(const xtsis_nn_context *ctx,
+                                            const xtsis_nn_conv_params *conv_params,
+                                            const xtsis_nn_per_channel_quant_params *quant_params,
+                                            const xtsis_nn_dims *input_dims,
                                             const int8_t *input_data,
-                                            const cmsis_nn_dims *filter_dims,
+                                            const xtsis_nn_dims *filter_dims,
                                             const int8_t *filter_data,
-                                            const cmsis_nn_dims *bias_dims,
+                                            const xtsis_nn_dims *bias_dims,
                                             const int32_t *bias_data,
-                                            const cmsis_nn_dims *output_dims,
+                                            const xtsis_nn_dims *output_dims,
                                             int8_t *output_data);
 
 /**
@@ -188,10 +188,10 @@ riscv_cmsis_nn_status riscv_convolve_wrapper_s8(const cmsis_nn_context *ctx,
  * @return         The function returns required buffer size(bytes)
  *
  */
-int32_t riscv_convolve_wrapper_s8_get_buffer_size(const cmsis_nn_conv_params *conv_params,
-                                                const cmsis_nn_dims *input_dims,
-                                                const cmsis_nn_dims *filter_dims,
-                                                const cmsis_nn_dims *output_dims);
+int32_t riscv_convolve_wrapper_s8_get_buffer_size(const xtsis_nn_conv_params *conv_params,
+                                                const xtsis_nn_dims *input_dims,
+                                                const xtsis_nn_dims *filter_dims,
+                                                const xtsis_nn_dims *output_dims);
 
 
 /**
@@ -202,14 +202,14 @@ int32_t riscv_convolve_wrapper_s8_get_buffer_size(const cmsis_nn_conv_params *co
  *             riscv_convolve_wrapper_s8_get_buffer_size().
  *
  */
-int32_t riscv_convolve_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
-                                                    const cmsis_nn_dims *input_dims,
-                                                    const cmsis_nn_dims *filter_dims,
-                                                    const cmsis_nn_dims *output_dims);
+int32_t riscv_convolve_wrapper_s8_get_buffer_size_dsp(const xtsis_nn_conv_params *conv_params,
+                                                    const xtsis_nn_dims *input_dims,
+                                                    const xtsis_nn_dims *filter_dims,
+                                                    const xtsis_nn_dims *output_dims);
 
 /**
  * @brief s16 convolution layer wrapper function with the main purpose to call the optimal kernel available in
- *        cmsis-nn to perform the convolution.
+ *        xtsis-nn to perform the convolution.
  *
  * @param[in, out] ctx            Function context that contains the additional buffer if required by the function.
  *                                riscv_convolve_wrapper_s8_get_buffer_size will return the buffer_size if required
@@ -231,20 +231,20 @@ int32_t riscv_convolve_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_conv_params
  * @param[out]     output_data    Output data pointer. Data type: int16
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  */
-riscv_cmsis_nn_status riscv_convolve_wrapper_s16(const cmsis_nn_context *ctx,
-                                             const cmsis_nn_conv_params *conv_params,
-                                             const cmsis_nn_per_channel_quant_params *quant_params,
-                                             const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_wrapper_s16(const xtsis_nn_context *ctx,
+                                             const xtsis_nn_conv_params *conv_params,
+                                             const xtsis_nn_per_channel_quant_params *quant_params,
+                                             const xtsis_nn_dims *input_dims,
                                              const int16_t *input_data,
-                                             const cmsis_nn_dims *filter_dims,
+                                             const xtsis_nn_dims *filter_dims,
                                              const int8_t *filter_data,
-                                             const cmsis_nn_dims *bias_dims,
-                                             const cmsis_nn_bias_data *bias_data,
-                                             const cmsis_nn_dims *output_dims,
+                                             const xtsis_nn_dims *bias_dims,
+                                             const xtsis_nn_bias_data *bias_data,
+                                             const xtsis_nn_dims *output_dims,
                                              int16_t *output_data);
 
 /**
@@ -261,10 +261,10 @@ riscv_cmsis_nn_status riscv_convolve_wrapper_s16(const cmsis_nn_context *ctx,
  * @return         The function returns required buffer size(bytes)
  *
  */
-int32_t riscv_convolve_wrapper_s16_get_buffer_size(const cmsis_nn_conv_params *conv_params,
-                                                 const cmsis_nn_dims *input_dims,
-                                                 const cmsis_nn_dims *filter_dims,
-                                                 const cmsis_nn_dims *output_dims);
+int32_t riscv_convolve_wrapper_s16_get_buffer_size(const xtsis_nn_conv_params *conv_params,
+                                                 const xtsis_nn_dims *input_dims,
+                                                 const xtsis_nn_dims *filter_dims,
+                                                 const xtsis_nn_dims *output_dims);
 
 /**
  * @brief Get the required buffer size for riscv_convolve_wrapper_s16 for for processors with DSP extension.
@@ -274,10 +274,10 @@ int32_t riscv_convolve_wrapper_s16_get_buffer_size(const cmsis_nn_conv_params *c
  *             riscv_convolve_wrapper_s16_get_buffer_size().
  *
  */
-int32_t riscv_convolve_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_conv_params *conv_params,
-                                                     const cmsis_nn_dims *input_dims,
-                                                     const cmsis_nn_dims *filter_dims,
-                                                     const cmsis_nn_dims *output_dims);
+int32_t riscv_convolve_wrapper_s16_get_buffer_size_dsp(const xtsis_nn_conv_params *conv_params,
+                                                     const xtsis_nn_dims *input_dims,
+                                                     const xtsis_nn_dims *filter_dims,
+                                                     const xtsis_nn_dims *output_dims);
 
 
 /**
@@ -300,23 +300,23 @@ int32_t riscv_convolve_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_conv_param
  * @param[in]      output_dims    Output tensor dimensions. Format: [N, H, W, C_OUT]
  * @param[out]     output_data    Output data pointer. Data type: int8
 
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
  *    2. Additional memory is required for optimization. Refer to argument 'ctx' for details.
  *
  */
-riscv_cmsis_nn_status riscv_convolve_s4(const cmsis_nn_context *ctx,
-                                    const cmsis_nn_conv_params *conv_params,
-                                    const cmsis_nn_per_channel_quant_params *quant_params,
-                                    const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_s4(const xtsis_nn_context *ctx,
+                                    const xtsis_nn_conv_params *conv_params,
+                                    const xtsis_nn_per_channel_quant_params *quant_params,
+                                    const xtsis_nn_dims *input_dims,
                                     const int8_t *input_data,
-                                    const cmsis_nn_dims *filter_dims,
+                                    const xtsis_nn_dims *filter_dims,
                                     const int8_t *filter_data,
-                                    const cmsis_nn_dims *bias_dims,
+                                    const xtsis_nn_dims *bias_dims,
                                     const int32_t *bias_data,
-                                    const cmsis_nn_dims *output_dims,
+                                    const xtsis_nn_dims *output_dims,
                                     int8_t *output_data);
 
 /**
@@ -339,25 +339,25 @@ riscv_cmsis_nn_status riscv_convolve_s4(const cmsis_nn_context *ctx,
  * @param[in]      output_dims    Output tensor dimensions. Format: [N, H, W, C_OUT]
  * @param[out]     output_data    Output data pointer. Data type: int8
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code> if successful or
- *                                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if incorrect arguments or
- *                                  <code>RISCV_CMSIS_NN_NO_IMPL_ERROR</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code> if successful or
+ *                                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if incorrect arguments or
+ *                                  <code>RISCV_XTSIS_NN_NO_IMPL_ERROR</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
  *    2. Additional memory is required for optimization. Refer to argument 'ctx' for details.
  *
  */
-riscv_cmsis_nn_status riscv_convolve_even_s4(const cmsis_nn_context *ctx,
-                                         const cmsis_nn_conv_params *conv_params,
-                                         const cmsis_nn_per_channel_quant_params *quant_params,
-                                         const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_even_s4(const xtsis_nn_context *ctx,
+                                         const xtsis_nn_conv_params *conv_params,
+                                         const xtsis_nn_per_channel_quant_params *quant_params,
+                                         const xtsis_nn_dims *input_dims,
                                          const int8_t *input_data,
-                                         const cmsis_nn_dims *filter_dims,
+                                         const xtsis_nn_dims *filter_dims,
                                          const int8_t *filter_data,
-                                         const cmsis_nn_dims *bias_dims,
+                                         const xtsis_nn_dims *bias_dims,
                                          const int32_t *bias_data,
-                                         const cmsis_nn_dims *output_dims,
+                                         const xtsis_nn_dims *output_dims,
                                          int8_t *output_data);
 
 /**
@@ -384,26 +384,26 @@ riscv_cmsis_nn_status riscv_convolve_even_s4(const cmsis_nn_context *ctx,
  * @param[in]      output_dims    Output tensor dimensions. Format: [N, H, W, C_OUT]
  * @param[out]     output_data    Output data pointer. Data type: int8
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code> if successful or
- *                                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if incorrect arguments or
- *                                  <code>RISCV_CMSIS_NN_NO_IMPL_ERROR</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code> if successful or
+ *                                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if incorrect arguments or
+ *                                  <code>RISCV_XTSIS_NN_NO_IMPL_ERROR</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
  *    2. Additional memory is required for optimization. Refer to argument 'ctx' for details.
  *
  */
-riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
-                                    const cmsis_nn_conv_params *conv_params,
-                                    const cmsis_nn_per_channel_quant_params *quant_params,
-                                    const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_s8(const xtsis_nn_context *ctx,
+                                    const xtsis_nn_conv_params *conv_params,
+                                    const xtsis_nn_per_channel_quant_params *quant_params,
+                                    const xtsis_nn_dims *input_dims,
                                     const int8_t *input_data,
-                                    const cmsis_nn_dims *filter_dims,
+                                    const xtsis_nn_dims *filter_dims,
                                     const int8_t *filter_data,
-                                    const cmsis_nn_dims *bias_dims,
+                                    const xtsis_nn_dims *bias_dims,
                                     const int32_t *bias_data,
-                                    const cmsis_nn_dims *upscale_dims,
-                                    const cmsis_nn_dims *output_dims,
+                                    const xtsis_nn_dims *upscale_dims,
+                                    const xtsis_nn_dims *output_dims,
                                     int8_t *output_data);
 
 /**
@@ -415,7 +415,7 @@ riscv_cmsis_nn_status riscv_convolve_s8(const cmsis_nn_context *ctx,
  * @return          The function returns required buffer size(bytes)
  *
  */
-int32_t riscv_convolve_s4_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+int32_t riscv_convolve_s4_get_buffer_size(const xtsis_nn_dims *input_dims, const xtsis_nn_dims *filter_dims);
 
 /**
  * @brief Get the required buffer size for s8 convolution function
@@ -426,7 +426,7 @@ int32_t riscv_convolve_s4_get_buffer_size(const cmsis_nn_dims *input_dims, const
  * @return          The function returns required buffer size(bytes)
  *
  */
-int32_t riscv_convolve_s8_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+int32_t riscv_convolve_s8_get_buffer_size(const xtsis_nn_dims *input_dims, const xtsis_nn_dims *filter_dims);
 
 /**
  * @brief Wrapper to select optimal transposed convolution algorithm depending on parameters.
@@ -455,25 +455,25 @@ int32_t riscv_convolve_s8_get_buffer_size(const cmsis_nn_dims *input_dims, const
  * @param[out]     output_data           Output data pointer. Data type: int8
 
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
  *    2. Additional memory is required for optimization. Refer to arguments 'ctx' and 'output_ctx' for details.
  *
  */
-riscv_cmsis_nn_status riscv_transpose_conv_wrapper_s8(const cmsis_nn_context *ctx,
-                                                  const cmsis_nn_context *output_ctx,
-                                                  const cmsis_nn_transpose_conv_params *transpose_conv_params,
-                                                  const cmsis_nn_per_channel_quant_params *quant_params,
-                                                  const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_transpose_conv_wrapper_s8(const xtsis_nn_context *ctx,
+                                                  const xtsis_nn_context *output_ctx,
+                                                  const xtsis_nn_transpose_conv_params *transpose_conv_params,
+                                                  const xtsis_nn_per_channel_quant_params *quant_params,
+                                                  const xtsis_nn_dims *input_dims,
                                                   const int8_t *input_data,
-                                                  const cmsis_nn_dims *filter_dims,
+                                                  const xtsis_nn_dims *filter_dims,
                                                   const int8_t *filter_data,
-                                                  const cmsis_nn_dims *bias_dims,
+                                                  const xtsis_nn_dims *bias_dims,
                                                   const int32_t *bias_data,
-                                                  const cmsis_nn_dims *output_dims,
+                                                  const xtsis_nn_dims *output_dims,
                                                   int8_t *output_data);
 
 /**
@@ -503,25 +503,25 @@ riscv_cmsis_nn_status riscv_transpose_conv_wrapper_s8(const cmsis_nn_context *ct
  * @param[out]     output_data           Output data pointer. Data type: int8
 
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
  *    2. Additional memory is required for optimization. Refer to arguments 'ctx' and 'output_ctx' for details.
  *
  */
-riscv_cmsis_nn_status riscv_transpose_conv_s8(const cmsis_nn_context *ctx,
-                                          const cmsis_nn_context *output_ctx,
-                                          const cmsis_nn_transpose_conv_params *transpose_conv_params,
-                                          const cmsis_nn_per_channel_quant_params *quant_params,
-                                          const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_transpose_conv_s8(const xtsis_nn_context *ctx,
+                                          const xtsis_nn_context *output_ctx,
+                                          const xtsis_nn_transpose_conv_params *transpose_conv_params,
+                                          const xtsis_nn_per_channel_quant_params *quant_params,
+                                          const xtsis_nn_dims *input_dims,
                                           const int8_t *input_data,
-                                          const cmsis_nn_dims *filter_dims,
+                                          const xtsis_nn_dims *filter_dims,
                                           const int8_t *filter_data,
-                                          const cmsis_nn_dims *bias_dims,
+                                          const xtsis_nn_dims *bias_dims,
                                           const int32_t *bias_data,
-                                          const cmsis_nn_dims *output_dims,
+                                          const xtsis_nn_dims *output_dims,
                                           int8_t *output_data);
 
 /**
@@ -535,10 +535,10 @@ riscv_cmsis_nn_status riscv_transpose_conv_s8(const cmsis_nn_context *ctx,
  * @return          The function returns required buffer size(bytes)
  *
  */
-int32_t riscv_transpose_conv_s8_get_buffer_size(const cmsis_nn_transpose_conv_params *transposed_conv_params,
-                                              const cmsis_nn_dims *input_dims,
-                                              const cmsis_nn_dims *filter_dims,
-                                              const cmsis_nn_dims *out_dims);
+int32_t riscv_transpose_conv_s8_get_buffer_size(const xtsis_nn_transpose_conv_params *transposed_conv_params,
+                                              const xtsis_nn_dims *input_dims,
+                                              const xtsis_nn_dims *filter_dims,
+                                              const xtsis_nn_dims *out_dims);
 
 /**
  * @brief Get the required buffer size for output_ctx in s8 transpose conv function
@@ -550,9 +550,9 @@ int32_t riscv_transpose_conv_s8_get_buffer_size(const cmsis_nn_transpose_conv_pa
  * @return          The function returns required buffer size(bytes)
  *
  */
-int32_t riscv_transpose_conv_s8_get_reverse_conv_buffer_size(const cmsis_nn_transpose_conv_params *transposed_conv_params,
-                                                           const cmsis_nn_dims *input_dims,
-                                                           const cmsis_nn_dims *filter_dims);
+int32_t riscv_transpose_conv_s8_get_reverse_conv_buffer_size(const xtsis_nn_transpose_conv_params *transposed_conv_params,
+                                                           const xtsis_nn_dims *input_dims,
+                                                           const xtsis_nn_dims *filter_dims);
 
 /**
  * @brief Get size of additional buffer required by riscv_transpose_conv_s8() for processors with DSP extension.
@@ -562,9 +562,9 @@ int32_t riscv_transpose_conv_s8_get_reverse_conv_buffer_size(const cmsis_nn_tran
  *             riscv_transpose_conv_s8_get_buffer_size().
  *
  */
-int32_t riscv_transpose_conv_s8_get_buffer_size_dsp(const cmsis_nn_dims *input_dims,
-                                                  const cmsis_nn_dims *filter_dims,
-                                                  const cmsis_nn_dims *out_dims);
+int32_t riscv_transpose_conv_s8_get_buffer_size_dsp(const xtsis_nn_dims *input_dims,
+                                                  const xtsis_nn_dims *filter_dims,
+                                                  const xtsis_nn_dims *out_dims);
 
 
 /**
@@ -588,25 +588,25 @@ int32_t riscv_transpose_conv_s8_get_buffer_size_dsp(const cmsis_nn_dims *input_d
  * @param[in]      output_dims    Output tensor dimensions. Format: [N, H, W, C_OUT]
  * @param[out]     output_data    Output data pointer. Data type: int16
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code> if successful or
- *                                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if incorrect arguments or
- *                                  <code>RISCV_CMSIS_NN_NO_IMPL_ERROR</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code> if successful or
+ *                                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if incorrect arguments or
+ *                                  <code>RISCV_XTSIS_NN_NO_IMPL_ERROR</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
  *    2. Additional memory is required for optimization. Refer to argument 'ctx' for details.
  *
  */
-riscv_cmsis_nn_status riscv_convolve_s16(const cmsis_nn_context *ctx,
-                                     const cmsis_nn_conv_params *conv_params,
-                                     const cmsis_nn_per_channel_quant_params *quant_params,
-                                     const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_s16(const xtsis_nn_context *ctx,
+                                     const xtsis_nn_conv_params *conv_params,
+                                     const xtsis_nn_per_channel_quant_params *quant_params,
+                                     const xtsis_nn_dims *input_dims,
                                      const int16_t *input_data,
-                                     const cmsis_nn_dims *filter_dims,
+                                     const xtsis_nn_dims *filter_dims,
                                      const int8_t *filter_data,
-                                     const cmsis_nn_dims *bias_dims,
-                                     const cmsis_nn_bias_data *bias_data,
-                                     const cmsis_nn_dims *output_dims,
+                                     const xtsis_nn_dims *bias_dims,
+                                     const xtsis_nn_bias_data *bias_data,
+                                     const xtsis_nn_dims *output_dims,
                                      int16_t *output_data);
 
 /**
@@ -618,7 +618,7 @@ riscv_cmsis_nn_status riscv_convolve_s16(const cmsis_nn_context *ctx,
  * @return          The function returns required buffer size(bytes)
  *
  */
-int32_t riscv_convolve_s16_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+int32_t riscv_convolve_s16_get_buffer_size(const xtsis_nn_dims *input_dims, const xtsis_nn_dims *filter_dims);
 
 /**
  * @brief Fast s4 version for 1x1 convolution (non-square shape)
@@ -641,8 +641,8 @@ int32_t riscv_convolve_s16_get_buffer_size(const cmsis_nn_dims *input_dims, cons
  * @param[out]     output_data   Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  * @details
  *   - Supported framework : TensorFlow Lite Micro
@@ -651,16 +651,16 @@ int32_t riscv_convolve_s16_get_buffer_size(const cmsis_nn_dims *input_dims, cons
  *      -# conv_params->stride.w = conv_params->stride.h = 1
  *
  */
-riscv_cmsis_nn_status riscv_convolve_1x1_s4_fast(const cmsis_nn_context *ctx,
-                                             const cmsis_nn_conv_params *conv_params,
-                                             const cmsis_nn_per_channel_quant_params *quant_params,
-                                             const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_1x1_s4_fast(const xtsis_nn_context *ctx,
+                                             const xtsis_nn_conv_params *conv_params,
+                                             const xtsis_nn_per_channel_quant_params *quant_params,
+                                             const xtsis_nn_dims *input_dims,
                                              const int8_t *input_data,
-                                             const cmsis_nn_dims *filter_dims,
+                                             const xtsis_nn_dims *filter_dims,
                                              const int8_t *filter_data,
-                                             const cmsis_nn_dims *bias_dims,
+                                             const xtsis_nn_dims *bias_dims,
                                              const int32_t *bias_data,
-                                             const cmsis_nn_dims *output_dims,
+                                             const xtsis_nn_dims *output_dims,
                                              int8_t *output_data);
 
 /**
@@ -683,24 +683,24 @@ riscv_cmsis_nn_status riscv_convolve_1x1_s4_fast(const cmsis_nn_context *ctx,
  * @param[out]     output_data   Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  * @details
  *   - Supported framework : TensorFlow Lite Micro
  *   - The following constrains on the arguments apply
  *      -# conv_params->padding.w = conv_params->padding.h = 0
  *
  */
-riscv_cmsis_nn_status riscv_convolve_1x1_s4(const cmsis_nn_context *ctx,
-                                        const cmsis_nn_conv_params *conv_params,
-                                        const cmsis_nn_per_channel_quant_params *quant_params,
-                                        const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_1x1_s4(const xtsis_nn_context *ctx,
+                                        const xtsis_nn_conv_params *conv_params,
+                                        const xtsis_nn_per_channel_quant_params *quant_params,
+                                        const xtsis_nn_dims *input_dims,
                                         const int8_t *input_data,
-                                        const cmsis_nn_dims *filter_dims,
+                                        const xtsis_nn_dims *filter_dims,
                                         const int8_t *filter_data,
-                                        const cmsis_nn_dims *bias_dims,
+                                        const xtsis_nn_dims *bias_dims,
                                         const int32_t *bias_data,
-                                        const cmsis_nn_dims *output_dims,
+                                        const xtsis_nn_dims *output_dims,
                                         int8_t *output_data);
 
 /**
@@ -724,8 +724,8 @@ riscv_cmsis_nn_status riscv_convolve_1x1_s4(const cmsis_nn_context *ctx,
  * @param[out]     output_data   Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  * @details
  *   - Supported framework : TensorFlow Lite Micro
@@ -734,16 +734,16 @@ riscv_cmsis_nn_status riscv_convolve_1x1_s4(const cmsis_nn_context *ctx,
  *      -# conv_params->stride.w = conv_params->stride.h = 1
  *
  */
-riscv_cmsis_nn_status riscv_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
-                                             const cmsis_nn_conv_params *conv_params,
-                                             const cmsis_nn_per_channel_quant_params *quant_params,
-                                             const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_1x1_s8_fast(const xtsis_nn_context *ctx,
+                                             const xtsis_nn_conv_params *conv_params,
+                                             const xtsis_nn_per_channel_quant_params *quant_params,
+                                             const xtsis_nn_dims *input_dims,
                                              const int8_t *input_data,
-                                             const cmsis_nn_dims *filter_dims,
+                                             const xtsis_nn_dims *filter_dims,
                                              const int8_t *filter_data,
-                                             const cmsis_nn_dims *bias_dims,
+                                             const xtsis_nn_dims *bias_dims,
                                              const int32_t *bias_data,
-                                             const cmsis_nn_dims *output_dims,
+                                             const xtsis_nn_dims *output_dims,
                                              int8_t *output_data);
 
 /**
@@ -753,7 +753,7 @@ riscv_cmsis_nn_status riscv_convolve_1x1_s8_fast(const cmsis_nn_context *ctx,
  * @return          The function returns the required buffer size in bytes
  *
  */
-int32_t riscv_convolve_1x1_s4_fast_get_buffer_size(const cmsis_nn_dims *input_dims);
+int32_t riscv_convolve_1x1_s4_fast_get_buffer_size(const xtsis_nn_dims *input_dims);
 
 /**
  * @brief Get the required buffer size for riscv_convolve_1x1_s8_fast
@@ -762,7 +762,7 @@ int32_t riscv_convolve_1x1_s4_fast_get_buffer_size(const cmsis_nn_dims *input_di
  * @return          The function returns the required buffer size in bytes
  *
  */
-int32_t riscv_convolve_1x1_s8_fast_get_buffer_size(const cmsis_nn_dims *input_dims);
+int32_t riscv_convolve_1x1_s8_fast_get_buffer_size(const xtsis_nn_dims *input_dims);
 
 /**
  * @brief s8 version for 1x1 convolution with support for non-unity stride values
@@ -784,24 +784,24 @@ int32_t riscv_convolve_1x1_s8_fast_get_buffer_size(const cmsis_nn_dims *input_di
  * @param[out]     output_data   Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  * @details
  *   - Supported framework : TensorFlow Lite Micro
  *   - The following constrains on the arguments apply
  *      -# conv_params->padding.w = conv_params->padding.h = 0
  *
  */
-riscv_cmsis_nn_status riscv_convolve_1x1_s8(const cmsis_nn_context *ctx,
-                                        const cmsis_nn_conv_params *conv_params,
-                                        const cmsis_nn_per_channel_quant_params *quant_params,
-                                        const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_1x1_s8(const xtsis_nn_context *ctx,
+                                        const xtsis_nn_conv_params *conv_params,
+                                        const xtsis_nn_per_channel_quant_params *quant_params,
+                                        const xtsis_nn_dims *input_dims,
                                         const int8_t *input_data,
-                                        const cmsis_nn_dims *filter_dims,
+                                        const xtsis_nn_dims *filter_dims,
                                         const int8_t *filter_data,
-                                        const cmsis_nn_dims *bias_dims,
+                                        const xtsis_nn_dims *bias_dims,
                                         const int32_t *bias_data,
-                                        const cmsis_nn_dims *output_dims,
+                                        const xtsis_nn_dims *output_dims,
                                         int8_t *output_data);
 
 /**
@@ -826,8 +826,8 @@ riscv_cmsis_nn_status riscv_convolve_1x1_s8(const cmsis_nn_context *ctx,
  * @param[out]     output_data   Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  * @details
  *   - Supported framework : TensorFlow Lite Micro
@@ -841,16 +841,16 @@ riscv_cmsis_nn_status riscv_convolve_1x1_s8(const cmsis_nn_context *ctx,
  *@todo  Remove constraint on output_dims->w to make the function generic.
  *
  */
-riscv_cmsis_nn_status riscv_convolve_1_x_n_s8(const cmsis_nn_context *ctx,
-                                          const cmsis_nn_conv_params *conv_params,
-                                          const cmsis_nn_per_channel_quant_params *quant_params,
-                                          const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_1_x_n_s8(const xtsis_nn_context *ctx,
+                                          const xtsis_nn_conv_params *conv_params,
+                                          const xtsis_nn_per_channel_quant_params *quant_params,
+                                          const xtsis_nn_dims *input_dims,
                                           const int8_t *input_data,
-                                          const cmsis_nn_dims *filter_dims,
+                                          const xtsis_nn_dims *filter_dims,
                                           const int8_t *filter_data,
-                                          const cmsis_nn_dims *bias_dims,
+                                          const xtsis_nn_dims *bias_dims,
                                           const int32_t *bias_data,
-                                          const cmsis_nn_dims *output_dims,
+                                          const xtsis_nn_dims *output_dims,
                                           int8_t *output_data);
 
 /**
@@ -875,8 +875,8 @@ riscv_cmsis_nn_status riscv_convolve_1_x_n_s8(const cmsis_nn_context *ctx,
  * @param[out]     output_data   Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  * @details
  *   - Supported framework : TensorFlow Lite Micro
@@ -889,16 +889,16 @@ riscv_cmsis_nn_status riscv_convolve_1_x_n_s8(const cmsis_nn_context *ctx,
  *@todo  Remove constraint on output_dims->w to make the function generic.
  *
  */
-riscv_cmsis_nn_status riscv_convolve_1_x_n_s4(const cmsis_nn_context *ctx,
-                                          const cmsis_nn_conv_params *conv_params,
-                                          const cmsis_nn_per_channel_quant_params *quant_params,
-                                          const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_1_x_n_s4(const xtsis_nn_context *ctx,
+                                          const xtsis_nn_conv_params *conv_params,
+                                          const xtsis_nn_per_channel_quant_params *quant_params,
+                                          const xtsis_nn_dims *input_dims,
                                           const int8_t *input_data,
-                                          const cmsis_nn_dims *filter_dims,
+                                          const xtsis_nn_dims *filter_dims,
                                           const int8_t *filter_data,
-                                          const cmsis_nn_dims *bias_dims,
+                                          const xtsis_nn_dims *bias_dims,
                                           const int32_t *bias_data,
-                                          const cmsis_nn_dims *output_dims,
+                                          const xtsis_nn_dims *output_dims,
                                           int8_t *output_data);
 
 /**
@@ -915,10 +915,10 @@ riscv_cmsis_nn_status riscv_convolve_1_x_n_s4(const cmsis_nn_context *ctx,
  * @return          The function returns required buffer size(bytes)
  *
  */
-int32_t riscv_convolve_1_x_n_s8_get_buffer_size(const cmsis_nn_conv_params *conv_params,
-                                              const cmsis_nn_dims *input_dims,
-                                              const cmsis_nn_dims *filter_dims,
-                                              const cmsis_nn_dims *output_dims);
+int32_t riscv_convolve_1_x_n_s8_get_buffer_size(const xtsis_nn_conv_params *conv_params,
+                                              const xtsis_nn_dims *input_dims,
+                                              const xtsis_nn_dims *filter_dims,
+                                              const xtsis_nn_dims *output_dims);
 
 /**
  * @brief Get the required additional buffer size for 1xn convolution
@@ -934,10 +934,10 @@ int32_t riscv_convolve_1_x_n_s8_get_buffer_size(const cmsis_nn_conv_params *conv
  * @return          The function returns required buffer size(bytes)
  *
  */
-int32_t riscv_convolve_1_x_n_s4_get_buffer_size(const cmsis_nn_conv_params *conv_params,
-                                              const cmsis_nn_dims *input_dims,
-                                              const cmsis_nn_dims *filter_dims,
-                                              const cmsis_nn_dims *output_dims);
+int32_t riscv_convolve_1_x_n_s4_get_buffer_size(const xtsis_nn_conv_params *conv_params,
+                                              const xtsis_nn_dims *input_dims,
+                                              const xtsis_nn_dims *filter_dims,
+                                              const xtsis_nn_dims *output_dims);
 
 /**
  * @brief Wrapper function to pick the right optimized s8 depthwise convolution function
@@ -964,7 +964,7 @@ int32_t riscv_convolve_1_x_n_s4_get_buffer_size(const cmsis_nn_conv_params *conv
  * @param[in]      output_dims     Output tensor dimensions. Format: [1, H, W, C_OUT]
  * @param[in, out] output_data     Output data pointer. Data type: int8
  * @return     The function returns
- *                <code>RISCV_CMSIS_NN_SUCCESS</code>   -  Successful completion.
+ *                <code>RISCV_XTSIS_NN_SUCCESS</code>   -  Successful completion.
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -975,16 +975,16 @@ int32_t riscv_convolve_1_x_n_s4_get_buffer_size(const cmsis_nn_conv_params *conv
  *    - Check details of riscv_depthwise_conv_s8_opt() for potential data that can be accessed outside of the
  * boundary.
  */
-riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s8(const cmsis_nn_context *ctx,
-                                                  const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                  const cmsis_nn_per_channel_quant_params *quant_params,
-                                                  const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_depthwise_conv_wrapper_s8(const xtsis_nn_context *ctx,
+                                                  const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                  const xtsis_nn_per_channel_quant_params *quant_params,
+                                                  const xtsis_nn_dims *input_dims,
                                                   const int8_t *input_data,
-                                                  const cmsis_nn_dims *filter_dims,
+                                                  const xtsis_nn_dims *filter_dims,
                                                   const int8_t *filter_data,
-                                                  const cmsis_nn_dims *bias_dims,
+                                                  const xtsis_nn_dims *bias_dims,
                                                   const int32_t *bias_data,
-                                                  const cmsis_nn_dims *output_dims,
+                                                  const xtsis_nn_dims *output_dims,
                                                   int8_t *output_data);
 
 /**
@@ -1013,21 +1013,21 @@ riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s8(const cmsis_nn_context *ct
  * @param[in]      output_dims     Output tensor dimensions. Format: [1, H, W, C_OUT]
  * @param[in, out] output_data     Output data pointer. Data type: int8
  * @return     The function returns
- *                <code>RISCV_CMSIS_NN_SUCCESS</code>   -  Successful completion.
+ *                <code>RISCV_XTSIS_NN_SUCCESS</code>   -  Successful completion.
  *
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s4(const cmsis_nn_context *ctx,
-                                                  const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                  const cmsis_nn_per_channel_quant_params *quant_params,
-                                                  const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_depthwise_conv_wrapper_s4(const xtsis_nn_context *ctx,
+                                                  const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                  const xtsis_nn_per_channel_quant_params *quant_params,
+                                                  const xtsis_nn_dims *input_dims,
                                                   const int8_t *input_data,
-                                                  const cmsis_nn_dims *filter_dims,
+                                                  const xtsis_nn_dims *filter_dims,
                                                   const int8_t *filter_data,
-                                                  const cmsis_nn_dims *bias_dims,
+                                                  const xtsis_nn_dims *bias_dims,
                                                   const int32_t *bias_data,
-                                                  const cmsis_nn_dims *output_dims,
+                                                  const xtsis_nn_dims *output_dims,
                                                   int8_t *output_data);
 
 /**
@@ -1043,10 +1043,10 @@ riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s4(const cmsis_nn_context *ct
  * @return                         Size of additional memory required for optimizations in bytes.
  *
  */
-int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                      const cmsis_nn_dims *input_dims,
-                                                      const cmsis_nn_dims *filter_dims,
-                                                      const cmsis_nn_dims *output_dims);
+int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size(const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                      const xtsis_nn_dims *input_dims,
+                                                      const xtsis_nn_dims *filter_dims,
+                                                      const xtsis_nn_dims *output_dims);
 
 /**
  * @brief Get size of additional buffer required by riscv_depthwise_conv_wrapper_s8() for processors with DSP extension.
@@ -1056,10 +1056,10 @@ int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size(const cmsis_nn_dw_conv_p
  *             riscv_depthwise_conv_wrapper_s8_get_buffer_size().
  *
  */
-int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                          const cmsis_nn_dims *input_dims,
-                                                          const cmsis_nn_dims *filter_dims,
-                                                          const cmsis_nn_dims *output_dims);
+int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size_dsp(const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                          const xtsis_nn_dims *input_dims,
+                                                          const xtsis_nn_dims *filter_dims,
+                                                          const xtsis_nn_dims *output_dims);
 
 
 /**
@@ -1075,10 +1075,10 @@ int32_t riscv_depthwise_conv_wrapper_s8_get_buffer_size_dsp(const cmsis_nn_dw_co
  * @return                         Size of additional memory required for optimizations in bytes.
  *
  */
-int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                      const cmsis_nn_dims *input_dims,
-                                                      const cmsis_nn_dims *filter_dims,
-                                                      const cmsis_nn_dims *output_dims);
+int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size(const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                      const xtsis_nn_dims *input_dims,
+                                                      const xtsis_nn_dims *filter_dims,
+                                                      const xtsis_nn_dims *output_dims);
 
 /**
  * @brief Get size of additional buffer required by riscv_depthwise_conv_wrapper_s4() for processors with DSP extension.
@@ -1088,10 +1088,10 @@ int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size(const cmsis_nn_dw_conv_p
  *             riscv_depthwise_conv_wrapper_s4_get_buffer_size().
  *
  */
-int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                          const cmsis_nn_dims *input_dims,
-                                                          const cmsis_nn_dims *filter_dims,
-                                                          const cmsis_nn_dims *output_dims);
+int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size_dsp(const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                          const xtsis_nn_dims *input_dims,
+                                                          const xtsis_nn_dims *filter_dims,
+                                                          const xtsis_nn_dims *output_dims);
 
 
 /**
@@ -1118,21 +1118,21 @@ int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_dw_co
  * @param[in]      bias_data       Bias data pointer. Data type: int32
  * @param[in]      output_dims     Output tensor dimensions. Format: [N, H, W, C_OUT]
  * @param[in, out] output_data     Output data pointer. Data type: int8
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-riscv_cmsis_nn_status riscv_depthwise_conv_s8(const cmsis_nn_context *ctx,
-                                          const cmsis_nn_dw_conv_params *dw_conv_params,
-                                          const cmsis_nn_per_channel_quant_params *quant_params,
-                                          const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_depthwise_conv_s8(const xtsis_nn_context *ctx,
+                                          const xtsis_nn_dw_conv_params *dw_conv_params,
+                                          const xtsis_nn_per_channel_quant_params *quant_params,
+                                          const xtsis_nn_dims *input_dims,
                                           const int8_t *input_data,
-                                          const cmsis_nn_dims *filter_dims,
+                                          const xtsis_nn_dims *filter_dims,
                                           const int8_t *filter_data,
-                                          const cmsis_nn_dims *bias_dims,
+                                          const xtsis_nn_dims *bias_dims,
                                           const int32_t *bias_data,
-                                          const cmsis_nn_dims *output_dims,
+                                          const xtsis_nn_dims *output_dims,
                                           int8_t *output_data);
 
 /**
@@ -1160,21 +1160,21 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s8(const cmsis_nn_context *ctx,
  * @param[in]      bias            Bias data pointer. Data type: int32
  * @param[in]      output_dims     Output tensor dimensions. Format: [N, H, W, C_OUT]
  * @param[in, out] output          Output data pointer. Data type: int8
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-riscv_cmsis_nn_status riscv_depthwise_conv_s4(const cmsis_nn_context *ctx,
-                                          const cmsis_nn_dw_conv_params *dw_conv_params,
-                                          const cmsis_nn_per_channel_quant_params *quant_params,
-                                          const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_depthwise_conv_s4(const xtsis_nn_context *ctx,
+                                          const xtsis_nn_dw_conv_params *dw_conv_params,
+                                          const xtsis_nn_per_channel_quant_params *quant_params,
+                                          const xtsis_nn_dims *input_dims,
                                           const int8_t *input,
-                                          const cmsis_nn_dims *filter_dims,
+                                          const xtsis_nn_dims *filter_dims,
                                           const int8_t *kernel,
-                                          const cmsis_nn_dims *bias_dims,
+                                          const xtsis_nn_dims *bias_dims,
                                           const int32_t *bias,
-                                          const cmsis_nn_dims *output_dims,
+                                          const xtsis_nn_dims *output_dims,
                                           int8_t *output);
 
 /**
@@ -1201,21 +1201,21 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s4(const cmsis_nn_context *ctx,
  * @param[in]      bias_data       Bias data pointer. Data type: int64
  * @param[in]      output_dims     Output tensor dimensions. Format: [N, H, W, C_OUT]
  * @param[in, out] output_data     Output data pointer. Data type: int16
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-riscv_cmsis_nn_status riscv_depthwise_conv_s16(const cmsis_nn_context *ctx,
-                                           const cmsis_nn_dw_conv_params *dw_conv_params,
-                                           const cmsis_nn_per_channel_quant_params *quant_params,
-                                           const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_depthwise_conv_s16(const xtsis_nn_context *ctx,
+                                           const xtsis_nn_dw_conv_params *dw_conv_params,
+                                           const xtsis_nn_per_channel_quant_params *quant_params,
+                                           const xtsis_nn_dims *input_dims,
                                            const int16_t *input_data,
-                                           const cmsis_nn_dims *filter_dims,
+                                           const xtsis_nn_dims *filter_dims,
                                            const int8_t *filter_data,
-                                           const cmsis_nn_dims *bias_dims,
+                                           const xtsis_nn_dims *bias_dims,
                                            const int64_t *bias_data,
-                                           const cmsis_nn_dims *output_dims,
+                                           const xtsis_nn_dims *output_dims,
                                            int16_t *output_data);
 
 /**
@@ -1243,7 +1243,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s16(const cmsis_nn_context *ctx,
  * @param[in]      output_dims     Output tensor dimensions. Format: [1, H, W, C_OUT]
  * @param[in, out] output_data     Output data pointer. Data type: int16
  * @return     The function returns
- *                <code>RISCV_CMSIS_NN_SUCCESS</code>   -  Successful completion.
+ *                <code>RISCV_XTSIS_NN_SUCCESS</code>   -  Successful completion.
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1251,16 +1251,16 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s16(const cmsis_nn_context *ctx,
  *        -# riscv_depthwise_conv_s16()
  *        -# riscv_depthwise_conv_fast_s16()  - CPUs with DSP extension only
  */
-riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s16(const cmsis_nn_context *ctx,
-                                                   const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                   const cmsis_nn_per_channel_quant_params *quant_params,
-                                                   const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_depthwise_conv_wrapper_s16(const xtsis_nn_context *ctx,
+                                                   const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                   const xtsis_nn_per_channel_quant_params *quant_params,
+                                                   const xtsis_nn_dims *input_dims,
                                                    const int16_t *input_data,
-                                                   const cmsis_nn_dims *filter_dims,
+                                                   const xtsis_nn_dims *filter_dims,
                                                    const int8_t *filter_data,
-                                                   const cmsis_nn_dims *bias_dims,
+                                                   const xtsis_nn_dims *bias_dims,
                                                    const int64_t *bias_data,
-                                                   const cmsis_nn_dims *output_dims,
+                                                   const xtsis_nn_dims *output_dims,
                                                    int16_t *output_data);
 
 /**
@@ -1276,10 +1276,10 @@ riscv_cmsis_nn_status riscv_depthwise_conv_wrapper_s16(const cmsis_nn_context *c
  * @return                         Size of additional memory required for optimizations in bytes.
  *
  */
-int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                       const cmsis_nn_dims *input_dims,
-                                                       const cmsis_nn_dims *filter_dims,
-                                                       const cmsis_nn_dims *output_dims);
+int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size(const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                       const xtsis_nn_dims *input_dims,
+                                                       const xtsis_nn_dims *filter_dims,
+                                                       const xtsis_nn_dims *output_dims);
 
 /**
  * @brief Get size of additional buffer required by riscv_depthwise_conv_wrapper_s16() for processors with DSP extension.
@@ -1289,10 +1289,10 @@ int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size(const cmsis_nn_dw_conv_
  *             riscv_depthwise_conv_wrapper_s16_get_buffer_size().
  *
  */
-int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                           const cmsis_nn_dims *input_dims,
-                                                           const cmsis_nn_dims *filter_dims,
-                                                           const cmsis_nn_dims *output_dims);
+int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp(const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                           const xtsis_nn_dims *input_dims,
+                                                           const xtsis_nn_dims *filter_dims,
+                                                           const xtsis_nn_dims *output_dims);
 
 
 /**
@@ -1300,12 +1300,12 @@ int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_dw_c
  *        Refer riscv_depthwise_conv_s16() for function argument details.
  *
  * @return     The function returns one of the following
- *                <code>RISCV_CMSIS_NN_ARG_ERROR</code> - ctx-buff == NULL and
+ *                <code>RISCV_XTSIS_NN_ARG_ERROR</code> - ctx-buff == NULL and
  *                                                      riscv_depthwise_conv_fast_s16_get_buffer_size() > 0 or
  *                                                      input channel != output channel or
  *                                                      ch_mult != 1
  *
- *                <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
+ *                <code>RISCV_XTSIS_NN_SUCCESS</code> - Successful operation
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1314,16 +1314,16 @@ int32_t riscv_depthwise_conv_wrapper_s16_get_buffer_size_dsp(const cmsis_nn_dw_c
  *    - Reccomended when number of channels is 4 or greater.
  *
  */
-riscv_cmsis_nn_status riscv_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
-                                                const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                const cmsis_nn_per_channel_quant_params *quant_params,
-                                                const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_depthwise_conv_fast_s16(const xtsis_nn_context *ctx,
+                                                const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                const xtsis_nn_per_channel_quant_params *quant_params,
+                                                const xtsis_nn_dims *input_dims,
                                                 const int16_t *input_data,
-                                                const cmsis_nn_dims *filter_dims,
+                                                const xtsis_nn_dims *filter_dims,
                                                 const int8_t *filter_data,
-                                                const cmsis_nn_dims *bias_dims,
+                                                const xtsis_nn_dims *bias_dims,
                                                 const int64_t *bias_data,
-                                                const cmsis_nn_dims *output_dims,
+                                                const xtsis_nn_dims *output_dims,
                                                 int16_t *output_data);
 
 /**
@@ -1335,7 +1335,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_fast_s16(const cmsis_nn_context *ctx,
  * @return          The function returns required buffer size in bytes
  *
  */
-int32_t riscv_depthwise_conv_fast_s16_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+int32_t riscv_depthwise_conv_fast_s16_get_buffer_size(const xtsis_nn_dims *input_dims, const xtsis_nn_dims *filter_dims);
 
 /**
  * @brief Optimized s8 depthwise convolution function for 3x3 kernel size with some constraints on
@@ -1343,9 +1343,9 @@ int32_t riscv_depthwise_conv_fast_s16_get_buffer_size(const cmsis_nn_dims *input
  *        argument details.
  *
  * @return     The function returns one of the following
- *                <code>RISCV_CMSIS_NN_ARG_ERROR</code> - Unsupported dimension of tensors
+ *                <code>RISCV_XTSIS_NN_ARG_ERROR</code> - Unsupported dimension of tensors
  *                                                    - Unsupported pad size along the x axis
- *                <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
+ *                <code>RISCV_XTSIS_NN_SUCCESS</code> - Successful operation
  *
  * @details
  *   - Supported framework : TensorFlow Lite Micro
@@ -1355,16 +1355,16 @@ int32_t riscv_depthwise_conv_fast_s16_get_buffer_size(const cmsis_nn_dims *input
  *      -# Padding along x is either 0 or 1.
  *
  */
-riscv_cmsis_nn_status riscv_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
-                                              const cmsis_nn_dw_conv_params *dw_conv_params,
-                                              const cmsis_nn_per_channel_quant_params *quant_params,
-                                              const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_depthwise_conv_3x3_s8(const xtsis_nn_context *ctx,
+                                              const xtsis_nn_dw_conv_params *dw_conv_params,
+                                              const xtsis_nn_per_channel_quant_params *quant_params,
+                                              const xtsis_nn_dims *input_dims,
                                               const int8_t *input_data,
-                                              const cmsis_nn_dims *filter_dims,
+                                              const xtsis_nn_dims *filter_dims,
                                               const int8_t *filter_data,
-                                              const cmsis_nn_dims *bias_dims,
+                                              const xtsis_nn_dims *bias_dims,
                                               const int32_t *bias_data,
-                                              const cmsis_nn_dims *output_dims,
+                                              const xtsis_nn_dims *output_dims,
                                               int8_t *output_data);
 
 /**
@@ -1372,9 +1372,9 @@ riscv_cmsis_nn_status riscv_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
  *        Refer riscv_depthwise_conv_s8() for function argument details.
  *
  * @return     The function returns one of the following
- *                <code>RISCV_CMSIS_NN_ARG_ERROR</code> - input channel != output channel or
+ *                <code>RISCV_XTSIS_NN_ARG_ERROR</code> - input channel != output channel or
  *                                                      ch_mult != 1
- *                <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
+ *                <code>RISCV_XTSIS_NN_SUCCESS</code> - Successful operation
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1383,16 +1383,16 @@ riscv_cmsis_nn_status riscv_depthwise_conv_3x3_s8(const cmsis_nn_context *ctx,
  *    - Reccomended when number of channels is 4 or greater.
  *
  */
-riscv_cmsis_nn_status riscv_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
-                                              const cmsis_nn_dw_conv_params *dw_conv_params,
-                                              const cmsis_nn_per_channel_quant_params *quant_params,
-                                              const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_depthwise_conv_s8_opt(const xtsis_nn_context *ctx,
+                                              const xtsis_nn_dw_conv_params *dw_conv_params,
+                                              const xtsis_nn_per_channel_quant_params *quant_params,
+                                              const xtsis_nn_dims *input_dims,
                                               const int8_t *input_data,
-                                              const cmsis_nn_dims *filter_dims,
+                                              const xtsis_nn_dims *filter_dims,
                                               const int8_t *filter_data,
-                                              const cmsis_nn_dims *bias_dims,
+                                              const xtsis_nn_dims *bias_dims,
                                               const int32_t *bias_data,
-                                              const cmsis_nn_dims *output_dims,
+                                              const xtsis_nn_dims *output_dims,
                                               int8_t *output_data);
 
 /**
@@ -1400,9 +1400,9 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
  *        Refer riscv_depthwise_conv_s4() for function argument details.
  *
  * @return     The function returns one of the following
- *                <code>RISCV_CMSIS_NN_ARG_ERROR</code> - input channel != output channel or
+ *                <code>RISCV_XTSIS_NN_ARG_ERROR</code> - input channel != output channel or
  *                                                      ch_mult != 1
- *                <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
+ *                <code>RISCV_XTSIS_NN_SUCCESS</code> - Successful operation
  *
  * @details
  *    - Supported framework: TensorFlow Lite
@@ -1411,16 +1411,16 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s8_opt(const cmsis_nn_context *ctx,
  *    - Reccomended when number of channels is 4 or greater.
  *
  */
-riscv_cmsis_nn_status riscv_depthwise_conv_s4_opt(const cmsis_nn_context *ctx,
-                                              const cmsis_nn_dw_conv_params *dw_conv_params,
-                                              const cmsis_nn_per_channel_quant_params *quant_params,
-                                              const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_depthwise_conv_s4_opt(const xtsis_nn_context *ctx,
+                                              const xtsis_nn_dw_conv_params *dw_conv_params,
+                                              const xtsis_nn_per_channel_quant_params *quant_params,
+                                              const xtsis_nn_dims *input_dims,
                                               const int8_t *input_data,
-                                              const cmsis_nn_dims *filter_dims,
+                                              const xtsis_nn_dims *filter_dims,
                                               const int8_t *filter_data,
-                                              const cmsis_nn_dims *bias_dims,
+                                              const xtsis_nn_dims *bias_dims,
                                               const int32_t *bias_data,
-                                              const cmsis_nn_dims *output_dims,
+                                              const xtsis_nn_dims *output_dims,
                                               int8_t *output_data);
 
 /**
@@ -1432,7 +1432,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s4_opt(const cmsis_nn_context *ctx,
  * @return          The function returns required buffer size in bytes
  *
  */
-int32_t riscv_depthwise_conv_s8_opt_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+int32_t riscv_depthwise_conv_s8_opt_get_buffer_size(const xtsis_nn_dims *input_dims, const xtsis_nn_dims *filter_dims);
 
 /**
  * @brief Get the required buffer size for optimized s4 depthwise convolution
@@ -1443,7 +1443,7 @@ int32_t riscv_depthwise_conv_s8_opt_get_buffer_size(const cmsis_nn_dims *input_d
  * @return          The function returns required buffer size in bytes
  *
  */
-int32_t riscv_depthwise_conv_s4_opt_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims);
+int32_t riscv_depthwise_conv_s4_opt_get_buffer_size(const xtsis_nn_dims *input_dims, const xtsis_nn_dims *filter_dims);
 
 /**
  * @defgroup FC Fully-connected Layer Functions
@@ -1489,21 +1489,21 @@ int32_t riscv_depthwise_conv_s4_opt_get_buffer_size(const cmsis_nn_dims *input_d
  *                               C_OUT : Output depth
  *                               H & W : Not used.
  * @param[in, out] output_data    Output data pointer. Data type: int8
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-riscv_cmsis_nn_status riscv_fully_connected_s4(const cmsis_nn_context *ctx,
-                                           const cmsis_nn_fc_params *fc_params,
-                                           const cmsis_nn_per_tensor_quant_params *quant_params,
-                                           const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_fully_connected_s4(const xtsis_nn_context *ctx,
+                                           const xtsis_nn_fc_params *fc_params,
+                                           const xtsis_nn_per_tensor_quant_params *quant_params,
+                                           const xtsis_nn_dims *input_dims,
                                            const int8_t *input_data,
-                                           const cmsis_nn_dims *filter_dims,
+                                           const xtsis_nn_dims *filter_dims,
                                            const int8_t *filter_data,
-                                           const cmsis_nn_dims *bias_dims,
+                                           const xtsis_nn_dims *bias_dims,
                                            const int32_t *bias_data,
-                                           const cmsis_nn_dims *output_dims,
+                                           const xtsis_nn_dims *output_dims,
                                            int8_t *output_data);
 
 /**
@@ -1538,22 +1538,22 @@ riscv_cmsis_nn_status riscv_fully_connected_s4(const cmsis_nn_context *ctx,
  * @param[in, out] output_data    Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-riscv_cmsis_nn_status riscv_fully_connected_s8(const cmsis_nn_context *ctx,
-                                           const cmsis_nn_fc_params *fc_params,
-                                           const cmsis_nn_per_tensor_quant_params *quant_params,
-                                           const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_fully_connected_s8(const xtsis_nn_context *ctx,
+                                           const xtsis_nn_fc_params *fc_params,
+                                           const xtsis_nn_per_tensor_quant_params *quant_params,
+                                           const xtsis_nn_dims *input_dims,
                                            const int8_t *input_data,
-                                           const cmsis_nn_dims *filter_dims,
+                                           const xtsis_nn_dims *filter_dims,
                                            const int8_t *filter_data,
-                                           const cmsis_nn_dims *bias_dims,
+                                           const xtsis_nn_dims *bias_dims,
                                            const int32_t *bias_data,
-                                           const cmsis_nn_dims *output_dims,
+                                           const xtsis_nn_dims *output_dims,
                                            int8_t *output_data);
 
 /**
@@ -1588,22 +1588,22 @@ riscv_cmsis_nn_status riscv_fully_connected_s8(const cmsis_nn_context *ctx,
  * @param[in, out] output_data    Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-riscv_cmsis_nn_status riscv_fully_connected_per_channel_s8(const cmsis_nn_context *ctx,
-                                                       const cmsis_nn_fc_params *fc_params,
-                                                       const cmsis_nn_per_channel_quant_params *quant_params,
-                                                       const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_fully_connected_per_channel_s8(const xtsis_nn_context *ctx,
+                                                       const xtsis_nn_fc_params *fc_params,
+                                                       const xtsis_nn_per_channel_quant_params *quant_params,
+                                                       const xtsis_nn_dims *input_dims,
                                                        const int8_t *input_data,
-                                                       const cmsis_nn_dims *filter_dims,
+                                                       const xtsis_nn_dims *filter_dims,
                                                        const int8_t *filter_data,
-                                                       const cmsis_nn_dims *bias_dims,
+                                                       const xtsis_nn_dims *bias_dims,
                                                        const int32_t *bias_data,
-                                                       const cmsis_nn_dims *output_dims,
+                                                       const xtsis_nn_dims *output_dims,
                                                        int8_t *output_data);
 
 /**
@@ -1638,22 +1638,22 @@ riscv_cmsis_nn_status riscv_fully_connected_per_channel_s8(const cmsis_nn_contex
  * @param[in, out] output_data    Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-riscv_cmsis_nn_status riscv_fully_connected_wrapper_s8(const cmsis_nn_context *ctx,
-                                                   const cmsis_nn_fc_params *fc_params,
-                                                   const cmsis_nn_quant_params *quant_params,
-                                                   const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_fully_connected_wrapper_s8(const xtsis_nn_context *ctx,
+                                                   const xtsis_nn_fc_params *fc_params,
+                                                   const xtsis_nn_quant_params *quant_params,
+                                                   const xtsis_nn_dims *input_dims,
                                                    const int8_t *input_data,
-                                                   const cmsis_nn_dims *filter_dims,
+                                                   const xtsis_nn_dims *filter_dims,
                                                    const int8_t *filter_data,
-                                                   const cmsis_nn_dims *bias_dims,
+                                                   const xtsis_nn_dims *bias_dims,
                                                    const int32_t *bias_data,
-                                                   const cmsis_nn_dims *output_dims,
+                                                   const xtsis_nn_dims *output_dims,
                                                    int8_t *output_data);
 
 /**
@@ -1666,9 +1666,9 @@ riscv_cmsis_nn_status riscv_fully_connected_wrapper_s8(const cmsis_nn_context *c
  * @param[in]           rhs_offset                  Constant added to each vector element before sum
  * @param[in]           bias_data                   Vector of bias data, added to each sum.
  * @return              The function returns
- *                         <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
+ *                         <code>RISCV_XTSIS_NN_SUCCESS</code> - Successful operation
  */
-riscv_cmsis_nn_status riscv_vector_sum_s8(int32_t *vector_sum_buf,
+riscv_xtsis_nn_status riscv_vector_sum_s8(int32_t *vector_sum_buf,
                                       const int32_t vector_cols,
                                       const int32_t vector_rows,
                                       const int8_t *vector_data,
@@ -1685,9 +1685,9 @@ riscv_cmsis_nn_status riscv_vector_sum_s8(int32_t *vector_sum_buf,
  * @param[in]           lhs_offset                  Constant multiplied with each sum
  * @param[in]           bias_data                   Vector of bias data, added to each sum.
  * @return              The function returns
- *                         <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
+ *                         <code>RISCV_XTSIS_NN_SUCCESS</code> - Successful operation
  */
-riscv_cmsis_nn_status riscv_vector_sum_s8_s64(int64_t *vector_sum_buf,
+riscv_xtsis_nn_status riscv_vector_sum_s8_s64(int64_t *vector_sum_buf,
                                           const int32_t vector_cols,
                                           const int32_t vector_rows,
                                           const int8_t *vector_data,
@@ -1701,7 +1701,7 @@ riscv_cmsis_nn_status riscv_vector_sum_s8_s64(int64_t *vector_sum_buf,
  * @return         The function returns    required buffer size in bytes
  *
  */
-int32_t riscv_fully_connected_s8_get_buffer_size(const cmsis_nn_dims *filter_dims);
+int32_t riscv_fully_connected_s8_get_buffer_size(const xtsis_nn_dims *filter_dims);
 
 /**
  * @brief Get size of additional buffer required by riscv_fully_connected_s8() for processors with DSP extension.
@@ -1711,7 +1711,7 @@ int32_t riscv_fully_connected_s8_get_buffer_size(const cmsis_nn_dims *filter_dim
  *             riscv_fully_connected_s8_get_buffer_size().
  *
  */
-int32_t riscv_fully_connected_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
+int32_t riscv_fully_connected_s8_get_buffer_size_dsp(const xtsis_nn_dims *filter_dims);
 
 
 /**
@@ -1744,21 +1744,21 @@ int32_t riscv_fully_connected_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter
  *                               C_OUT : Output depth
  *                               H & W : Not used.
  * @param[in, out] output_data    Output data pointer. Data type: int16
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  * @details
  *    - Supported framework: TensorFlow Lite
  */
-riscv_cmsis_nn_status riscv_fully_connected_s16(const cmsis_nn_context *ctx,
-                                            const cmsis_nn_fc_params *fc_params,
-                                            const cmsis_nn_per_tensor_quant_params *quant_params,
-                                            const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_fully_connected_s16(const xtsis_nn_context *ctx,
+                                            const xtsis_nn_fc_params *fc_params,
+                                            const xtsis_nn_per_tensor_quant_params *quant_params,
+                                            const xtsis_nn_dims *input_dims,
                                             const int16_t *input_data,
-                                            const cmsis_nn_dims *filter_dims,
+                                            const xtsis_nn_dims *filter_dims,
                                             const int8_t *filter_data,
-                                            const cmsis_nn_dims *bias_dims,
+                                            const xtsis_nn_dims *bias_dims,
                                             const int64_t *bias_data,
-                                            const cmsis_nn_dims *output_dims,
+                                            const xtsis_nn_dims *output_dims,
                                             int16_t *output_data);
 
 /**
@@ -1767,7 +1767,7 @@ riscv_cmsis_nn_status riscv_fully_connected_s16(const cmsis_nn_context *ctx,
  * @return         The function returns    required buffer size in bytes
  *
  */
-int32_t riscv_fully_connected_s16_get_buffer_size(const cmsis_nn_dims *filter_dims);
+int32_t riscv_fully_connected_s16_get_buffer_size(const xtsis_nn_dims *filter_dims);
 
 /**
  * @brief Get size of additional buffer required by riscv_fully_connected_s16() for processors with DSP extension.
@@ -1777,7 +1777,7 @@ int32_t riscv_fully_connected_s16_get_buffer_size(const cmsis_nn_dims *filter_di
  *             riscv_fully_connected_s16_get_buffer_size().
  *
  */
-int32_t riscv_fully_connected_s16_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
+int32_t riscv_fully_connected_s16_get_buffer_size_dsp(const xtsis_nn_dims *filter_dims);
 
 
 /**
@@ -1805,9 +1805,9 @@ int32_t riscv_fully_connected_s16_get_buffer_size_dsp(const cmsis_nn_dims *filte
  * @param[in]       out_activation_min  minimum value to clamp output to. Min: -128
  * @param[in]       out_activation_max  maximum value to clamp output to. Max: 127
  * @param[in]       block_size          number of samples
- * @return          The function returns    RISCV_CMSIS_NN_SUCCESS
+ * @return          The function returns    RISCV_XTSIS_NN_SUCCESS
  */
-riscv_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
+riscv_xtsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
                                              const int8_t *input_2_vect,
                                              const int32_t input_1_offset,
                                              const int32_t input_1_mult,
@@ -1842,9 +1842,9 @@ riscv_cmsis_nn_status riscv_elementwise_add_s8(const int8_t *input_1_vect,
  * @param[in]       out_activation_min  minimum value to clamp output to. Min: -32768
  * @param[in]       out_activation_max  maximum value to clamp output to. Max: 32767
  * @param[in]       block_size          number of samples
- * @return          The function returns  RISCV_CMSIS_NN_SUCCESS
+ * @return          The function returns  RISCV_XTSIS_NN_SUCCESS
  */
-riscv_cmsis_nn_status riscv_elementwise_add_s16(const int16_t *input_1_vect,
+riscv_xtsis_nn_status riscv_elementwise_add_s16(const int16_t *input_1_vect,
                                               const int16_t *input_2_vect,
                                               const int32_t input_1_offset,
                                               const int32_t input_1_mult,
@@ -1874,11 +1874,11 @@ riscv_cmsis_nn_status riscv_elementwise_add_s16(const int16_t *input_1_vect,
  * @param[in]       out_activation_min  minimum value to clamp output to. Min: -128
  * @param[in]       out_activation_max  maximum value to clamp output to. Max: 127
  * @param[in]       block_size          number of samples
- * @return          The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return          The function returns RISCV_XTSIS_NN_SUCCESS
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-riscv_cmsis_nn_status riscv_elementwise_mul_s8(const int8_t *input_1_vect,
+riscv_xtsis_nn_status riscv_elementwise_mul_s8(const int8_t *input_1_vect,
                                              const int8_t *input_2_vect,
                                              const int32_t input_1_offset,
                                              const int32_t input_2_offset,
@@ -1903,11 +1903,11 @@ riscv_cmsis_nn_status riscv_elementwise_mul_s8(const int8_t *input_1_vect,
  * @param[in]       out_activation_min  minimum value to clamp output to. Min: -32768
  * @param[in]       out_activation_max  maximum value to clamp output to. Max: 32767
  * @param[in]       block_size          number of samples
- * @return          The function returns RISCV_CMSIS_NN_SUCCESS
+ * @return          The function returns RISCV_XTSIS_NN_SUCCESS
  *
  * @details   Supported framework: TensorFlow Lite micro
  */
-riscv_cmsis_nn_status riscv_elementwise_mul_s16(const int16_t *input_1_vect,
+riscv_xtsis_nn_status riscv_elementwise_mul_s16(const int16_t *input_1_vect,
                                               const int16_t *input_2_vect,
                                               const int32_t input_1_offset,
                                               const int32_t input_2_offset,
@@ -1955,14 +1955,14 @@ void riscv_relu_q15(int16_t *data, uint16_t size);
  * @param[in]       size        number of elements
  * @param[in]       left_shift  bit-width of the integer part, assumed to be smaller than 3.
  * @param[in]       type        type of activation functions
- * @return                      The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return                      The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
 
  *
  * @details Supported framework: TensorFlow Lite for Microcontrollers.
  * This activation function must be bit precise congruent with the corresponding TFLM tanh and sigmoid activation
  * functions
  */
-riscv_cmsis_nn_status riscv_nn_activation_s16(const int16_t *input,
+riscv_xtsis_nn_status riscv_nn_activation_s16(const int16_t *input,
                                             int16_t *output,
                                             const int32_t size,
                                             const int32_t left_shift,
@@ -1994,19 +1994,19 @@ riscv_cmsis_nn_status riscv_nn_activation_s16(const int16_t *input,
  * @param[in, out] output_data Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  * @details
  *    - Supported Framework: TensorFlow Lite
  *
  */
-riscv_cmsis_nn_status riscv_avgpool_s8(const cmsis_nn_context *ctx,
-                                   const cmsis_nn_pool_params *pool_params,
-                                   const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_avgpool_s8(const xtsis_nn_context *ctx,
+                                   const xtsis_nn_pool_params *pool_params,
+                                   const xtsis_nn_dims *input_dims,
                                    const int8_t *input_data,
-                                   const cmsis_nn_dims *filter_dims,
-                                   const cmsis_nn_dims *output_dims,
+                                   const xtsis_nn_dims *filter_dims,
+                                   const xtsis_nn_dims *output_dims,
                                    int8_t *output_data);
 
 /**
@@ -2048,19 +2048,19 @@ int32_t riscv_avgpool_s8_get_buffer_size_dsp(const int dim_dst_width, const int 
  * @param[in, out] output_data  Output data pointer. Data type: int16
  *
  * @return                        The function returns
- *                                    <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
- *                                    <code>RISCV_CMSIS_NN_ARG_ERROR</code> - In case of invalid arguments
+ *                                    <code>RISCV_XTSIS_NN_SUCCESS</code> - Successful operation
+ *                                    <code>RISCV_XTSIS_NN_ARG_ERROR</code> - In case of invalid arguments
  *
  * @details
  *    - Supported Framework: TensorFlow Lite
  *
  */
-riscv_cmsis_nn_status riscv_avgpool_s16(const cmsis_nn_context *ctx,
-                                    const cmsis_nn_pool_params *pool_params,
-                                    const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_avgpool_s16(const xtsis_nn_context *ctx,
+                                    const xtsis_nn_pool_params *pool_params,
+                                    const xtsis_nn_dims *input_dims,
                                     const int16_t *input_data,
-                                    const cmsis_nn_dims *filter_dims,
-                                    const cmsis_nn_dims *output_dims,
+                                    const xtsis_nn_dims *filter_dims,
+                                    const xtsis_nn_dims *output_dims,
                                     int16_t *output_data);
 
 /**
@@ -2103,19 +2103,19 @@ int32_t riscv_avgpool_s16_get_buffer_size_dsp(const int dim_dst_width, const int
  * @param[in, out] output_data    Output data pointer. Data type: int8
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  * @details
  *    - Supported Framework: TensorFlow Lite
  *
  */
-riscv_cmsis_nn_status riscv_max_pool_s8(const cmsis_nn_context *ctx,
-                                    const cmsis_nn_pool_params *pool_params,
-                                    const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_max_pool_s8(const xtsis_nn_context *ctx,
+                                    const xtsis_nn_pool_params *pool_params,
+                                    const xtsis_nn_dims *input_dims,
                                     const int8_t *input_data,
-                                    const cmsis_nn_dims *filter_dims,
-                                    const cmsis_nn_dims *output_dims,
+                                    const xtsis_nn_dims *filter_dims,
+                                    const xtsis_nn_dims *output_dims,
                                     int8_t *output_data);
 
 /**
@@ -2138,19 +2138,19 @@ riscv_cmsis_nn_status riscv_max_pool_s8(const cmsis_nn_context *ctx,
  * @param[in, out] dst          Output data pointer. Data type: int16
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  * @details
  *    - Supported Framework: TensorFlow Lite
  *
  */
-riscv_cmsis_nn_status riscv_max_pool_s16(const cmsis_nn_context *ctx,
-                                     const cmsis_nn_pool_params *pool_params,
-                                     const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_max_pool_s16(const xtsis_nn_context *ctx,
+                                     const xtsis_nn_pool_params *pool_params,
+                                     const xtsis_nn_dims *input_dims,
                                      const int16_t *src,
-                                     const cmsis_nn_dims *filter_dims,
-                                     const cmsis_nn_dims *output_dims,
+                                     const xtsis_nn_dims *filter_dims,
+                                     const xtsis_nn_dims *output_dims,
                                      int16_t *dst);
 
 /**
@@ -2218,18 +2218,18 @@ void riscv_softmax_s8_s16(const int8_t *input,
  *                             - Lookup table for 1 / (1 + x), where x uniform distributed between [0.0 , 1.0]
  * @param[out] output          Pointer to the output tensor
  * @return                        The function returns
- *                                    <code>RISCV_CMSIS_NN_ARG_ERROR</code> Argument error check failed
- *                                    <code>RISCV_CMSIS_NN_SUCCESS</code> - Successful operation
+ *                                    <code>RISCV_XTSIS_NN_ARG_ERROR</code> Argument error check failed
+ *                                    <code>RISCV_XTSIS_NN_SUCCESS</code> - Successful operation
  *
  * @note Supported framework: TensorFlow Lite micro (bit-accurate)
  *
  */
-riscv_cmsis_nn_status riscv_softmax_s16(const int16_t *input,
+riscv_xtsis_nn_status riscv_softmax_s16(const int16_t *input,
                                     const int32_t num_rows,
                                     const int32_t row_size,
                                     const int32_t mult,
                                     const int32_t shift,
-                                    const cmsis_nn_softmax_lut_s16 *softmax_params,
+                                    const xtsis_nn_softmax_lut_s16 *softmax_params,
                                     int16_t *output);
 
 /**
@@ -2289,15 +2289,15 @@ void riscv_reshape_s8(const int8_t *input, int8_t *output, const uint32_t total_
  * @param[in]       transpose_params      Transpose parameters. Contains permutation dimensions.
  *
  * @return          The function returns either
- *                      <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                      <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                      <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                      <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  */
-riscv_cmsis_nn_status riscv_transpose_s8(const int8_t *input_data,
+riscv_xtsis_nn_status riscv_transpose_s8(const int8_t *input_data,
                                      int8_t *const output_data,
-                                     const cmsis_nn_dims *const input_dims,
-                                     const cmsis_nn_dims *const output_dims,
-                                     const cmsis_nn_transpose_params *const transpose_params);
+                                     const xtsis_nn_dims *const input_dims,
+                                     const xtsis_nn_dims *const output_dims,
+                                     const xtsis_nn_transpose_params *const transpose_params);
 
 /**
  * @defgroup Concatenation Concatenation Functions
@@ -2522,29 +2522,29 @@ void riscv_concatenation_s8_w(const int8_t *input,
  * @param[out]  output_data           Pointer to the output tensor
  *
  * @return     The function returns either
- *                  <code>RISCV_CMSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
- *                  <code>RISCV_CMSIS_NN_SUCCESS</code> on successful completion.
+ *                  <code>RISCV_XTSIS_NN_ARG_ERROR</code> if argument constraints fail. or,
+ *                  <code>RISCV_XTSIS_NN_SUCCESS</code> on successful completion.
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
  */
-riscv_cmsis_nn_status riscv_svdf_s8(const cmsis_nn_context *ctx,
-                                const cmsis_nn_context *input_ctx,
-                                const cmsis_nn_context *output_ctx,
-                                const cmsis_nn_svdf_params *svdf_params,
-                                const cmsis_nn_per_tensor_quant_params *input_quant_params,
-                                const cmsis_nn_per_tensor_quant_params *output_quant_params,
-                                const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_svdf_s8(const xtsis_nn_context *ctx,
+                                const xtsis_nn_context *input_ctx,
+                                const xtsis_nn_context *output_ctx,
+                                const xtsis_nn_svdf_params *svdf_params,
+                                const xtsis_nn_per_tensor_quant_params *input_quant_params,
+                                const xtsis_nn_per_tensor_quant_params *output_quant_params,
+                                const xtsis_nn_dims *input_dims,
                                 const int8_t *input_data,
-                                const cmsis_nn_dims *state_dims,
+                                const xtsis_nn_dims *state_dims,
                                 int8_t *state_data,
-                                const cmsis_nn_dims *weights_feature_dims,
+                                const xtsis_nn_dims *weights_feature_dims,
                                 const int8_t *weights_feature_data,
-                                const cmsis_nn_dims *weights_time_dims,
+                                const xtsis_nn_dims *weights_time_dims,
                                 const int8_t *weights_time_data,
-                                const cmsis_nn_dims *bias_dims,
+                                const xtsis_nn_dims *bias_dims,
                                 const int32_t *bias_data,
-                                const cmsis_nn_dims *output_dims,
+                                const xtsis_nn_dims *output_dims,
                                 int8_t *output_data);
 
 /**
@@ -2572,27 +2572,27 @@ riscv_cmsis_nn_status riscv_svdf_s8(const cmsis_nn_context *ctx,
  * @param[in]   output_dims           Output tensor dimensions
  * @param[out]  output_data           Pointer to the output tensor
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite micro
  */
-riscv_cmsis_nn_status riscv_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
-                                          const cmsis_nn_context *output_ctx,
-                                          const cmsis_nn_svdf_params *svdf_params,
-                                          const cmsis_nn_per_tensor_quant_params *input_quant_params,
-                                          const cmsis_nn_per_tensor_quant_params *output_quant_params,
-                                          const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_svdf_state_s16_s8(const xtsis_nn_context *input_ctx,
+                                          const xtsis_nn_context *output_ctx,
+                                          const xtsis_nn_svdf_params *svdf_params,
+                                          const xtsis_nn_per_tensor_quant_params *input_quant_params,
+                                          const xtsis_nn_per_tensor_quant_params *output_quant_params,
+                                          const xtsis_nn_dims *input_dims,
                                           const int8_t *input_data,
-                                          const cmsis_nn_dims *state_dims,
+                                          const xtsis_nn_dims *state_dims,
                                           int16_t *state_data,
-                                          const cmsis_nn_dims *weights_feature_dims,
+                                          const xtsis_nn_dims *weights_feature_dims,
                                           const int8_t *weights_feature_data,
-                                          const cmsis_nn_dims *weights_time_dims,
+                                          const xtsis_nn_dims *weights_time_dims,
                                           const int16_t *weights_time_data,
-                                          const cmsis_nn_dims *bias_dims,
+                                          const xtsis_nn_dims *bias_dims,
                                           const int32_t *bias_data,
-                                          const cmsis_nn_dims *output_dims,
+                                          const xtsis_nn_dims *output_dims,
                                           int8_t *output_data);
 
 /**
@@ -2601,7 +2601,7 @@ riscv_cmsis_nn_status riscv_svdf_state_s16_s8(const cmsis_nn_context *input_ctx,
  * @return         The function returns    required buffer size in bytes
  *
  */
-int32_t riscv_svdf_s8_get_buffer_size(const cmsis_nn_dims *filter_dims);
+int32_t riscv_svdf_s8_get_buffer_size(const xtsis_nn_dims *filter_dims);
 
 /**
  * @brief Get size of additional buffer required by riscv_svdf_s8() for processors with DSP extension.
@@ -2611,7 +2611,7 @@ int32_t riscv_svdf_s8_get_buffer_size(const cmsis_nn_dims *filter_dims);
  *             riscv_svdf_s8_get_buffer_size().
  *
  */
-int32_t riscv_svdf_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
+int32_t riscv_svdf_s8_get_buffer_size_dsp(const xtsis_nn_dims *filter_dims);
 
 
 /**
@@ -2629,16 +2629,16 @@ int32_t riscv_svdf_s8_get_buffer_size_dsp(const cmsis_nn_dims *filter_dims);
  * lstm operator, see riscv_nn_types.
  *
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite Micro
  *
  */
-riscv_cmsis_nn_status riscv_lstm_unidirectional_s8(const int8_t *input,
+riscv_xtsis_nn_status riscv_lstm_unidirectional_s8(const int8_t *input,
                                                int8_t *output,
-                                               const cmsis_nn_lstm_params *params,
-                                               cmsis_nn_lstm_context *buffers);
+                                               const xtsis_nn_lstm_params *params,
+                                               xtsis_nn_lstm_context *buffers);
 
 /**
  * @brief LSTM unidirectional function with 16 bit input and output and 16 bit gate output, 64 bit bias.
@@ -2650,16 +2650,16 @@ riscv_cmsis_nn_status riscv_lstm_unidirectional_s8(const int8_t *input,
  * lstm operator, see riscv_nn_types.
  *
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite Micro
  *
  */
-riscv_cmsis_nn_status riscv_lstm_unidirectional_s16(const int16_t *input,
+riscv_xtsis_nn_status riscv_lstm_unidirectional_s16(const int16_t *input,
                                                 int16_t *output,
-                                                const cmsis_nn_lstm_params *params,
-                                                cmsis_nn_lstm_context *buffers);
+                                                const xtsis_nn_lstm_params *params,
+                                                xtsis_nn_lstm_context *buffers);
 
 /**
  * @brief Batch matmul function with 8 bit input and output.
@@ -2681,21 +2681,21 @@ riscv_cmsis_nn_status riscv_lstm_unidirectional_s16(const int16_t *input,
  * @param[in]   output_dims           Output tensor dimensions
  * @param[out]  output                Pointer to the output tensor
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite Micro
  *    2. Performs row * row matrix multiplication with the RHS transposed.
  *
  */
-riscv_cmsis_nn_status riscv_batch_matmul_s8(const cmsis_nn_context *ctx,
-                                        const cmsis_nn_bmm_params *bmm_params,
-                                        const cmsis_nn_per_tensor_quant_params *quant_params,
-                                        const cmsis_nn_dims *input_lhs_dims,
+riscv_xtsis_nn_status riscv_batch_matmul_s8(const xtsis_nn_context *ctx,
+                                        const xtsis_nn_bmm_params *bmm_params,
+                                        const xtsis_nn_per_tensor_quant_params *quant_params,
+                                        const xtsis_nn_dims *input_lhs_dims,
                                         const int8_t *input_lhs,
-                                        const cmsis_nn_dims *input_rhs_dims,
+                                        const xtsis_nn_dims *input_rhs_dims,
                                         const int8_t *input_rhs,
-                                        const cmsis_nn_dims *output_dims,
+                                        const xtsis_nn_dims *output_dims,
                                         int8_t *output);
 
 /**
@@ -2718,21 +2718,21 @@ riscv_cmsis_nn_status riscv_batch_matmul_s8(const cmsis_nn_context *ctx,
  * @param[in]   output_dims           Output tensor dimensions
  * @param[out]  output                Pointer to the output tensor
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite Micro
  *    2. Performs row * row matrix multiplication with the RHS transposed.
  *
  */
-riscv_cmsis_nn_status riscv_batch_matmul_s16(const cmsis_nn_context *ctx,
-                                         const cmsis_nn_bmm_params *bmm_params,
-                                         const cmsis_nn_per_tensor_quant_params *quant_params,
-                                         const cmsis_nn_dims *input_lhs_dims,
+riscv_xtsis_nn_status riscv_batch_matmul_s16(const xtsis_nn_context *ctx,
+                                         const xtsis_nn_bmm_params *bmm_params,
+                                         const xtsis_nn_per_tensor_quant_params *quant_params,
+                                         const xtsis_nn_dims *input_lhs_dims,
                                          const int16_t *input_lhs,
-                                         const cmsis_nn_dims *input_rhs_dims,
+                                         const xtsis_nn_dims *input_rhs_dims,
                                          const int16_t *input_rhs,
-                                         const cmsis_nn_dims *output_dims,
+                                         const xtsis_nn_dims *output_dims,
                                          int16_t *output);
 
 /**
@@ -2750,15 +2750,15 @@ riscv_cmsis_nn_status riscv_batch_matmul_s16(const cmsis_nn_context *ctx,
  * @param[in]   pre_pad                           Padding to apply before data in each dimension
  * @param[in]        post_pad                   Padding to apply after data in each dimension
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  */
-riscv_cmsis_nn_status riscv_pad_s8(const int8_t *input,
+riscv_xtsis_nn_status riscv_pad_s8(const int8_t *input,
                                int8_t *output,
                                const int8_t pad_value,
-                               const cmsis_nn_dims *input_size,
-                               const cmsis_nn_dims *pre_pad,
-                               const cmsis_nn_dims *post_pad);
+                               const xtsis_nn_dims *input_size,
+                               const xtsis_nn_dims *pre_pad,
+                               const xtsis_nn_dims *post_pad);
 
 /**
  * @brief Elementwise binary minimum with 8bit data.
@@ -2772,19 +2772,19 @@ riscv_cmsis_nn_status riscv_pad_s8(const int8_t *input,
  * @param[out]  output_data           Pointer to the output tensor
  * @param[in]   output_dims           Output tensor dimensions
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite Micro
  *
  */
-riscv_cmsis_nn_status riscv_minimum_s8(const cmsis_nn_context *ctx,
+riscv_xtsis_nn_status riscv_minimum_s8(const xtsis_nn_context *ctx,
                                      const int8_t *input_1_data,
-                                     const cmsis_nn_dims *input_1_dims,
+                                     const xtsis_nn_dims *input_1_dims,
                                      const int8_t *input_2_data,
-                                     const cmsis_nn_dims *input_2_dims,
+                                     const xtsis_nn_dims *input_2_dims,
                                      int8_t *output_data,
-                                     const cmsis_nn_dims *output_dims);
+                                     const xtsis_nn_dims *output_dims);
 
 /**
  * @brief Elementwise binary maximum with 8bit data.
@@ -2798,19 +2798,19 @@ riscv_cmsis_nn_status riscv_minimum_s8(const cmsis_nn_context *ctx,
  * @param[out]  output_data           Pointer to the output tensor
  * @param[in]   output_dims           Output tensor dimensions
  *
- * @return     The function returns <code>RISCV_CMSIS_NN_SUCCESS</code>
+ * @return     The function returns <code>RISCV_XTSIS_NN_SUCCESS</code>
  *
  * @details
  *    1. Supported framework: TensorFlow Lite Micro
  *
  */
-riscv_cmsis_nn_status riscv_maximum_s8(const cmsis_nn_context *ctx,
+riscv_xtsis_nn_status riscv_maximum_s8(const xtsis_nn_context *ctx,
                                      const int8_t *input_1_data,
-                                     const cmsis_nn_dims *input_1_dims,
+                                     const xtsis_nn_dims *input_1_dims,
                                      const int8_t *input_2_data,
-                                     const cmsis_nn_dims *input_2_dims,
+                                     const xtsis_nn_dims *input_2_dims,
                                      int8_t *output_data,
-                                     const cmsis_nn_dims *output_dims);
+                                     const xtsis_nn_dims *output_dims);
 
 #ifdef __cplusplus
 }

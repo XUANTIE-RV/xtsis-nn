@@ -30,16 +30,16 @@
 
 void kernel1x1_riscv_convolve_1x1_s8_fast(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = kernel1x1_biases;
     const int8_t *input_data = kernel1x1_input;
@@ -78,7 +78,7 @@ void kernel1x1_riscv_convolve_1x1_s8_fast(void)
     ctx.buf = malloc(buf_size);
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_convolve_1x1_s8_fast(&ctx,
+    riscv_xtsis_nn_status result = riscv_convolve_1x1_s8_fast(&ctx,
                                                           &conv_params,
                                                           &quant_params,
                                                           &input_dims,
@@ -102,16 +102,16 @@ void kernel1x1_riscv_convolve_1x1_s8_fast(void)
 
 void kernel1x1_stride_x_riscv_convolve_1x1_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = kernel1x1_stride_x_biases;
     const int8_t *input_data = kernel1x1_stride_x_input;
@@ -154,7 +154,7 @@ void kernel1x1_stride_x_riscv_convolve_1x1_s8(void)
     ctx.buf = NULL;
     ctx.size = 0;
 
-    riscv_cmsis_nn_status result = riscv_convolve_1x1_s8_fast(&ctx,
+    riscv_xtsis_nn_status result = riscv_convolve_1x1_s8_fast(&ctx,
                                                           &conv_params,
                                                           &quant_params,
                                                           &input_dims,
@@ -172,7 +172,7 @@ void kernel1x1_stride_x_riscv_convolve_1x1_s8(void)
         memset(ctx.buf, 0, buf_size);
         free(ctx.buf);
     }
-    TEST_ASSERT_EQUAL(RISCV_CMSIS_NN_ARG_ERROR, result);
+    TEST_ASSERT_EQUAL(RISCV_XTSIS_NN_ARG_ERROR, result);
 
     result = riscv_convolve_1x1_s8(&ctx,
                                  &conv_params,
@@ -192,16 +192,16 @@ void kernel1x1_stride_x_riscv_convolve_1x1_s8(void)
 
 void kernel1x1_stride_x_y_riscv_convolve_1x1_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_Y_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = kernel1x1_stride_x_y_biases;
     const int8_t *input_data = kernel1x1_stride_x_y_input;
@@ -245,7 +245,7 @@ void kernel1x1_stride_x_y_riscv_convolve_1x1_s8(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    riscv_cmsis_nn_status result = riscv_convolve_wrapper_s8(&ctx,
+    riscv_xtsis_nn_status result = riscv_convolve_wrapper_s8(&ctx,
                                                          &conv_params,
                                                          &quant_params,
                                                          &input_dims,
@@ -285,16 +285,16 @@ void kernel1x1_stride_x_y_riscv_convolve_1x1_s8(void)
 
 void kernel1x1_stride_x_y_1_riscv_convolve_1x1_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_Y_1_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = kernel1x1_stride_x_y_1_biases;
     const int8_t *input_data = kernel1x1_stride_x_y_1_input;
@@ -336,7 +336,7 @@ void kernel1x1_stride_x_y_1_riscv_convolve_1x1_s8(void)
     ctx.size = 0;
     ctx.buf = NULL;
 
-    riscv_cmsis_nn_status result = riscv_convolve_1x1_s8(&ctx,
+    riscv_xtsis_nn_status result = riscv_convolve_1x1_s8(&ctx,
                                                      &conv_params,
                                                      &quant_params,
                                                      &input_dims,
@@ -354,16 +354,16 @@ void kernel1x1_stride_x_y_1_riscv_convolve_1x1_s8(void)
 
 void kernel1x1_stride_x_y_2_riscv_convolve_1x1_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[KERNEL1X1_STRIDE_X_Y_2_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims;
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = kernel1x1_stride_x_y_2_biases;
     const int8_t *input_data = kernel1x1_stride_x_y_2_input;
@@ -405,7 +405,7 @@ void kernel1x1_stride_x_y_2_riscv_convolve_1x1_s8(void)
     ctx.size = 0;
     ctx.buf = NULL;
 
-    riscv_cmsis_nn_status result = riscv_convolve_1x1_s8(&ctx,
+    riscv_xtsis_nn_status result = riscv_convolve_1x1_s8(&ctx,
                                                      &conv_params,
                                                      &quant_params,
                                                      &input_dims,
@@ -423,10 +423,10 @@ void kernel1x1_stride_x_y_2_riscv_convolve_1x1_s8(void)
 
 void buffer_size_riscv_convolve_1x1_s8_fast(void)
 {
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims output_dims;
 
     input_dims.n = KERNEL1X1_INPUT_BATCHES;
     input_dims.w = KERNEL1X1_INPUT_W;
@@ -464,10 +464,10 @@ void buffer_size_riscv_convolve_1x1_s8_fast(void)
 void buffer_size_dsp_riscv_convolve_1x1_s8_fast(void)
 {
 #if defined(RISCV_MATH_DSP)
-    cmsis_nn_conv_params conv_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims output_dims;
+    xtsis_nn_conv_params conv_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims output_dims;
 
     input_dims.n = KERNEL1X1_STRIDE_X_Y_2_INPUT_BATCHES;
     input_dims.w = KERNEL1X1_STRIDE_X_Y_2_INPUT_W;

@@ -1,38 +1,38 @@
-# CMSIS-NN Benchmark — R1S3P5 FPGA 全量测试数据
+# xtsis-nn Benchmark — R1S3P5 FPGA Full Data
 
 
-## 一、测试环境
+## 1. Test Environment
 
-| 项目 | 值 |
+| Item | Value |
 |---|---|
-| 平台 | R1S3P5 XuanTie FPGA (smartl bitstream) |
+| Platform | R1S3P5 XuanTie FPGA (smartl bitstream) |
 | CPU | E907 RISC-V (FPGA), 2.526 MHz |
-| DSP 扩展 | P extension (zpn0p9) |
-| 编译器 | Xuantie-900-gcc V3.4.0 (GCC 14.3.0) |
-| 优化级别 | -Ofast |
-| 迭代次数 | 5 (1 warmup + 5 measured) |
-| 计时方式 | rdcycle 指令 (cycle-accurate) |
+| DSP extension | P extension (zpn0p9) |
+| Compiler | Xuantie-900-gcc V3.4.0 (GCC 14.3.0) |
+| Optimization level | -Ofast |
+| Iterations | 5 (1 warmup + 5 measured) |
+| Timing | rdcycle instruction (cycle-accurate) |
 
 ---
 
-## 二、整网推理（DS-CNN-S）
+## 2. End-to-End Inference (DS-CNN-S)
 
-| Case | 模式 | Min | Max | Avg | Iter | 延迟 @480 MHz |
+| Case | Mode | Min | Max | Avg | Iter | Latency @480 MHz |
 |---|---|---:|---:|---:|---:|---:|
-| `ds_cnn_s_s8_inference` | DSP 启用 | 4,691,128 | 4,691,634 | **4,691,304** | 5 | **9.774 ms** |
-| `ds_cnn_s_s8_inference` | DSP 关闭 | 10,434,878 | 10,435,127 | 10,435,003 | 5 | 21.740 ms |
+| `ds_cnn_s_s8_inference` | DSP enabled | 4,690,898 | 4,691,949 | **4,691,408** | 5 | **9.774 ms** |
+| `ds_cnn_s_s8_inference` | DSP disabled | 10,434,878 | 10,435,127 | 10,435,003 | 5 | 21.740 ms |
 
-**整网加速比（No-DSP avg / DSP avg）：2.22x**
+**End-to-end speedup (No-DSP avg / DSP avg): 2.22x**
 
 ---
 
-## 三、单算子全量数据
+## 3. Per-Operator Full Data
 
-每个算子一节。每个 case 单独占一行，DSP 与 No-DSP 数据并排展示。
+One section per operator. Each case occupies a separate row with DSP and No-DSP data side by side.
 
 ### avgpool_s16
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `avgpool_s16_avgpooling_int16` | `in=6x4x17 filt=2x3 stride=2x1 out=3x4x17` | 8,959 | 9,186 | **9,012** | 15,956 | 16,022 | 15,974 | 5 | **1.77x** |
 | `avgpool_s16_avgpooling_int16_1` | `in=9x1x2 filt=1x1 stride=2x1 out=5x1x2` | 1,889 | 1,987 | **1,920** | 2,042 | 2,098 | 2,056 | 5 | **1.07x** |
@@ -42,7 +42,7 @@
 
 ### avgpool_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `avgpool_s8_avgpooling` | `in=22x12x20 filt=6x5 stride=9x5 out=3x3x20` | 18,400 | 18,476 | **18,430** | 28,069 | 28,184 | 28,148 | 5 | **1.53x** |
 | `avgpool_s8_avgpooling_1` | `in=9x5x3 filt=9x5 stride=1x2 out=1x1x3` | 607 | 651 | **623** | 600 | 663 | 621 | 5 | 1.00x |
@@ -54,7 +54,7 @@
 
 ### batch_matmul_s8 and s16
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `batch_matmul_s8_typical` | `lhs=32x16 rhs=16x24 out=32x24` | 378,273 | 378,328 | **378,294** | 726,779 | 726,827 | 726,795 | 5 | **1.92x** |
 | `batch_matmul_s8_2_adj01` | `lhs=32x16 rhs=24x16 out=32x24` | 378,269 | 378,318 | **378,287** | 726,770 | 726,817 | 726,788 | 5 | **1.92x** |
@@ -65,7 +65,7 @@
 
 ### concatenation_s8 (w/x/y/z)
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `concatenation_s8_w_basic` | `in=3x2x1x2` | 85 | 100 | **90** | 83 | 98 | 88 | 5 | 0.98x |
 | `concatenation_s8_w_tail` | `in=5x1x1x1` | 50 | 68 | **60** | 48 | 72 | 60 | 5 | 1.00x |
@@ -76,7 +76,7 @@
 
 ### convolve_1x1_s8_fast
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `convolve_1x1_s8_fast_kernel1x1` | `in=7x5x19 filt=1x1 stride=1x1 out=7x5x7` | 25,117 | 25,194 | **25,141** | 46,081 | 46,100 | 46,091 | 5 | **1.83x** |
 | `convolve_1x1_s8_kernel1x1_stride_x` | `in=7x4x9 filt=1x1 stride=3x1 out=3x4x5` | 8,339 | 8,399 | **8,359** | 10,834 | 10,891 | 10,852 | 5 | **1.30x** |
@@ -87,7 +87,7 @@
 
 ### convolve_1_x_n_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `convolve_1_x_n_s8_conv_1_x_n_1` | `in=2x1x4 filt=3x1 stride=1x1 out=2x1x3` | 1,973 | 1,997 | **1,982** | 2,572 | 2,604 | 2,584 | 5 | **1.30x** |
 | `convolve_1_x_n_s8_conv_1_x_n_2` | `in=296x1x4 filt=48x1 stride=2x1 out=125x1x3` | 305,571 | 305,911 | **305,836** | 590,500 | 590,584 | 590,520 | 5 | **1.93x** |
@@ -101,7 +101,7 @@
 
 ### convolve_s16
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `convolve_s16_int16xint8_dilation_2` | `in=7x8x3 filt=2x4 stride=1x1 out=7x8x4` | 105,302 | 105,382 | **105,344** | 106,327 | 106,433 | 106,362 | 5 | 1.01x |
 | `convolve_s16_int16xint8_dilation_3` | `in=7x8x3 filt=2x4 stride=1x1 out=7x8x4` | 53,335 | 53,390 | **53,374** | 53,856 | 53,904 | 53,871 | 5 | 1.01x |
@@ -113,7 +113,7 @@
 
 ### convolve_s4 (and 1x1_s4_fast)
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `convolve_s4_basic` | `in=5x8x1 filt=2x4 stride=1x1 out=4x5x1` | 7,680 | 7,731 | **7,700** | 8,955 | 8,984 | 8,970 | 5 | **1.16x** |
 | `convolve_s4_stride2pad1` | `in=7x7x1 filt=3x3 stride=2x2 out=4x4x1` | 6,637 | 6,674 | **6,650** | 7,500 | 7,525 | 7,513 | 5 | **1.13x** |
@@ -124,7 +124,7 @@
 
 ### convolve_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `convolve_s8_basic` | `in=5x8x1 filt=2x4 stride=1x1 out=4x5x1` | 8,160 | 8,183 | **8,167** | 9,544 | 9,566 | 9,552 | 5 | **1.17x** |
 | `convolve_s8_stride2pad1` | `in=7x7x1 filt=3x3 stride=2x2 out=4x4x1` | 6,758 | 6,790 | **6,773** | 7,830 | 7,842 | 7,836 | 5 | **1.16x** |
@@ -138,7 +138,7 @@
 
 ### depthwise_conv_s16
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `depthwise_conv_s16_dw_int16xint8` | `in=9x5x4 filt=3x4 stride=3x2 out=3x3x8` | 17,385 | 17,435 | **17,401** | 24,575 | 24,616 | 24,589 | 5 | **1.41x** |
 | `depthwise_conv_s16_dw_int16xint8_dilation` | `in=9x5x4 filt=4x4 stride=1x1 out=9x5x8` | 101,110 | 101,700 | **101,336** | 106,595 | 106,616 | 106,602 | 5 | **1.05x** |
@@ -153,7 +153,7 @@
 
 ### depthwise_conv_s4 (and _opt)
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `depthwise_conv_s4_generic` | `in=16x16x2 filt=8x8 stride=2x2 out=5x5x8` | 117,140 | 117,188 | **117,154** | 117,862 | 117,940 | 117,890 | 5 | 1.01x |
 | `depthwise_conv_s4_generic_2` | `in=9x9x3 filt=6x5 stride=2x1 out=5x9x9` | 188,126 | 188,200 | **188,144** | 199,284 | 199,298 | 199,291 | 5 | **1.06x** |
@@ -163,53 +163,53 @@
 
 ### depthwise_conv_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `depthwise_conv_s8_depthwise_2` | `in=6x5x3 filt=3x4 stride=2x2 ch_mult=3 out=3x3x9` | 23,257 | 23,327 | **23,281** | 23,991 | 24,062 | 24,017 | 5 | 1.03x |
 | `depthwise_conv_s8_mult_batches` | `in=3x5x3 batch=2 filt=2x4 out=2x3x3` | 9,314 | 9,382 | **9,339** | 9,519 | 9,583 | 9,541 | 5 | 1.02x |
 | `depthwise_conv_s8_dilation` | `in=7x7x1 filt=3x3 dilation=2x2 out=7x7x1` | 14,913 | 14,940 | **14,924** | 15,572 | 15,602 | 15,582 | 5 | 1.04x |
 | `depthwise_conv_s8_kernel_3x3` | `in=4x5x5 filt=3x3 pad=1 stride=1 out=2x3x5` | 2,679 | 2,790 | **2,709** | 3,331 | 3,446 | 3,365 | 5 | **1.24x** |
 | `depthwise_conv_s8_kernel_3x3_typical` | `in=25x5x64 filt=3x3 pad=1 stride=1 out=25x5x64` | 445,714 | 445,954 | **445,765** | 695,197 | 695,250 | 695,215 | 5 | **1.56x** |
-| `depthwise_conv_s8_eq_in_out_ch` | `in=7x5x250 filt=2x2 out=7x5x250` | 679,377 | 679,453 | **679,409** | 1,722,767 | 1,722,825 | 1,722,789 | 5 | **2.54x** |
+| `depthwise_conv_s8_eq_in_out_ch` | `in=7x5x250 filt=2x2 out=7x5x250` | 584,207 | 584,348 | **584,258** | 1,722,767 | 1,722,825 | 1,722,789 | 5 | **2.95x** |
 | `depthwise_conv_s8_null_bias_1` | `in=4x5x2 filt=2x2 ch_mult=8 out=4x5x16` | 17,806 | 17,883 | **17,829** | 20,888 | 20,967 | 20,911 | 5 | **1.17x** |
 
 ### elementwise_add_s16
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `elementwise_add_s16_add_s16` | `size=128` | 6,783 | 6,881 | **6,813** | 8,834 | 8,857 | 8,841 | 5 | **1.30x** |
-| `elementwise_add_s16_add_s16_spill` | `size=105` | 5,595 | 5,627 | **5,606** | 7,286 | 7,314 | 7,299 | 5 | **1.30x** |
-| `elementwise_add_s16_typical` | `size=8000` | 433,200 | 433,480 | **433,325** | 565,237 | 565,318 | 565,274 | 5 | **1.30x** |
+| `elementwise_add_s16_add_s16` | `size=128` | 6,400 | 6,521 | **6,437** | 8,505 | 8,527 | 8,511 | 5 | **1.32x** |
+| `elementwise_add_s16_add_s16_spill` | `size=105` | 5,317 | 5,346 | **5,331** | 7,019 | 7,046 | 7,031 | 5 | **1.32x** |
+| `elementwise_add_s16_typical` | `size=8000` | 398,730 | 398,825 | **398,763** | 524,390 | 524,423 | 524,397 | 5 | **1.32x** |
 
 ### elementwise_add_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `elementwise_add_s8_add` | `size=128` | 7,363 | 7,387 | **7,370** | 8,934 | 8,948 | 8,938 | 5 | **1.21x** |
-| `elementwise_add_s8_typical` | `size=8000` | 452,131 | 452,160 | **452,138** | 552,109 | 552,129 | 552,114 | 5 | **1.22x** |
+| `elementwise_add_s8_add` | `size=128` | 7,075 | 7,100 | **7,082** | 8,934 | 8,948 | 8,938 | 5 | **1.26x** |
+| `elementwise_add_s8_typical` | `size=8000` | 434,131 | 434,161 | **434,138** | 552,109 | 552,129 | 552,114 | 5 | **1.27x** |
 
 ### elementwise_mul_s16 (and variants)
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `elementwise_mul_s16_mul_s16` | `size=160` | 3,424 | 3,448 | **3,431** | 4,949 | 4,972 | 4,956 | 5 | **1.44x** |
-| `elementwise_mul_s16_mul_s16_spill` | `size=245` | 5,212 | 5,239 | **5,224** | 7,545 | 7,572 | 7,556 | 5 | **1.45x** |
-| `elementwise_mul_acc_s16_mul_acc_s16` | `size=8` | 254 | 279 | **266** | 332 | 364 | 347 | 5 | **1.30x** |
-| `elementwise_mul_acc_s16_mul_acc_s16_spill` | `size=9` | 280 | 301 | **291** | 368 | 392 | 380 | 5 | **1.31x** |
-| `elementwise_mul_s16_s8_basic` | `size=5` | 213 | 228 | **217** | 208 | 234 | 219 | 5 | 1.01x |
-| `elementwise_mul_s16_batch_offset_strided` | `size=4 batches=2` | 283 | 312 | **294** | 364 | 382 | 371 | 5 | **1.26x** |
-| `elementwise_mul_s16_typical` | `size=8000` | 192,068 | 192,256 | **192,154** | 266,917 | 267,094 | 266,999 | 5 | **1.39x** |
+| `elementwise_mul_s16_mul_s16` | `size=160` | 2,940 | 2,967 | **2,948** | 4,385 | 4,411 | 4,392 | 5 | **1.49x** |
+| `elementwise_mul_s16_mul_s16_spill` | `size=245` | 4,476 | 4,503 | **4,488** | 6,687 | 6,714 | 6,698 | 5 | **1.49x** |
+| `elementwise_mul_acc_s16_mul_acc_s16` | `size=8` | 228 | 254 | **241** | 302 | 333 | 316 | 5 | **1.31x** |
+| `elementwise_mul_acc_s16_mul_acc_s16_spill` | `size=9` | 254 | 276 | **266** | 338 | 361 | 349 | 5 | **1.31x** |
+| `elementwise_mul_s16_s8_basic` | `size=5` | 203 | 216 | **207** | 208 | 234 | 219 | 5 | **1.06x** |
+| `elementwise_mul_s16_batch_offset_strided` | `size=4 batches=2` | 255 | 282 | **265** | 335 | 355 | 343 | 5 | **1.29x** |
+| `elementwise_mul_s16_typical` | `size=8000` | 144,162 | 144,280 | **144,225** | 216,173 | 216,258 | 216,214 | 5 | **1.50x** |
 
 ### elementwise_mul_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `elementwise_mul_s8_mul` | `size=160` | 3,928 | 3,945 | **3,933** | 4,854 | 4,867 | 4,857 | 5 | **1.23x** |
-| `elementwise_mul_s8_typical` | `size=8000` | 192,088 | 192,116 | **192,095** | 240,062 | 240,073 | 240,065 | 5 | **1.25x** |
+| `elementwise_mul_s8_mul` | `size=160` | 3,637 | 3,654 | **3,642** | 4,854 | 4,867 | 4,857 | 5 | **1.33x** |
+| `elementwise_mul_s8_typical` | `size=8000` | 178,084 | 178,112 | **178,091** | 240,062 | 240,073 | 240,065 | 5 | **1.35x** |
 
 ### fully_connected_s16
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `fully_connected_s16_fully_connected_int16` | `in=63 out=11` | 6,350 | 6,421 | **6,376** | 16,502 | 16,570 | 16,527 | 5 | **2.59x** |
 | `fully_connected_s16_fully_connected_int16_big` | `in=700 out=11` | 99,568 | 99,595 | **99,578** | 255,952 | 255,990 | 255,965 | 5 | **2.57x** |
@@ -218,7 +218,7 @@
 
 ### fully_connected_s4
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `fully_connected_s4_int4_1` | `in=82 out=21` | 6,714 | 6,746 | **6,732** | 8,066 | 8,116 | 8,088 | 5 | **1.20x** |
 | `fully_connected_s4_int4_2` | `in=84 out=23` | 7,499 | 7,544 | **7,517** | 9,272 | 9,301 | 9,279 | 5 | **1.23x** |
@@ -228,7 +228,7 @@
 
 ### fully_connected_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `fully_connected_s8` | `in=20 out=6` | 1,424 | 1,458 | **1,440** | 2,133 | 2,186 | 2,157 | 5 | **1.50x** |
 | `fully_connected_s8_w_zp` | `in=20 out=6` | 1,518 | 1,554 | **1,538** | 2,508 | 2,553 | 2,530 | 5 | **1.64x** |
@@ -237,69 +237,69 @@
 
 ### lstm_unidirectional_s16
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `lstm_unidirectional_s16_lstm_1_s16` | `in=22 hidden=11 steps=10 batch=1` | 141,901 | 141,957 | **141,920** | 233,339 | 233,439 | 233,363 | 5 | **1.64x** |
-| `lstm_unidirectional_s16_lstm_2_s16` | `in=6 hidden=7 steps=9 batch=1` | 70,169 | 70,227 | **70,188** | 82,716 | 82,741 | 82,723 | 5 | **1.18x** |
-| `lstm_unidirectional_s16_lstm_one_time_step_s16` | `in=22 hidden=3 steps=1 batch=3` | 8,702 | 8,826 | **8,737** | 14,013 | 14,179 | 14,065 | 5 | **1.61x** |
-| `lstm_unidirectional_s16_typical` | `in=32 hidden=32 steps=10 batch=1` | 465,263 | 465,457 | **465,320** | 1,063,570 | 1,064,259 | 1,063,717 | 5 | **2.29x** |
+| `lstm_unidirectional_s16_lstm_1_s16` | `in=22 hidden=11 steps=10 batch=1` | 140,935 | 141,005 | **140,956** | 232,030 | 232,155 | 232,058 | 5 | **1.65x** |
+| `lstm_unidirectional_s16_lstm_2_s16` | `in=6 hidden=7 steps=9 batch=1` | 69,625 | 69,680 | **69,641** | 82,021 | 82,059 | 82,030 | 5 | **1.18x** |
+| `lstm_unidirectional_s16_lstm_one_time_step_s16` | `in=22 hidden=3 steps=1 batch=3` | 8,619 | 8,744 | **8,654** | 13,932 | 14,095 | 13,981 | 5 | **1.62x** |
+| `lstm_unidirectional_s16_typical` | `in=32 hidden=32 steps=10 batch=1` | 462,332 | 462,529 | **462,384** | 1,059,571 | 1,060,483 | 1,059,762 | 5 | **2.29x** |
 
 ### lstm_unidirectional_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `lstm_unidirectional_s8_lstm_1` | `in=22 hidden=11 steps=10 batch=1` | 89,623 | 89,647 | **89,631** | 121,268 | 121,320 | 121,283 | 5 | **1.35x** |
-| `lstm_unidirectional_s8_lstm_2` | `in=6 hidden=7 steps=9 batch=1` | 50,724 | 50,771 | **50,740** | 57,008 | 57,071 | 57,031 | 5 | **1.12x** |
-| `lstm_unidirectional_s8_lstm_one_time_step` | `in=22 hidden=3 steps=1 batch=3` | 5,633 | 5,709 | **5,655** | 7,184 | 7,278 | 7,211 | 5 | **1.28x** |
-| `lstm_unidirectional_s8_typical` | `in=32 hidden=32 steps=10 batch=1` | 232,206 | 232,232 | **232,214** | 418,758 | 418,774 | 418,763 | 5 | **1.80x** |
+| `lstm_unidirectional_s8_lstm_1` | `in=22 hidden=11 steps=10 batch=1` | 88,787 | 88,842 | **88,806** | 120,480 | 120,537 | 120,495 | 5 | **1.36x** |
+| `lstm_unidirectional_s8_lstm_2` | `in=6 hidden=7 steps=9 batch=1` | 50,250 | 50,303 | **50,267** | 56,579 | 56,634 | 56,600 | 5 | **1.13x** |
+| `lstm_unidirectional_s8_lstm_one_time_step` | `in=22 hidden=3 steps=1 batch=3` | 5,556 | 5,625 | **5,576** | 7,122 | 7,217 | 7,149 | 5 | **1.28x** |
+| `lstm_unidirectional_s8_typical` | `in=32 hidden=32 steps=10 batch=1` | 229,727 | 229,751 | **229,735** | 416,437 | 416,457 | 416,444 | 5 | **1.81x** |
 
 ### maximum_s8 and minimum_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `maximum_scalar_1` | `out=152` | 607 | 645 | **629** | 1,305 | 1,387 | 1,337 | 5 | **2.13x** |
-| `maximum_scalar_2` | `out=152` | 618 | 641 | **631** | 1,444 | 1,621 | 1,490 | 5 | **2.36x** |
-| `maximum_no_broadcast` | `out=216` | 926 | 967 | **945** | 2,003 | 2,070 | 2,032 | 5 | **2.15x** |
-| `maximum_broadcast_batch` | `out=252` | 1,250 | 1,340 | **1,280** | 2,432 | 2,527 | 2,459 | 5 | **1.92x** |
-| `maximum_broadcast_height` | `out=272` | 1,602 | 1,671 | **1,618** | 2,828 | 2,908 | 2,846 | 5 | **1.76x** |
-| `maximum_broadcast_width` | `out=152` | 1,143 | 1,196 | **1,160** | 1,690 | 1,760 | 1,711 | 5 | **1.48x** |
-| `maximum_broadcast_ch` | `out=384` | 2,009 | 2,100 | **2,035** | 3,943 | 4,391 | 4,038 | 5 | **1.98x** |
-| `minimum_scalar_1` | `out=152` | 608 | 654 | **620** | 1,407 | 1,445 | 1,421 | 5 | **2.29x** |
-| `minimum_scalar_2` | `out=152` | 607 | 649 | **619** | 1,446 | 1,532 | 1,469 | 5 | **2.37x** |
-| `minimum_no_broadcast` | `out=216` | 926 | 967 | **938** | 2,001 | 2,037 | 2,012 | 5 | **2.14x** |
-| `minimum_broadcast_batch` | `out=252` | 1,254 | 1,305 | **1,267** | 2,424 | 2,455 | 2,433 | 5 | **1.92x** |
-| `minimum_broadcast_height` | `out=272` | 1,601 | 1,624 | **1,607** | 2,822 | 2,843 | 2,829 | 5 | **1.76x** |
-| `minimum_broadcast_width` | `out=152` | 1,144 | 1,180 | **1,152** | 1,690 | 1,733 | 1,702 | 5 | **1.48x** |
-| `minimum_broadcast_ch` | `out=384` | 2,009 | 2,029 | **2,013** | 4,142 | 4,477 | 4,215 | 5 | **2.09x** |
-| `maximum_typical` | `out=8000` | 32,063 | 32,089 | **32,073** | 72,129 | 72,153 | 72,136 | 5 | **2.25x** |
-| `minimum_typical` | `out=8000` | 32,063 | 32,083 | **32,071** | 72,111 | 72,127 | 72,116 | 5 | **2.25x** |
+| `maximum_scalar_1` | `out=152` | 312 | 343 | **326** | 1,305 | 1,387 | 1,337 | 5 | **4.10x** |
+| `maximum_scalar_2` | `out=152` | 300 | 340 | **322** | 1,444 | 1,621 | 1,490 | 5 | **4.63x** |
+| `maximum_no_broadcast` | `out=216` | 443 | 488 | **464** | 2,003 | 2,070 | 2,032 | 5 | **4.38x** |
+| `maximum_broadcast_batch` | `out=252` | 710 | 817 | **741** | 2,432 | 2,527 | 2,459 | 5 | **3.32x** |
+| `maximum_broadcast_height` | `out=272` | 1,048 | 1,115 | **1,064** | 2,828 | 2,908 | 2,846 | 5 | **2.67x** |
+| `maximum_broadcast_width` | `out=152` | 864 | 930 | **882** | 1,690 | 1,760 | 1,711 | 5 | **1.94x** |
+| `maximum_broadcast_ch` | `out=384` | 1,262 | 1,316 | **1,278** | 3,943 | 4,391 | 4,038 | 5 | **3.16x** |
+| `minimum_scalar_1` | `out=152` | 303 | 338 | **313** | 1,407 | 1,445 | 1,421 | 5 | **4.54x** |
+| `minimum_scalar_2` | `out=152` | 300 | 342 | **312** | 1,446 | 1,532 | 1,469 | 5 | **4.71x** |
+| `minimum_no_broadcast` | `out=216` | 443 | 488 | **456** | 2,001 | 2,037 | 2,012 | 5 | **4.41x** |
+| `minimum_broadcast_batch` | `out=252` | 710 | 752 | **720** | 2,424 | 2,455 | 2,433 | 5 | **3.38x** |
+| `minimum_broadcast_height` | `out=272` | 1,052 | 1,066 | **1,057** | 2,822 | 2,843 | 2,829 | 5 | **2.68x** |
+| `minimum_broadcast_width` | `out=152` | 862 | 900 | **870** | 1,690 | 1,733 | 1,702 | 5 | **1.96x** |
+| `minimum_broadcast_ch` | `out=384` | 1,262 | 1,279 | **1,265** | 4,142 | 4,477 | 4,215 | 5 | **3.33x** |
+| `maximum_typical` | `out=8000` | 14,164 | 14,190 | **14,174** | 72,129 | 72,153 | 72,136 | 5 | **5.09x** |
+| `minimum_typical` | `out=8000` | 14,129 | 14,184 | **14,163** | 72,111 | 72,127 | 72,116 | 5 | **5.09x** |
 
 ### max_pool_s16
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `max_pool_s16_maxpool_int16` | `in=4x3x2 filt=2x2 stride=2x2 out=2x1x2` | 1,361 | 1,392 | **1,372** | 1,825 | 1,913 | 1,852 | 5 | **1.35x** |
-| `max_pool_s16_maxpool_int16_1` | `in=5x1x2 filt=3x3 stride=2x1 out=3x1x2` | 996 | 1,040 | **1,008** | 1,293 | 1,411 | 1,325 | 5 | **1.31x** |
-| `max_pool_s16_maxpool_int16_2` | `in=7x7x3 filt=3x3 stride=1x1 out=5x5x3` | 10,219 | 10,290 | **10,249** | 14,393 | 14,727 | 14,476 | 5 | **1.41x** |
-| `max_pool_s16_typical` | `in=28x28x32 filt=2x2 stride=2x2 out=14x14x32` | 294,994 | 295,036 | **295,011** | 465,866 | 466,039 | 465,909 | 5 | **1.58x** |
+| `max_pool_s16_maxpool_int16` | `in=4x3x2 filt=2x2 stride=2x2 out=2x1x2` | 1,131 | 1,146 | **1,137** | 1,627 | 1,676 | 1,641 | 5 | **1.44x** |
+| `max_pool_s16_maxpool_int16_1` | `in=5x1x2 filt=3x3 stride=2x1 out=3x1x2` | 846 | 896 | **860** | 1,163 | 1,280 | 1,192 | 5 | **1.39x** |
+| `max_pool_s16_maxpool_int16_2` | `in=7x7x3 filt=3x3 stride=1x1 out=5x5x3` | 7,594 | 7,681 | **7,623** | 12,318 | 12,616 | 12,392 | 5 | **1.63x** |
+| `max_pool_s16_typical` | `in=28x28x32 filt=2x2 stride=2x2 out=14x14x32` | 191,644 | 191,698 | **191,665** | 368,493 | 368,640 | 368,533 | 5 | **1.92x** |
 
 ### max_pool_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `max_pool_s8_maxpooling` | `in=22x12x8 filt=6x5 stride=9x5 out=3x3x8` | 38,361 | 38,923 | **38,492** | 47,356 | 47,981 | 47,497 | 5 | **1.23x** |
-| `max_pool_s8_maxpooling_1` | `in=9x5x3 filt=9x5 stride=1x2 out=1x1x3` | 1,228 | 1,324 | **1,253** | 1,250 | 1,340 | 1,272 | 5 | 1.02x |
-| `max_pool_s8_maxpooling_2` | `in=12x1x5 filt=3x1 stride=1x2 out=12x1x5` | 3,339 | 3,516 | **3,380** | 3,985 | 4,185 | 4,040 | 5 | **1.20x** |
-| `max_pool_s8_maxpooling_3` | `in=9x1x2 filt=1x1 stride=2x1 out=5x1x2` | 610 | 661 | **627** | 668 | 725 | 689 | 5 | **1.10x** |
-| `max_pool_s8_maxpooling_4` | `in=1x20x2 filt=1x3 stride=1x3 out=1x7x2` | 1,348 | 1,444 | **1,373** | 1,462 | 1,549 | 1,485 | 5 | **1.08x** |
-| `max_pool_s8_maxpooling_5` | `in=3x3x20 filt=1x1 stride=1x1 out=3x3x20` | 3,264 | 3,315 | **3,280** | 4,154 | 4,215 | 4,174 | 5 | **1.27x** |
-| `max_pool_s8_maxpooling_6` | `in=1x5x17 filt=3x4 stride=1x3 out=1x2x17` | 1,556 | 1,715 | **1,601** | 1,908 | 2,086 | 1,957 | 5 | **1.22x** |
-| `max_pool_s8_maxpooling_7` | `in=4x2x1 filt=2x2 stride=2x2 out=2x1x1` | 401 | 466 | **425** | 420 | 495 | 447 | 5 | **1.05x** |
-| `max_pool_s8_typical` | `in=28x28x32 filt=2x2 stride=2x2 out=14x14x32` | 306,286 | 306,389 | **306,309** | 376,962 | 377,104 | 376,993 | 5 | **1.23x** |
+| `max_pool_s8_maxpooling` | `in=22x12x8 filt=6x5 stride=9x5 out=3x3x8` | 31,383 | 31,992 | **31,518** | 40,286 | 41,053 | 40,455 | 5 | **1.28x** |
+| `max_pool_s8_maxpooling_1` | `in=9x5x3 filt=9x5 stride=1x2 out=1x1x3` | 1,231 | 1,347 | **1,256** | 1,249 | 1,357 | 1,274 | 5 | 1.01x |
+| `max_pool_s8_maxpooling_2` | `in=12x1x5 filt=3x1 stride=1x2 out=12x1x5` | 2,884 | 3,091 | **2,938** | 3,573 | 3,768 | 3,620 | 5 | **1.23x** |
+| `max_pool_s8_maxpooling_3` | `in=9x1x2 filt=1x1 stride=2x1 out=5x1x2` | 548 | 604 | **566** | 617 | 669 | 637 | 5 | **1.13x** |
+| `max_pool_s8_maxpooling_4` | `in=1x20x2 filt=1x3 stride=1x3 out=1x7x2` | 1,311 | 1,398 | **1,337** | 1,381 | 1,480 | 1,405 | 5 | **1.05x** |
+| `max_pool_s8_maxpooling_5` | `in=3x3x20 filt=1x1 stride=1x1 out=3x3x20` | 2,862 | 2,914 | **2,877** | 3,723 | 3,778 | 3,741 | 5 | **1.30x** |
+| `max_pool_s8_maxpooling_6` | `in=1x5x17 filt=3x4 stride=1x3 out=1x2x17` | 1,379 | 1,539 | **1,421** | 1,710 | 1,901 | 1,762 | 5 | **1.24x** |
+| `max_pool_s8_maxpooling_7` | `in=4x2x1 filt=2x2 stride=2x2 out=2x1x1` | 397 | 455 | **418** | 401 | 478 | 428 | 5 | 1.02x |
+| `max_pool_s8_typical` | `in=28x28x32 filt=2x2 stride=2x2 out=14x14x32` | 261,599 | 261,626 | **261,606** | 327,710 | 327,826 | 327,736 | 5 | **1.25x** |
 
 ### nn_activation_s16
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `nn_activation_s16_sigmoid_l0` | `size=9` | 279 | 321 | **294** | 278 | 321 | 293 | 5 | 1.00x |
 | `nn_activation_s16_sigmoid_l1` | `size=7` | 207 | 245 | **223** | 206 | 236 | 220 | 5 | 0.99x |
@@ -310,7 +310,7 @@
 
 ### pad_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `pad_s8_1` | `in=2x2x2` | 563 | 579 | **567** | 564 | 584 | 568 | 5 | 1.00x |
 | `pad_s8_2` | `in=2x2x2` | 434 | 487 | **452** | 433 | 468 | 445 | 5 | 0.98x |
@@ -318,20 +318,21 @@
 
 ### relu_q7, relu_q15, relu6_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `relu_q7_basic` | `size=8` | 51 | 54 | **53** | 62 | 67 | 64 | 5 | **1.21x** |
-| `relu_q7_tail` | `size=5` | 38 | 47 | **41** | 39 | 64 | 48 | 5 | **1.17x** |
-| `relu_q15_basic` | `size=8` | 83 | 95 | **88** | 61 | 67 | 64 | 5 | 0.73x |
-| `relu_q15_tail` | `size=3` | 36 | 36 | **36** | 26 | 41 | 36 | 5 | 1.00x |
-| `relu6_s8_basic` | `size=10` | 66 | 72 | **70** | 90 | 104 | 95 | 5 | **1.36x** |
-| `relu6_s8_tail` | `size=5` | 45 | 48 | **46** | 50 | 64 | 60 | 5 | **1.30x** |
-| `relu_q7_typical` | `size=8000` | 28,023 | 28,042 | **28,028** | 48,014 | 48,042 | 48,022 | 5 | **1.71x** |
-| `relu6_s8_typical` | `size=8000` | 28,025 | 28,035 | **28,029** | 64,014 | 64,022 | 64,018 | 5 | **2.28x** |
+| `relu_q7_basic` | `size=8` | 31 | 34 | **33** | 62 | 67 | 64 | 5 | **1.94x** |
+| `relu_q7_tail` | `size=5` | 27 | 36 | **30** | 39 | 64 | 48 | 5 | **1.60x** |
+| `relu_q15_basic` | `size=8` | 44 | 57 | **50** | 61 | 67 | 64 | 5 | **1.28x** |
+| `relu_q15_tail` | `size=3` | 26 | 26 | **26** | 26 | 41 | 36 | 5 | **1.38x** |
+| `relu6_s8_basic` | `size=10` | 49 | 54 | **53** | 90 | 104 | 95 | 5 | **1.79x** |
+| `relu6_s8_tail` | `size=5` | 34 | 39 | **36** | 50 | 64 | 60 | 5 | **1.67x** |
+| `relu_q7_typical` | `size=8000` | 10,021 | 10,033 | **10,025** | 48,014 | 48,043 | 48,022 | 5 | **4.79x** |
+| `relu_q15_typical` | `size=8000` | 20,021 | 20,038 | **20,026** | 48,013 | 48,023 | 48,017 | 5 | **2.40x** |
+| `relu6_s8_typical` | `size=8000` | 12,023 | 12,038 | **12,027** | 64,017 | 64,027 | 64,020 | 5 | **5.32x** |
 
 ### reverse_transpose_conv_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `reverse_transpose_conv_s8_reverse_transpose_conv_1` | `in=3x5x32 filt=2x2 stride=1x1 out=3x5x2` | 18,569 | 18,776 | **18,637** | 37,450 | 37,647 | 37,504 | 5 | **2.01x** |
 | `reverse_transpose_conv_s8_reverse_transpose_conv_2` | `in=2x1x17 filt=1x1 stride=2x2 out=4x2x5` | 5,060 | 5,126 | **5,074** | 7,389 | 7,467 | 7,420 | 5 | **1.46x** |
@@ -341,7 +342,7 @@
 
 ### softmax_s16
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `softmax_s16` | `rows=3 cols=10` | 1,769 | 1,877 | **1,798** | 1,990 | 2,106 | 2,021 | 5 | **1.12x** |
 | `softmax_s8_s16` | `rows=2 cols=12` | 11,524 | 11,775 | **11,581** | 13,146 | 13,397 | 13,205 | 5 | **1.14x** |
@@ -350,14 +351,14 @@
 
 ### softmax_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `softmax_s8` | `rows=2 cols=5` | 4,999 | 5,160 | **5,036** | 5,604 | 5,807 | 5,651 | 5 | **1.12x** |
 | `softmax_s8_typical` | `rows=1 cols=1000` | 458,948 | 459,041 | **458,977** | 529,374 | 529,511 | 529,408 | 5 | **1.15x** |
 
 ### svdf_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `svdf_s8_svdf_int8` | `in=20 feat=12 time=2 rank=1` | 4,070 | 4,154 | **4,100** | 4,595 | 4,646 | 4,619 | 5 | **1.13x** |
 | `svdf_s8_svdf_int8_2` | `in=40 feat=26 time=3 rank=2` | 24,809 | 24,896 | **24,832** | 38,336 | 38,439 | 38,363 | 5 | **1.54x** |
@@ -365,7 +366,7 @@
 
 ### svdf_state_s16_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `svdf_state_s16_s8_svdf` | `in=3 feat=24 time=8 rank=8` | 17,547 | 17,749 | **17,599** | 17,986 | 18,133 | 18,018 | 5 | 1.02x |
 | `svdf_state_s16_s8_svdf_1` | `in=7 feat=5 time=2 rank=1` | 5,583 | 5,706 | **5,618** | 5,181 | 5,307 | 5,217 | 5 | 0.93x |
@@ -375,7 +376,7 @@
 
 ### transpose_conv_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `transpose_conv_s8_transpose_conv_1` | `in=9x9x9 filt=6x6 stride=2x2 out=18x18x3` | 552,982 | 553,080 | **553,011** | 851,018 | 851,091 | 851,041 | 5 | **1.54x** |
 | `transpose_conv_s8_transpose_conv_2` | `in=12x12x15 filt=3x3 stride=3x1 out=36x14x4` | 285,388 | 285,490 | **285,417** | 411,570 | 411,681 | 411,603 | 5 | **1.44x** |
@@ -385,7 +386,7 @@
 
 ### transpose_s8
 
-| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | 加速比 |
+| Case | Shape | DSP Min | DSP Max | DSP Avg | No-DSP Min | No-DSP Max | No-DSP Avg | Iter | Speedup |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `default` | `size=792 ndim=4` | 3,787 | 3,830 | **3,800** | 3,787 | 3,833 | 3,801 | 5 | 1.00x |
 | `wchn` | `size=756 ndim=4` | 3,643 | 3,660 | **3,646** | 3,643 | 3,657 | 3,645 | 5 | 1.00x |
@@ -397,19 +398,18 @@
 | `3dim` | `size=400 ndim=3` | 1,956 | 1,995 | **1,974** | 1,956 | 1,994 | 1,973 | 5 | 1.00x |
 | `3dim2` | `size=400 ndim=3` | 1,959 | 1,976 | **1,963** | 1,956 | 1,977 | 1,961 | 5 | 1.00x |
 | `transpose_s8_typical` | `size=8000 NHWC->NCHW 1x5x25x64` | 33,410 | 33,419 | **33,414** | 33,410 | 33,421 | 33,415 | 5 | 1.00x |
-
 ---
 
-## 四、统计
+## 4. Statistics
 
-- 单算子 case 总数（DSP+NoDSP 配对）：**198**
-- 加速档（>1.0x）：**167**
-- 未加速档（≤1.0x）：**31**
-- 平均加速比（含未加速档）：**1.43x**
-- 加速档平均加速比：**1.52x**
-- 最大加速：`fully_connected_s16_typical` **3.24x**
-- 最小加速：`relu_q15_basic` **0.73x**
-- 整网（`ds_cnn_s_s8_inference`）：**2.22x**
+- Total per-operator cases (DSP + NoDSP paired): **199**
+- Accelerated (>1.0x): **170**
+- Non-accelerated (≤1.0x): **29**
+- Average speedup (incl. non-accelerated): **1.63x**
+- Average speedup of accelerated cases: **1.74x**
+- Max speedup: `relu6_s8_typical` **5.32x**
+- Min speedup: `svdf_state_s16_s8_svdf_1` **0.93x**
+- End-to-end (`ds_cnn_s_s8_inference`): **2.22x**
 
 ---
 

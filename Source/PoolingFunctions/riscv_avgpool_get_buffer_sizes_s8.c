@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_avgpool_get_buffer_sizes_s8.c
  * Description:  Collection of get buffer size functions for avgpool s8 layer function.
  *

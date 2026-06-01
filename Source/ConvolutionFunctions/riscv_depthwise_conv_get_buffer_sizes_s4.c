@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_depthwise_conv_get_buffer_sizes_s4.c
  * Description:  Collection of get buffer size functions for the various s4 depthwise convolution layer functions.
  *
@@ -41,7 +41,7 @@
  * @{
  */
 
-int32_t riscv_depthwise_conv_s4_opt_get_buffer_size(const cmsis_nn_dims *input_dims, const cmsis_nn_dims *filter_dims)
+int32_t riscv_depthwise_conv_s4_opt_get_buffer_size(const xtsis_nn_dims *input_dims, const xtsis_nn_dims *filter_dims)
 {
 #if defined(RISCV_MATH_DSP)
     /* Round 9 SMAQA layout (riscv_depthwise_conv_s4_opt.c):
@@ -63,10 +63,10 @@ int32_t riscv_depthwise_conv_s4_opt_get_buffer_size(const cmsis_nn_dims *input_d
 #endif
 }
 
-int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                      const cmsis_nn_dims *input_dims,
-                                                      const cmsis_nn_dims *filter_dims,
-                                                      const cmsis_nn_dims *output_dims)
+int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size(const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                      const xtsis_nn_dims *input_dims,
+                                                      const xtsis_nn_dims *filter_dims,
+                                                      const xtsis_nn_dims *output_dims)
 {
     int32_t size = 0;
 
@@ -79,10 +79,10 @@ int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size(const cmsis_nn_dw_conv_p
     return size;
 }
 
-int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size_dsp(const cmsis_nn_dw_conv_params *dw_conv_params,
-                                                          const cmsis_nn_dims *input_dims,
-                                                          const cmsis_nn_dims *filter_dims,
-                                                          const cmsis_nn_dims *output_dims)
+int32_t riscv_depthwise_conv_wrapper_s4_get_buffer_size_dsp(const xtsis_nn_dw_conv_params *dw_conv_params,
+                                                          const xtsis_nn_dims *input_dims,
+                                                          const xtsis_nn_dims *filter_dims,
+                                                          const xtsis_nn_dims *output_dims)
 {
     return riscv_depthwise_conv_wrapper_s4_get_buffer_size(dw_conv_params, input_dims, filter_dims, output_dims);
 }

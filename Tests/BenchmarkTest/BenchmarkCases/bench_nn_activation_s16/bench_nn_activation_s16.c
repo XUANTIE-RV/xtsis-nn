@@ -121,7 +121,7 @@ static void bench_nn_activation_s16_tanh_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: nn_activation_s16\n");
+    printf("xtsis-nn Benchmark: nn_activation_s16\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_avgpool_s16.c
  * Description:  Pooling function implementations
  *
@@ -49,12 +49,12 @@
  * Refer to header file for details.
  *
  */
-riscv_cmsis_nn_status riscv_avgpool_s16(const cmsis_nn_context *ctx,
-                                    const cmsis_nn_pool_params *pool_params,
-                                    const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_avgpool_s16(const xtsis_nn_context *ctx,
+                                    const xtsis_nn_pool_params *pool_params,
+                                    const xtsis_nn_dims *input_dims,
                                     const int16_t *src,
-                                    const cmsis_nn_dims *filter_dims,
-                                    const cmsis_nn_dims *output_dims,
+                                    const xtsis_nn_dims *filter_dims,
+                                    const xtsis_nn_dims *output_dims,
                                     int16_t *dst)
 {
     const int32_t input_y = input_dims->h;
@@ -75,7 +75,7 @@ riscv_cmsis_nn_status riscv_avgpool_s16(const cmsis_nn_context *ctx,
 
     if (batch_cnt < 1)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_XTSIS_NN_ARG_ERROR;
     }
 
 #if defined(RISCV_MATH_DSP)
@@ -98,7 +98,7 @@ riscv_cmsis_nn_status riscv_avgpool_s16(const cmsis_nn_context *ctx,
 
                 if (count == 0)
                 {
-                    return RISCV_CMSIS_NN_ARG_ERROR;
+                    return RISCV_XTSIS_NN_ARG_ERROR;
                 }
 
                 const int32_t half_count = count / 2;
@@ -209,8 +209,6 @@ riscv_cmsis_nn_status riscv_avgpool_s16(const cmsis_nn_context *ctx,
     }
 
 #else
-    /* Reference C code adapted from CMSIS-NN riscv_avgpool_s8.c.
-     */
     const int32_t batch_output = output_x * output_y * ch_src;
     (void)ctx;
 
@@ -245,7 +243,7 @@ riscv_cmsis_nn_status riscv_avgpool_s16(const cmsis_nn_context *ctx,
                     // Prevent static code issue DIVIDE_BY_ZERO.
                     if (count == 0)
                     {
-                        return RISCV_CMSIS_NN_ARG_ERROR;
+                        return RISCV_XTSIS_NN_ARG_ERROR;
                     }
 
                     sum = sum > 0 ? (sum + count / 2) / count : (sum - count / 2) / count;
@@ -263,7 +261,7 @@ riscv_cmsis_nn_status riscv_avgpool_s16(const cmsis_nn_context *ctx,
     }
 #endif
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

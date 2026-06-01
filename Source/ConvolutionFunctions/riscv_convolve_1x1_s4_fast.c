@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_convolve_1x1_s4_fast.c
  * Description:  Fast s4 version of 1x1 convolution (non-square shape)
  *
@@ -48,22 +48,22 @@
  *
  */
 
-riscv_cmsis_nn_status riscv_convolve_1x1_s4_fast(const cmsis_nn_context *ctx,
-                                             const cmsis_nn_conv_params *conv_params,
-                                             const cmsis_nn_per_channel_quant_params *quant_params,
-                                             const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_1x1_s4_fast(const xtsis_nn_context *ctx,
+                                             const xtsis_nn_conv_params *conv_params,
+                                             const xtsis_nn_per_channel_quant_params *quant_params,
+                                             const xtsis_nn_dims *input_dims,
                                              const int8_t *input_data,
-                                             const cmsis_nn_dims *filter_dims,
+                                             const xtsis_nn_dims *filter_dims,
                                              const int8_t *filter_data,
-                                             const cmsis_nn_dims *bias_dims,
+                                             const xtsis_nn_dims *bias_dims,
                                              const int32_t *bias_data,
-                                             const cmsis_nn_dims *output_dims,
+                                             const xtsis_nn_dims *output_dims,
                                              int8_t *output_data)
 {
     if (conv_params->padding.w != 0 || conv_params->padding.h != 0 || conv_params->stride.w != 1 ||
         conv_params->stride.h != 1)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_XTSIS_NN_ARG_ERROR;
     }
 
     (void)ctx;
@@ -90,7 +90,7 @@ riscv_cmsis_nn_status riscv_convolve_1x1_s4_fast(const cmsis_nn_context *ctx,
                             rhs_cols);
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

@@ -1,6 +1,6 @@
-# CMSIS-NN Benchmark
+# xtsis-nn Benchmark
 
-Performance benchmark suite for CMSIS-NN operators on RISC-V (E907). Runs on real hardware via GDB remote debug, comparing DSP (P extension) and non-DSP paths.
+Performance benchmark suite for xtsis-nn operators on RISC-V (E907). Runs on real hardware via GDB remote debug, comparing DSP (P extension) and non-DSP paths.
 
 ## Directory Structure
 
@@ -107,10 +107,10 @@ The two variants differ only in the `-mcpu` flag and produce separate build dire
 
 ### CMake Options
 
-D133CBS 示例：
+D133CBS example:
 ```bash
 cmake -S . -B build-rtos-dsp \
-    -DCMSIS_PATH=../../ \
+    -DXTSIS_NN_PATH=../../ \
     -DCMAKE_TOOLCHAIN_FILE=toolchain-riscv-gcc.cmake \
     -DBUILD_RTOS=ON \
     -DCPU=e907fdp \
@@ -118,10 +118,10 @@ cmake -S . -B build-rtos-dsp \
     -DBENCH_UART_BASE=0x18710000
 ```
 
-R1S3P5 示例：
+R1S3P5 example:
 ```bash
 cmake -S . -B build-fpga-dsp \
-    -DCMSIS_PATH=../../ \
+    -DXTSIS_NN_PATH=../../ \
     -DCMAKE_TOOLCHAIN_FILE=toolchain-riscv-gcc.cmake \
     -DBUILD_RTOS=ON \
     -DCPU=e907fdp \
@@ -131,7 +131,7 @@ cmake -S . -B build-fpga-dsp \
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `CMSIS_PATH` | (required) | Path to CMSIS-NN repository root |
+| `XTSIS_NN_PATH` | (required) | Path to xtsis-nn repository root |
 | `BUILD_RTOS` | OFF | ON = baremetal ELF (links startup + retarget); OFF = static linking |
 | `CPU` | e907fdp | Passed to `-mcpu=`, controls P extension enablement |
 | `PLATFORM_DIR` | Platform/D133CBS | Board support directory (startup.S, linker.ld, retarget.c) |

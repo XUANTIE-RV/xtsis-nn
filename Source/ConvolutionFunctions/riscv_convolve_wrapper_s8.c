@@ -18,10 +18,10 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_convolve_wrapper_s8.c
  * Description:  s8 convolution layer wrapper function with the main purpose to call the optimal kernel available in
- * cmsis-nn to perform the convolution.
+ * xtsis-nn to perform the convolution.
  *
  * $Date:        31 March 2026
  * $Revision:    V.2.6.0
@@ -48,16 +48,16 @@
  *
  */
 
-riscv_cmsis_nn_status riscv_convolve_wrapper_s8(const cmsis_nn_context *ctx,
-                                            const cmsis_nn_conv_params *conv_params,
-                                            const cmsis_nn_per_channel_quant_params *quant_params,
-                                            const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_wrapper_s8(const xtsis_nn_context *ctx,
+                                            const xtsis_nn_conv_params *conv_params,
+                                            const xtsis_nn_per_channel_quant_params *quant_params,
+                                            const xtsis_nn_dims *input_dims,
                                             const int8_t *input_data,
-                                            const cmsis_nn_dims *filter_dims,
+                                            const xtsis_nn_dims *filter_dims,
                                             const int8_t *filter_data,
-                                            const cmsis_nn_dims *bias_dims,
+                                            const xtsis_nn_dims *bias_dims,
                                             const int32_t *bias_data,
-                                            const cmsis_nn_dims *output_dims,
+                                            const xtsis_nn_dims *output_dims,
                                             int8_t *output_data)
 {
     if ((conv_params->padding.w == 0) && (conv_params->padding.h == 0) && (filter_dims->w == 1) &&

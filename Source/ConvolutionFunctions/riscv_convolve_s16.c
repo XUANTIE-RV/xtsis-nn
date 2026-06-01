@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_convolve_s16.c
  * Description:  s16 version of convolution.
  *
@@ -48,23 +48,23 @@
  * are multiples of 4 or atleast greater than 4.
  *
  */
-riscv_cmsis_nn_status riscv_convolve_s16(const cmsis_nn_context *ctx,
-                                     const cmsis_nn_conv_params *conv_params,
-                                     const cmsis_nn_per_channel_quant_params *quant_params,
-                                     const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_s16(const xtsis_nn_context *ctx,
+                                     const xtsis_nn_conv_params *conv_params,
+                                     const xtsis_nn_per_channel_quant_params *quant_params,
+                                     const xtsis_nn_dims *input_dims,
                                      const int16_t *input_data,
-                                     const cmsis_nn_dims *filter_dims,
+                                     const xtsis_nn_dims *filter_dims,
                                      const int8_t *filter_data,
-                                     const cmsis_nn_dims *bias_dims,
-                                     const cmsis_nn_bias_data *bias_data,
-                                     const cmsis_nn_dims *output_dims,
+                                     const xtsis_nn_dims *bias_dims,
+                                     const xtsis_nn_bias_data *bias_data,
+                                     const xtsis_nn_dims *output_dims,
                                      int16_t *output_data)
 {
     (void)bias_dims;
 
     if (ctx->buf == NULL)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_XTSIS_NN_ARG_ERROR;
     }
     int16_t *buffer_a = (int16_t *)ctx->buf;
 
@@ -152,7 +152,7 @@ riscv_cmsis_nn_status riscv_convolve_s16(const cmsis_nn_context *ctx,
 
             if (out == NULL)
             {
-                return RISCV_CMSIS_NN_NO_IMPL_ERROR;
+                return RISCV_XTSIS_NN_NO_IMPL_ERROR;
             }
         }
 
@@ -243,7 +243,7 @@ riscv_cmsis_nn_status riscv_convolve_s16(const cmsis_nn_context *ctx,
     }
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

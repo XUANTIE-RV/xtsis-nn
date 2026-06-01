@@ -171,7 +171,7 @@ static void bench_elementwise_mul_s16_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: elementwise_mul_s16 (and variants)\n");
+    printf("xtsis-nn Benchmark: elementwise_mul_s16 (and variants)\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else

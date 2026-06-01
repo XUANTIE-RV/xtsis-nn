@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_lstm_calculate_gate_s8_s16.c
  * Description:  Update single gate for an incremental step of LSTM function.
  *
@@ -52,10 +52,10 @@
  * Calculates a single LSTM gate, int8x8_16 version.
  * Refer to header file for details
  */
-riscv_cmsis_nn_status riscv_nn_lstm_calculate_gate_s8_s16(const int8_t *data_in,
+riscv_xtsis_nn_status riscv_nn_lstm_calculate_gate_s8_s16(const int8_t *data_in,
                                                       const int8_t *hidden_in,
-                                                      const cmsis_nn_lstm_gate *gate,
-                                                      const cmsis_nn_lstm_params *params,
+                                                      const xtsis_nn_lstm_gate *gate,
+                                                      const xtsis_nn_lstm_params *params,
                                                       int16_t *output,
                                                       const int32_t batch_offset)
 {
@@ -89,7 +89,7 @@ riscv_cmsis_nn_status riscv_nn_lstm_calculate_gate_s8_s16(const int8_t *data_in,
 
     riscv_nn_activation_s16(output, output, params->hidden_size * params->batch_size, 0, gate->activation_type);
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 /**
  * @} end of supportLSTM group

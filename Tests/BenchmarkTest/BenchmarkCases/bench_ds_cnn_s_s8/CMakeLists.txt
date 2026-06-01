@@ -1,2 +1,2 @@
-add_cmsis_nn_benchmark_executable(bench_ds_cnn_s_s8)
+add_xtsis_nn_benchmark_executable(bench_ds_cnn_s_s8)
 target_sources(bench_ds_cnn_s_s8 PRIVATE bench_ds_cnn_s_s8.c)

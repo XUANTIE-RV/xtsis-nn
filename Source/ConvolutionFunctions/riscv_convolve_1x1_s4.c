@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_convolve_1x1_s4.c
  * Description:  Generic s4 version of 1x1 convolution
  *
@@ -48,16 +48,16 @@
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status riscv_convolve_1x1_s4(const cmsis_nn_context *ctx,
-                                        const cmsis_nn_conv_params *conv_params,
-                                        const cmsis_nn_per_channel_quant_params *quant_params,
-                                        const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_convolve_1x1_s4(const xtsis_nn_context *ctx,
+                                        const xtsis_nn_conv_params *conv_params,
+                                        const xtsis_nn_per_channel_quant_params *quant_params,
+                                        const xtsis_nn_dims *input_dims,
                                         const int8_t *input_data,
-                                        const cmsis_nn_dims *filter_dims,
+                                        const xtsis_nn_dims *filter_dims,
                                         const int8_t *filter_data,
-                                        const cmsis_nn_dims *bias_dims,
+                                        const xtsis_nn_dims *bias_dims,
                                         const int32_t *bias_data,
-                                        const cmsis_nn_dims *output_dims,
+                                        const xtsis_nn_dims *output_dims,
                                         int8_t *output_data)
 {
     (void)ctx;
@@ -65,7 +65,7 @@ riscv_cmsis_nn_status riscv_convolve_1x1_s4(const cmsis_nn_context *ctx,
     (void)bias_dims;
     if (conv_params->padding.w != 0 || conv_params->padding.h != 0)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_XTSIS_NN_ARG_ERROR;
     }
 
     const int32_t lhs_rows = output_dims->w;
@@ -84,7 +84,7 @@ riscv_cmsis_nn_status riscv_convolve_1x1_s4(const cmsis_nn_context *ctx,
         for (int i_output_h = 0; i_output_h < output_h; i_output_h++)
         {
             // Process one input row
-            riscv_cmsis_nn_status result = riscv_nn_mat_mult_nt_t_s4(input_data,
+            riscv_xtsis_nn_status result = riscv_nn_mat_mult_nt_t_s4(input_data,
                                                                  filter_data,
                                                                  bias_data,
                                                                  output_data,
@@ -98,7 +98,7 @@ riscv_cmsis_nn_status riscv_convolve_1x1_s4(const cmsis_nn_context *ctx,
                                                                  conv_params->activation.min,
                                                                  conv_params->activation.max,
                                                                  rhs_cols * stride_w);
-            if (result != RISCV_CMSIS_NN_SUCCESS)
+            if (result != RISCV_XTSIS_NN_SUCCESS)
             {
                 return result;
             }
@@ -108,7 +108,7 @@ riscv_cmsis_nn_status riscv_convolve_1x1_s4(const cmsis_nn_context *ctx,
     }
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

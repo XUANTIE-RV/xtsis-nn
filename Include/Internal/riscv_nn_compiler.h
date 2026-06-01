@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_nn_compiler.h
  * Description:  Generic compiler header
  *
@@ -233,7 +233,7 @@ __STATIC_FORCEINLINE int32_t SRAI8_4(int32_t op1)
 // KWMMUL_U: signed 32×32 doubled, rounded, take high word, saturating.
 // Rd = sat32(((int64_t)op1 * op2 + (1 << 30)) >> 31)
 // Single-instruction replacement for the rounded "doubling high mult" used
-// in requantization. Saturates only when |op1 * op2| ≥ 2^61, which CMSIS-NN
+// in requantization. Saturates only when |op1 * op2| ≥ 2^61, which xtsis-nn
 // inputs do not reach in practice (multipliers ≤ INT32_MAX, accumulators
 // bounded by network size).
 __STATIC_FORCEINLINE int32_t KWMMUL_U(int32_t op1, int32_t op2)

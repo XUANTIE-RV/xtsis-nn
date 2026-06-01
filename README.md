@@ -1,13 +1,11 @@
-# CMSIS-NN for RISC-V
+# xtsis-nn
 
-CMSIS-NN for RISC-V is a port of the ARM CMSIS-NN efficient neural network kernel library,
-optimized for RISC-V processors with P extension (zpn v0.9.4) DSP instructions.
-Verified on Xuantie e907 core.
+**xtsis-nn** software library is a collection of efficient neural network kernels developed to maximize the performance and minimize the memory footprint of neural networks on XuanTie processors.
 
 ## Documentation
 
-- [Architecture](docs/architecture.md) — 架构设计、模块组织、DSP 优化策略、构建系统与测试框架
-- [API Reference](docs/api_reference.md) — 完整的公共类型定义与函数接口说明
+- [Architecture](docs/architecture.md) — Architecture, module organization, DSP optimization strategy, build system, and test framework
+- [API Reference](docs/api_reference.md) — Complete public type definitions and function API reference
 
 ## Supported Framework
 
@@ -73,7 +71,7 @@ cmake -S . -B build \
 cmake --build build
 ```
 
-The output `libcmsis-nn.a` can be linked into your RTOS project.
+The output `libxtsis-nn.a` can be linked into your RTOS project.
 
 ## Testing
 
@@ -85,7 +83,7 @@ The output `libcmsis-nn.a` can be linked into your RTOS project.
 > avoids the need for linker scripts, startup code, and UART drivers, making it easy
 > to verify operator correctness in any development environment. The test binaries are
 > not RTOS-style bare-metal ELFs — they behave like Linux executables solely for the
-> purpose of functional verification. The cmsis-nn library itself has no OS dependency
+> purpose of functional verification. The xtsis-nn library itself has no OS dependency
 > and can be linked into any RTOS or bare-metal project.
 ### Additional Prerequisites for Testing
 
@@ -98,8 +96,8 @@ The output `libcmsis-nn.a` can be linked into your RTOS project.
 ```sh
 # 1. Configure
 cmake -S Tests/UnitTest -B build-test \
-  -DBUILD_CMSIS_NN_UNIT=ON \
-  -DCMSIS_PATH=$(pwd) \
+  -DBUILD_XTSIS_NN_UNIT=ON \
+  -DXTSIS_NN_PATH=$(pwd) \
   -DCMAKE_SYSTEM_NAME=Generic \
   -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
   -DCMAKE_C_COMPILER=riscv64-unknown-elf-gcc \
@@ -112,7 +110,7 @@ cmake -S Tests/UnitTest -B build-test \
 
 ```sh
 # 2. Build all tests
-cmake --build build-test --target cmsis_nn_unit_tests
+cmake --build build-test --target xtsis_nn_unit_tests
 ```
 
 ```sh

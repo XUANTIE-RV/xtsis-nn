@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_transpose_s8.c
  * Description:  Transpose a s8 vector
  *
@@ -41,9 +41,9 @@
  * @{
  */
 
-static riscv_cmsis_nn_status riscv_transpose_s8_nhcw(const int8_t *input,
+static riscv_xtsis_nn_status riscv_transpose_s8_nhcw(const int8_t *input,
                                                  int8_t *const output,
-                                                 const cmsis_nn_dims *const input_dims,
+                                                 const xtsis_nn_dims *const input_dims,
                                                  const int32_t *const in_strides,
                                                  const int32_t *const out_strides)
 {
@@ -87,12 +87,12 @@ static riscv_cmsis_nn_status riscv_transpose_s8_nhcw(const int8_t *input,
         output_n += out_strides[0];
     }
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
-static riscv_cmsis_nn_status riscv_transpose_s8_default(const int8_t *input,
+static riscv_xtsis_nn_status riscv_transpose_s8_default(const int8_t *input,
                                                     int8_t *const output,
-                                                    const cmsis_nn_dims *const input_dims,
+                                                    const xtsis_nn_dims *const input_dims,
                                                     const int32_t *const in_strides,
                                                     const int32_t *const out_strides)
 {
@@ -121,7 +121,7 @@ static riscv_cmsis_nn_status riscv_transpose_s8_default(const int8_t *input,
         }
     }
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /*
@@ -130,11 +130,11 @@ static riscv_cmsis_nn_status riscv_transpose_s8_default(const int8_t *input,
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status riscv_transpose_s8(const int8_t *input,
+riscv_xtsis_nn_status riscv_transpose_s8(const int8_t *input,
                                      int8_t *const output,
-                                     const cmsis_nn_dims *const input_dims,
-                                     const cmsis_nn_dims *const output_dims,
-                                     const cmsis_nn_transpose_params *const transpose_params)
+                                     const xtsis_nn_dims *const input_dims,
+                                     const xtsis_nn_dims *const output_dims,
+                                     const xtsis_nn_transpose_params *const transpose_params)
 {
     int32_t in_strides[4];
     int32_t out_strides[4] = {0};
@@ -155,17 +155,17 @@ riscv_cmsis_nn_status riscv_transpose_s8(const int8_t *input,
     {
         riscv_memcpy_s8(output, input, input_dims->n);
 
-        return RISCV_CMSIS_NN_SUCCESS;
+        return RISCV_XTSIS_NN_SUCCESS;
     }
     else if (transpose_params->num_dims == 2)
     {
-        const cmsis_nn_dims smaller_input_dims = {1, 1, n, h};
+        const xtsis_nn_dims smaller_input_dims = {1, 1, n, h};
 
         return riscv_transpose_s8_nhcw(input, output, &smaller_input_dims, in_strides, out_strides);
     }
     else if (transpose_params->num_dims == 3)
     {
-        const cmsis_nn_dims smaller_input_dims = {1, n, h, w};
+        const xtsis_nn_dims smaller_input_dims = {1, n, h, w};
 
         in_strides[0] = 0;
         in_strides[1] = h * w;
@@ -174,7 +174,7 @@ riscv_cmsis_nn_status riscv_transpose_s8(const int8_t *input,
 
         if (perm[0] > 2 || perm[1] > 2 || perm[2] > 2)
         {
-            return RISCV_CMSIS_NN_ARG_ERROR;
+            return RISCV_XTSIS_NN_ARG_ERROR;
         }
 
         out_strides[0] = 0;
@@ -187,7 +187,7 @@ riscv_cmsis_nn_status riscv_transpose_s8(const int8_t *input,
 
     if (perm[0] > 3 || perm[1] > 3 || perm[2] > 3 || perm[3] > 3)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_XTSIS_NN_ARG_ERROR;
     }
 
     out_strides[perm[0]] = output_dims->h * output_dims->w * output_dims->c;

@@ -17,9 +17,9 @@
 # limitations under the License.
 #
 
-SET(ROOT ${CMSIS_PATH})
+SET(ROOT ${XTSIS_NN_PATH})
 
-# Select which parts of the CMSIS-NN must be compiled.
+# Select which parts of the xtsis-nn must be compiled.
 # There are some dependencies between the parts but they are not tracked
 # by this cmake. So, enabling some functions may require to enable some
 # other ones.
@@ -40,9 +40,6 @@ option(TRANSPOSE            "Transpose"             ON)
 option(NNSUPPORT            "NN Support"            ON)
 
 list(APPEND CMAKE_MODULE_PATH Source)
-
-# There is a dependency to CMSIS-Core.
-target_include_directories(cmsis-nn PUBLIC "${ROOT}/CMSIS/Core/Include")
 
 if (BASICMATHSNN)
   add_subdirectory(BasicMathFunctions)

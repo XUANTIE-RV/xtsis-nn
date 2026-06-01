@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_depthwise_conv_s4_opt.c
  * Description:  Optimized s4 depthwise separable convolution function for
  *               channel multiplier of 1.
@@ -49,16 +49,16 @@
  *
  */
 
-riscv_cmsis_nn_status riscv_depthwise_conv_s4_opt(const cmsis_nn_context *ctx,
-                                              const cmsis_nn_dw_conv_params *dw_conv_params,
-                                              const cmsis_nn_per_channel_quant_params *quant_params,
-                                              const cmsis_nn_dims *input_dims,
+riscv_xtsis_nn_status riscv_depthwise_conv_s4_opt(const xtsis_nn_context *ctx,
+                                              const xtsis_nn_dw_conv_params *dw_conv_params,
+                                              const xtsis_nn_per_channel_quant_params *quant_params,
+                                              const xtsis_nn_dims *input_dims,
                                               const int8_t *input,
-                                              const cmsis_nn_dims *filter_dims,
+                                              const xtsis_nn_dims *filter_dims,
                                               const int8_t *kernel,
-                                              const cmsis_nn_dims *bias_dims,
+                                              const xtsis_nn_dims *bias_dims,
                                               const int32_t *bias,
-                                              const cmsis_nn_dims *output_dims,
+                                              const xtsis_nn_dims *output_dims,
                                               int8_t *output)
 {
     (void)bias_dims;
@@ -69,12 +69,12 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s4_opt(const cmsis_nn_context *ctx,
     /* Check depth multiplier is 1 */
     if (input_ch != output_ch)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_XTSIS_NN_ARG_ERROR;
     }
 
     if (ctx->buf == NULL)
     {
-        return RISCV_CMSIS_NN_ARG_ERROR;
+        return RISCV_XTSIS_NN_ARG_ERROR;
     }
 
     const int32_t input_x = input_dims->w;
@@ -339,7 +339,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s4_opt(const cmsis_nn_context *ctx,
         }
     }
 
-#else /* !RISCV_MATH_DSP -- scalar fallback (original CMSIS-NN logic, unchanged) */
+#else
 
     int16_t *const col_buffer_start = (int16_t *)ctx->buf;
     int16_t *col_buffer = col_buffer_start;
@@ -415,7 +415,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s4_opt(const cmsis_nn_context *ctx,
                         sum_4 = *bias++;
                     }
 
-                    uint16_t col_count = num_cols;
+                    uint16_t col_count = num_cols / 2;
                     int16_t *col_pos = col_buffer_start + col_shift;
                     const int8_t *row_pos = kernel + row_shift;
 
@@ -430,6 +430,43 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s4_opt(const cmsis_nn_context *ctx,
                         ker11 = row_pos[1];
                         ker0 = (int8_t)(ker00 << 4) >> 4;
                         ker1 = ker00 >> 4;
+                        ker2 = (int8_t)(ker11 << 4) >> 4;
+                        ker3 = ker11 >> 4;
+
+                        sum += ker0 * col_pos[0];
+                        sum_2 += ker1 * col_pos[1];
+                        sum_3 += ker2 * col_pos[2];
+                        sum_4 += ker3 * col_pos[3];
+
+                        ker11 = row_pos[1 + (input_ch >> 1)];
+                        ker0 = row_pos[0 + (input_ch >> 1)] >> 4;
+                        ker1 = (int8_t)(ker11 << 4) >> 4;
+                        ker2 = ker11 >> 4;
+                        ker3 = (int8_t)(row_pos[2 + (input_ch >> 1)] << 4) >> 4;
+
+                        sum += ker0 * col_pos[0 + input_ch];
+                        sum_2 += ker1 * col_pos[1 + input_ch];
+                        sum_3 += ker2 * col_pos[2 + input_ch];
+                        sum_4 += ker3 * col_pos[3 + input_ch];
+
+                        row_pos += (input_ch);
+                        col_pos += input_ch << 1;
+
+                        col_count--;
+                    }
+
+                    col_count = num_cols & 0x1;
+
+                    while (col_count)
+                    {
+                        int8_t ker0, ker1, ker2, ker3, ker00, ker11;
+
+                        ker00 = row_pos[0];
+                        ker11 = row_pos[1];
+
+                        ker0 = (int8_t)(ker00 << 4) >> 4;
+                        ker1 = ker00 >> 4;
+
                         ker2 = (int8_t)(ker11 << 4) >> 4;
                         ker3 = ker11 >> 4;
 
@@ -651,7 +688,7 @@ riscv_cmsis_nn_status riscv_depthwise_conv_s4_opt(const cmsis_nn_context *ctx,
 #endif /* RISCV_MATH_DSP */
 
     /* Return to application */
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /**

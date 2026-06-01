@@ -25,7 +25,7 @@
 
 void mul_riscv_elementwise_mul_s8(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[MUL_DST_SIZE] = {0};
 
     const int8_t *input_data1 = mul_input1;
@@ -41,7 +41,7 @@ void mul_riscv_elementwise_mul_s8(void)
     const int32_t out_activation_min = MUL_OUT_ACTIVATION_MIN;
     const int32_t out_activation_max = MUL_OUT_ACTIVATION_MAX;
 
-    riscv_cmsis_nn_status result = riscv_elementwise_mul_s8(input_data1,
+    riscv_xtsis_nn_status result = riscv_elementwise_mul_s8(input_data1,
                                                         input_data2,
                                                         input_1_offset,
                                                         input_2_offset,

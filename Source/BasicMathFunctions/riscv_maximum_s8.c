@@ -18,7 +18,7 @@
  */
 
 /* ----------------------------------------------------------------------
- * Project:      CMSIS NN Library
+ * Project:      xtsis nn library
  * Title:        riscv_maximum_s8
  * Description:  Minimum and Maximum
  *
@@ -41,7 +41,7 @@
  * @{
  */
 
-static riscv_cmsis_nn_status
+static riscv_xtsis_nn_status
 riscv_max_no_broadcast_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output, int32_t flat_size)
 {
 #if defined(RISCV_MATH_DSP)
@@ -65,10 +65,10 @@ riscv_max_no_broadcast_s8(const int8_t *input_1, const int8_t *input_2, int8_t *
         --flat_size;
     }
 
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
-static riscv_cmsis_nn_status
+static riscv_xtsis_nn_status
 riscv_max_scalar_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output, int32_t flat_size)
 {
     int8_t in1 = *input_1;
@@ -92,7 +92,7 @@ riscv_max_scalar_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output
         *output++ = in1 >= in2 ? in1 : in2;
         --flat_size;
     }
-    return RISCV_CMSIS_NN_SUCCESS;
+    return RISCV_XTSIS_NN_SUCCESS;
 }
 
 /*
@@ -101,13 +101,13 @@ riscv_max_scalar_s8(const int8_t *input_1, const int8_t *input_2, int8_t *output
  * Refer header file for details.
  *
  */
-riscv_cmsis_nn_status riscv_maximum_s8(const cmsis_nn_context *ctx,
+riscv_xtsis_nn_status riscv_maximum_s8(const xtsis_nn_context *ctx,
                                    const int8_t *input_1_data,
-                                   const cmsis_nn_dims *input_1_dims,
+                                   const xtsis_nn_dims *input_1_dims,
                                    const int8_t *input_2_data,
-                                   const cmsis_nn_dims *input_2_dims,
+                                   const xtsis_nn_dims *input_2_dims,
                                    int8_t *output_data,
-                                   const cmsis_nn_dims *output_dims)
+                                   const xtsis_nn_dims *output_dims)
 {
     (void)ctx;
     const int32_t output_batch = output_dims->n;
@@ -252,7 +252,7 @@ riscv_cmsis_nn_status riscv_maximum_s8(const cmsis_nn_context *ctx,
         riscv_max_no_broadcast_s8(input_1_data, input_2_data, output_data, flat_size_1);
     }
 
-    return (RISCV_CMSIS_NN_SUCCESS);
+    return (RISCV_XTSIS_NN_SUCCESS);
 }
 
 /**

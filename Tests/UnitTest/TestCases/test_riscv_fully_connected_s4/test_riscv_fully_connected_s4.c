@@ -32,16 +32,16 @@
 
 void fully_connected_int4_riscv_fully_connected_s4(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_INT4_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_fc_params fc_params;
-    cmsis_nn_per_tensor_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {};
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_fc_params fc_params;
+    xtsis_nn_per_tensor_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = fully_connected_int4_biases;
     const int8_t *kernel_data = fully_connected_int4_weights;
@@ -71,7 +71,7 @@ void fully_connected_int4_riscv_fully_connected_s4(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    riscv_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
+    riscv_xtsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -95,16 +95,16 @@ void fully_connected_int4_riscv_fully_connected_s4(void)
 
 void fully_connected_int4_riscv_fully_connected_s4_2(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_INT4_2_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_fc_params fc_params;
-    cmsis_nn_per_tensor_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {};
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_fc_params fc_params;
+    xtsis_nn_per_tensor_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = fully_connected_int4_2_biases;
     const int8_t *kernel_data = fully_connected_int4_2_weights;
@@ -134,7 +134,7 @@ void fully_connected_int4_riscv_fully_connected_s4_2(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    riscv_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
+    riscv_xtsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -158,16 +158,16 @@ void fully_connected_int4_riscv_fully_connected_s4_2(void)
 
 void fully_connected_int4_riscv_fully_connected_s4_3(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_INT4_3_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_fc_params fc_params;
-    cmsis_nn_per_tensor_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {};
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_fc_params fc_params;
+    xtsis_nn_per_tensor_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = fully_connected_int4_3_biases;
     const int8_t *kernel_data = fully_connected_int4_3_weights;
@@ -197,7 +197,7 @@ void fully_connected_int4_riscv_fully_connected_s4_3(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    riscv_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
+    riscv_xtsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -221,16 +221,16 @@ void fully_connected_int4_riscv_fully_connected_s4_3(void)
 
 void fully_connected_int4_riscv_fully_connected_s4_4(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_INT4_4_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_fc_params fc_params;
-    cmsis_nn_per_tensor_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {};
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_fc_params fc_params;
+    xtsis_nn_per_tensor_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = fully_connected_int4_4_biases;
     const int8_t *kernel_data = fully_connected_int4_4_weights;
@@ -260,7 +260,7 @@ void fully_connected_int4_riscv_fully_connected_s4_4(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    riscv_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
+    riscv_xtsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -284,16 +284,16 @@ void fully_connected_int4_riscv_fully_connected_s4_4(void)
 
 void fully_connected_int4_riscv_fully_connected_s4_5(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_INT4_5_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_fc_params fc_params;
-    cmsis_nn_per_tensor_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {};
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_fc_params fc_params;
+    xtsis_nn_per_tensor_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = fully_connected_int4_5_biases;
     const int8_t *kernel_data = fully_connected_int4_5_weights;
@@ -323,7 +323,7 @@ void fully_connected_int4_riscv_fully_connected_s4_5(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    riscv_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
+    riscv_xtsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,
@@ -347,16 +347,16 @@ void fully_connected_int4_riscv_fully_connected_s4_5(void)
 
 void fully_connected_int4_riscv_fully_connected_s4_6(void)
 {
-    const riscv_cmsis_nn_status expected = RISCV_CMSIS_NN_SUCCESS;
+    const riscv_xtsis_nn_status expected = RISCV_XTSIS_NN_SUCCESS;
     int8_t output[FULLY_CONNECTED_INT4_6_DST_SIZE] = {0};
 
-    cmsis_nn_context ctx;
-    cmsis_nn_fc_params fc_params;
-    cmsis_nn_per_tensor_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {};
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_fc_params fc_params;
+    xtsis_nn_per_tensor_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {};
+    xtsis_nn_dims output_dims;
 
     const int32_t *bias_data = 0;
     const int8_t *kernel_data = fully_connected_int4_6_weights;
@@ -386,7 +386,7 @@ void fully_connected_int4_riscv_fully_connected_s4_6(void)
     ctx.buf = malloc(buf_size);
     ctx.size = buf_size;
 
-    riscv_cmsis_nn_status result = riscv_fully_connected_s4(&ctx,
+    riscv_xtsis_nn_status result = riscv_fully_connected_s4(&ctx,
                                                         &fc_params,
                                                         &quant_params,
                                                         &input_dims,

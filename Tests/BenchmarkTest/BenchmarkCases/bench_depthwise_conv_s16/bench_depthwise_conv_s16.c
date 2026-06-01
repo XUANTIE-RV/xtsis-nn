@@ -53,10 +53,10 @@ static inline const int64_t *get_bias_s64_address(const int64_t *bias, int32_t s
     {                                                                                                                  \
         int16_t output[prefix##_DST_SIZE];                                                                             \
                                                                                                                        \
-        cmsis_nn_context ctx;                                                                                          \
-        cmsis_nn_dw_conv_params dw_conv_params;                                                                        \
-        cmsis_nn_per_channel_quant_params quant_params;                                                                \
-        cmsis_nn_dims input_dims, filter_dims, bias_dims = {}, output_dims;                                            \
+        xtsis_nn_context ctx;                                                                                          \
+        xtsis_nn_dw_conv_params dw_conv_params;                                                                        \
+        xtsis_nn_per_channel_quant_params quant_params;                                                                \
+        xtsis_nn_dims input_dims, filter_dims, bias_dims = {}, output_dims;                                            \
                                                                                                                        \
         input_dims.n = prefix##_INPUT_BATCHES;                                                                         \
         input_dims.w = prefix##_INPUT_W;                                                                               \
@@ -122,10 +122,10 @@ static inline const int64_t *get_bias_s64_address(const int64_t *bias, int32_t s
     {                                                                                                                  \
         int16_t output[prefix##_DST_SIZE];                                                                             \
                                                                                                                        \
-        cmsis_nn_context ctx;                                                                                          \
-        cmsis_nn_dw_conv_params dw_conv_params;                                                                        \
-        cmsis_nn_per_channel_quant_params quant_params;                                                                \
-        cmsis_nn_dims input_dims, filter_dims, bias_dims = {}, output_dims;                                            \
+        xtsis_nn_context ctx;                                                                                          \
+        xtsis_nn_dw_conv_params dw_conv_params;                                                                        \
+        xtsis_nn_per_channel_quant_params quant_params;                                                                \
+        xtsis_nn_dims input_dims, filter_dims, bias_dims = {}, output_dims;                                            \
                                                                                                                        \
         const int64_t *bias_data = get_bias_s64_address(suffix##_biases, prefix##_OUT_CH);                             \
                                                                                                                        \
@@ -232,13 +232,13 @@ static void bench_depthwise_conv_fast_s16_typical(void)
         typical_dws16_shift[i] = -8;
     }
 
-    cmsis_nn_context ctx;
-    cmsis_nn_dw_conv_params dw_conv_params;
-    cmsis_nn_per_channel_quant_params quant_params;
-    cmsis_nn_dims input_dims;
-    cmsis_nn_dims filter_dims;
-    cmsis_nn_dims bias_dims = {0};
-    cmsis_nn_dims output_dims;
+    xtsis_nn_context ctx;
+    xtsis_nn_dw_conv_params dw_conv_params;
+    xtsis_nn_per_channel_quant_params quant_params;
+    xtsis_nn_dims input_dims;
+    xtsis_nn_dims filter_dims;
+    xtsis_nn_dims bias_dims = {0};
+    xtsis_nn_dims output_dims;
 
     input_dims.n  = 1;
     input_dims.w  = TYPICAL_DWS16_INPUT_W;
@@ -296,7 +296,7 @@ static void bench_depthwise_conv_fast_s16_typical(void)
 
 int main(void)
 {
-    printf("CMSIS-NN Benchmark: depthwise_conv_s16\n");
+    printf("xtsis-nn Benchmark: depthwise_conv_s16\n");
 #if defined(RISCV_MATH_DSP)
     printf("DSP: enabled\n");
 #else
